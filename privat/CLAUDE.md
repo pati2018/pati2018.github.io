@@ -98,6 +98,10 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   **Fehler:** Riff zeigt den genauen Text in `#fehlerInfo` (60 s, auch `localStorage` `luna-letzter-fehler`), 5xx/Netz → bis 2 Wiederholungen, 400 mit Denk-Blöcken im Verlauf → ohne sie neu senden.
   Offen: Ursache des „Da ist etwas schiefgegangen“ beim ersten echten Test (nach Akkord G) – Nutzer soll den genauen Text schicken.
   Agent-Schleife bis 25 Runden; alte Ansichten aus früheren Fragen werden im Verlauf gekürzt. Getestet mit echter Smart Control (live) auf iPhone hoch/quer, iPad, PC.
+- **Übersichtsseiten** (28.11.2026, Wunsch Nutzer): Katalog enthält zusätzlich `seite-musik` (`/`), `seite-schule` (`/schule/`), `seite-privat` (`/privat/`) mit Zusatznamen
+  („Hauptseite“, „Musik-Apps“, „Schul-Apps“, „Privatseite“ …) – per `app_oeffnen` oder Wort-Erkennung („geh rüber zur Hauptseite“). Links mit `target=_blank` auf eigene Seiten werden im Rahmen
+  auf `_self` umgestellt (`linksImRahmen`, MutationObserver), damit „App öffnen ↗“ im Rahmen bleibt und Riff weiter zuhört. Gleich beschriftete Knöpfe bekommen in `app_ansehen` den Kartentitel
+  („App öffnen ↗ [bei „Trommelball“]“). „Gerade geöffnet“ im System-Prompt = echte Adresse im Rahmen.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

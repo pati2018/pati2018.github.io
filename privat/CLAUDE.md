@@ -87,6 +87,14 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   in Stücke (≤ ~1100 Zeichen) und sucht per Stichwort (BM25, Umlaute vereinfacht, einfache Wortstämme, Wortteile zählen schwächer); Top 5 Stücke gehen an Claude.
   Claude wählt die Suchwörter selbst und sucht bei Bedarf erneut. Keine Embeddings/keine Zusatzkosten. Stufe 2 (eigene Dateien hochladen) und Stufe 3 (echte Embeddings, z. B. Voyage AI
   oder Modell im Browser) wurden besprochen, nicht gebaut. Neue Anleitung = automatisch durchsuchbar (nichts in Riff ändern). `window.riffSuche` nur zum Testen.
+- **Apps selbst bedienen + 👀 Vorführmodus** (28.11.2026, Wunsch Nutzer für Workshops): Werkzeuge **`app_ansehen`** (Liste aller sichtbaren Bedienelemente der App im Rahmen,
+  nummeriert über `data-riff-nr`, mit Art/Beschriftung/Wert/Möglichkeiten, „(aktiv)“ auch bei Inline-`outline`, „(gerade verdeckt)“/„(weiter unten)“; liegt ein festes Panel über der Seite,
+  nur dessen Inhalt), **`app_klicken`** (`nr`, `bestaetigen`, `dialog_text` – alert/confirm/prompt der App werden während der Aktion abgefangen), **`app_auswaehlen`** (`nr`, `option`),
+  **`app_regler`** (`nr`, `wert`), **`app_eingeben`** (`nr`, `text`). Jede Aktion liefert die neue Ansicht zurück. Geht bei jeder App im Rahmen (gleiche Herkunft), nicht bei fremden Seiten.
+  **Vorführmodus** (⚙ Häkchen, Standard an, Speicher `luna-vorfuehr`): eigener Zeiger `#riffZeiger` (Pfeil + Riff-Gesicht + lila Schild „Klick: …“), leuchtender Rahmen `#riffMarke`,
+  Klick-Kreis, bei Auswahl-Listen ein **nachgebautes aufgeklapptes Menü** `#riffMenue` (echte iOS-Auswahlräder lassen sich nicht öffnen), Regler wird sichtbar gezogen, Text Zeichen für Zeichen;
+  ca. 1 s pro Schritt. Aus = sofort; dann nimmt Claude für Akkord/Instrument/Lautstärke/Impro die schnellen `sc_`-Werkzeuge (System-Prompt je nach Schalter).
+  Agent-Schleife bis 25 Runden; alte Ansichten aus früheren Fragen werden im Verlauf gekürzt. Getestet mit echter Smart Control (live) auf iPhone hoch/quer, iPad, PC.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

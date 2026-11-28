@@ -82,6 +82,11 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   **Anderes Gerät:** „💾 Gedächtnis herunterladen“ = Datei `riff-gedaechtnis-JJJJ-MM-TT.json` (`{art:'riff-gedaechtnis',version:1,stand,notizen:[{t,d}]}`),
   „📂 Hochladen“ **fügt hinzu** (Doppelte werden übersprungen, nichts wird überschrieben). Kein automatischer Abgleich;
   geplant: später über Google Drive (versteckter App-Ordner), sobald die Google-Anmeldung für Kalender/Gmail gebaut ist. GitHub als Speicher abgelehnt (öffentlich, Schlüssel in der App).
+- **In den Anleitungen nachschlagen** (28.11.2026, „RAG Stufe 1“, Wunsch Nutzer): Werkzeuge **`nachschlagen`** (`suchwoerter`, `app_id` oder leer) und **`anleitung_lesen`** (`app_id`).
+  `anlLaden()` holt beim ersten Gebrauch alle Anleitungen der Katalog-Apps (`/anleitungen/<id>.md`, Schul-Apps `/schule/anleitungen/<id>.md`), teilt sie an Überschriften/Absätzen
+  in Stücke (≤ ~1100 Zeichen) und sucht per Stichwort (BM25, Umlaute vereinfacht, einfache Wortstämme, Wortteile zählen schwächer); Top 5 Stücke gehen an Claude.
+  Claude wählt die Suchwörter selbst und sucht bei Bedarf erneut. Keine Embeddings/keine Zusatzkosten. Stufe 2 (eigene Dateien hochladen) und Stufe 3 (echte Embeddings, z. B. Voyage AI
+  oder Modell im Browser) wurden besprochen, nicht gebaut. Neue Anleitung = automatisch durchsuchbar (nichts in Riff ändern). `window.riffSuche` nur zum Testen.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

@@ -94,6 +94,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   **Vorführmodus** (⚙ Häkchen, Standard an, Speicher `luna-vorfuehr`): eigener Zeiger `#riffZeiger` (Pfeil + Riff-Gesicht + lila Schild „Klick: …“), leuchtender Rahmen `#riffMarke`,
   Klick-Kreis, bei Auswahl-Listen ein **nachgebautes aufgeklapptes Menü** `#riffMenue` (echte iOS-Auswahlräder lassen sich nicht öffnen), Regler wird sichtbar gezogen, Text Zeichen für Zeichen;
   ca. 1 s pro Schritt. Aus = sofort; dann nimmt Claude für Akkord/Instrument/Lautstärke/Impro die schnellen `sc_`-Werkzeuge (System-Prompt je nach Schalter).
+  **Im Vorführmodus gibt es die `sc_`-Werkzeuge nicht** (sonst nahm Claude den schnellen Weg und der Nutzer sah keinen Zeiger – Meldung Nutzer 28.11.2026); der System-Prompt erklärt dann kurz den Weg in Smart Control.
+  **Fehler:** Riff zeigt den genauen Text in `#fehlerInfo` (60 s, auch `localStorage` `luna-letzter-fehler`), 5xx/Netz → bis 2 Wiederholungen, 400 mit Denk-Blöcken im Verlauf → ohne sie neu senden.
+  Offen: Ursache des „Da ist etwas schiefgegangen“ beim ersten echten Test (nach Akkord G) – Nutzer soll den genauen Text schicken.
   Agent-Schleife bis 25 Runden; alte Ansichten aus früheren Fragen werden im Verlauf gekürzt. Getestet mit echter Smart Control (live) auf iPhone hoch/quer, iPad, PC.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 

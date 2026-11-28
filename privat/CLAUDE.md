@@ -75,6 +75,11 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   `max_uses` 4 bzw. 2, Ort grob „DE, Europe/Berlin“. Laufen bei Anthropic (kein eigener Server/Schlüssel nötig), kosten ca. 10 $ pro 1.000 Suchen + Tokens.
   Status „Riff sucht im Internet …“ über `streamEvent` (`server_tool_use`), `stop_reason: pause_turn` → einfach erneut senden. Abschaltbar in ⚙ direkt unter „Gehirn (Modell)“ (Speicher `luna-netz`; stand anfangs ganz unten und wurde am iPhone übersehen).
   Falls Fehler: Websuche muss im Anthropic-Konto (Console → Einstellungen) erlaubt sein.
+- **Gedächtnis** (28.11.2026, Wunsch Nutzer): Werkzeuge **`merken`** (`notiz`) und **`vergessen`** (`nummer`). Notizen liegen nur auf dem Gerät (`localStorage` `luna-gedaechtnis`,
+  JSON `[{t,d}]`, höchstens 150) und stehen nummeriert im System-Prompt (`systemText()`, dazu das heutige Datum) – Claude merkt sich Wichtiges auch ungefragt, nie Passwörter/PINs/Gesundheitsdaten.
+  In ⚙ „🧠 Gedächtnis“ (unter „Im Internet recherchieren“): Liste mit ✕ je Notiz, eigene Notiz + „➕ Merken“, „🗑 Alles vergessen“.
+  Übungsmodus: „merk dir …“ und „Was weißt du über mich?“ gehen per Wort-Erkennung. **Nicht** in die CLAUDE.md schreiben (öffentlich) – das ist nur Riffs Gedächtnis.
+  Kein Abgleich zwischen Geräten (Idee: Export/Import als Datei).
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

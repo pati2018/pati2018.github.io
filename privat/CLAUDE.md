@@ -21,7 +21,12 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 
 ## Apps
 
-### 🤖 Luna (`id: luna`, seit 28.11.2026)
+### 🤖 Riff (`id: riff`, früher „Luna“, seit 28.11.2026)
+- **Figur gewechselt** (Wunsch Nutzer): Statt Luna jetzt **„Riff“** – Foto eines Roboter-Mannes (vom Nutzer, Ausschnitt 468 × 462, `bild/riff.jpg`), Name/Weckwort „Riff“
+  (Erkennung auch rif/rift/rief/reef), männliche Gerätestimmen bevorzugt (Markus, Yannick …), Persönlichkeit „ruhig, trockener Humor, Musikverstand“.
+  Alle Messpunkte stehen jetzt im Objekt **`FIG`** (augen, blick, mund, brauen, licht, dreh, hinter) – für ein anderes Gesicht nur `FIG` + Bild tauschen.
+  Alte Adresse `app.html?id=luna` leitet auf `riff` um. Luna-Fassung: Bauordner `luna-build/luna-alt.html` + `bild/luna.jpg` (Scratchpad) bzw. Git-Geschichte von `daten.js`.
+  Speicher-Schlüssel heißen weiter `luna-…` (damit Einstellungen/Schlüssel erhalten bleiben). Die Beschreibung unten nennt teils noch „Luna“ = Riff.
 - **Gesicht = Foto des Nutzers** (selbst erstellt, Wunsch Nutzer; Vorlage zeigte „SERA-741“ → im Bild auf **„LUNA“** / „LUNA - 741“ geändert), 524 × 572, als JPEG-Base64 in der HTML.
   Wird auf einem **Canvas lebendig gemacht** (Weg A, kostenlos; Weg B = bezahlter Live-Avatar wie D-ID/HeyGen wurde besprochen, nicht gebaut):
   Iris wandert (aus dem Foto ausgeschnitten, Augenweiß nachgemalt), Lider blinzeln (manchmal doppelt), Augenbrauen per Dreiecks-Gitter verformt,

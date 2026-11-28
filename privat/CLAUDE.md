@@ -102,6 +102,11 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   („Hauptseite“, „Musik-Apps“, „Schul-Apps“, „Privatseite“ …) – per `app_oeffnen` oder Wort-Erkennung („geh rüber zur Hauptseite“). Links mit `target=_blank` auf eigene Seiten werden im Rahmen
   auf `_self` umgestellt (`linksImRahmen`, MutationObserver), damit „App öffnen ↗“ im Rahmen bleibt und Riff weiter zuhört. Gleich beschriftete Knöpfe bekommen in `app_ansehen` den Kartentitel
   („App öffnen ↗ [bei „Trommelball“]“). „Gerade geöffnet“ im System-Prompt = echte Adresse im Rahmen.
+- **Mimik** (28.11.2026, Wunsch Nutzer „Riff, lach mal“ → Mund soll wirklich lachen): Werkzeug **`mimik`** (`ausdruck`: lachen, laecheln, grinsen, zwinkern, staunen, traurig,
+  nachdenklich; `sekunden`). `smileD(x,y)` = Verschiebungsfeld (Mundwinkel hoch/raus, Wangen hoch; negativ = Winkel runter); `mundwinkel()` verformt das Foto damit in ein Zwischenbild `ZW`,
+  alle weiteren Verformungen (Kiefer, Brauen, Iris) lesen aus `QUELLE` (= `ZW` oder `BILD`). Mundöffnung (`trenn`) folgt dem Lächeln, beim Lachen obere Zahnreihe + Unterlid hebt sich (`F.squint`),
+  Kiefer hüpft im Ha-ha-Takt, Kopf wippt. Zwinkern = rechtes Auge (`F.wink`). „Haha/hihi/😂“ im gesprochenen Satz → automatisch lachen. Übungsmodus: „lach mal“ usw. per Wort-Erkennung.
+  Leichtes Grundlächeln in Ruhe (.08) und beim Sprechen (.18).
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

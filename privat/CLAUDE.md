@@ -71,6 +71,10 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 - **Vollbild** (Wunsch Nutzer): Tipp auf Luna (`#gesicht`) schaltet `body.vollbild` um – nur Luna (Hochformat füllt den Bildschirm, Seiten abgeschnitten; quer ganz sichtbar),
   Kopf/Knöpfe weg, Statuszeile nur, wenn Luna hört/denkt/spricht. Erneut tippen (oder Esc) = zurück. Echtes Vollbild nur am PC (iPad/iPhone: nur Ansicht), Bildschirm bleibt an (Wake Lock).
   Hinweis beim Einschalten im Knopf-Modus: im Vollbild hört Luna nur bei „Immer aktiv“.
+- **Internet-Recherche** (28.11.2026): Server-Werkzeuge von Anthropic `web_search` + `web_fetch` (Opus/Sonnet 5.5: `_20260209`, Haiku: `web_search_20250305`/`web_fetch_20250910`),
+  `max_uses` 4 bzw. 2, Ort grob „DE, Europe/Berlin“. Laufen bei Anthropic (kein eigener Server/Schlüssel nötig), kosten ca. 10 $ pro 1.000 Suchen + Tokens.
+  Status „Riff sucht im Internet …“ über `streamEvent` (`server_tool_use`), `stop_reason: pause_turn` → einfach erneut senden. Abschaltbar in ⚙ (Speicher `luna-netz`).
+  Falls Fehler: Websuche muss im Anthropic-Konto (Console → Einstellungen) erlaubt sein.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

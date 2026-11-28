@@ -79,7 +79,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   JSON `[{t,d}]`, höchstens 150) und stehen nummeriert im System-Prompt (`systemText()`, dazu das heutige Datum) – Claude merkt sich Wichtiges auch ungefragt, nie Passwörter/PINs/Gesundheitsdaten.
   In ⚙ „🧠 Gedächtnis“ (unter „Im Internet recherchieren“): Liste mit ✕ je Notiz, eigene Notiz + „➕ Merken“, „🗑 Alles vergessen“.
   Übungsmodus: „merk dir …“ und „Was weißt du über mich?“ gehen per Wort-Erkennung. **Nicht** in die CLAUDE.md schreiben (öffentlich) – das ist nur Riffs Gedächtnis.
-  Kein Abgleich zwischen Geräten (Idee: Export/Import als Datei).
+  **Anderes Gerät:** „💾 Gedächtnis herunterladen“ = Datei `riff-gedaechtnis-JJJJ-MM-TT.json` (`{art:'riff-gedaechtnis',version:1,stand,notizen:[{t,d}]}`),
+  „📂 Hochladen“ **fügt hinzu** (Doppelte werden übersprungen, nichts wird überschrieben). Kein automatischer Abgleich;
+  geplant: später über Google Drive (versteckter App-Ordner), sobald die Google-Anmeldung für Kalender/Gmail gebaut ist. GitHub als Speicher abgelehnt (öffentlich, Schlüssel in der App).
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

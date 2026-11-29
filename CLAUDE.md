@@ -175,7 +175,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
 - **Workshop-Schaubild** `agenten-ablauf.html` (Hauptverzeichnis, 29.11.2026): Ablauf „Du im Workshop → Riff 2 (Rezeption) → GitHub Issue (Pinnwand) → GitHub Action (Hausmeister) → Claude Code in der Cloud
   (Handwerker) → Repository (Lager) → GitHub Pages (Schaufenster) → fertige Musik-App“ + Hinweis „Claude Code am Rechner (Architekt) hat die Werkstatt gebaut“. Reines HTML/CSS/SVG (keine Fremddateien),
   für den Beamer (16:9), Stationen leuchten per Klick/→/Leertaste nacheinander auf (← zurück, Pos1, F = Vollbild, Ziffern, `#n` in der Adresse), Schritt 8 zeigt „Link zurück an Riff“, Schritt 9 umrandet alles lila.
-  Keine App, nicht in `apps.js`.
+  Keine App, nicht in `apps.js`. Verlinkt auf der Übersicht (Zeile „So entstehen meine Apps: mein KI-Betriebssystem · Vorher – Nachher · Agenten-Ablauf“) und in der Linkleiste von `ki-betriebssystem/`.
 - **Erklärseite** `vorher-nachher/index.html`: „Vorher – Nachher“ – erste, unübersichtliche
   Version (Looper `stabil-16`, Link über raw.githack.com) gegen SoundWhacker Smart Control;
   Botschaft: Musik-Apps mit KI brauchen Gestaltung. Bilder `vorher.jpg`/`nachher.jpg`.

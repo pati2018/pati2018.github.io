@@ -15,13 +15,18 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   → `KENNWORT="…|…" node privat/bauen.js verschluesseln inhalt.json privat/daten.js`, dann `daten.js?v=` in `privat/index.html` erhöhen.
 - Apps mit `html` (+ `id`) öffnen sich über **`privat/app.html?id=<id>`**: die Seite entschlüsselt mit dem gemerkten Kennwort und schreibt die App per `document.write` hinein
   (eigene Adresse, gleiche Herkunft → Mikrofon-Erlaubnis und `localStorage` bleiben). Ohne Kennwort → Schloss `./?weiter=<id>`, danach automatisch zurück zur App.
-  Apps mit `link` sind nur versteckt, nicht geschützt. Bei neuem `daten.js` die `?v=`-Nummer in **`index.html` und `app.html`** erhöhen.
+  Apps mit `link` sind nur versteckt, nicht geschützt. Bei neuem `daten.js` die `?v=`-Nummer in **`index.html`, `app.html` und `riff/index.html`** erhöhen.
 - Der **Quelltext** jeder privaten App steckt nur im verschlüsselten Inhalt (Feld `html`) – zum Bearbeiten erst entschlüsseln.
 - „Auf diesem Gerät angemeldet bleiben“ speichert das Kennwort im Browser (`localStorage` `privat-kennwort`), „🔒 Abmelden“ löscht es.
 
 ## Apps
 
 ### 🤖 Riff (`id: riff`, früher „Luna“, seit 28.11.2026)
+- **Eigene Adresse, installierbar** (29.11.2026, Wunsch Nutzer: am PC „App installieren“ und an die Taskleiste heften): **https://pati2018.github.io/privat/riff/**
+  (`privat/riff/index.html` entschlüsselt wie `app.html`, schreibt Riff per `document.write` und fügt dabei Manifest/Symbole in den `<head>` ein).
+  `riff/manifest.webmanifest`: Name „Riff – mein KI-Agent“, `start_url`/`id` `/privat/riff/`, `scope` `/privat/` (damit das Schloss im App-Fenster bleibt), Symbole `riff/icon.svg` + 192/512 + apple-touch
+  (gezeichneter Roboterkopf mit Kopfhörern, lila Augen – bewusst nicht das Foto). Chrome `Page.getInstallabilityErrors` = keine Fehler.
+  `app.html?id=riff` (und `?id=luna`) leitet auf `riff/` um; die Karte auf der Privat-Seite verlinkt `riff/`; Schloss `?weiter=riff` → `riff/`. Zurück-Pfeil in Riff → `/privat/`.
 - **Figur gewechselt** (Wunsch Nutzer): Statt Luna jetzt **„Riff“** – Foto eines Roboter-Mannes (vom Nutzer, Ausschnitt 468 × 462, `bild/riff.jpg`), Name/Weckwort „Riff“
   (Erkennung auch rif/rift/rief/reef), männliche Gerätestimmen bevorzugt (Markus, Yannick …), Persönlichkeit „ruhig, trockener Humor, Musikverstand“.
   Alle Messpunkte stehen jetzt im Objekt **`FIG`** (augen, blick, mund, brauen, licht, dreh, hinter) – für ein anderes Gesicht nur `FIG` + Bild tauschen.

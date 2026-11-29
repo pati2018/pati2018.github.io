@@ -57,7 +57,7 @@
     </main>
   </div>
 
-  <script src="daten.js?v=23"></script>
+  <script src="daten.js?v=24"></script>
   <script>
   (function(){
     'use strict';
@@ -86,7 +86,7 @@
           <div class="top"><div class="icon" aria-hidden="true">${esc(a.symbol || '🧩')}</div>
             <div><h2>${esc(a.titel)}</h2><div class="meta">${esc(a.kategorie || 'Alltag')}${a.update ? ' · Update ' + esc(new Date(a.update).toLocaleDateString('de-DE')) : ''}${a.version ? ' · Version ' + esc(a.version) : ''}</div></div></div>
           <p>${esc(a.kurz || '')}</p>
-          <div class="actions">${a.html ? `<a class="btn primary" href="app.html?id=${encodeURIComponent(a.id)}">App öffnen →</a>` : a.link ? `<a class="btn primary" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">App öffnen ↗</a>` : ''}</div>
+          <div class="actions">${a.html ? `<a class="btn primary" href="${a.id==='riff'?'riff/':'app.html?id='+encodeURIComponent(a.id)}">App öffnen →</a>` : a.link ? `<a class="btn primary" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">App öffnen ↗</a>` : ''}</div>
         </section>`).join('')
         : `<div class="leerkarte"><div style="font-size:42px">🧪</div><p style="margin:8px 0 0"><b>Noch keine privaten Apps.</b><br>Sag Riff, welche Alltags-App du dir wünschst – sie landet dann verschlüsselt hier.</p></div>`;
     }
@@ -102,7 +102,7 @@
       document.getElementById('schloss').hidden = true; document.getElementById('inhalt').hidden = false;
       zeigen();
       const weiter=new URLSearchParams(location.search).get('weiter');   // kam von einer privaten App → direkt dorthin zurück
-      if(weiter) location.replace('app.html?id='+encodeURIComponent(weiter));
+      if(weiter) location.replace(weiter==='riff'?'riff/':'app.html?id='+encodeURIComponent(weiter));   // Riff hat eine eigene Adresse (installierbar)
       return true;
     }
     document.getElementById('form').addEventListener('submit', e => {

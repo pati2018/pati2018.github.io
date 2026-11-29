@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1d5c"/><stop offset="1" stop-color="#0d1230"/></linearGradient>
+    <linearGradient id="kopf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f5f8"/><stop offset="1" stop-color="#b9bfcc"/></linearGradient>
+    <radialGradient id="auge"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e3c4ff"/><stop offset="1" stop-color="#c77dff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Kopfhörer -->
+  <path d="M120 250 C120 140 392 140 392 250" fill="none" stroke="#5fe1ff" stroke-width="22" stroke-linecap="round" opacity=".9"/>
+  <rect x="86" y="228" width="58" height="112" rx="26" fill="#3b4256" stroke="#5fe1ff" stroke-width="8"/>
+  <rect x="368" y="228" width="58" height="112" rx="26" fill="#3b4256" stroke="#5fe1ff" stroke-width="8"/>
+  <!-- Kopf -->
+  <rect x="140" y="150" width="232" height="250" rx="96" fill="url(#kopf)"/>
+  <rect x="226" y="132" width="60" height="26" rx="10" fill="#8b93a7"/>
+  <!-- Augen -->
+  <circle cx="208" cy="262" r="44" fill="url(#auge)"/>
+  <circle cx="304" cy="262" r="44" fill="url(#auge)"/>
+  <circle cx="208" cy="262" r="15" fill="#2a1d5c"/>
+  <circle cx="304" cy="262" r="15" fill="#2a1d5c"/>
+  <!-- Lächeln -->
+  <path d="M206 332 Q256 372 306 332" fill="none" stroke="#2a1d5c" stroke-width="14" stroke-linecap="round"/>
+  <!-- Schallwellen -->
+  <path d="M60 200 Q40 256 60 312 M450 200 Q470 256 450 312" fill="none" stroke="#c77dff" stroke-width="12" stroke-linecap="round" opacity=".85"/>
+</svg>

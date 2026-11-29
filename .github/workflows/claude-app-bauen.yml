@@ -1,0 +1,102 @@
+# Claude Code baut neue Musik-Apps aus GitHub-Issues ("Hausmeister" + "Handwerker").
+# Start: neues Issue mit "@claude" im Text – NUR von der Besitzerin/dem Besitzer dieses Repositorys
+# (sonst könnte jeder Fremde über ein Issue die Seite ändern und das API-Guthaben verbrauchen).
+# Ablauf: Claude Code baut die App in einem eigenen Unterordner, pusht direkt auf main
+# (GitHub Pages veröffentlicht sie), danach schreibt dieser Ablauf den Link als Kommentar ins Issue.
+name: Claude Code baut eine App
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+# Immer nur ein Bau gleichzeitig – sonst kommen sich zwei Pushes auf main in die Quere
+concurrency:
+  group: claude-app-bauen
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    if: |
+      github.event.sender.login == github.repository_owner &&
+      (
+        (github.event_name == 'issues' && contains(github.event.issue.body, '@claude')) ||
+        (github.event_name == 'issue_comment' && !github.event.issue.pull_request && contains(github.event.comment.body, '@claude'))
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      issues: write
+      id-token: write
+    steps:
+      - name: Repository holen
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Rückmeldung „Bau startet“
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number,
+              body: '🛠️ Claude Code hat den Auftrag übernommen und baut die App. Das dauert meist 5–15 Minuten.\n\n<!-- riff-status: in-arbeit -->' });
+
+      - name: Claude Code baut die App
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Du bist der Handwerker für das Repository ${{ github.repository }} (Seite https://pati2018.github.io/, GitHub Pages direkt aus main).
+            Lies zuerst den Auftrag: gh issue view ${{ github.event.issue.number }} --comments
+            Lies dann CLAUDE.md im Repository und halte dich an die Regeln dort (einfache Sprache, Barrierefreiheit: große Knöpfe,
+            sofort Klang, Bedienung mit Tasten 1–5 / SoundWhacker, SW-Farben, iPad/iPhone hoch und quer, keine Google Fonts,
+            GoatCounter-Zählskript mit festem Pfad, Manifest mit Symbolen 192/512).
+
+            NACHBESSERUNG: Steht in den Kommentaren schon „riff-fertig“ mit einem Link, ist die App schon gebaut. Dann ändere genau diese App
+            in ihrem bestehenden Ordner nach dem neuesten Kommentar mit @claude (in apps.js version +1, update = heute, neu = was neu ist) und überspringe Schritt 1 und 2.
+
+            Baue die gewünschte Musik-App:
+            1. In einem NEUEN eigenen Unterordner mit kurzem, sprechendem Namen (Kleinbuchstaben, Bindestriche, z. B. „regen-trommel“).
+               Der Ordner darf noch nicht existieren. Ändere keine anderen Apps.
+            2. Trage die App wie in CLAUDE.md unter „Neue App hinzufügen“ beschrieben ein (apps.js mit version 1, update = heutiges Datum,
+               neu: "Erste Version"; Anleitung anleitungen/<id>.md; Zeile in README.md).
+            3. Prüfe deine Dateien sorgfältig (gültiges HTML, keine Fehler in der Browser-Konsole, soweit du es ohne Browser prüfen kannst).
+            4. git add, git commit (Nachricht: „Neue App: <Titel> (Issue #${{ github.event.issue.number }})“) und git push direkt auf main.
+            Gib am Ende als strukturierte Ausgabe zurück: ordner (nur der Ordnername), titel, kurz (ein Satz), erfolg (true/false), hinweis (bei Problemen).
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 80
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(gh issue view:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(ls:*),Bash(mkdir:*),Bash(node --check:*)"
+            --json-schema '{"type":"object","properties":{"ordner":{"type":"string"},"titel":{"type":"string"},"kurz":{"type":"string"},"erfolg":{"type":"boolean"},"hinweis":{"type":"string"}},"required":["ordner","titel","erfolg"]}'
+
+      - name: Warten, bis GitHub Pages die App zeigt, und Link ins Issue schreiben
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          ERGEBNIS: ${{ steps.claude.outputs.structured_output }}
+        with:
+          script: |
+            let e = {}; try { e = JSON.parse(process.env.ERGEBNIS || '{}'); } catch (x) {}
+            const nr = context.issue.number, repo = { owner: context.repo.owner, repo: context.repo.repo };
+            const ordner = String(e.ordner || '').replace(/[^a-z0-9._-]/gi, '');
+            if (!e.erfolg || !ordner) {
+              await github.rest.issues.createComment({ ...repo, issue_number: nr,
+                body: '⚠️ Die App konnte nicht fertig gebaut werden.' + (e.hinweis ? '\n\n' + e.hinweis : '') + '\n\nDetails: ' + context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId + '\n\n<!-- riff-status: fehler -->' });
+              return;
+            }
+            const url = 'https://pati2018.github.io/' + ordner + '/';
+            let online = false;
+            for (let i = 0; i < 40 && !online; i++) {          // bis zu 10 Minuten auf GitHub Pages warten
+              try { const r = await fetch(url + '?v=' + Date.now(), { cache: 'no-store' }); online = r.ok; } catch (x) {}
+              if (!online) await new Promise(r => setTimeout(r, 15000));
+            }
+            await github.rest.issues.createComment({ ...repo, issue_number: nr,
+              body: (online ? '✅ Die App ist fertig und online!' : '✅ Die App ist gebaut. GitHub Pages braucht noch einen Moment – bitte gleich noch einmal versuchen.') +
+                '\n\n**' + (e.titel || ordner) + '**' + (e.kurz ? ' – ' + e.kurz : '') + '\n\n👉 ' + url + '?v=1\n\n<!-- riff-fertig: ' + url + ' -->' });
+            await github.rest.issues.update({ ...repo, issue_number: nr, state: 'closed', state_reason: 'completed' });

@@ -185,7 +185,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
   2. Ids der Knöpfe/Regler/Auswahllisten im Code suchen. 3. Registrierung ans Ende der App-Seite (Muster: Smart Control, Repo `soundwhacker-looper`, Block „Riff-Fernsteuerung“).
   4. `zustand()` kurz halten (geht bei jeder Antwort an Claude). 5. In der App `version` in `apps.js` erhöhen. In Riff muss nichts geändert werden.
   Bei Änderungen an `riff-steuerung.js` die `?v=`-Nummer in allen Apps erhöhen (Service Worker der Apps speichern die Datei).
-  Fernsteuerbar bisher: **SoundWhacker Smart Control** (Kürzel `sc`: ansicht, akkord, vorhoeren, instrument, impro, lautstaerke, hall, spielen, melodie, looper, tempo).
+  Fernsteuerbar bisher: **SoundWhacker Smart Control** (Kürzel `sc`: ansicht, akkord, vorhoeren, instrument, impro, lautstaerke, hall, spielen, melodie, looper, loop_generator (Stil aus `#genStyle`, Tempo, Tonart, Dur/Moll, hell, druckvoll, starten – wartet bis „Fertig“ in `#genInfo`), tempo).
 - **Workshop-Schaubild** `agenten-ablauf.html` (Hauptverzeichnis, 29.11.2026): Ablauf „Du im Workshop → Riff 2 (Rezeption) → GitHub Issue (Pinnwand) → GitHub Action (Hausmeister) → Claude Code in der Cloud
   (Handwerker) → Repository (Lager) → GitHub Pages (Schaufenster) → fertige Musik-App“ + Hinweis „Claude Code am Rechner (Architekt) hat die Werkstatt gebaut“. Reines HTML/CSS/SVG (keine Fremddateien),
   für den Beamer (16:9), Stationen leuchten per Klick/→/Leertaste nacheinander auf (← zurück, Pos1, F = Vollbild, Ziffern, `#n` in der Adresse), Schritt 8 zeigt „Link zurück an Riff“, Schritt 9 umrandet alles lila.

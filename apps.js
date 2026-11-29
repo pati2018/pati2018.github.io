@@ -156,7 +156,7 @@ window.APPS = [
   },
   {
     id: "soundwhacker-spielen",
-    version: 105, update: "2026-11-29", neu: "Riff kann jetzt auch den Loop-Generator bedienen",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 106, update: "2026-11-29", neu: "Riff kann jetzt die ganze App bedienen (alle Bereiche)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Smart Control", kurz: "Turns the SoundWhackers into a musical instrument: chords, notes, melodies, arpeggios, improvisation, shared melody, looper and arpeggio maker – for inclusive music making on iPad and PC. English and German." },   // englische Anleitung: anleitungen/soundwhacker-spielen-en.md
     video: [
       { src: "videos/soundwhacker-smart-control.mp4", bild: "videos/soundwhacker-smart-control.jpg", titel: "Die App: SoundWhacker Smart Control", datei: "SoundWhacker-Smart-Control.mp4" },

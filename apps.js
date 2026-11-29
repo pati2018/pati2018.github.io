@@ -26,6 +26,19 @@
  */
 window.APPS = [
   {
+    id: "beat-baukasten",
+    version: 1, update: "2026-11-29", neu: "Erste Version",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    zaehler: "/beat-baukasten/",
+    titel: "Beat-Baukasten",
+    kurz: "Ein einfaches Beat-Raster: fünf Schlagzeugspuren in SoundWhacker-Farben (Bassdrum, Snare, Hi-Hat, Tom, Becken) – Kästchen antippen, Start drücken, Tempo einstellen. Mit SoundWhacker/Tasten 1–5 spielen oder direkt einspielen. Beats als MIDI-Datei oder Code mit dem Soundtracker und GarageBand austauschen.",
+    link: "https://pati2018.github.io/beat-baukasten/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/beat-baukasten",
+    kategorie: "Musik",
+    symbol: "🥁",
+    bild: "beat-baukasten/icon-192.png",
+    datum: "2026-11-29"
+  },
+  {
     id: "akkord-gitarre",
     version: 1, update: "2026-11-29", neu: "Erste Version",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/akkord-gitarre/",

@@ -144,6 +144,10 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
       Sicherung vor dem Neigen: Branch `stabil/trommelball-v1.0`. Noch ohne Offline-Speicher (sw.js) und ohne Kachel in `ki-betriebssystem/`.
     - `akkord-gitarre/` – **Akkord-Gitarre** (29.11.2026, gebaut aus Issue #3): 5 Akkord-Knöpfe in SW-Farben (Tasten/SW 1–5, Anzahl 2–5), großer Akkordname + Griffbild (offene Griffe, sonst Barré E-/A-Form), Saiten zum Streichen,
       Grundton C–H × Dur/Moll/7/m7, Vorlagen (Lagerfeuer, Pop, Blues E, Moll, Weihnacht D), Anschlag Schlagen/Wechselschlag/Zupfen/Sanft, Klänge aus `../tischharfe/klaenge/` (Töne eine Oktave höher gespielt), Speicher `akkord-gitarre`. Noch ohne Offline-Speicher.
+    - `beat-baukasten/` – **Beat-Baukasten** (29.11.2026, gebaut aus Issue #4, Wunsch „Beat-App für den Soundtracker“): Beat-Raster mit 5 Spuren in SW-Farben (Standard Bassdrum, Snare, Hi-Hat zu, Tom 4, Becken = 55/57/61/67/70 wie in der Band), 8 oder 16 Schritte,
+      Tempo 50–180, Swing, 6 Schlagzeugsets aus `../tischharfe/klaenge/schlag-<set>/`, 9 fertige Beats (`MUSTER`). Tasten/SW 1–5 = Instrument sofort; Modus „⏺ Einspielen“ schreibt Schläge beim Laufen ins Raster. Leertaste Start/Stopp, Pfeile + Enter im Raster.
+      **Austausch** („Soundtracker“ ist dem Bauer unbekannt – darum offene Formate): MIDI-Datei (Format 0, Kanal 10, GM-Noten in `GM`), Beat-Datei `.json`, lesbarer Code (`36 Bassdrum: x...x...`), Import von MIDI/JSON/Code,
+      „📡 Live senden“ per BroadcastChannel `soundwhacker-beat` (Nachrichten `{typ:'beat', art, laeuft, tempo, beat}`; empfängt `beat-holen`, `beat-setzen`, `tempo`, `start`, `stopp`). Speicher `beat-baukasten`. Noch ohne Offline-Speicher.
     - `visitenkarte/` – **Digitale Visitenkarte** (Wunsch Nutzer, eigene Kachel auf der Übersicht, obwohl keine Musik-App): QR-Code enthält nur den Link
       `https://pati2018.github.io/visitenkarte/` (Fehlerkorrektur M, Bibliothek `qrcode.js` von Kazuhiko Arase, MIT, lokal). `?qr` = nur großer QR-Code zum Vorzeigen
       (Home-Bildschirm-Symbol startet dort, `start_url ./?qr`). „📇 Kontakt speichern“ = `patrick-schaefer.vcf` (vCard 3.0, UTF-8, CRLF).

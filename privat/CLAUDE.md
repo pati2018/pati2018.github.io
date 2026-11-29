@@ -116,6 +116,11 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 - **Scrollen** (29.11.2026, Wunsch Nutzer): „Riff, scroll runter / nach unten / weiter runter / hoch / ganz nach oben / ganz nach unten“ wirkt **sofort ohne Gehirn** (`befehl()`, nur bei offener Seite,
   kurze Sätze < 45 Zeichen, nicht bei „öffne/zurück“), dazu Werkzeug **`app_scrollen`** (`richtung`: runter, hoch, ganz_unten, ganz_oben; liefert neue Ansicht). `scrollZiel()` nimmt das Fenster im Rahmen,
   sonst den größten rollbaren Bereich (Panel). Etwa 80 % Bildschirmhöhe pro Schritt; Status zeigt „… bei etwa N % der Seite“ bzw. „schon ganz oben/unten“. Vorführmodus: Zeiger rechts mit „Scrolle ↓/↑“, weiches Scrollen.
+- **Apps bauen lassen** (29.11.2026, Nutzer nennt es „Riff 2“ – eingebaut in denselben Riff): ⚙ Feld „🛠️ Apps bauen lassen – GitHub-Token“ (fine-grained, nur `pati2018/pati2018.github.io`,
+  Issues lesen/schreiben; `localStorage` `luna-github-token`, „🔌 Verbindung prüfen“). Nur mit Token gibt es die Werkzeuge **`app_bauen_lassen`** (`titel`, `beschreibung` → `POST /repos/…/issues`,
+  Text beginnt mit „@claude“) und **`auftraege_pruefen`**. Aufträge in `localStorage` `luna-auftraege` (`{nr,titel,url,stand,app}`); Riff prüft offene Aufträge **jede Minute** und beim Start
+  (Kommentare mit `<!-- riff-status: in-arbeit -->`, `<!-- riff-fertig: URL -->`, `<!-- riff-status: fehler -->` – kommen aus dem Workflow im Haupt-Repo), dann sagt er „Die App … ist fertig“ (lacht)
+  und zeigt `#auftragInfo` mit „▶ App öffnen“ (im Rahmen) und „Issue ansehen ↗“. Den Link liest er nicht vor, nur die Issue-Nummer. Workflow + Werkstatt: siehe Haupt-CLAUDE.md „Claude Code baut Apps aus Issues“.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

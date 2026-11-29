@@ -165,6 +165,17 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
   Darunter das **Erklärvideo** `ki-mensch/ki-agent-video.mp4` (2:51, Stimme ElevenLabs „Matilda“, Untertitel ins Bild
   eingebaut, Vorschaubild `ki-agent-video.jpg`). Gebaut aus einer animierten HTML-Seite (Playwright-Bilder + ffmpeg);
   ElevenLabs-Schlüssel liegt als Netzwerk-Geheimnis in der Cloud-Umgebung „MP3“ (Gratis-Plan wird über den Proxy gesperrt).
+- **Claude Code baut Apps aus Issues** (29.11.2026, Wunsch Nutzer): Workflow `.github/workflows/claude-app-bauen.yml` (offizielle `anthropics/claude-code-action@v1`, **Agent-Modus mit festem `prompt`**,
+  damit direkt auf `main` gepusht wird – im normalen @claude-Modus würde sie nur einen eigenen Zweig anlegen). Startet bei neuem Issue (oder Kommentar) mit „@claude“, **nur wenn der Absender
+  der Repo-Besitzer ist** (`github.event.sender.login == github.repository_owner`; sonst könnte jeder Fremde die Seite ändern/Guthaben verbrauchen). Schritte: Kommentar „🛠️ … baut“ (`riff-status: in-arbeit`) →
+  Claude Code (Modell `claude-opus-5-5`, max. 80 Runden, nur erlaubte Werkzeuge: Lesen/Schreiben, `gh issue view`, `git add/commit/push`) liest Issue + CLAUDE.md, baut die App in neuem Ordner, trägt sie in
+  `apps.js`/Anleitung/README ein, pusht auf main, gibt per `--json-schema` `ordner/titel/kurz/erfolg` zurück → Schritt wartet bis zu 10 min, bis `https://pati2018.github.io/<ordner>/` antwortet,
+  schreibt den Link als Kommentar (`<!-- riff-fertig: URL -->`) und schließt das Issue. Fehler → Kommentar `riff-status: fehler`. Neuer Kommentar mit „@claude“ = Nachbesserung derselben App.
+  `concurrency` = immer nur ein Bau. **Braucht:** Repository-Secret `ANTHROPIC_API_KEY` und die installierte Claude GitHub App (beides vom Nutzer). Riff legt die Issues an (siehe `privat/CLAUDE.md`).
+- **Workshop-Schaubild** `agenten-ablauf.html` (Hauptverzeichnis, 29.11.2026): Ablauf „Du im Workshop → Riff 2 (Rezeption) → GitHub Issue (Pinnwand) → GitHub Action (Hausmeister) → Claude Code in der Cloud
+  (Handwerker) → Repository (Lager) → GitHub Pages (Schaufenster) → fertige Musik-App“ + Hinweis „Claude Code am Rechner (Architekt) hat die Werkstatt gebaut“. Reines HTML/CSS/SVG (keine Fremddateien),
+  für den Beamer (16:9), Stationen leuchten per Klick/→/Leertaste nacheinander auf (← zurück, Pos1, F = Vollbild, Ziffern, `#n` in der Adresse), Schritt 8 zeigt „Link zurück an Riff“, Schritt 9 umrandet alles lila.
+  Keine App, nicht in `apps.js`.
 - **Erklärseite** `vorher-nachher/index.html`: „Vorher – Nachher“ – erste, unübersichtliche
   Version (Looper `stabil-16`, Link über raw.githack.com) gegen SoundWhacker Smart Control;
   Botschaft: Musik-Apps mit KI brauchen Gestaltung. Bilder `vorher.jpg`/`nachher.jpg`.

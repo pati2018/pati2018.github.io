@@ -49,6 +49,7 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   Bauordner im Scratchpad: `luna-build/` (`luna.html` mit Platzhaltern `/*BILD*/` und `/*SDK*/`, `bild/luna.jpg`, `sdk.js`).
 - **Zuhören:** Web Speech API (`webkitSpeechRecognition`, de-DE). Modus **🎤 Knopf** = gedrückt halten (auch Leertaste), **👂 Immer aktiv** = läuft dauernd und startet sich neu,
   Weckwort „Luna …“ (abschaltbar), „Luna“ allein → „Ja?“ und 8 s auf den Befehl warten. Während Luna denkt/spricht, hört sie nicht zu. Dazu Tippfeld.
+  **iPad/iPhone (Fix v31):** Vor jedem Satz Zuhören beenden, warten bis das Mikrofon wirklich zu ist (+350 ms), `navigator.audioSession.type='playback'`, danach zum Zuhören wieder `'auto'` (`vorSprechen()`, Sätze in fester Reihenfolge). Sonst bleibt iOS im Aufnahme-Modus und Riff ist bei „Immer aktiv“ stumm. ElevenLabs: unterbrochenen AudioContext wieder anwerfen, sonst Gerätestimme.
 - **Sprechen:** `speechSynthesis`, deutsche Stimme wählbar (bevorzugt Anna/Petra/Helena …), ganze Sätze werden schon beim Streamen vorgelesen; Sicherheitsnetz, falls `onend` fehlt.
 - **Gehirn:** Anthropic TypeScript-SDK **1.8.0** im Browser (`dangerouslyAllowBrowser`), gebündelt mit esbuild als IIFE (`window.Anthropic`) und **in die HTML eingebettet**
   (kein CDN). `messages.stream`, `output_config.effort: "low"`, kurze gesprochene Antworten (System-Prompt). Modell wählbar: Opus 5.5 (Standard), Sonnet 5.5, Haiku 5.5;

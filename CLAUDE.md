@@ -172,6 +172,18 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
   `apps.js`/Anleitung/README ein, pusht auf main, gibt per `--json-schema` `ordner/titel/kurz/erfolg` zurück → Schritt wartet bis zu 10 min, bis `https://pati2018.github.io/<ordner>/` antwortet,
   schreibt den Link als Kommentar (`<!-- riff-fertig: URL -->`) und schließt das Issue. Fehler → Kommentar `riff-status: fehler`. Neuer Kommentar mit „@claude“ = Nachbesserung derselben App.
   `concurrency` = immer nur ein Bau. **Braucht:** Repository-Secret `ANTHROPIC_API_KEY` und die installierte Claude GitHub App (beides vom Nutzer). Riff legt die Issues an (siehe `privat/CLAUDE.md`).
+- **Riff-Fernsteuerung** `riff-steuerung.js` (Hauptverzeichnis, 29.11.2026, Wunsch Nutzer: Apps günstig und trotzdem sichtbar fernsteuern):
+  einheitliche Steuer-Schnittstelle für Musik-Apps. Die App bindet `/riff-steuerung.js?v=1` ein (aus einem Unterordner `../riff-steuerung.js?v=1`) und ruft
+  `RiffSteuerung.registriere({id, name, kuerzel, hinweis, befehle:[{name, beschreibung, parameter:{…JSON-Schema…}, aus:async(p,H)=>({text, ok})}], zustand:()=>({…})})`.
+  Riff (privat) schickt Befehle per **BroadcastChannel „riff-steuerung“** + postMessage (Rahmen/Fenster), die App antwortet `riff-antwort` mit `ok`, `text`, `zustand`;
+  aus der Befehlsliste macht Riff automatisch Werkzeuge `<kuerzel>_<befehl>`. Hilfen `H` = sichtbare Animation **in der App** (großer Zeiger 64 px, Schild 24 px, leuchtender Rahmen,
+  Klick-Kreis, nachgebautes aufgeklapptes Menü, Regler wird gezogen): `H.klick(id,text)`, `H.druecke(id,text,ms)`, `H.waehle(select,wert,text)`, `H.regler(input,wert,text)`, `H.zeige`, `H.warte`, `H.sichtbar`.
+  Befehle bedienen am besten die **echten Bedienelemente** (dann sieht man es und die App-Logik läuft normal). Animation an/aus + Tempo kommen von Riff mit jedem Befehl.
+  **Neue App fernsteuerbar machen:** 1. Anleitung `anleitungen/<id>.md` lesen → sinnvolle Befehle wählen (5–12, kurze Beschreibungen, Parameter mit `enum`/`minimum`/`maximum`).
+  2. Ids der Knöpfe/Regler/Auswahllisten im Code suchen. 3. Registrierung ans Ende der App-Seite (Muster: Smart Control, Repo `soundwhacker-looper`, Block „Riff-Fernsteuerung“).
+  4. `zustand()` kurz halten (geht bei jeder Antwort an Claude). 5. In der App `version` in `apps.js` erhöhen. In Riff muss nichts geändert werden.
+  Bei Änderungen an `riff-steuerung.js` die `?v=`-Nummer in allen Apps erhöhen (Service Worker der Apps speichern die Datei).
+  Fernsteuerbar bisher: **SoundWhacker Smart Control** (Kürzel `sc`: ansicht, akkord, vorhoeren, instrument, impro, lautstaerke, hall, spielen, melodie, looper, tempo).
 - **Workshop-Schaubild** `agenten-ablauf.html` (Hauptverzeichnis, 29.11.2026): Ablauf „Du im Workshop → Riff 2 (Rezeption) → GitHub Issue (Pinnwand) → GitHub Action (Hausmeister) → Claude Code in der Cloud
   (Handwerker) → Repository (Lager) → GitHub Pages (Schaufenster) → fertige Musik-App“ + Hinweis „Claude Code am Rechner (Architekt) hat die Werkstatt gebaut“. Reines HTML/CSS/SVG (keine Fremddateien),
   für den Beamer (16:9), Stationen leuchten per Klick/→/Leertaste nacheinander auf (← zurück, Pos1, F = Vollbild, Ziffern, `#n` in der Adresse), Schritt 8 zeigt „Link zurück an Riff“, Schritt 9 umrandet alles lila.

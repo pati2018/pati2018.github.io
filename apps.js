@@ -143,7 +143,7 @@ window.APPS = [
   },
   {
     id: "soundwhacker-spielen",
-    version: 103, update: "2026-11-22", neu: "Sprachschalter Deutsch / English",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 104, update: "2026-11-29", neu: "Lässt sich vom Sprachassistenten Riff fernsteuern (sichtbarer Zeiger für Workshops)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Smart Control", kurz: "Turns the SoundWhackers into a musical instrument: chords, notes, melodies, arpeggios, improvisation, shared melody, looper and arpeggio maker – for inclusive music making on iPad and PC. English and German." },   // englische Anleitung: anleitungen/soundwhacker-spielen-en.md
     video: [
       { src: "videos/soundwhacker-smart-control.mp4", bild: "videos/soundwhacker-smart-control.jpg", titel: "Die App: SoundWhacker Smart Control", datei: "SoundWhacker-Smart-Control.mp4" },

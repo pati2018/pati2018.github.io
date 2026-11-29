@@ -121,6 +121,19 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   Text beginnt mit „@claude“) und **`auftraege_pruefen`**. Aufträge in `localStorage` `luna-auftraege` (`{nr,titel,url,stand,app}`); Riff prüft offene Aufträge **jede Minute** und beim Start
   (Kommentare mit `<!-- riff-status: in-arbeit -->`, `<!-- riff-fertig: URL -->`, `<!-- riff-status: fehler -->` – kommen aus dem Workflow im Haupt-Repo), dann sagt er „Die App … ist fertig“ (lacht)
   und zeigt `#auftragInfo` mit „▶ App öffnen“ (im Rahmen) und „Issue ansehen ↗“. Den Link liest er nicht vor, nur die Issue-Nummer. Workflow + Werkstatt: siehe Haupt-CLAUDE.md „Claude Code baut Apps aus Issues“.
+- **Umbau „günstig + sichtbar“ (29.11.2026, Wunsch Nutzer):**
+  - **Direkte Fernsteuerung** (Standard): Riff hört auf `riff-app`-Meldungen (BroadcastChannel „riff-steuerung“ + postMessage, siehe Haupt-CLAUDE.md „Riff-Fernsteuerung“), nimmt nur die App,
+    die er selbst geöffnet hat (`FERN.aktiv`: Quelle = eigener Rahmen/eigenes Fenster oder gleicher Pfad), und macht aus ihrer Befehlsliste Werkzeuge (`fernWerkzeuge()`, nicht `strict`).
+    `app_oeffnen` wartet bis 4 s auf die Meldung (`fernWarten`) und nennt Claude Kürzel + Zustand. Befehl → `fernBefehl()` (Zeitlimit 60 s), Antwort = Text + Zustand.
+  - ⚙ **„🖱️ Browser-Use“** (Standard **aus**, Speicher `luna-browseruse`): nur an → Werkzeuge `app_ansehen/klicken/auswaehlen/regler/eingeben`. Die alten `sc_`-Werkzeuge (eval im Rahmen) sind entfernt.
+    ⚙ „👀 Animation“ (`luna-vorfuehr`) + „Tempo der Animation“ (`luna-anim-tempo`: langsam 1,6 / normal 1 / schnell 0,5) + „Apps öffnen in …“ (`luna-app-ort`: `rahmen` | `fenster` = eigenes Fenster/Tab, `appFenster`).
+  - **Kosten sparen:** kurze `SYSTEM` + Werkzeugbeschreibungen (System ≈ 2 100 Zeichen); **Systemanweisung bleibt im ganzen Gespräch gleich** (`SYS.text`, neu nur bei Gesprächsbeginn oder geänderter Einstellung `einstSchluessel()`);
+    Lage (Datum/Uhrzeit, geöffnete App, Zustand) steht als `[Lage: …]` vorne in jeder Nutzer-Nachricht (`lageText()`). **Prompt-Caching**: Marke auf dem letzten festen Werkzeug, auf dem System-Block und auf dem letzten
+    Block der letzten Nachricht (`nachrichtenMitMarke()`); Mindestlänge 512 Tokens bei Opus/Sonnet/Haiku 5.5. Verlauf **20 Nachrichten** (`VERLAUF_MAX`, Kürzen nur an Fragen, Marke `frage:true`).
+  - **Denk-Blöcke** (Opus 5.5 „preserved thinking“: an Verlauf + System + Werkzeuge gebunden, sonst Fehler 400 bei neueren Konten – sehr wahrscheinlich die Ursache des frühen „Da ist etwas schiefgegangen“):
+    `denkBloeckeWeg()` entfernt alle Denk-Blöcke, sobald der Verlauf gekürzt, alte Ansichten gekürzt, die Werkzeugliste (z. B. App verbunden) oder die Systemanweisung geändert wurde. Bei 400 zusätzlich ein Wiederholversuch ohne Denk-Blöcke.
+  - **🪙 Kostenzähler** (Kopfzeile + ⚙ „Verbrauch dieser Sitzung“, `sessionStorage` `luna-kosten`): zählt `usage` jeder Antwort (Eingabe, Zwischenspeicher lesen/schreiben, Ausgabe, Websuchen) mit `PREISE`
+    ($/Mio.: Opus 5.5 4/20, Cache schreiben 5, lesen 0,20; Sonnet 5.5 2/10, 2,50/0,10; Haiku 5.5 0,10/0,50, 0,125/0,01; Websuche 1 Cent) – geschätzt, Stand 11/2026.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

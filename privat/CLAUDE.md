@@ -22,6 +22,14 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 ## Apps
 
 ### 🤖 Riff (`id: riff`, früher „Luna“, seit 28.11.2026)
+- **Drei Figuren** (29.11.2026, Wunsch Nutzer): ⚙ „🧑 Wer soll dein Assistent sein?“ (`localStorage` `luna-figur`, Wechsel lädt neu): **`riff`** = Roboter (bisher), **`mensch`** = „Riff (Mensch)“, junger Mann
+  mit schwarzen Haaren, **`luna`** = blonde Frau „Luna“ (Fotos vom Nutzer, gerade, Mund zu, neutral; 1024² → Ausschnitt 800² → 600², Bauordner `luna-build/bild/mensch.jpg`, `luna-build/bild/luna-mensch.jpg`
+  – nicht verwechseln mit dem alten Roboter-Luna-Bild `bild/luna.jpg`). `PERSONEN` (Name, Wesen für den System-Prompt, männlich/weiblich, Weckwörter), `FIGS` (Bild-Platzhalter `/*BILD*/`, `/*BILD_MENSCH*/`,
+  `/*BILD_LUNA*/` + Messpunkte). Messpunkte der Menschen automatisch mit **MediaPipe Face Landmarker** (478 Punkte; Skript im Scratchpad `figuren/messen.py` + `fig.py`): Augen 33/133/159/145 bzw. 362/263/386/374,
+  Iris 468–477, Brauen, Mund 61/291/13/14/17/152. Menschen: `"mensch":true` → **eigenes Augen-Zeichnen** (`augeMensch`: echtes Auge bleibt, nur Iris wandert ±3 px weich übermalt; Blinzeln = weichgezeichnete
+  Lidhaut von über dem Auge + Wimpernlinie; kein „Zusammenkneifen“ beim Lachen – sah künstlich aus), keine Ohrhörer-Lichter, stattdessen **farbiger Leuchtrahmen** ums Bild je Zustand.
+  Name in allen Texten über `ersetzeName()` (Status, Sprache, Verlauf, Oberfläche per TreeWalker); Weckwort-Regex aus `WECK_RE`; Stimme je Figur getrennt gespeichert (`luna-stimme-<figur>`, `luna-elf-stimme-<figur>`),
+  Gerätestimmen-Vorliebe männlich/weiblich, ElevenLabs wählt beim Laden eine Stimme mit passendem `labels.gender`. Seitenverhältnis per CSS-Variablen `--fig-w/--fig-h`.
 - **Eigene Adresse, installierbar** (29.11.2026, Wunsch Nutzer: am PC „App installieren“ und an die Taskleiste heften): **https://pati2018.github.io/privat/riff/**
   (`privat/riff/index.html` entschlüsselt wie `app.html`, schreibt Riff per `document.write` und fügt dabei Manifest/Symbole in den `<head>` ein).
   `riff/manifest.webmanifest`: Name „Riff – mein KI-Agent“, `start_url`/`id` `/privat/riff/`, `scope` `/privat/` (damit das Schloss im App-Fenster bleibt), Symbole `riff/icon.svg` + 192/512 + apple-touch

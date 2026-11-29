@@ -134,6 +134,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
     `denkBloeckeWeg()` entfernt alle Denk-Blöcke, sobald der Verlauf gekürzt, alte Ansichten gekürzt, die Werkzeugliste (z. B. App verbunden) oder die Systemanweisung geändert wurde. Bei 400 zusätzlich ein Wiederholversuch ohne Denk-Blöcke.
   - **🪙 Kostenzähler** (Kopfzeile + ⚙ „Verbrauch dieser Sitzung“, `sessionStorage` `luna-kosten`): zählt `usage` jeder Antwort (Eingabe, Zwischenspeicher lesen/schreiben, Ausgabe, Websuchen) mit `PREISE`
     ($/Mio.: Opus 5.5 4/20, Cache schreiben 5, lesen 0,20; Sonnet 5.5 2/10, 2,50/0,10; Haiku 5.5 0,10/0,50, 0,125/0,01; Websuche 1 Cent) – geschätzt, Stand 11/2026.
+- **💾 Sicherung** (29.11.2026, Wunsch Nutzer): ⚙ „Sicherung aller Einstellungen“ – alle `localStorage`-Einträge `luna-…` (API-Schlüssel, ElevenLabs, GitHub-Token, Gedächtnis, Aufträge, Einstellungen)
+  als Datei `riff-sicherung-JJJJ-MM-TT.riff`, **verschlüsselt mit einem selbst gewählten Kennwort** (PBKDF2-SHA256 300 000 Runden → AES-GCM 256; `{art:'riff-sicherung',version:1,stand,runden,s,i,d}`).
+  „📂 Sicherung einspielen“ mit demselben Kennwort ersetzt die Einträge und lädt neu; falsches Kennwort → Meldung. Kennwort ist nicht wiederherstellbar. Das Privat-Kennwort (`privat-kennwort`) ist **nicht** enthalten.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

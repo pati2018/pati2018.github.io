@@ -112,6 +112,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   alle weiteren Verformungen (Kiefer, Brauen, Iris) lesen aus `QUELLE` (= `ZW` oder `BILD`). Mundöffnung (`trenn`) folgt dem Lächeln, ist beim Lächeln kürzer/rund (keine Spitzen in den Winkeln, Kiefer-Profil quadratisch statt V); **keine weißen Zähne** (sah aus wie ein weißer Mund – Nutzer); Unterlid hebt sich (`F.squint`),
   Kiefer hüpft im Ha-ha-Takt, Kopf wippt. Zwinkern = rechtes Auge (`F.wink`). „Haha/hihi/😂“ im gesprochenen Satz → automatisch lachen. Übungsmodus: „lach mal“ usw. per Wort-Erkennung.
   Leichtes Grundlächeln in Ruhe (.08) und beim Sprechen (.18).
+- **Scrollen** (29.11.2026, Wunsch Nutzer): „Riff, scroll runter / nach unten / weiter runter / hoch / ganz nach oben / ganz nach unten“ wirkt **sofort ohne Gehirn** (`befehl()`, nur bei offener Seite,
+  kurze Sätze < 45 Zeichen, nicht bei „öffne/zurück“), dazu Werkzeug **`app_scrollen`** (`richtung`: runter, hoch, ganz_unten, ganz_oben; liefert neue Ansicht). `scrollZiel()` nimmt das Fenster im Rahmen,
+  sonst den größten rollbaren Bereich (Panel). Etwa 80 % Bildschirmhöhe pro Schritt; Status zeigt „… bei etwa N % der Seite“ bzw. „schon ganz oben/unten“. Vorführmodus: Zeiger rechts mit „Scrolle ↓/↑“, weiches Scrollen.
 - Gesprächsverlauf nur im Speicher (letzte 30 Nachrichten), „↺ Neu“ leert ihn. Grenzen: „Immer aktiv“ nur bei offener App/Bildschirm an (iOS).
 
 ## Offene Ideen (Privat)

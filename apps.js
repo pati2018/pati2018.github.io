@@ -26,6 +26,19 @@
  */
 window.APPS = [
   {
+    id: "akkord-gitarre",
+    version: 1, update: "2026-11-29", neu: "Erste Version",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    zaehler: "/akkord-gitarre/",
+    titel: "Akkord-Gitarre",
+    kurz: "Eine Gitarre zum Akkorde-Spielen: fünf große Knöpfe in SoundWhacker-Farben – antippen oder SoundWhacker/Taste 1–5 drücken, und die Gitarre schlägt den Akkord an. Mit Akkordname, Griffbild, Saiten zum Streichen, fertigen Akkordfolgen und frei wählbaren Akkorden.",
+    link: "https://pati2018.github.io/akkord-gitarre/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/akkord-gitarre",
+    kategorie: "Musik",
+    symbol: "🎸",
+    bild: "akkord-gitarre/icon-192.png",
+    datum: "2026-11-29"
+  },
+  {
     id: "motion-watch",
     version: 10, update: "2026-11-28", neu: "Auch am iPhone mit GarageBand im Hintergrund (Stummschalter aus)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/motion-watch/",

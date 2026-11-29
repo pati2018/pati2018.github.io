@@ -142,6 +142,8 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
       **📱 Neigen** (Bewegungssensor, `deviceorientation`, iOS: `DeviceOrientationEvent.requestPermission()` beim Antippen): vorne = oben, hinten = unten, links, rechts;
       Mitte = Haltung beim Einschalten (Knopf „⊕ Mitte“), Schwelle `st.neigGrad` 15/25/35°, ein Schlag je Neigung, wieder bereit unter halber Schwelle; Querformat über `screen.orientation.angle` umgerechnet; weißer Punkt zeigt die Neigung.
       Sicherung vor dem Neigen: Branch `stabil/trommelball-v1.0`. Noch ohne Offline-Speicher (sw.js) und ohne Kachel in `ki-betriebssystem/`.
+    - `akkord-gitarre/` – **Akkord-Gitarre** (29.11.2026, gebaut aus Issue #3): 5 Akkord-Knöpfe in SW-Farben (Tasten/SW 1–5, Anzahl 2–5), großer Akkordname + Griffbild (offene Griffe, sonst Barré E-/A-Form), Saiten zum Streichen,
+      Grundton C–H × Dur/Moll/7/m7, Vorlagen (Lagerfeuer, Pop, Blues E, Moll, Weihnacht D), Anschlag Schlagen/Wechselschlag/Zupfen/Sanft, Klänge aus `../tischharfe/klaenge/` (Töne eine Oktave höher gespielt), Speicher `akkord-gitarre`. Noch ohne Offline-Speicher.
     - `visitenkarte/` – **Digitale Visitenkarte** (Wunsch Nutzer, eigene Kachel auf der Übersicht, obwohl keine Musik-App): QR-Code enthält nur den Link
       `https://pati2018.github.io/visitenkarte/` (Fehlerkorrektur M, Bibliothek `qrcode.js` von Kazuhiko Arase, MIT, lokal). `?qr` = nur großer QR-Code zum Vorzeigen
       (Home-Bildschirm-Symbol startet dort, `start_url ./?qr`). „📇 Kontakt speichern“ = `patrick-schaefer.vcf` (vCard 3.0, UTF-8, CRLF).

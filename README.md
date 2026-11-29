@@ -42,6 +42,7 @@ Speichern, committen – nach ca. einer Minute ist die App auf der Seite.
 | `singen/` | Singen mit SoundWhackern; `stimme.js` ist die künstliche Singstimme (Formant-Synthese) |
 | `ki-os/` | Erklärseite „Mein KI-Betriebssystem“ (allgemein: Gedächtnis, Skills & Plugins, Connectors, Routinen); verlinkt von `ki-betriebssystem/` |
 | `motion-watch/` | Musikkompass (früher „Motion Watch“): flach liegend Kreise fahren/drehen oder neigen spielt die Töne einer Skala (Pentatonik, Blues, Dur, Moll) |
+| `akkord-gitarre/` | Akkord-Gitarre: 5 Akkord-Knöpfe in SW-Farben (Tasten 1–5), Griffbild, Saiten zum Streichen; Klänge aus `../tischharfe/klaenge/` |
 | `trommelball/` | Trommelball: Ball mit 4 Flächen, jede spielt ein Schlagzeug-Instrument (einstellbar, 6 Sets, Tasten 1–4) |
 | `visitenkarte/` | Digitale Visitenkarte (QR-Code → Karte → „Kontakt speichern“ als vCard), offline nutzbar |
 | `ki-betriebssystem/` | Erklärseite „So entstehen meine Apps“ (Schaubild, verlinkt alle Musik-Apps); keine App, darum nicht in `apps.js` |

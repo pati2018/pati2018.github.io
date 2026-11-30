@@ -166,7 +166,7 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
   <header class="kopf">
     <h1>So funktioniert Riff</h1>
     <p>Riff ist mein Sprach-Assistent für Musik-Apps. Von oben nach unten: was passiert, wenn ich mit Riff spreche. Tippe eine Station an für eine Erklärung, oder spiele unten einen Ablauf ab.</p>
-    <div class="legende"><span><span class="da">schon da</span> funktioniert heute</span><span><span class="plan">geplant</span> kommt mit Riff 2</span><span>⌨️ ← → Schritte · Leertaste abspielen</span></div>
+    <div class="legende"><span><span class="da">schon da</span> funktioniert heute</span><span><span class="plan">in Arbeit</span> kommt mit Riff 2</span><span>⌨️ ← → Schritte · Leertaste abspielen</span></div>
   </header>
 
   <div class="buehne" id="buehne">
@@ -198,13 +198,13 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
       <div class="schalter-reihe">
         <button class="schalter" type="button" id="sw-ort" aria-pressed="false" data-a="GitHub|im privaten Repository – auf allen Geräten gleich" data-b="Lokal|Ordner auf meinem Rechner bzw. Browser-Speicher"
           data-i="Schalter Speicherort|Wo liegen Gedächtnis und Bibliothek? „GitHub“ = im privaten Repository riff-memory, auf allen Geräten gleich. „Lokal“ = auf meinem eigenen Rechner. Antippen schaltet um.">
-          <span class="oben">💾 Speicherort <span class="kippe" aria-hidden="true"></span></span><span class="wert"></span><span class="plan">geplant</span></button>
+          <span class="oben">💾 Speicherort <span class="kippe" aria-hidden="true"></span></span><span class="wert"></span><span class="plan">in Arbeit</span></button>
         <button class="schalter" type="button" id="sw-modell" aria-pressed="false" data-a="Anthropic-API|z. B. Claude Opus im Internet" data-b="Lokales Modell|Ollama oder LM Studio auf meinem Rechner"
           data-i="Schalter Modell|Welcher Verstand denkt? Online über die Anthropic-API (z. B. Opus) – oder ein lokales Modell auf dem eigenen Rechner (Ollama, LM Studio). Antippen schaltet um.">
-          <span class="oben">🧠 Modell <span class="kippe" aria-hidden="true"></span></span><span class="wert"></span><span class="plan">Schalter geplant</span></button>
+          <span class="oben">🧠 Modell <span class="kippe" aria-hidden="true"></span></span><span class="wert"></span><span class="plan">Schalter in Arbeit</span></button>
         <button class="schalter" type="button" id="sw-stimme" aria-pressed="false" data-a="Online|Gerätestimme oder ElevenLabs" data-b="Lokal|Piper („Thorsten“) spricht, Whisper hört zu"
           data-i="Schalter Stimme|Wer spricht und wer hört zu? „Online“ = bisherige Stimme (Gerät oder ElevenLabs). „Lokal“ = Piper mit deutscher Stimme „Thorsten“ und Whisper zum Zuhören – beides auf meinem Rechner. Antippen schaltet um.">
-          <span class="oben">🔊 Stimme <span class="kippe" aria-hidden="true"></span></span><span class="wert"></span><span class="plan">Schalter geplant</span></button>
+          <span class="oben">🔊 Stimme <span class="kippe" aria-hidden="true"></span></span><span class="wert"></span><span class="plan">Schalter in Arbeit</span></button>
       </div>
     </section>
 
@@ -229,8 +229,8 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
 
     <!-- 4 Repository -->
     <section class="station repo" id="s4" style="--c:var(--ink);--soft:var(--stage)">
-      <button class="stitel" type="button" data-i="Privates Repository „riff-memory“|Ein privater Ordner bei GitHub, den nur ich sehen kann. Riff greift mit einem Schlüssel (Token) darauf zu, der nur in meinem Browser liegt – nie im öffentlichen Repository.">
-        <span class="nr">4</span><h2>Privates Repository „riff-memory“ <span class="plan">geplant</span><span class="klein"><span class="schloss">🔒 nur für mich sichtbar</span></span></h2></button>
+      <button class="stitel" type="button" data-i="Privates Repository „riff-memory“|Ein privater Ordner bei GitHub, den nur ich sehen kann. Hier liegen Riffs Notizbuch und die Bibliothek – auf allen meinen Geräten gleich.">
+        <span class="nr">4</span><h2>Privates Repository „riff-memory“ <span class="plan">in Arbeit</span><span class="klein"><span class="schloss">🔒 nur für mich sichtbar</span></span></h2></button>
       <div class="reihe">
         <button class="chip" id="r-mem" type="button" style="--k:var(--mem);--soft:var(--mem-soft)" data-i="memory.json – Riffs Notizbuch|Eine einfache Datei mit allem, was sich Riff merken soll. Speichern zwei Geräte gleichzeitig, werden die Notizen zusammengeführt statt überschrieben.">
           <b><span class="ico">📒</span>memory.json</b><span class="t">Riffs Notizbuch</span></button>
@@ -246,11 +246,11 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
     <!-- 5 Drei Wege -->
     <section class="station" id="s5" style="--c:var(--out);--soft:var(--out-soft)">
       <button class="stitel" type="button" data-i="Drei Wege in die Bibliothek|So kommt Wissen zu Riff: Dateien hochladen, eine Webseite mit einem Klick schicken – oder Webseiten, die jede Woche von selbst eingelesen werden.">
-        <span class="nr">5</span><h2>Drei Wege in die Bibliothek <span class="plan">geplant</span></h2></button>
+        <span class="nr">5</span><h2>Drei Wege in die Bibliothek <span class="plan">in Arbeit</span></h2></button>
       <div class="reihe">
         <button class="chip" id="w-upload" type="button" data-i="PDF- und ZIP-Upload|In Riffs Einstellungen eine Datei auswählen – auch eine ZIP mit vielen PDFs. Gleicher Dateiname: Das alte Dokument wird ersetzt.">
           <b><span class="ico">📄</span>PDF- / ZIP-Upload</b><span class="t">Dateien direkt in Riff hochladen</span></button>
-        <button class="chip" id="w-lesezeichen" type="button" data-i="Lesezeichen „An Riff schicken“|Ein Knopf in der Lesezeichenleiste. Auf jeder Seite – zum Beispiel Moodle nach dem Anmelden – schickt er den Text der Seite an Riff. Im Lesezeichen steckt kein Schlüssel.">
+        <button class="chip" id="w-lesezeichen" type="button" data-i="Lesezeichen „An Riff schicken“|Ein Knopf in der Lesezeichenleiste. Auf jeder Seite – zum Beispiel Moodle nach dem Anmelden – schickt er den Text der Seite an Riff.">
           <b><span class="ico">🔖</span>„An Riff schicken“</b><span class="t">Lesezeichen-Knopf, z. B. für Moodle</span></button>
         <button class="chip" id="w-web" type="button" data-i="Webseiten-Liste|Eine Liste öffentlicher Seiten, zum Beispiel die Schul-Homepage. Die GitHub Action liest sie einmal pro Woche neu ein.">
           <b><span class="ico">🌐</span>Webseiten-Liste</b><span class="t">wird jede Woche neu eingelesen</span></button>
@@ -361,7 +361,7 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
       ['m-verstand', 'Der Verstand merkt: Das steht in der Bibliothek.'],
       ['t-wissen', 'Riff nimmt das Werkzeug „Wissen durchsuchen“.'],
       ['r-wissen', 'Der Suchindex findet die passenden Abschnitte – z. B. im Schuljahresplan.'],
-      ['t-wissen', 'Nur diese Abschnitte kommen zurück, nicht das ganze Dokument. Das spart Tokens.'],
+      ['t-wissen', 'Nur diese Abschnitte kommen zurück, nicht das ganze Dokument. Das spart Kosten.'],
       ['m-verstand', 'Der Verstand formuliert daraus die Antwort.'],
       ['du-raus', 'Riff antwortet und nennt die Quelle: „Laut Schuljahresplan …“']] },
     pdf: { farbe: 'var(--out)', s: [

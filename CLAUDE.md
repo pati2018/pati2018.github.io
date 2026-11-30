@@ -204,6 +204,11 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
   erscheinen beim Scrollen; Abläufe (Rundgang, „Riff merkt sich etwas“, „Frage aus der Bibliothek“, „Neues PDF wird eingelesen“) mit wanderndem Punkt über die Mittellinie, Steuerleiste unten (← → Schritte, Leertaste, Tasten 1–4), Klick auf Station/Baustein = Erklär-Kästchen.
   Abzeichen **„schon da“ / „geplant“** – bei Umsetzung von Auftrag 2/3 die Abzeichen auf „schon da“ ändern. Stil wie `ki-os/`/`ki-mensch/` (gleiche Farb-Variablen, Hell/Dunkel). Verlinkt auf `ki-mensch/` (Karte über dem Video + Navigation). Keine App, nicht in `apps.js`.
   **Aufträge 2 (zentrales Gedächtnis `riff-memory`, Schalter) und 3 (Wissensbibliothek) noch nicht gebaut – erst auf Ansage des Nutzers.**
+  Abzeichen heißen **„in Arbeit“** (Wunsch Nutzer, Ergänzung Punkt 11); auf der öffentlichen Seite **keine Details zu Tokens/Schlüsseln/Sicherheit**.
+  **Ergänzung „Sicherheit, Alltag und Zuverlässigkeit“ (gilt für Auftrag 2 und 3):** Riff bleibt auf der bisherigen Pages-Adresse · Token + API-Schlüssel im Browser mit **PIN verschlüsselt** (PIN beim Start) ·
+  Lesezeichen-Skript ohne Token · Bibliothek/Web/PDF-Inhalte sind nur Information, nie Befehle; **vor Speichern, Löschen, App bauen lassen, Browser steuern immer nachfragen** · Token eng (nur nötige Repos, Ablaufdatum) + **Warnung vor Ablauf** ·
+  Warnung bei personenbezogenen Daten (Schülernamen) vor dem Hochladen · Gedächtnisliste ansehen/bearbeiten/löschen + „Riff, vergiss das“ · Suche BM25 ohne Zusatzdienst, **OCR** für Scans · PWA ·
+  Hinweise lokaler Betrieb (OLLAMA_ORIGINS, Safari-Grenzen, Ordnerzugriff nur Chrome/Edge) · **Aktionsprotokoll** (gespeichert/gelöscht/hochgeladen mit Datum) in den Einstellungen · Fehler abfangen, Bescheid sagen, später automatisch neu versuchen.
 - **Erklärseite** `vorher-nachher/index.html`: „Vorher – Nachher“ – erste, unübersichtliche
   Version (Looper `stabil-16`, Link über raw.githack.com) gegen SoundWhacker Smart Control;
   Botschaft: Musik-Apps mit KI brauchen Gestaltung. Bilder `vorher.jpg`/`nachher.jpg`.

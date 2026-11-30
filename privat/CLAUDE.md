@@ -160,4 +160,4 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 - Werkzeug `erinnerung_eintragen` {titel, wann "JJJJ-MM-TT HH:MM" oder ""} → öffnet nach dem Sprechen `shortcuts://run-shortcut?name=Riff%20Erinnerung&input=text&text=<JSON {titel, wann "TT.MM.JJJJ HH:MM"}>` (ohne Zeit nur {titel}). Gelber Knopf `#erinKnopf` unten als Ersatz, falls Safari das Öffnen blockt.
 - Nur Apple-Geräte (Kurzbefehle-App). Kurzbefehl **„Riff Erinnerung“** (vom Nutzer am iPhone angelegt, 30.11.2026): Eingabe = **Text**, Wörterbuchwert *titel* in Kurzbefehleingabe, Wörterbuchwert *wann* in Kurzbefehleingabe, Erinnerung hinzufügen (Zeitpunkt = wann). **Kein „Wenn“** (war am iPhone zu fummelig) → Riff schickt **immer** eine Zeit; ohne Angabe nächster Morgen 09:00. Anleitung + „🧪 Test-Erinnerung“ in Riffs Einstellungen.
 - Lage enthält jetzt auch das Jahr (für Datumsrechnung).
-
+- **„So funktioniert Riff“** (30.11.2026): Eintrag mit `link: /so-funktioniert-riff/` in der Privat-Liste (nur versteckt, nicht verschlüsselt – Seite liegt öffentlich unter dieser Adresse, `noindex`). Details in der Haupt-CLAUDE.md.

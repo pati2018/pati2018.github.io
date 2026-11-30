@@ -155,3 +155,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   Nutzer legt Google-Cloud-Projekt + OAuth-Client-ID (Ursprung `https://pati2018.github.io`) an, sich selbst als Testnutzer; Calendar/Gmail-API → Claude per Tool-Use.
   Vorschlag: zuerst nur lesen (Termine/Mails vorlesen, zusammenfassen), später Termine eintragen und Mails nur als Entwurf. Hinweis an Nutzer: Mailtext geht an Anthropic.
   Voraussetzung: eigener Anthropic-API-Schlüssel in Luna.
+
+### Riff: Erinnerungen (30.11.2026, Wunsch Nutzer)
+- Werkzeug `erinnerung_eintragen` {titel, wann "JJJJ-MM-TT HH:MM" oder ""} → öffnet nach dem Sprechen `shortcuts://run-shortcut?name=Riff%20Erinnerung&input=text&text=<JSON {titel, wann "TT.MM.JJJJ HH:MM"}>` (ohne Zeit nur {titel}). Gelber Knopf `#erinKnopf` unten als Ersatz, falls Safari das Öffnen blockt.
+- Nur Apple-Geräte (Kurzbefehle-App). Der Nutzer muss den Kurzbefehl **„Riff Erinnerung“** einmal selbst anlegen: Wörterbuch abrufen (Kurzbefehleingabe) → Wörterbuchwert titel, wann → Wenn wann hat beliebigen Wert: Erinnerung hinzufügen mit Zeitpunkt, sonst ohne. Anleitung + „🧪 Test-Erinnerung“ in Riffs Einstellungen.
+- Lage enthält jetzt auch das Jahr (für Datumsrechnung).
+

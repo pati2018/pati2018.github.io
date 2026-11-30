@@ -128,6 +128,7 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
 .ab[aria-pressed="true"] { background: var(--ink); color: var(--stage); border-color: var(--ink); }
 .zeile { display: flex; align-items: center; gap: 10px; }
 .rund { flex: none; width: 52px; height: 52px; border-radius: 50%; font-size: 22px; font-weight: 800; cursor: pointer; border: 2px solid var(--ink); background: var(--stage); color: var(--ink); display: grid; place-items: center; }
+#stimmeKnopf[aria-pressed="false"] { opacity: .55; }
 .rund.haupt { background: var(--harn); border-color: var(--harn); color: #fff; }
 #schrittText { flex: 1; min-width: 0; font-size: clamp(16px, 2vw, 20px); font-weight: 700; line-height: 1.3; }
 #schrittText small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
@@ -166,7 +167,7 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
   <header class="kopf">
     <h1>So funktioniert Riff</h1>
     <p>Riff ist mein Sprach-Assistent für Musik-Apps. Von oben nach unten: was passiert, wenn ich mit Riff spreche. Tippe eine Station an für eine Erklärung, oder spiele unten einen Ablauf ab.</p>
-    <div class="legende"><span><span class="da">schon da</span> funktioniert heute</span><span><span class="plan">in Arbeit</span> kommt mit Riff 2</span><span>⌨️ ← → Schritte · Leertaste abspielen</span></div>
+    <div class="legende"><span><span class="da">schon da</span> funktioniert heute</span><span><span class="plan">in Arbeit</span> kommt mit Riff 2</span><span>⌨️ ← → Schritte · Leertaste abspielen</span><span>🔊 mit Stimme (unten ausschaltbar)</span></div>
   </header>
 
   <div class="buehne" id="buehne">
@@ -283,6 +284,7 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
       <button class="rund" type="button" id="zurueck" aria-label="Schritt zurück">◀</button>
       <button class="rund haupt" type="button" id="spielen" aria-label="Abspielen">▶</button>
       <button class="rund" type="button" id="weiter" aria-label="Nächster Schritt">▶▶</button>
+      <button class="rund" type="button" id="stimmeKnopf" aria-pressed="true" aria-label="Stimme ausschalten" title="Stimme an/aus">🔊</button>
       <div id="schrittText" aria-live="polite">Wähle einen Ablauf und drücke ▶<small>oder Pfeiltaste → für den nächsten Schritt</small></div>
     </div>
   </div>
@@ -374,6 +376,26 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
   };
   var buehne = $('buehne'), punkt = $('punkt');
   var ab = 'rundgang', idx = -1, laeuft = false, uhr = null, pos = null, aktivEl = null;
+  /* Stimme: je Schritt eine MP3 in ton/<ablauf>-<nr>.mp3 (ElevenLabs „Alexander“). Ein einziges Audio-Element – so klappt es auch am iPad nach dem ersten Tippen. */
+  var ton = new Audio(); ton.preload = 'auto';
+  var stimmeAn = true; try { stimmeAn = localStorage.getItem('riff-seite-stimme') !== 'aus'; } catch (e) {}
+  function festeZeit() { return ab === 'rundgang' ? 4200 : 3300; }
+  function stimmeMalen() { var k = $('stimmeKnopf'); k.textContent = stimmeAn ? '🔊' : '🔇'; k.setAttribute('aria-pressed', stimmeAn ? 'true' : 'false'); k.setAttribute('aria-label', stimmeAn ? 'Stimme ausschalten' : 'Stimme einschalten'); }
+  function sprich(n) {
+    ton.pause(); ton.onended = null;
+    if (!stimmeAn) return;
+    ton.src = 'ton/' + ab + '-' + (n + 1) + '.mp3';
+    var p = ton.play();
+    if (p && p.catch) p.catch(function () { if (laeuft) { clearTimeout(uhr); uhr = setTimeout(takt, festeZeit()); } });
+  }
+  function naechsterTakt() {
+    clearTimeout(uhr);
+    if (!stimmeAn) { uhr = setTimeout(takt, festeZeit()); return; }
+    var fertig = false;
+    function los() { if (fertig) return; fertig = true; ton.onended = null; clearTimeout(uhr); uhr = setTimeout(takt, 900); }
+    ton.onended = los; ton.onerror = los;
+    uhr = setTimeout(los, 15000);   // Sicherheitsnetz
+  }
 
   function mitte(el) {
     var r = el.getBoundingClientRect(), c = buehne.getBoundingClientRect();
@@ -434,11 +456,11 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
     buehne.style.setProperty('--pc', A.farbe); punkt.classList.add('an');
     var warte = ruhig ? 0 : 350;   // erst scrollen, dann fahren
     setTimeout(function () { var z = mitte(el); fahren(pos, z); pos = z; }, warte);
-    textSetzen();
+    textSetzen(); sprich(n);
   }
-  function stopp() { laeuft = false; clearTimeout(uhr); $('spielen').textContent = '▶'; $('spielen').setAttribute('aria-label', 'Abspielen'); }
+  function stopp() { laeuft = false; clearTimeout(uhr); ton.pause(); ton.onended = null; $('spielen').textContent = '▶'; $('spielen').setAttribute('aria-label', 'Abspielen'); }
   function weiter() { if (idx >= ABL[ab].s.length - 1) { stopp(); return false; } gehe(idx + 1); return true; }
-  function takt() { if (!laeuft) return; if (!weiter()) return; uhr = setTimeout(takt, ab === 'rundgang' ? 4200 : 3300); }
+  function takt() { if (!laeuft) return; if (!weiter()) return; naechsterTakt(); }
   function spielen() {
     if (laeuft) { stopp(); return; }
     if (idx >= ABL[ab].s.length - 1) { idx = -1; pos = null; }
@@ -452,6 +474,12 @@ header.kopf p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px
   }
   document.querySelectorAll('.ab').forEach(function (b) { b.addEventListener('click', function () { wahl(b.dataset.ab); spielen(); }); });
   $('spielen').addEventListener('click', spielen);
+  stimmeMalen();
+  $('stimmeKnopf').addEventListener('click', function () {
+    stimmeAn = !stimmeAn; try { localStorage.setItem('riff-seite-stimme', stimmeAn ? 'an' : 'aus'); } catch (e) {}
+    stimmeMalen();
+    if (!stimmeAn) { ton.pause(); if (laeuft) naechsterTakt(); } else if (idx >= 0) { sprich(idx); if (laeuft) naechsterTakt(); }
+  });
   $('weiter').addEventListener('click', function () { stopp(); if (idx < 0) pos = null; weiter(); });
   $('zurueck').addEventListener('click', function () { stopp(); if (idx > 0) gehe(idx - 1); });
   window.addEventListener('resize', function () { if (idx >= 0) { var el = $(ABL[ab].s[idx][0]); pos = mitte(el); punkt.style.left = pos.x + 'px'; punkt.style.top = pos.y + 'px'; } });

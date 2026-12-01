@@ -109,6 +109,20 @@
   .liste{display:flex;flex-direction:column;gap:6px}
   .liste .eintrag{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--linie);padding-top:6px}
   .liste .eintrag b{flex:1;min-width:160px}
+  /* Riffs Ohr: Aufnahme-Hinweis, Ergebnis, Testmodus */
+  #ohrBanner{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483646;background:#111a33;border:3px solid var(--gold);border-radius:20px;padding:12px 24px;color:#fff;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:4px;max-width:calc(100% - 24px)}
+  #ohrBanner b{font-size:clamp(24px,4vw,38px)} #ohrBanner span{font-size:18px;opacity:.9}
+  #ohrBanner i{display:flex;gap:5px;justify-content:center;font-style:normal;min-height:30px} #ohrBanner em{font-style:normal;font-weight:800;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#111}
+  #ohrErgebnis{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483646;background:#111a33;border:3px solid var(--gold);border-radius:20px;padding:18px 22px;color:#fff;width:min(460px,calc(100% - 24px));box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  #ohrErgebnis h3{margin:0 40px 6px 0;font-size:24px} #ohrErgebnis p{margin:4px 0 10px;font-size:18px} #ohrErgebnis .leg{font-size:14px;opacity:.8;margin:10px 0 0}
+  #ohrErgebnis .oz{display:flex;gap:12px;align-items:center;font-size:20px;font-weight:700;padding:4px 0} #ohrErgebnis .oz em{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#111;font-weight:800;flex:none}
+  #ohrErgebnis .pause{opacity:.6;font-weight:400} #ohrZu{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#24304f;color:#fff;font-size:20px;cursor:pointer}
+  #ohrTest{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:55;width:min(760px,calc(100% - 16px));box-sizing:border-box;background:#111a33;border:2px dashed var(--gold);border-radius:18px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;color:#fff;max-width:calc(100% - 16px)}
+  #ohrTest [data-sw]{width:62px;height:62px;border-radius:50%;border:3px solid #fff;font-size:26px;font-weight:800;color:#111;cursor:pointer;touch-action:manipulation}
+  #ohrTest [data-sw]:active{transform:scale(.92)} #ohrTest span{font-size:14px;opacity:.85} #ohrTest select{font-size:16px;min-height:40px;color:#111;background:#fff;border-radius:8px}
+  #ohrTestZu{width:40px;height:40px;border-radius:50%;border:0;background:#24304f;color:#fff;font-size:18px;cursor:pointer}
+  body.ohrTest .wrap{padding-bottom:110px}
+  @media (max-width:600px){ #ohrTest{padding:6px 8px;gap:6px} #ohrTest [data-sw]{width:50px;height:50px;font-size:22px} #ohrTest b{flex-basis:100%;text-align:center;font-size:15px} #ohrTest span{display:none} body.ohrTest .wrap{padding-bottom:170px} }
   .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#111a33;border:2px solid var(--gold);color:#fff;padding:10px 20px;border-radius:14px;font-weight:800;font-size:20px;z-index:50}
   @media (prefers-reduced-motion:reduce){#recDot{animation:none}}
   /* Zarter gelber Rand für alle nicht aktiven Knöpfe und alle Auswahlfelder (Wunsch Nutzer) */
@@ -222,6 +236,7 @@
 </div>
 
 <script src="../tischharfe/lieder.js?v=36"></script>
+<script src="../riff-steuerung.js?v=2"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -901,6 +916,178 @@ window.addEventListener('online',()=>{ offlinePruefen(); for(const id in lade) i
 if('serviceWorker' in navigator){ navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.offline==='unvollstaendig') toast('⚠ Offline-Speicher noch nicht vollständig – App einmal mit Internet geöffnet lassen'); if(e.data&&e.data.offline==='ok'&&e.data.nachgeladen>0) toast('✓ Offline-Speicher vervollständigt – alle Klänge auch ohne Internet'); });
   navigator.serviceWorker.ready.then(()=>setTimeout(offlinePruefen,4000)); }
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{ let neu=true; try{ neu=!localStorage.getItem('whacker-band-offline'); localStorage.setItem('whacker-band-offline','1'); }catch(e){} if(neu) setTimeout(()=>toast('✓ Jetzt auch ohne Internet spielbar'),1500); }).catch(()=>{}); }
+
+// ---------- Riffs „Ohr“: Melodie vorspielen, Nachspielen aufnehmen, vergleichen (Workshop-Kapitel 1 „Melodie üben“) ----------
+/* Vorlage = so, wie die Band die Melodie vorspielt (welcher SoundWhacker, wann). Aufnahme = jede Berührung/Taste 1–5 mit Zeit.
+   Vergleich: Reihenfolge per Abgleich (richtig / falsch / ausgelassen), Timing großzügig (Tempo der Gruppe wird herausgerechnet). */
+const OHR={an:false,ev:[],t0:0,fertig:null,ergebnis:null,probe:'aus',test:false};
+function vorlage(){
+  if(!LIED||!LIED.noten.length) return [];
+  const sp=sekProSchlag()*1000; let t=0;
+  return LIED.noten.map((n,k)=>{ const o={nr:k+1,sw:figFuer(k)+1,t:Math.round(t),m:n.m}; t+=n.dur*sp; return o; });
+}
+const tonText=m=>istAkk(m)?akkName(m):tonName(m);
+const _spielerTon=spielerTon;
+spielerTon=function(i){ if(OHR.an) ohrHoert(i); return _spielerTon(i); };
+function ohrHoert(i){
+  const t=performance.now(); if(!OHR.ev.length) OHR.t0=t;
+  OHR.ev.push({sw:i+1,t:Math.round(t-OHR.t0)}); OHR.letzte=t; ohrBanner();
+}
+function ohrBanner(text){
+  let b=$('ohrBanner'); if(!b){ b=document.createElement('div'); b.id='ohrBanner'; b.setAttribute('role','status'); document.body.appendChild(b); }
+  if(text===false){ b.hidden=true; return; }
+  const soll=vorlage().length, n=OHR.ev.length;
+  b.hidden=false;
+  b.innerHTML='<b>'+(text||(n?L('🎵 Ich höre zu …','🎵 Listening …'):L('🎤 Jetzt seid ihr dran!','🎤 Your turn!')))+'</b><span>'+
+    (n?n+' '+L('von','of')+' '+soll+' '+L('Tönen','notes'):L('Spielt die Melodie nach – SoundWhacker oder Tasten 1–5','Play the melody back – SoundWhackers or keys 1–5'))+'</span>'+
+    '<i>'+OHR.ev.slice(-12).map(e=>'<em style="background:'+FARBE[e.sw-1]+'">'+e.sw+'</em>').join('')+'</i>';
+}
+/* Abgleich (Needleman-Wunsch auf der Folge der SoundWhacker-Nummern) */
+function abgleich(V,P,zeitT,deckel,beat){   // V: Vorlage mit Erwartungszeit zeitT(v), P: Gespieltes
+  const n=V.length,m=P.length, D=[...Array(n+1)].map(()=>new Array(m+1).fill(0));
+  // Kosten: falscher SoundWhacker 1, ausgelassen/zu viel 1 – dazu der Zeit-Abstand, damit Töne in der Nähe ihrer Stelle zugeordnet werden
+  const kost=(v,q)=>(v.sw===q.sw?0:1)+Math.min(deckel,Math.abs(q.t-zeitT(v))/(beat*4));
+  for(let i=0;i<=n;i++) D[i][0]=i; for(let j=0;j<=m;j++) D[0][j]=j;
+  for(let i=1;i<=n;i++) for(let j=1;j<=m;j++) D[i][j]=Math.min(D[i-1][j-1]+kost(V[i-1],P[j-1]),D[i-1][j]+1,D[i][j-1]+1);
+  const ops=[]; let i=n,j=m;
+  while(i>0||j>0){
+    if(i>0&&j>0&&Math.abs(D[i][j]-(D[i-1][j-1]+kost(V[i-1],P[j-1])))<1e-9){ ops.push({v:V[i-1],p:P[j-1],art:V[i-1].sw===P[j-1].sw?'ok':'tausch'}); i--; j--; }
+    else if(i>0&&Math.abs(D[i][j]-(D[i-1][j]+1))<1e-9){ ops.push({v:V[i-1],art:'fehlt'}); i--; }
+    else { ops.push({p:P[j-1],art:'extra'}); j--; }
+  }
+  ops.reverse(); ops.kosten=D[n][m]; return ops;
+}
+function tempoSchaetzen(ops){   // Faktor f und Versatz b: gespielt ≈ b + f·Vorlage
+  const ok=ops.filter(o=>o.art==='ok'); let f=1,b=0;
+  if(ok.length>=4){ const a=ok[0],z=ok[ok.length-1]; if(z.v.t-a.v.t>2000) f=Math.max(.5,Math.min(2,(z.p.t-a.p.t)/(z.v.t-a.v.t))); }
+  if(ok.length){ const d=ok.map(o=>o.p.t-f*o.v.t).sort((x,y)=>x-y); b=d[Math.floor(d.length/2)]; }
+  return {f,b};
+}
+/* Abgleich in zwei Durchgängen: 1. grob (Tempo schätzen), 2. mit dem Tempo der Gruppe genau zuordnen */
+function vergleichen(V,P){
+  const n=V.length,m=P.length, beat=sekProSchlag()*1000;
+  // Tempo der Gruppe suchen: welcher Faktor (0,6–1,6) passt am besten? (Beide Zeiten zählen ab dem ersten Ton.)
+  let best=null;
+  for(let g=.6;g<=1.61;g+=.05){ const o=abgleich(V,P,v=>g*v.t,1.2,beat*g); const c=o.kosten; if(!best||c<best.c-1e-9) best={c,g,o}; }
+  let ops=best.o, {f,b}=tempoSchaetzen(ops);
+  ops=abgleich(V,P,v=>b+f*v.t,1.2,beat*f);
+  ({f,b}=tempoSchaetzen(ops));
+  const ok=ops.filter(o=>o.art==='ok');
+  const schlag=beat*f, tol=Math.max(260,.4*schlag);   // großzügig: 40 % eines Schlags, mindestens 0,26 s
+  ok.forEach(o=>{ const dev=o.p.t-(b+f*o.v.t); o.dev=Math.round(dev); o.takt=Math.abs(dev)<=tol?'gut':dev<0?'frueh':'spaet'; });
+  // je SoundWhacker
+  const proSW=[1,2,3,4,5].map(s=>({sw:s,soll:V.filter(v=>v.sw===s).length,gespielt:P.filter(p=>p.sw===s).length,richtig:0,imTakt:0,frueh:0,spaet:0,ausgelassen:0,falsch:0,hinweise:[]}));
+  const einsatz=v=>V.filter(x=>x.sw===v.sw&&x.nr<=v.nr).length;   // „dein 2. Ton“
+  // Bis wohin wurde gespielt? Was danach kommt, gilt als „nicht mehr gespielt“ (nicht als Fehler einzelner SoundWhacker)
+  const bis=ops.reduce((a,o)=>o.p&&o.v?Math.max(a,o.v.nr):a,0), abbruch=m>0&&bis<n&&(n-bis)>=2;
+  if(abbruch) ops.forEach(o=>{ if(o.art==='fehlt'&&o.v.nr>bis) o.art='nichtMehr'; });
+  ops.forEach(o=>{
+    if(o.art==='ok'){ const s=proSW[o.v.sw-1]; s.richtig++; if(o.takt==='gut') s.imTakt++; else { s[o.takt]++; if(s.hinweise.length<3) s.hinweise.push(einsatz(o.v)+'. Ton '+(o.takt==='frueh'?'zu früh':'zu spät')); } }
+    if(o.art==='fehlt'||o.art==='tausch'){ const s=proSW[o.v.sw-1]; s.ausgelassen++; if(s.hinweise.length<3) s.hinweise.push(einsatz(o.v)+'. Ton ('+tonText(o.v.m)+') '+(o.art==='tausch'?'kam von SW '+o.p.sw:'ausgelassen')); }
+    if(o.art==='extra'||o.art==='tausch'){ const s=proSW[o.p.sw-1]; s.falsch++; if(s.hinweise.length<3) s.hinweise.push(o.art==='tausch'?'hat an Stelle '+o.v.nr+' gespielt, da war SW '+o.v.sw+' dran':'ein Ton zu viel'); }
+  });
+  const soll=n, richtig=ok.length, imTakt=ok.filter(o=>o.takt==='gut').length;
+  return {soll,gespielt:m,bis,abbruch,nichtMehr:ops.filter(o=>o.art==='nichtMehr').length,richtig,imTakt,ausgelassen:ops.filter(o=>(o.art==='fehlt'||o.art==='tausch')).length,falsch:ops.filter(o=>o.art!=='ok'&&o.p).length,tempo:+f.toFixed(2),proSW,ops};
+}
+function ergebnisText(E){
+  const V_=vorlage();
+  if(!E.gespielt) return 'Niemand hat gespielt.';
+  const pz=x=>Math.round(100*x/Math.max(1,E.soll));
+  const tempo=E.tempo>1.15?'langsamer als vorgespielt (Faktor '+E.tempo+')':E.tempo<.87?'schneller als vorgespielt (Faktor '+E.tempo+')':'etwa im Tempo der Vorlage';
+  const z=['Lied: '+LIED.titel+'. Vorlage '+E.soll+' Töne, nachgespielt '+E.gespielt+'. Richtige Töne '+E.richtig+' ('+pz(E.richtig)+' %), davon im Takt '+E.imTakt+'. Ausgelassen/falsch: '+E.ausgelassen+'/'+E.falsch+'. Tempo: '+tempo+' (zählt nicht als Fehler).'+(E.abbruch?' Die Gruppe hat nach etwa Ton '+E.bis+' von '+E.soll+' aufgehört – der Rest wurde nicht mehr gespielt (kein Fehler einzelner SoundWhacker).':'')];
+  E.proSW.forEach(s=>{
+    if(!s.soll&&!s.gespielt){ z.push('SW '+s.sw+': hatte in dieser Melodie keinen Ton (Pause).'); return; }
+    if(!s.soll){ z.push('SW '+s.sw+': hatte keinen Ton, hat aber '+s.gespielt+'× gespielt.'); return; }
+    const bisher=E.abbruch?V_.filter(v=>v.sw===s.sw&&v.nr<=E.bis).length:s.soll;
+    z.push('SW '+s.sw+(fuenf()&&FIGTON[s.sw-1]!=null?' ('+tonText(FIGTON[s.sw-1])+')':'')+': '+s.richtig+' von '+bisher+(E.abbruch?' (bis zum Aufhören)':'')+' richtig, im Takt '+s.imTakt+(s.ausgelassen?', ausgelassen '+s.ausgelassen:'')+(s.falsch?', falsch/zu viel '+s.falsch:'')+(s.hinweise.length?'. Details: '+s.hinweise.join('; '):'')+'.');
+  });
+  return z.join('\n');
+}
+function ergebnisZeigen(E){
+  let p=$('ohrErgebnis'); if(!p){ p=document.createElement('div'); p.id='ohrErgebnis'; p.setAttribute('role','dialog'); p.setAttribute('aria-label',L('Ergebnis','Result')); document.body.appendChild(p); }
+  const zeile=s=>'<div class="oz"><em style="background:'+FARBE[s.sw-1]+'">'+s.sw+'</em>'+(s.soll?'<span>✓ '+s.richtig+'/'+s.soll+'</span><span>⏱ '+s.imTakt+'</span>'+(s.ausgelassen?'<span>– '+s.ausgelassen+'</span>':'')+(s.falsch?'<span>✗ '+s.falsch+'</span>':''):'<span class="pause">'+L('Pause','rest')+(s.gespielt?' · ✗ '+s.gespielt:'')+'</span>')+'</div>';
+  p.innerHTML='<button type="button" id="ohrZu" aria-label="'+L('Schließen','Close')+'">✕</button><h3>'+L('So habt ihr gespielt','How you played')+'</h3>'+
+    (E.gespielt?'<p>'+E.richtig+' '+L('von','of')+' '+(E.abbruch?E.bis:E.soll)+' '+L('Tönen richtig','notes right')+' · ⏱ '+E.imTakt+' '+L('im Takt','in time')+(E.abbruch?'<br><small>'+L('Gespielt bis Ton','Played up to note')+' '+E.bis+' '+L('von','of')+' '+E.soll+'</small>':'')+'</p>'+E.proSW.map(zeile).join(''):'<p>'+L('Niemand hat gespielt.','Nobody played.')+'</p>')+
+    '<p class="leg">✓ '+L('richtig','right')+' · ⏱ '+L('im Takt','in time')+' · – '+L('ausgelassen','missed')+' · ✗ '+L('falsch','wrong')+'</p>';
+  p.hidden=false; $('ohrZu').onclick=()=>{ p.hidden=true; };
+}
+/* Probe-Spieler (Testmodus): spielt die Vorlage nach – mit wählbaren Fehlern */
+function probeSpielen(){
+  const art=OHR.probe; if(art==='aus') return;
+  const quote={fehlerfrei:0,wenige:.15,viele:.4}[art]||0, V=vorlage(), f=1.08;
+  V.forEach(v=>{ let sw=v.sw, dt=v.t*f+(Math.random()*120-60);
+    if(Math.random()<quote){ const r=Math.random(); if(r<.35) return; if(r<.7) sw=(sw%5)+1; else dt+=420; }
+    setTimeout(()=>{ if(OHR.an) spielerTon(sw-1); },900+dt); });
+}
+async function nachspielenAufnehmen(maxSek){
+  if(OHR.an) return {ok:false,text:'Es läuft schon eine Aufnahme.'};
+  const V=vorlage(); if(!V.length) return {ok:false,text:'Kein Lied gewählt.'};
+  const dauer=V[V.length-1].t+1000, grenze=Math.min(180000,(maxSek>0?maxSek*1000:dauer*2.5+15000));
+  OHR.an=true; OHR.ev=[]; OHR.letzte=0; const anfang=performance.now();
+  $('ohrErgebnis')&&($('ohrErgebnis').hidden=true); ohrBanner(); probeSpielen();
+  await new Promise(fertig=>{ const pruef=()=>{ const jetzt=performance.now(), n=OHR.ev.length;
+      if(!n&&jetzt-anfang>20000) return fertig();                         // niemand fängt an
+      if(n&&n>=V.length&&jetzt-OHR.letzte>2500) return fertig();          // alle Töne da + kurze Stille
+      if(n&&jetzt-OHR.letzte>Math.max(4500,sekProSchlag()*4000)) return fertig();   // längere Stille = fertig
+      if(jetzt-anfang>grenze) return fertig();
+      OHR.timer=setTimeout(pruef,200); }; pruef(); OHR.stopp=fertig; });
+  OHR.an=false; clearTimeout(OHR.timer); ohrBanner(false);
+  const E=vergleichen(V,OHR.ev); OHR.ergebnis=E; ergebnisZeigen(E);
+  return {ok:true,text:ergebnisText(E)};
+}
+function liedSuchen(q){ q=String(q||'').toLowerCase().replace(/[⭐🎸]/g,'').trim(); if(!q) return null;
+  const o=[...$('lied').options]; return o.find(x=>x.text.toLowerCase().replace(/[⭐🎸]/g,'').trim()===q)||o.find(x=>x.text.toLowerCase().includes(q))||null; }
+function testmodus(an){
+  OHR.test=an; document.body.classList.toggle('ohrTest',an);
+  let t=$('ohrTest'); if(!t){ t=document.createElement('div'); t.id='ohrTest'; t.setAttribute('role','group'); t.setAttribute('aria-label',L('Testmodus','Test mode'));
+    t.innerHTML='<b>🧪 '+L('Testmodus','Test mode')+'</b>'+[1,2,3,4,5].map(i=>'<button type="button" data-sw="'+i+'" style="background:'+FARBE[i-1]+'" aria-label="SoundWhacker '+i+'">'+i+'</button>').join('')+
+      '<label>🤖 '+L('Probe-Spieler','Test player')+' <select id="ohrProbe"><option value="aus">'+L('aus','off')+'</option><option value="fehlerfrei">'+L('fehlerfrei','no mistakes')+'</option><option value="wenige">'+L('ein paar Fehler','a few mistakes')+'</option><option value="viele">'+L('viele Fehler','many mistakes')+'</option></select></label>'+
+      '<span>'+L('Tasten 1–5 = SoundWhacker 1–5','Keys 1–5 = SoundWhacker 1–5')+'</span><button type="button" id="ohrTestZu" aria-label="'+L('Testmodus aus','Test mode off')+'">✕</button>';
+    document.body.appendChild(t);
+    t.addEventListener('pointerdown',e=>{ const b=e.target.closest('[data-sw]'); if(!b) return; e.preventDefault(); spielerTon(+b.dataset.sw-1); });
+    t.addEventListener('pointerup',e=>{ const b=e.target.closest('[data-sw]'); if(b) loslassen(+b.dataset.sw-1); });
+    $('ohrProbe').onchange=()=>{ OHR.probe=$('ohrProbe').value; $('ohrProbe').blur(); };
+    $('ohrTestZu').onclick=()=>testmodus(false); }
+  t.hidden=!an; $('ohrProbe').value=OHR.probe; if($('testKnopf')) $('testKnopf').setAttribute('aria-pressed',an);
+}
+{ const tz=document.createElement('div'); tz.className='zeile'; tz.innerHTML='<button type="button" class="knopf" id="testKnopf" aria-pressed="false" title="'+L('Ohne echte SoundWhacker üben: Knöpfe 1–5 am Bildschirm und Probe-Spieler','Practise without real SoundWhackers: on-screen buttons 1–5 and a test player')+'">🧪 '+L('Testmodus','Test mode')+'</button>'; $('mitLeiste').appendChild(tz); }
+if($('testKnopf')) $('testKnopf').onclick=()=>{ $('testKnopf').blur(); testmodus(!OHR.test); };
+if(/[?&]test\b/.test(location.search)) testmodus(true);
+
+if(window.RiffSteuerung) RiffSteuerung.registriere({
+  id:'whacker-band', name:'SoundWhacker Band', kuerzel:'band',
+  hinweis:'SoundWhacker 1–5 = Figuren 1–5 (rot, lila, gelb, grün, blau). ⭐-Lieder: jeder SW hat einen festen Ton.',
+  befehle:[
+    {name:'lied_waehlen', beschreibung:'Lied wählen (Teil des Titels, z. B. „Freude“). ⭐ = höchstens 5 Töne, ideal zum Üben.', parameter:{suche:{type:'string'}},
+      aus:async(p,H)=>{ const o=liedSuchen(p.suche); if(!o) return {ok:false,text:'Kein Lied gefunden. ⭐-Lieder: '+[...$('lied').options].filter(x=>x.text.startsWith('⭐')).slice(0,12).map(x=>x.text.slice(2)).join(', ')};
+        await H.waehle($('lied'),o.value,'Lied: '+o.text); return {text:'Gewählt: '+o.text}; }},
+    {name:'melodie_lesen', beschreibung:'Liest die aktuelle Melodie: Töne, Reihenfolge, Zeit, welcher SoundWhacker.', parameter:{},
+      aus:async()=>{ const V=vorlage(); if(!V.length) return {ok:false,text:'Kein Lied.'};
+        const zuord=[0,1,2,3,4].map(i=>FIGTON[i]!=null?'SW'+(i+1)+'='+tonText(FIGTON[i]):'SW'+(i+1)+'=Pause').join(', ');
+        return {text:LIED.titel+(fuenf()?' (⭐ feste Töne: '+zuord+')':' (mehr als 5 Töne: SW 1–5 spielen reihum)')+'. '+V.length+' Töne, '+Math.round((V[V.length-1].t)/100)/10+' s, Tempo '+st.tempo+' %.\n'+
+          V.slice(0,60).map(v=>v.nr+'. SW'+v.sw+' '+tonText(v.m)+' @'+(v.t/1000).toFixed(1)+'s').join(' · ')+(V.length>60?' …':'')}; }},
+    {name:'vorspielen', beschreibung:'Band spielt die Melodie vor und wartet bis zum Ende. tempo_prozent 40–130 (0 = unverändert).', parameter:{tempo_prozent:{type:'integer',minimum:0,maximum:130}}, stille:true,
+      aus:async(p,H)=>{ if(OHR.an&&OHR.stopp) OHR.stopp();
+        if($('ohrErgebnis')) $('ohrErgebnis').hidden=true;
+        await H.klick(document.querySelector('.modi button[data-m="vor"]'),'Vorspielen');
+        if(p.tempo_prozent>=40) await H.regler($('tempo'),Math.min(130,p.tempo_prozent),'Tempo '+p.tempo_prozent+' %');
+        if(laeuft) stopp();
+        await H.klick($('start'),'Start');
+        const t0=performance.now(), max=(vorlage().slice(-1)[0]||{t:0}).t*100/Math.max(40,st.tempo)+15000;
+        // erst warten, bis die Band wirklich spielt (Klang wird evtl. noch geladen), dann bis sie fertig ist
+        await new Promise(r=>{ let begonnen=false; const w=()=>{ if(laeuft) begonnen=true; const z=performance.now()-t0;
+          if((begonnen&&!laeuft)||(!begonnen&&z>10000)||z>max) r(); else setTimeout(w,150); }; w(); });
+        return {text:'Vorgespielt: '+LIED.titel+' ('+vorlage().length+' Töne).'}; }},
+    {name:'nachspielen_aufnehmen', beschreibung:'Schaltet auf Mitspielen, hört zu, bis die Gruppe fertig ist (Stille), und vergleicht mit der Vorlage je SoundWhacker. max_sekunden 0 = automatisch.', parameter:{max_sekunden:{type:'integer',minimum:0,maximum:180}}, stille:true,
+      aus:async(p)=>{ if(st.modus!=='mit') modus('mit');
+        if(fuenf()&&!(st.spielart==='fest'&&st.festFrei)){ st.spielart='fest'; st.festFrei=true; merke(); spielartZeigen(); info(); }
+        pos=0; zug=0; spieler=[]; bandBauen();
+        return nachspielenAufnehmen(p.max_sekunden); }},
+    {name:'testmodus', beschreibung:'Testmodus ohne echte SoundWhacker: Knöpfe 1–5 am Bildschirm; probe_spieler spielt automatisch nach.', parameter:{an:{type:'boolean'},probe_spieler:{type:'string',enum:['aus','fehlerfrei','wenige','viele']}},
+      aus:async(p)=>{ OHR.probe=p.probe_spieler||'aus'; testmodus(p.an!==false); return {text:'Testmodus '+(p.an!==false?'an':'aus')+', Probe-Spieler: '+OHR.probe+'.'}; }}
+  ],
+  zustand:()=>({lied:LIED&&LIED.titel, stern:fuenf(), modus:st.modus, tempo:st.tempo, aufnahme:OHR.an, gehoert:OHR.ev.length, test:OHR.test, probe:OHR.probe})
+});
 })();
 </script>
 </body>

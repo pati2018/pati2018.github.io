@@ -49,13 +49,16 @@
   function beschreibung(){
     return { id: app.id, name: app.name, kuerzel: app.kuerzel, hinweis: app.hinweis || '', seite: location.pathname,
       befehle: app.befehle.map(b => ({ name: b.name, beschreibung: b.beschreibung, parameter: b.parameter || {},
-        pflicht: b.pflicht || Object.keys(b.parameter || {}) })) };
+        pflicht: b.pflicht || Object.keys(b.parameter || {}), stille: !!b.stille })) };
   }
   function melden(){ if (app) senden({ typ: 'riff-app', app: beschreibung(), zustand: zustand() }); }
 
   async function empfangen(n){
     if (!n || n.quelle !== 'riff') return;
     if (n.typ === 'riff-hallo') { melden(); return; }
+    // Tasten, die bei Riff gedrückt wurden (z. B. SoundWhacker = Tasten 1–5), an die App weitergeben
+    if (n.typ === 'riff-taste') { try { const z = document.activeElement && document.activeElement !== document.body ? document.activeElement : document.body;
+      z.dispatchEvent(new KeyboardEvent(n.art === 'up' ? 'keyup' : 'keydown', { key: n.key, code: n.code, repeat: !!n.repeat, bubbles: true, cancelable: true })); } catch (e) {} return; }
     if (n.typ !== 'riff-befehl' || !app) return;
     if (n.an && n.an !== instanz) return;
     if (erledigt.has(n.id)) return; erledigt.add(n.id);

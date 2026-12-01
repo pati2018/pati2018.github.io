@@ -118,6 +118,10 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
       die Seite schickt bei Internet `pruefen` an den Service Worker → fehlende Dateien werden nachgeladen. Fehlgeschlagene Klänge werden beim nächsten Ton erneut geladen.
       Anlass: Nutzer hatte nach WLAN aus + GarageBand-Wechsel keinen Ton mehr (halb gefüllter Speicher nach Update).
       Eine Jarvis-Sprachsteuerung (Web Speech API) wurde ausprobiert und auf Wunsch wieder entfernt – nicht erneut einbauen.
+      **Riffs „Ohr“ / Workshop-Kapitel 1 „Melodie üben“** (01.12.2026, Branch `riff-kapitel1-melodie-ueben`): Band ist fernsteuerbar (`../riff-steuerung.js?v=2`, Kürzel `band`, Block „Riffs Ohr“ am Ende des Skripts):
+      `lied_waehlen`, `melodie_lesen` (Vorlage = wie beim Vorspielen: SW je Ton `figFuer`, Zeit), `vorspielen` (wartet bis Ende), `nachspielen_aufnehmen` (schaltet auf Mitspielen/Feste SW-Töne + Alle jederzeit, nimmt jede Taste/Berührung über die umhüllte `spielerTon` auf,
+      Ende nach Stille; Vergleich `vergleichen()`: Tempo der Gruppe 0,6–1,6 suchen, dann Abgleich (Needleman-Wunsch mit Zeitkosten) → je SW richtig/im Takt/zu früh/zu spät/ausgelassen/falsch, Toleranz 40 % Schlag, min. 0,26 s; früheres Aufhören = „nicht mehr gespielt“, kein Fehler),
+      `testmodus` (Knöpfe 1–5 unten + 🤖 Probe-Spieler fehlerfrei/wenige/viele; Knopf „🧪 Testmodus“ in der Mitspiel-Leiste, `?test`). Anzeige: Banner „🎤 Jetzt seid ihr dran!“ + Ergebnis „So habt ihr gespielt“. Befehle mit `stille:true` warten in Riff, bis er fertig gesprochen hat.
   - **Achtung:** `tischharfe/lieder.js` lädt auch SoundWhacker Spielen (Gemeinsame Melodie), das Fagott und die SoundWhacker Band.
     Wer Lieder ändert, ändert sie in beiden Apps – und erhöht in `SoundWhacker_Spielen.html`
     die Nummer bei `../tischharfe/lieder.js?v=…`, sonst bleibt dort die alte Liste im Speicher.
@@ -189,6 +193,8 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
   2. Ids der Knöpfe/Regler/Auswahllisten im Code suchen. 3. Registrierung ans Ende der App-Seite (Muster: Smart Control, Repo `soundwhacker-looper`, Block „Riff-Fernsteuerung“).
   4. `zustand()` kurz halten (geht bei jeder Antwort an Claude). 5. In der App `version` in `apps.js` erhöhen. In Riff muss nichts geändert werden.
   Bei Änderungen an `riff-steuerung.js` die `?v=`-Nummer in allen Apps erhöhen (Service Worker der Apps speichern die Datei).
+  **v2 (01.12.2026):** Befehle dürfen `stille:true` haben (Riff wartet vorher, bis er fertig gesprochen hat); Nachricht `riff-taste` (Riff reicht Ziffern-Tasten an die App im Rahmen weiter – SoundWhacker = Tasten 1–5, auch wenn Riff den Fokus hat). Band nutzt `?v=2`, Smart Control noch `?v=1` (abwärtskompatibel).
+  Fernsteuerbar außerdem: **SoundWhacker Band** (Kürzel `band`, siehe dort).
   Fernsteuerbar bisher: **SoundWhacker Smart Control** – **die ganze App** (Wunsch Nutzer: „alle Befehle aus der Anleitung“), 31 Befehle, Kürzel `sc`:
   ansicht · SW einstellen: spielart, akkord, transponieren, ton, vorhoeren, instrument (GM-Ersatz ohne Liste), impro (+Oktave, im Takt), looper_modus, melodie_eingeben (Noten `{ton:"C4"|"pause", wert}` über HUB `/mel_add_step`,
   Dauer-Codes 0=Viertel 1=Achtel 2=16tel 3=punkt. Viertel 4=punkt. Halbe 5=Halbe 6=Ganze 7=Triole), melodie_loeschen, melodie_kopieren (`/melody_copy`), melodie_art · Startseite: lautstaerke, hall, spielen (0=alle), melodie,

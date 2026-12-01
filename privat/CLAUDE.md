@@ -161,3 +161,10 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 - Nur Apple-Geräte (Kurzbefehle-App). Kurzbefehl **„Riff Erinnerung“** (vom Nutzer am iPhone angelegt, 30.11.2026): Eingabe = **Text**, Wörterbuchwert *titel* in Kurzbefehleingabe, Wörterbuchwert *wann* in Kurzbefehleingabe, Erinnerung hinzufügen (Zeitpunkt = wann). **Kein „Wenn“** (war am iPhone zu fummelig) → Riff schickt **immer** eine Zeit; ohne Angabe nächster Morgen 09:00. Anleitung + „🧪 Test-Erinnerung“ in Riffs Einstellungen.
 - Lage enthält jetzt auch das Jahr (für Datumsrechnung).
 - **„So funktioniert Riff“** (30.11.2026): Eintrag mit `link: /so-funktioniert-riff/` in der Privat-Liste (nur versteckt, nicht verschlüsselt – Seite liegt öffentlich unter dieser Adresse, `noindex`). Details in der Haupt-CLAUDE.md.
+
+### Riff: Workshop-Kapitel (Skills) – Kapitel 1 „Melodie üben“ (01.12.2026, Branch `riff-kapitel1-melodie-ueben`)
+- Werkzeug `workshop_kapitel {kapitel}` liefert die Ablauf-Anleitung erst beim Start (wie ein Skill, spart Tokens; Texte in `KAPITEL` in `luna.html`). Systemhinweis: „Kapitel 1“/„Melodie üben“ → zuerst `workshop_kapitel`.
+- Ablauf: Band öffnen → `band_melodie_lesen` (⭐-Lied wählen) → kurz erklären → `band_vorspielen` → „Jetzt seid ihr dran!“ → `band_nachspielen_aufnehmen` → Feedback wie ein freundlicher Musiklehrer (erst loben, dann ein Tipp, jeden SW 1–5 einzeln, kurzes Fazit, „Wollen wir es nochmal versuchen?“).
+- Fern-Befehle mit `stille` warten auf das Ende von Riffs Sprache (`stimmeFertig`). Zeitlimit für Fern-Befehle 240 s. Riff reicht Tasten 0–9 an die App im Rahmen weiter (`riff-taste`), damit SoundWhacker auch ankommen, wenn Riff den Fokus hat.
+- Test ohne Claude-Schlüssel: Scratchpad `kap1/test-riff.js` (Playwright, leitet pati2018.github.io auf das lokale Repo um, ruft `werkzeugAusfuehren` direkt auf) und `kap1/test-band.js`.
+

@@ -47,6 +47,30 @@ Im Modus **🙌 Mitspielen** erscheint eine zweite Leiste mit vier Spielarten �
 
 Am Liedende geht es von vorne los. **↺ Von vorne** startet jederzeit neu. Die gewählte Spielart merkt sich die App.
 
+## 🎓 Mit Riff üben: Workshop-Kapitel 1 „Melodie üben“
+
+Riff, der Sprach-Assistent, kann mit der Band wie ein Musiklehrer arbeiten:
+
+1. Sag zu Riff: **„Riff, starte Kapitel 1“** oder **„Riff, wir üben eine Melodie“**.
+2. Riff öffnet die Band, wählt ein ⭐-Lied (jeder SoundWhacker hat dann seinen eigenen Ton) und erklärt kurz die Übung.
+3. Die Band **spielt die Melodie vor**. Alle hören zu.
+4. Riff sagt **„Jetzt seid ihr dran!“**. Oben erscheint „🎤 Jetzt seid ihr dran!“ – ab jetzt hört die App zu.
+   Ihr spielt die Melodie mit den SoundWhackern 1–5 nach. Wenn eine Weile niemand mehr spielt, ist die Runde vorbei.
+5. Die App zeigt **„So habt ihr gespielt“**: für jeden SoundWhacker ✓ richtig, ⏱ im Takt, – ausgelassen, ✗ falsch.
+6. Riff gibt **Feedback per Sprache** – erst ein Lob, dann ein Tipp, für jeden SoundWhacker einzeln – und fragt: „Wollen wir es nochmal versuchen?“
+
+**Gut zu wissen:**
+- Beim Rhythmus ist Riff großzügig. Spielt die Gruppe insgesamt langsamer oder schneller als die Vorlage, ist das kein Fehler.
+- Hört die Gruppe mitten im Lied auf, zählt nur der gespielte Teil.
+- „Riff, spiel es langsamer vor“ – die Band spielt dann z. B. mit 70 % Tempo.
+- Am besten eignen sich ⭐-Lieder (höchstens 5 Töne), z. B. „Hänschen klein“ oder „Ode an die Freude“. Lieder mit mehr Tönen gehen auch – dann spielen die SoundWhacker reihum.
+
+## 🧪 Testmodus (ohne echte SoundWhacker)
+
+Unter **🙌 Mitspielen** gibt es den Knopf **„🧪 Testmodus“** (oder die Adresse mit `?test` am Ende öffnen).
+Unten erscheinen dann fünf große bunte Knöpfe **1–5** – sie wirken wie die SoundWhacker. Auch die **Tasten 1–5** auf der Tastatur funktionieren.
+Mit **🤖 Probe-Spieler** spielt die App das Nachspielen selbst – fehlerfrei, mit ein paar Fehlern oder mit vielen Fehlern. So kann man Riffs Feedback ausprobieren, ohne dass jemand spielt.
+
 ## Lieder
 
 Die Lieder kommen aus der Tischharfe. In der Liedauswahl sind **alle Lieder** – Lieder mit **höchstens fünf verschiedenen Tönen** sind mit einem gelben **⭐** markiert (z. B. ⭐ Ode an die Freude, ⭐ Hänschen klein, ⭐ Jingle Bells).

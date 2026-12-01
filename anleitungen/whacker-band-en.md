@@ -50,6 +50,26 @@ In **🙌 Play along** a second bar appears with four ways of playing – just l
 
 **↺ From the start** restarts the song at any time – useful when someone makes a mistake.
 
+## 🎓 Practise with Riff: workshop chapter 1 “Practise a melody”
+
+Riff, the voice assistant, can work with the band like a music teacher:
+
+1. Say to Riff: **“Riff, start chapter 1”**.
+2. Riff opens the band, picks a ⭐ song (every SoundWhacker then has its own note) and briefly explains the exercise.
+3. The band **plays the melody**. Everyone listens.
+4. Riff says **“Your turn!”** and the app starts listening (“🎤 Your turn!” at the top).
+   Play the melody back with SoundWhackers 1–5. When nobody plays for a while, the round ends.
+5. The app shows **“How you played”**: for every SoundWhacker ✓ right, ⏱ in time, – missed, ✗ wrong.
+6. Riff gives **spoken feedback** – praise first, then one tip, for each SoundWhacker – and asks: “Shall we try again?”
+
+Riff is generous with rhythm: if the whole group plays slower or faster than the original, that is not a mistake.
+
+## 🧪 Test mode (without real SoundWhackers)
+
+In **🙌 Play along** there is a **“🧪 Test mode”** button (or add `?test` to the address).
+Five big coloured buttons **1–5** appear at the bottom – they work like SoundWhackers, and so do the **keys 1–5**.
+With **🤖 Test player** the app plays back the melody by itself – without mistakes, with a few or with many mistakes – so you can try Riff's feedback.
+
 ## Songs
 
 The songs come from the Tischharfe app. The song list contains **all songs** – songs with **at most five different notes** are marked with a yellow **⭐** (e.g. ⭐ Ode to Joy, ⭐ Little Hans, ⭐ Jingle Bells).

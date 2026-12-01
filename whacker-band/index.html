@@ -110,6 +110,8 @@
   .liste .eintrag{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--linie);padding-top:6px}
   .liste .eintrag b{flex:1;min-width:160px}
   /* Riffs Ohr: Aufnahme-Hinweis, Ergebnis, Testmodus */
+  #tonSperre{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483646;background:#f2cf3a;color:#111;border:4px solid #fff;border-radius:26px;padding:26px 34px;display:flex;flex-direction:column;gap:6px;align-items:center;font:inherit;cursor:pointer;box-shadow:0 0 0 9999px rgba(0,0,0,.45),0 16px 40px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+  #tonSperre b{font-size:clamp(28px,5vw,44px)} #tonSperre span{font-size:20px}
   #ohrBanner{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483646;background:#111a33;border:3px solid var(--gold);border-radius:20px;padding:12px 24px;color:#fff;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:4px;max-width:calc(100% - 24px)}
   #ohrBanner b{font-size:clamp(24px,4vw,38px)} #ohrBanner span{font-size:18px;opacity:.9}
   #ohrBanner i{display:flex;gap:5px;justify-content:center;font-style:normal;min-height:30px} #ohrBanner em{font-style:normal;font-weight:800;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#111}
@@ -920,7 +922,23 @@ if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').then
 // ---------- Riffs „Ohr“: Melodie vorspielen, Nachspielen aufnehmen, vergleichen (Workshop-Kapitel 1 „Melodie üben“) ----------
 /* Vorlage = so, wie die Band die Melodie vorspielt (welcher SoundWhacker, wann). Aufnahme = jede Berührung/Taste 1–5 mit Zeit.
    Vergleich: Reihenfolge per Abgleich (richtig / falsch / ausgelassen), Timing großzügig (Tempo der Gruppe wird herausgerechnet). */
-const OHR={an:false,ev:[],t0:0,fertig:null,ergebnis:null,probe:'aus',test:false};
+const OHR={an:false,ev:[],t0:0,fertig:null,ergebnis:null,probe:'aus',test:false,tonVersuch:false};
+/* Ton freigeben: Browser erlauben Klang erst nach einem Tippen IN dieser Seite. Riff ruft __tonFrei() bei jedem Tippen/jeder Taste bei sich auf. */
+window.__tonFrei=function(){ try{ audio(); if(ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); }catch(e){} };
+const tonLaeuft=()=>!!ctx&&ctx.state==='running';
+function tonSperreZeigen(an){
+  let b=$('tonSperre');
+  if(!b){ b=document.createElement('button'); b.type='button'; b.id='tonSperre';
+    b.innerHTML='<b>🔊 '+L('Einmal hier tippen','Tap here once')+'</b><span>'+L('dann kann die Band spielen','so the band can play')+'</span>';
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); window.__tonFrei(); });
+    b.addEventListener('click',()=>window.__tonFrei()); document.body.appendChild(b); }
+  b.hidden=!an; }
+async function tonSicherstellen(maxMs){
+  window.__tonFrei(); const t0=performance.now();
+  await new Promise(r=>setTimeout(r,120));
+  while(!tonLaeuft()&&performance.now()-t0<maxMs){ tonSperreZeigen(true); await new Promise(r=>setTimeout(r,150)); }
+  tonSperreZeigen(!tonLaeuft()&&maxMs>0); if(tonLaeuft()) tonSperreZeigen(false);
+  return tonLaeuft(); }
 function vorlage(){
   if(!LIED||!LIED.noten.length) return [];
   const sp=sekProSchlag()*1000; let t=0;
@@ -1069,6 +1087,10 @@ if(window.RiffSteuerung) RiffSteuerung.registriere({
     {name:'vorspielen', beschreibung:'Band spielt die Melodie vor und wartet bis zum Ende. tempo_prozent 40–130 (0 = unverändert).', parameter:{tempo_prozent:{type:'integer',minimum:0,maximum:130}}, stille:true,
       aus:async(p,H)=>{ if(OHR.an&&OHR.stopp) OHR.stopp();
         if($('ohrErgebnis')) $('ohrErgebnis').hidden=true;
+        // Ohne Freigabe würde die Band stumm „spielen“ und alles erst beim nächsten Tippen nachholen
+        if(!await tonSicherstellen(OHR.tonVersuch?30000:3000)){ OHR.tonVersuch=true;
+          return {ok:false,text:'Der Ton der Band ist vom Browser noch gesperrt (in der Band wurde noch nicht getippt). Bitte den Nutzer kurz, EINMAL auf den großen Knopf „🔊 Einmal hier tippen“ in der Band zu tippen, und rufe dann sofort band_vorspielen erneut auf (wartet bis zu 30 s auf das Tippen).'}; }
+        OHR.tonVersuch=false;
         await H.klick(document.querySelector('.modi button[data-m="vor"]'),'Vorspielen');
         if(p.tempo_prozent>=40) await H.regler($('tempo'),Math.min(130,p.tempo_prozent),'Tempo '+p.tempo_prozent+' %');
         if(laeuft) stopp();
@@ -1079,7 +1101,7 @@ if(window.RiffSteuerung) RiffSteuerung.registriere({
           if((begonnen&&!laeuft)||(!begonnen&&z>10000)||z>max) r(); else setTimeout(w,150); }; w(); });
         return {text:'Vorgespielt: '+LIED.titel+' ('+vorlage().length+' Töne).'}; }},
     {name:'nachspielen_aufnehmen', beschreibung:'Schaltet auf Mitspielen, hört zu, bis die Gruppe fertig ist (Stille), und vergleicht mit der Vorlage je SoundWhacker. max_sekunden 0 = automatisch.', parameter:{max_sekunden:{type:'integer',minimum:0,maximum:180}}, stille:true,
-      aus:async(p)=>{ if(st.modus!=='mit') modus('mit');
+      aus:async(p)=>{ if(st.modus!=='mit') modus('mit'); window.__tonFrei(); if(!tonLaeuft()) tonSperreZeigen(true);
         if(fuenf()&&!(st.spielart==='fest'&&st.festFrei)){ st.spielart='fest'; st.festFrei=true; merke(); spielartZeigen(); info(); }
         pos=0; zug=0; spieler=[]; bandBauen();
         return nachspielenAufnehmen(p.max_sekunden); }},

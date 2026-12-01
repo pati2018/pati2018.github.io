@@ -90,7 +90,7 @@ window.APPS = [
   },
   {
     id: "whacker-band",
-    version: 68, update: "2026-12-01", neu: "Riff übt mit euch: Melodie vorspielen, nachspielen, Feedback (Kapitel 1) + 🧪 Testmodus",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 69, update: "2026-12-01", neu: "Mit Riff: Band spielt sofort hörbar vor (Ton wird freigegeben) – Kapitel 1 „Melodie üben“",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md
     zaehler: "/whacker-band/",
     titel: "SoundWhacker Band",

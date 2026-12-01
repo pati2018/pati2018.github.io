@@ -122,6 +122,9 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
       `lied_waehlen`, `melodie_lesen` (Vorlage = wie beim Vorspielen: SW je Ton `figFuer`, Zeit), `vorspielen` (wartet bis Ende), `nachspielen_aufnehmen` (schaltet auf Mitspielen/Feste SW-Töne + Alle jederzeit, nimmt jede Taste/Berührung über die umhüllte `spielerTon` auf,
       Ende nach Stille; Vergleich `vergleichen()`: Tempo der Gruppe 0,6–1,6 suchen, dann Abgleich (Needleman-Wunsch mit Zeitkosten) → je SW richtig/im Takt/zu früh/zu spät/ausgelassen/falsch, Toleranz 40 % Schlag, min. 0,26 s; früheres Aufhören = „nicht mehr gespielt“, kein Fehler),
       `testmodus` (Knöpfe 1–5 unten + 🤖 Probe-Spieler fehlerfrei/wenige/viele; Knopf „🧪 Testmodus“ in der Mitspiel-Leiste, `?test`). Anzeige: Banner „🎤 Jetzt seid ihr dran!“ + Ergebnis „So habt ihr gespielt“. Befehle mit `stille:true` warten in Riff, bis er fertig gesprochen hat.
+      **Ton-Freigabe (01.12.2026, Fehler: Band „spielte“ in Riffs Rahmen stumm und holte alles erst beim nächsten Tippen nach):** Browser (v. a. Safari) lassen den AudioContext erst nach einem Tippen IN der Seite laufen.
+      Band stellt `window.__tonFrei()` bereit; Riff ruft es bei jedem echten Tippen/jeder Taste bei sich synchron auf (`tonImRahmenFrei`). `vorspielen` prüft vorher `tonSicherstellen()` – noch gesperrt → großer gelber Knopf „🔊 Einmal hier tippen“ + Fehlermeldung an Riff,
+      zweiter Aufruf wartet bis 30 s aufs Tippen. Test mit nachgebildeter Sperre: Scratchpad `kap1/test-ton.js` (ohne / riff-tipp / band-tipp).
   - **Achtung:** `tischharfe/lieder.js` lädt auch SoundWhacker Spielen (Gemeinsame Melodie), das Fagott und die SoundWhacker Band.
     Wer Lieder ändert, ändert sie in beiden Apps – und erhöht in `SoundWhacker_Spielen.html`
     die Nummer bei `../tischharfe/lieder.js?v=…`, sonst bleibt dort die alte Liste im Speicher.

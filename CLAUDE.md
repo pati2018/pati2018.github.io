@@ -197,6 +197,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
   4. `zustand()` kurz halten (geht bei jeder Antwort an Claude). 5. In der App `version` in `apps.js` erhöhen. In Riff muss nichts geändert werden.
   Bei Änderungen an `riff-steuerung.js` die `?v=`-Nummer in allen Apps erhöhen (Service Worker der Apps speichern die Datei).
   **v2 (01.12.2026):** Befehle dürfen `stille:true` haben (Riff wartet vorher, bis er fertig gesprochen hat); Nachricht `riff-taste` (Riff reicht Ziffern-Tasten an die App im Rahmen weiter – SoundWhacker = Tasten 1–5, auch wenn Riff den Fokus hat). Band nutzt `?v=2`, Smart Control noch `?v=1` (abwärtskompatibel).
+  **Datei-Stand 3 (02.12.2026, Wunsch Nutzer):** Zeiger und Rahmen verschwinden ~0,5 s nach jeder Aktion (`bald()` am Ende von klick/druecke/waehle/regler) und sofort, wenn der Nutzer die Seite scrollt (eigenes `scrollIntoView` zählt nicht) – nicht mehr erst am Ende eines langen Befehls (z. B. Vorspielen). Band lädt `?v=3`.
   Fernsteuerbar außerdem: **SoundWhacker Band** (Kürzel `band`, siehe dort).
   Fernsteuerbar bisher: **SoundWhacker Smart Control** – **die ganze App** (Wunsch Nutzer: „alle Befehle aus der Anleitung“), 31 Befehle, Kürzel `sc`:
   ansicht · SW einstellen: spielart, akkord, transponieren, ton, vorhoeren, instrument (GM-Ersatz ohne Liste), impro (+Oktave, im Takt), looper_modus, melodie_eingeben (Noten `{ton:"C4"|"pause", wert}` über HUB `/mel_add_step`,

@@ -33,7 +33,7 @@
 (function(){
   'use strict';
   if (window.RiffSteuerung) return;
-  const KANAL = 'riff-steuerung', VERSION = 1;
+  const KANAL = 'riff-steuerung', VERSION = 1;   // Datei-Stand 3 (02.12.2026): Zeiger verschwindet gleich nach jeder Aktion
   const instanz = Math.random().toString(36).slice(2, 10);
   let app = null, bc = null, anim = { an: true, tempo: 1 };
   const erledigt = new Set();
@@ -112,7 +112,14 @@
     return teile;
   }
   let wegTimer = 0;
-  function weg(){ clearTimeout(wegTimer); wegTimer = setTimeout(() => { if (!teile) return; teile.z.hidden = true; teile.ring.classList.remove('an'); teile.menue.hidden = true; }, 1600 * anim.tempo); }
+  function weg(ms){ clearTimeout(wegTimer); wegTimer = setTimeout(sofortWeg, ms == null ? 1600 * anim.tempo : ms); }
+  function sofortWeg(){ clearTimeout(wegTimer); if (!teile) return; teile.z.hidden = true; teile.ring.classList.remove('an'); teile.menue.hidden = true; }
+  /* Gleich nach jeder Aktion verschwinden Zeiger und Rahmen (Wunsch Nutzer: nicht stehen bleiben, z. B. während die Band spielt).
+     Scrollt jemand, verschwinden sie sofort – sie würden sonst an der falschen Stelle hängen. */
+  const bald = () => weg(500 * anim.tempo);
+  let eigenScroll = 0;   // Riff scrollt selbst (scrollIntoView) – das zählt nicht
+  const nutzerScrollt = () => { if (Date.now() > eigenScroll) sofortWeg(); };
+  addEventListener('scroll', nutzerScrollt, { passive: true }); addEventListener('wheel', nutzerScrollt, { passive: true }); addEventListener('touchmove', nutzerScrollt, { passive: true });
   function zeigerHin(x, y, text){
     const t = aufbauen(); clearTimeout(wegTimer);
     if (t.z.hidden) { t.z.classList.add('sofort'); t.z.style.transform = `translate(${t.x}px,${t.y}px)`; t.z.hidden = false; void t.z.offsetWidth; t.z.classList.remove('sofort'); }
@@ -130,9 +137,9 @@
   async function zeige(e, text){
     e = el(e); if (!anim.an || !sichtbar(e)) return e && e.getBoundingClientRect();
     let r = e.getBoundingClientRect();
-    if (r.top < 0 || r.bottom > innerHeight) { e.scrollIntoView({ block: 'center', behavior: 'smooth' }); await warte(600); r = e.getBoundingClientRect(); }
+    if (r.top < 0 || r.bottom > innerHeight) { eigenScroll = Date.now() + 1500; e.scrollIntoView({ block: 'center', behavior: 'smooth' }); await warte(600); r = e.getBoundingClientRect(); }
     zeigerHin(r.left + Math.min(r.width / 2, Math.max(24, r.width - 30)), r.top + r.height / 2, text); ring(r);
-    await warte(900); return r;
+    await warte(900); weg(1500 * anim.tempo); return r;
   }
   function druckEvents(e, an){
     const r = e.getBoundingClientRect(), o = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, button: 0, pointerType: 'mouse', isPrimary: true, view: window };
@@ -144,14 +151,14 @@
     const r = await zeige(e, text);
     if (anim.an && r && sichtbar(e)) { klickKreis(r.left + r.width / 2, r.top + r.height / 2); await warte(220); }
     druckEvents(e, true); druckEvents(e, false); e.click();
-    await warte(450);
+    await warte(450); bald();
   }
   async function druecke(e, text, ms){
     e = el(e); if (!e) throw new Error('Bedienelement nicht gefunden');
     const r = await zeige(e, text);
     if (anim.an && r && sichtbar(e)) klickKreis(r.left + r.width / 2, r.top + r.height / 2);
     druckEvents(e, true); await new Promise(res => setTimeout(res, ms || 900)); druckEvents(e, false);
-    await warte(300);
+    await warte(300); bald();
   }
   async function waehle(s, wert, text){
     s = el(s); if (!s) throw new Error('Auswahlliste nicht gefunden');
@@ -171,7 +178,7 @@
     }
     s.value = opts[i].value; s.selectedIndex = i;
     s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true }));
-    await warte(350);
+    await warte(350); bald();
   }
   async function regler(e, wert, text){
     e = el(e); if (!e) throw new Error('Regler nicht gefunden');
@@ -187,7 +194,7 @@
       for (let k = 1; k <= n; k++){ const v = start + (ziel - start) * k / n; setz(Math.round(v)); const [x, y] = pos(v); zeigerHin(x, y, (text ? text + ': ' : '') + Math.round(v)); await new Promise(res => setTimeout(res, 45 * anim.tempo)); }
     }
     setz(ziel); e.dispatchEvent(new Event('change', { bubbles: true }));
-    await warte(300);
+    await warte(300); bald();
   }
   const H = { el, zeige, klick, druecke, waehle, regler, warte, sichtbar };
 

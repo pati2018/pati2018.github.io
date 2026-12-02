@@ -90,7 +90,7 @@ window.APPS = [
   },
   {
     id: "whacker-band",
-    version: 70, update: "2026-12-01", neu: "In Riffs Fenster: Band stellt die Audio-Art nicht mehr um (Riffs Stimme bleibt hörbar)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 71, update: "2026-12-02", neu: "Mit Riff: Mauszeiger verschwindet gleich nach jedem Schritt (nicht mehr während des Vorspielens)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md
     zaehler: "/whacker-band/",
     titel: "SoundWhacker Band",

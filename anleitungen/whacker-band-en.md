@@ -70,6 +70,10 @@ In **🙌 Play along** there is a **“🧪 Test mode”** button (or add `?test
 Five big coloured buttons **1–5** appear at the bottom – they work like SoundWhackers, and so do the **keys 1–5**.
 With **🤖 Test player** the app plays back the melody by itself – without mistakes, with a few or with many mistakes – so you can try Riff's feedback.
 
+## 👥 Hide the figures – rows of notes only
+
+At the top right of the stage there is a **“👥 Hide figures”** switch. The five figures disappear and only the coloured note balls remain – large, in several rows with plenty of space. The next note has a white ring. **“👥 Show figures”** brings them back. The app remembers the setting.
+
 ## Songs
 
 The songs come from the Tischharfe app. The song list contains **all songs** – songs with **at most five different notes** are marked with a yellow **⭐** (e.g. ⭐ Ode to Joy, ⭐ Little Hans, ⭐ Jingle Bells).

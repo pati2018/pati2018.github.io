@@ -53,6 +53,14 @@
   #band.zeilen span{width:var(--k,48px);height:var(--k,48px)}
   #band.zeilen span.akk{width:auto;min-width:var(--k,48px);height:var(--k,48px);border-radius:calc(var(--k,48px)/2);padding:0 calc(var(--k,48px)*.25);font-size:calc(var(--k,48px)*.4)}
   #band.zeilen span.jetzt{transform:scale(1.18)}
+  body #band.zeilen{row-gap:var(--rg,var(--g,10px))}
+  /* Schalter „Figuren ein/aus“ auf der Bühne (Wunsch Nutzer 03.12.2026) */
+  #figurKnopf{position:absolute;top:10px;right:10px;z-index:3;min-height:48px;padding:6px 16px;border-radius:14px;border:1.5px solid var(--gold);background:rgba(10,15,31,.78);color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer}
+  #figurKnopf:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  body.ohneFiguren #svg{display:none}
+  body.ohneFiguren .buehne{min-height:68px;background:none;border:none}
+  body.ohneFiguren #figurKnopf{top:8px}
+  body.ohneFiguren #band{padding-top:18px;padding-bottom:18px}
   #akkWahl{display:grid;gap:8px}
   .akkZeile{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .akkZeile .swk{min-width:150px;min-height:64px;border:none;border-radius:16px;color:#111;font-size:24px;font-weight:800;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
@@ -185,6 +193,7 @@
   <div id="buehnenBox"><div class="innen">
   <div id="band" aria-hidden="true"></div>
   <div class="buehne" id="buehne">
+    <button type="button" id="figurKnopf" aria-pressed="false"></button>
     <svg id="svg" viewBox="0 150 1600 760" role="img" aria-label="Fünf Figuren mit SoundWhackern"></svg>
   </div>
   </div></div>
@@ -535,7 +544,7 @@ function punktFarbe(k,n){
   return FARBE[figFuer(k)];
 }
 function bandBauen(){ /* „SW spielt Melodie“: Punkte überflüssig (jeder darf) – nur bei Akkordfolgen bleiben sie wegen der Akkordnamen */
-  const ohne=st.modus==='mit'&&(spielart()==='imp'||(spielart()==='reihum'&&!(LIED&&LIED.akk))); if($('band').hidden!==ohne){ $('band').hidden=ohne; spaeterAnpassen(); }
+  const ohne=st.modus==='mit'&&(spielart()==='imp'||(spielart()==='reihum'&&!(LIED&&LIED.akk)&&!st.figurenAus)); if($('band').hidden!==ohne){ $('band').hidden=ohne; spaeterAnpassen(); }
   $('band').innerHTML=LIED.noten.map((n,k)=>istAkk(n.m)?'<span class="akk" style="background:'+punktFarbe(k,n)+'">'+akkName(n.m)+'</span>':'<span style="background:'+punktFarbe(k,n)+'"></span>').join(''); bandGroesse(); bandZeigen(); }
 /* Notenkugeln so groß wie möglich, aber alle sichtbar: so wenige Zeilen wie nötig (meist 1–3) über die ganze Breite */
 function bandGroesse(){
@@ -544,6 +553,14 @@ function bandGroesse(){
   const n=LIED.noten.length, akk=!!LIED.akk, cs=getComputedStyle(b);
   const W=(b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*.96-4; if(W<=0) return;   // etwas Luft, sonst bricht die letzte Kugel in eine neue Zeile
   const max=innerWidth<=700?40:56, min=innerWidth<=700?22:30, breit=akk?2.2:1;   // Akkordnamen brauchen mehr Platz
+  if(document.body.classList.contains('ohneFiguren')){   // nur Notenreihen: so groß wie Breite UND freie Höhe erlauben, Zeilen weit auseinander
+    const vh=window.visualViewport?visualViewport.height:innerHeight, H=Math.max(vh*.55,vh-b.getBoundingClientRect().top-(document.body.classList.contains('vollbild')?150:110)), RG=.75;
+    let best=null;
+    for(let z=1;z<=12;z++){ const proZeile=Math.ceil(n/z), gg=Math.min(22,Math.max(6,Math.round(W/proZeile*.18))), kw=(W-gg*(proZeile-1))/proZeile/breit, kh=H/(z+RG*(z-1)),
+      kk=Math.floor(Math.min(kw,kh,innerWidth<=700?64:110)); if(!best||kk>best.k) best={k:kk,g:gg}; }
+    const k2=Math.max(min,best.k); b.style.setProperty('--k',k2+'px'); b.style.setProperty('--g',best.g+'px'); b.style.setProperty('--rg',Math.round(k2*RG)+'px');
+    return; }
+  b.style.removeProperty('--rg');
   let k=min, g=6;
   for(let z=1;z<=8;z++){ const proZeile=Math.ceil(n/z), gg=Math.min(14,Math.max(5,Math.round(W/proZeile*.16))), kk=Math.floor((W-gg*(proZeile-1))/proZeile/breit);
     if(kk>=min||z===8){ k=Math.max(min,Math.min(max,kk)); g=gg; if(kk>=min) break; } }
@@ -827,7 +844,7 @@ function tempoZeigen(){ const v=st.tempo; $('tempoWert').textContent=v+' % '+(v<
 $('tempo').value=st.tempo; tempoZeigen(); $('tempo').oninput=()=>{ st.tempo=+$('tempo').value; merke(); tempoZeigen(); };
 // Bühne passt sich dem freien Platz an: alle Figuren sind ohne Scrollen zu sehen (iPad, iPhone, PC)
 function buehneAnpassen(){
-  const sv=$('svg'); if(!sv||document.body.classList.contains('einspielen')) return;
+  const sv=$('svg'); if(!sv||document.body.classList.contains('einspielen')||document.body.classList.contains('ohneFiguren')) return;
   const r=sv.getBoundingClientRect(), oben=r.top+window.scrollY, vh=window.visualViewport?visualViewport.height:innerHeight;
   const maxH=r.width*760/1600;   // mehr Höhe bringt nichts: die Bühne ist 1600 × 760 groß
   sv.style.height=Math.round(Math.max(document.body.classList.contains('vollbild')?150:200,Math.min(vh-oben-(document.body.classList.contains('vollbild')?76:14),maxH)))+'px';
@@ -929,6 +946,12 @@ $('sprache').textContent=EN?'🌐 Deutsch':'🌐 English'; $('sprache').lang=EN?
 if(EN){ const ga=document.querySelector('.top > a'); if(ga) ga.href='../app.html?id=whacker-band&lang=en'; }
 $('sprache').onclick=()=>{ stopp(); st.sprache=EN?'de':'en'; merke(); location.reload(); };
 
+function figurenZeigen(){ const aus=!!st.figurenAus; document.body.classList.toggle('ohneFiguren',aus);
+  const k=$('figurKnopf'); k.textContent=aus?L('👥 Figuren einblenden','👥 Show figures'):L('👥 Figuren ausblenden','👥 Hide figures'); k.setAttribute('aria-pressed',aus);
+  k.title=aus?L('Die fünf Figuren wieder zeigen','Show the five figures again'):L('Nur die Notenreihen zeigen','Show only the rows of notes');
+  bandGroesse(); setTimeout(()=>{ bandGroesse(); buehneAnpassen(); },60); }
+$('figurKnopf').onclick=()=>{ st.figurenAus=!st.figurenAus; merke(); $('figurKnopf').blur(); figurenZeigen(); if(LIED) bandBauen(); };
+figurenZeigen();
 akkWahlBauen(); impWahlBauen(); liedListe(); liedSetzen(); aufstellen(true); modus(st.modus); meineZeigen(); klavierBeschriften(); buehneAnpassen(); if(EN) ueKnoten(document.body); if(document.fonts) document.fonts.ready.then(buehneAnpassen);
 // Offline: App und alle Klänge im Gerät speichern (Service Worker)
 /* Offline-Speicher prüfen und fehlende Klänge nachladen, sobald Internet da ist */

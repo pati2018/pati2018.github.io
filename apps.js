@@ -90,7 +90,7 @@ window.APPS = [
   },
   {
     id: "whacker-band",
-    version: 72, update: "2026-12-03", neu: "Alle Notenkugeln auf einen Blick: mehrere Zeilen über die ganze Breite, nichts rutscht mehr",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 73, update: "2026-12-03", neu: "Schalter „👥 Figuren ausblenden“: nur große Notenreihen mit viel Abstand",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md
     zaehler: "/whacker-band/",
     titel: "SoundWhacker Band",

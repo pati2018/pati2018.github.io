@@ -71,6 +71,10 @@ Unter **🙌 Mitspielen** gibt es den Knopf **„🧪 Testmodus“** (oder die A
 Unten erscheinen dann fünf große bunte Knöpfe **1–5** – sie wirken wie die SoundWhacker. Auch die **Tasten 1–5** auf der Tastatur funktionieren.
 Mit **🤖 Probe-Spieler** spielt die App das Nachspielen selbst – fehlerfrei, mit ein paar Fehlern oder mit vielen Fehlern. So kann man Riffs Feedback ausprobieren, ohne dass jemand spielt.
 
+## 👥 Figuren ausblenden – nur Notenreihen
+
+Oben rechts auf der Bühne gibt es den Schalter **„👥 Figuren ausblenden“**. Dann verschwinden die fünf Figuren, und es bleiben nur die bunten Notenkugeln – groß, in mehreren Zeilen mit viel Abstand. Die nächste Note ist weiß umrandet. Mit **„👥 Figuren einblenden“** kommen die Figuren zurück. Die App merkt sich die Einstellung.
+
 ## Lieder
 
 Die Lieder kommen aus der Tischharfe. In der Liedauswahl sind **alle Lieder** – Lieder mit **höchstens fünf verschiedenen Tönen** sind mit einem gelben **⭐** markiert (z. B. ⭐ Ode an die Freude, ⭐ Hänschen klein, ⭐ Jingle Bells).

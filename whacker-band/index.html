@@ -56,6 +56,7 @@
   body #band.zeilen{row-gap:var(--rg,var(--g,10px))}
   /* Schalter „Figuren ein/aus“ auf der Bühne (Wunsch Nutzer 03.12.2026) */
   #ansichtKnoepfe{display:inline-flex;flex-wrap:wrap;gap:8px}
+  body:not(.vollbild) #ansichtKnoepfe{display:none}   /* die drei Knöpfe gibt es nur im Vollbild (Wunsch Nutzer) */
   #ansichtKnoepfe .knopf{min-height:48px;font-size:17px;font-weight:800}
   /* Im Vollbild: unten in der Reihe mit „Von vorne“ und „Vollbild aus“ */
   body.vollbild #ansichtKnoepfe{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:190px;right:190px;justify-content:center;z-index:60}
@@ -862,6 +863,7 @@ if(window.visualViewport) visualViewport.addEventListener('resize',spaeterAnpass
 // Tastendruck („Eingabe im Vollbildmodus“), und SoundWhacker sind Bluetooth-Tastaturen.
 function vollbild(an){ setTimeout(()=>{ try{ bandGroesse(); }catch(e){} },80);
   { const g=$('ansichtKnoepfe'); if(an) document.body.appendChild(g); else $('start').after(g); }   // im Vollbild unten in die Knopfreihe
+  setTimeout(()=>{ try{ figurenZeigen(); }catch(e){} },0);
   const d=document, de=d.documentElement; document.body.classList.toggle('vollbild',an); zoomSperre(an); document.querySelector('.wrap').scrollTop=0;
   const touch=navigator.maxTouchPoints>0||/iPad|iPhone|iPod/.test(navigator.userAgent);
   try{ if(an&&!touch){ const f=de.requestFullscreen||de.webkitRequestFullscreen; if(f&&!(d.fullscreenElement||d.webkitFullscreenElement)){ const x=f.call(de); if(x&&x.catch) x.catch(()=>{}); } }
@@ -969,7 +971,7 @@ $('vorspielKnopf').onclick=()=>{ $('vorspielKnopf').blur(); audio();
 function nachVorspielen(){ $('start').textContent=st.modus==='mit'?L('↺ Von vorne','↺ From the start'):L('▶ Start','▶ Start');
   if(st.modus==='mit'){ pos=0; zug=0; spieler=[]; bandBauen(); } vorspielKnopfZeigen(); }
 $('anzeigeKnopf').onclick=()=>{ st.anzeige=anzeigeArt()==='aktuell'?'naechster':'aktuell'; merke(); $('anzeigeKnopf').blur(); anzeigeKnopfZeigen(); bandZeigen(); };
-function figurenZeigen(){ const aus=!!st.figurenAus; document.body.classList.toggle('ohneFiguren',aus);
+function figurenZeigen(){ const aus=!!st.figurenAus&&document.body.classList.contains('vollbild'); document.body.classList.toggle('ohneFiguren',aus);   // Figuren ausblenden gilt nur im Vollbild
   const k=$('figurKnopf'); k.textContent=aus?L('👥 Figuren einblenden','👥 Show figures'):L('👥 Figuren ausblenden','👥 Hide figures'); k.setAttribute('aria-pressed',aus);
   k.title=aus?L('Die fünf Figuren wieder zeigen','Show the five figures again'):L('Nur die Notenreihen zeigen','Show only the rows of notes');
   anzeigeKnopfZeigen(); vorspielKnopfZeigen();

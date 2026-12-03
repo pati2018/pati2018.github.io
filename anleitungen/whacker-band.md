@@ -73,9 +73,9 @@ Mit **🤖 Probe-Spieler** spielt die App das Nachspielen selbst – fehlerfrei,
 
 ## 👥 Figuren ausblenden – nur Notenreihen
 
-In der Knopfreihe neben „Start“ (im Vollbild unten in der Mitte) gibt es den Schalter **„👥 Figuren ausblenden“**. Dann verschwinden die fünf Figuren, und es bleiben nur die bunten Notenkugeln – groß, in mehreren Zeilen mit viel Abstand. Die nächste Note ist weiß umrandet. Mit **„👥 Figuren einblenden“** kommen die Figuren zurück. Die App merkt sich die Einstellung.
+Im **Vollbild** gibt es unten in der Mitte den Schalter **„👥 Figuren ausblenden“**. Dann verschwinden die fünf Figuren, und es bleiben nur die bunten Notenkugeln – groß, in mehreren Zeilen mit viel Abstand. Die nächste Note ist weiß umrandet. Mit **„👥 Figuren einblenden“** kommen die Figuren zurück. Die App merkt sich die Einstellung.
 
-**▶ Lied vorspielen.** Der Knopf in derselben Reihe spielt das Lied einmal vor – auch mitten im Mitspielen. Danach geht das Mitspielen wieder beim ersten Ton los. Während das Lied läuft, heißt er „■ Vorspielen stoppen“.
+**▶ Lied vorspielen.** Der Knopf in derselben Reihe (nur im Vollbild) spielt das Lied einmal vor – auch mitten im Mitspielen. Danach geht das Mitspielen wieder beim ersten Ton los. Während das Lied läuft, heißt er „■ Vorspielen stoppen“.
 
 **Markierung: nächster oder aktueller Ton.** Der Knopf daneben schaltet um, welche Kugel weiß umrandet ist:
 - **⏭ nächster Ton** – die Kugel, die als Nächstes gespielt wird (zum Vorbereiten).

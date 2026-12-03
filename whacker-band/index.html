@@ -59,9 +59,13 @@
   body:not(.vollbild) #ansichtKnoepfe{display:none}   /* die drei Knöpfe gibt es nur im Vollbild (Wunsch Nutzer) */
   #ansichtKnoepfe .knopf{min-height:48px;font-size:17px;font-weight:800}
   /* Im Vollbild: unten in der Reihe mit „Von vorne“ und „Vollbild aus“ */
-  body.vollbild #ansichtKnoepfe{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:190px;right:190px;justify-content:center;z-index:60}
-  body.vollbild #ansichtKnoepfe .knopf{min-height:52px;color:#e8ecf6;background:#243052;border:2px solid #3a4a78!important}
-  @media (max-width:1000px){ body.vollbild #ansichtKnoepfe{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);left:12px;right:12px} }
+  /* Vollbild: alle Knöpfe in EINER Leiste unten, gleichmäßig verteilt (Wunsch Nutzer) */
+  #vollLeiste{display:none}
+  body.vollbild #vollLeiste{display:flex;position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));justify-content:space-evenly;align-items:center;flex-wrap:wrap;gap:10px;z-index:60;padding:0 max(12px,env(safe-area-inset-left))}
+  #vollLeiste #ansichtKnoepfe{display:contents}
+  @media (max-width:900px){ body.vollbild #vollLeiste .knopf, body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{font-size:16px!important;padding:6px 11px!important} }
+  body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{position:static}
+  body.vollbild #ansichtKnoepfe .knopf{min-height:52px;padding:6px 18px;font-size:19px;font-weight:700;color:#e8ecf6;background:#243052;border:2px solid #3a4a78!important}
   body.ohneFiguren #svg{display:none}
   body.ohneFiguren .buehne{display:none}
   body.ohneFiguren #band{padding-top:18px;padding-bottom:18px}
@@ -827,7 +831,7 @@ function vonVorne(){ audio(); if(st.modus==='mit'){ stimmen.forEach((v,i)=>losla
 $('start').onclick=()=>{ if(st.modus==='mit') vonVorne(); else start(); };
 $('vonVorne').onclick=()=>{ $('vonVorne').blur(); vonVorne(); };
 /* Start-/Von-vorne-Knopf nur beim Vorspielen und Mitspielen mit Lied (nicht beim Improvisieren) */
-function vonVorneZeigen(){ const ok=st.modus==='vor'||(st.modus==='mit'&&st.spielart!=='imp'); $('start').hidden=!ok; document.body.classList.toggle('vonVorneOk',ok); }
+function vonVorneZeigen(){ const ok=st.modus==='vor'||(st.modus==='mit'&&st.spielart!=='imp'); $('start').hidden=!ok||st.modus==='mit'; document.body.classList.toggle('vonVorneOk',ok); }   // Hauptseite: kein „Von vorne“ beim Mitspielen (Wunsch Nutzer) – im Vollbild gibt es ihn unten
 $('lied').onchange=()=>{ st.lied=$('lied').value; merke(); liedSetzen(); $('lied').blur(); };
 $('aufstellung').value=st.aufstellung; $('aufstellung').onchange=()=>{ st.aufstellung=$('aufstellung').value; merke(); aufstellen(false); $('aufstellung').blur(); };
 // Klangauswahl in Rubriken
@@ -862,7 +866,10 @@ if(window.visualViewport) visualViewport.addEventListener('resize',spaeterAnpass
 // Vollbild: echtes Vollbild nur am PC. Auf iPad/iPhone nur die Bühnenansicht – im echten Vollbild warnt Safari bei jedem
 // Tastendruck („Eingabe im Vollbildmodus“), und SoundWhacker sind Bluetooth-Tastaturen.
 function vollbild(an){ setTimeout(()=>{ try{ bandGroesse(); }catch(e){} },80);
-  { const g=$('ansichtKnoepfe'); if(an) document.body.appendChild(g); else $('start').after(g); }   // im Vollbild unten in die Knopfreihe
+  { let L_=$('vollLeiste'); if(!L_){ L_=document.createElement('div'); L_.id='vollLeiste'; document.body.appendChild(L_); }
+    const g=$('ansichtKnoepfe'), vv=$('vonVorne'), va=$('vollAus');
+    if(an){ if(!vv._heim){ vv._heim=vv.parentNode; vv._nach=vv.nextSibling; } L_.append(vv,g,va); }   // im Vollbild: eine Leiste unten, gleichmäßig verteilt
+    else { $('start').after(g); vv._heim.insertBefore(vv,vv._nach&&vv._nach.parentNode===vv._heim?vv._nach:null); vv.after(va); } }
   setTimeout(()=>{ try{ figurenZeigen(); }catch(e){} },0);
   const d=document, de=d.documentElement; document.body.classList.toggle('vollbild',an); zoomSperre(an); document.querySelector('.wrap').scrollTop=0;
   const touch=navigator.maxTouchPoints>0||/iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -959,10 +966,10 @@ $('sprache').onclick=()=>{ stopp(); st.sprache=EN?'de':'en'; merke(); location.r
    Ohne eigene Wahl wie bisher: Mitspielen = nächster, Vorspielen = aktueller Ton. */
 const anzeigeArt=()=>st.anzeige||(st.modus==='mit'?'naechster':'aktuell');
 function anzeigeKnopfZeigen(){ const k=$('anzeigeKnopf'); if(!k) return; const a=anzeigeArt();
-  k.textContent=a==='aktuell'?L('🔊 Markierung: aktueller Ton','🔊 Marker: current note'):L('⏭ Markierung: nächster Ton','⏭ Marker: next note');
+  k.textContent=a==='aktuell'?L('🔊 Aktueller Ton','🔊 Current note'):L('⏭ Nächster Ton','⏭ Next note');
   k.title=L('Umschalten: Markierung beim nächsten oder beim gerade gespielten Ton','Switch: mark the next note or the note being played'); }
 /* „▶ Lied vorspielen“ (Wunsch Nutzer): spielt das Lied einmal vor – auch mitten im Mitspielen, danach geht es dort wieder beim ersten Ton los */
-function vorspielKnopfZeigen(){ const k=$('vorspielKnopf'); if(!k) return; k.textContent=laeuft?L('■ Vorspielen stoppen','■ Stop playing'):L('▶ Lied vorspielen','▶ Play the song');
+function vorspielKnopfZeigen(){ const k=$('vorspielKnopf'); if(!k) return; k.textContent=laeuft?L('■ Stopp','■ Stop'):L('▶ Vorspielen','▶ Play song'); k.title=L('Lied einmal vorspielen','Play the song once');
   k.hidden=st.modus==='imp'||(st.modus==='mit'&&st.spielart==='imp'); }
 $('vorspielKnopf').onclick=()=>{ $('vorspielKnopf').blur(); audio();
   if(laeuft){ stopp(); nachVorspielen(); return; }
@@ -972,7 +979,7 @@ function nachVorspielen(){ $('start').textContent=st.modus==='mit'?L('↺ Von vo
   if(st.modus==='mit'){ pos=0; zug=0; spieler=[]; bandBauen(); } vorspielKnopfZeigen(); }
 $('anzeigeKnopf').onclick=()=>{ st.anzeige=anzeigeArt()==='aktuell'?'naechster':'aktuell'; merke(); $('anzeigeKnopf').blur(); anzeigeKnopfZeigen(); bandZeigen(); };
 function figurenZeigen(){ const aus=!!st.figurenAus&&document.body.classList.contains('vollbild'); document.body.classList.toggle('ohneFiguren',aus);   // Figuren ausblenden gilt nur im Vollbild
-  const k=$('figurKnopf'); k.textContent=aus?L('👥 Figuren einblenden','👥 Show figures'):L('👥 Figuren ausblenden','👥 Hide figures'); k.setAttribute('aria-pressed',aus);
+  const k=$('figurKnopf'); k.textContent=aus?L('👥 Figuren an','👥 Figures on'):L('👥 Figuren aus','👥 Figures off'); k.setAttribute('aria-pressed',aus);
   k.title=aus?L('Die fünf Figuren wieder zeigen','Show the five figures again'):L('Nur die Notenreihen zeigen','Show only the rows of notes');
   anzeigeKnopfZeigen(); vorspielKnopfZeigen();
   bandGroesse(); setTimeout(()=>{ bandGroesse(); buehneAnpassen(); },60); }

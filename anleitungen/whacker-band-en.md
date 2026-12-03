@@ -72,7 +72,9 @@ With **🤖 Test player** the app plays back the melody by itself – without mi
 
 ## 👥 Hide the figures – rows of notes only
 
-At the top right of the stage there is a **“👥 Hide figures”** switch. The five figures disappear and only the coloured note balls remain – large, in several rows with plenty of space. The next note has a white ring. **“👥 Show figures”** brings them back. The app remembers the setting.
+Next to “Start” (in full screen at the bottom centre) there is a **“👥 Hide figures”** switch. The five figures disappear and only the coloured note balls remain – large, in several rows with plenty of space. The next note has a white ring. **“👥 Show figures”** brings them back. The app remembers the setting.
+
+**Marker: next or current note.** The button next to it switches which ball has the white ring: **⏭ next note** (the one to play next) or **🔊 current note** (the one sounding / just played).
 
 ## Songs
 

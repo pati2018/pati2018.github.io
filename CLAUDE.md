@@ -67,7 +67,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
 
 - **Veröffentlichung:** GitHub Pages direkt aus `main`. Nach dem Push ist die
   Änderung nach 1–2 Minuten online.
-- **Sicherungen:** Stabile Stände liegen als eigene Branches (`stabil-v1` bis `stabil-v10`,
+- **Sicherungen:** Stabile Stände liegen als eigene Branches (`stabil-v1` bis `stabil-v11`,
   `stabil/tischharfe-v1.0`, `stabil/trommelball-v1.0`, `stabil/motion-watch-v1.0`).
   Vor größeren Umbauen einen neuen Stand sichern.
 - **Apps:** Die Liste aller Apps steht in `apps.js` (`window.APPS`).
@@ -102,7 +102,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
       **Kein Markier-Menü am iPad:** `user-select:none` + `-webkit-touch-callout:none` auf `body`, Kontextmenü unterdrückt (nur Eingabefelder ausgenommen).
       **Gestaltung:** nicht aktive Knöpfe und alle Auswahlfelder haben einen zarten gelben Rand (1,5 px, `--gold`) – Wunsch Nutzer.
       Bei „SW spielt Melodie / Akkorde“ ist das Notenband **ausgeblendet** (jeder darf – Bühne größer); bei Akkordfolgen bleibt es (Akkordnamen).
-      **Notenband** läuft bei jedem Ton mit (aktueller Ton im vorderen Drittel) – seitenweises Springen wurde ausprobiert und auf Wunsch zurückgenommen.
+      **Notenband in Zeilen** (03.12.2026, Wunsch Nutzer – das Mitlaufen der Reihe war irritierend): alle Kugeln stehen fest in mehreren Zeilen über die ganze Breite (`#band.zeilen`, `bandGroesse()` wählt die kleinste Zeilenzahl mit Kugeln ≥ 30 px, Handy ≥ 22 px, max. 56/40 px; Größe in `--k`, Abstand `--g`), nur die Markierung wandert. Ode an die Freude (62 Töne): PC 2, iPad quer 3, iPad hoch 4 Zeilen. Früher: Reihe lief mit (seitenweises Springen war auch schon verworfen). Sicherung davor: Branch `stabil-v11`.
       **Bühnenhöhe** passt sich per JS (`buehneAnpassen`) dem freien Bildschirm an – alle Figuren ohne Scrollen (Wunsch iPad). **⛶ Vollbild** = Klasse
       `body.vollbild`: nur Notenband + Bühne (+ echtes Vollbild, wo möglich; iPhone nur Bühnenansicht), Knopf „↺ Von vorne“ unten links (gleiche Reihe/Art, `vonVorne()`: Mitspielen → Lied wieder ab erstem Ton/Akkord, Vorspielen → neu vorspielen; nicht bei Improvisieren/Einspielen; in der Normalansicht ist es der Start-Knopf der Leiste), Knopf „✕ Vollbild aus“ unten rechts (nicht oben – liegt sonst in den Noten; dunkelblau-dezent #243052, kein grelles Gelb – Wunsch Nutzer); der Knopf „⛶ Vollbild“ steht in der Titelzeile ganz rechts (Titel links, Modus-Knöpfe darunter) und ist hellblau wie SW5 (#3f8ee8), Esc;
       **Kein echtes Vollbild auf iPad/iPhone** (nur am PC): Safari zeigt sonst bei jedem SW-Druck die Warnung „Eingabe im Vollbildmodus“

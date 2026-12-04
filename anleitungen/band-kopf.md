@@ -10,7 +10,7 @@ Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Ha
 |---|---|
 | ● Lied einspielen | Eigenes Lied mit SoundWhackern oder Klaviatur aufnehmen und speichern |
 | 🎸 Akkorde einspielen | Jedem SoundWhacker einen Akkord geben und eine Akkordfolge aufnehmen |
-| 🎲 Improvisation einstellen | Tonart, Skala und Anzahl Töne – sonst nichts (das Instrument ist der Klang von der Hauptseite) |
+| 🎲 Improvisation einstellen | Klang, Hall, Tonart, Skala und Anzahl Töne |
 | 💾 Meine Lieder | Eigene Lieder auswählen, umbenennen, herunterladen, löschen |
 
 Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
@@ -29,7 +29,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 ## Spielen
 
-Oben rechts **„▶ Spielen“** antippen. Zu sehen ist nur eine kleine Klaviatur in der Mitte. Grün markiert ist immer der aktuelle Ton – die Taste, die zuletzt gespielt wurde. Sie bleibt grün, bis der nächste Ton kommt. Bei jedem Ton drückt sich die Taste sichtbar nach unten wie bei einem echten Klavier – auch wenn dieselbe Taste zweimal hintereinander kommt. Unten die Knöpfe:
+Den großen blauen Knopf **„▶ Spielen“** unter den drei Wahl-Knöpfen antippen. Zu sehen ist nur eine kleine Klaviatur in der Mitte. Grün markiert ist immer der aktuelle Ton – die Taste, die zuletzt gespielt wurde. Sie bleibt grün, bis der nächste Ton kommt. Bei jedem Ton drückt sich die Taste sichtbar nach unten wie bei einem echten Klavier – auch wenn dieselbe Taste zweimal hintereinander kommt. Unten die Knöpfe:
 
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
 - **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten gehen mit

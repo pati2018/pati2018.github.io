@@ -217,7 +217,7 @@
   body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
   input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   /* Improvisieren: Lied und Klang braucht es nicht – jeder SoundWhacker hat sein eigenes Instrument */
-  body.impMit #hauptLeiste label:has(#lied), body.impMit #klangLabel{display:none}
+  body.impMit #hauptLeiste label:has(#lied){display:none}
   /* ===== SoundWhacker Band Kopfsteuerung: Einstell-Hauptseite (Wunsch Nutzer 04.12.2026) ===== */
   .top .modi button[data-m="vor"], .top .modi button[data-m="mit"]{display:none}
   #mitLeiste{display:none!important}
@@ -243,10 +243,14 @@
   body.einspielen #kWahl, body.vollbild #kWahl{display:none!important}
   body.einspielen #hauptLeiste{display:block;margin-top:14px}
   body.einspielen #klangLabel{max-width:520px}
-  body.impMit #kfLied, body.impMit #klangLabel{display:none!important}
-  body.impMit #hauptLeiste{grid-template-columns:minmax(0,1fr)} body.impMit #kfAuf{max-width:520px}
+  body.impMit #kfLied{display:none!important}   /* Improvisieren: Klang + Hall bleiben (Wunsch Nutzer) */
+  body.impMit #hauptLeiste{grid-template-columns:minmax(0,1fr)} body.impMit #klangLabel{max-width:620px;width:100%;justify-self:center}
   #vollbild{font-size:20px;padding:8px 22px}
-  #vollbild{margin-left:auto}
+  /* „▶ Spielen“ groß und mittig unter den drei Wahl-Knöpfen (Wunsch Nutzer) */
+  #spielZeile{display:flex;justify-content:center;margin:28px 0 8px}
+  #spielZeile #vollbild{font-size:26px;font-weight:800;min-height:84px;min-width:min(420px,100%);border-radius:18px;padding:10px 34px}
+  body.vollbild #spielZeile, body.modus-lieder #spielZeile{display:none!important}
+  .top .modi{margin-top:26px}   /* mehr Abstand zur Titelzeile */
   @media (max-width:1000px){ .top .modi{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:8px} .top .modi button{min-height:56px;font-size:15px;white-space:normal} }
   @media (max-width:600px){ .top h1{white-space:normal;font-size:21px} .top .modi{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:8px} .top .modi button{min-height:56px;font-size:15px} }
   @media (max-width:700px){ #hauptLeiste, #kWahl{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px} #kWahl .kw{min-height:64px;font-size:20px} }
@@ -264,7 +268,6 @@
       <button data-m="imp" aria-pressed="false">🎲 Improvisation einstellen</button>
       <button data-m="lieder" aria-pressed="false">💾 Meine Lieder</button>
     </div>
-    <button class="knopf" id="vollbild" title="Zum Spielen: nur Notenreihe und Bühne">▶ Spielen</button>
     <button class="knopf" id="sprache" lang="en" title="Switch the app to English">🌐 English</button>
     <a href="../app.html?id=band-kopf">Anleitung</a>
   </div>
@@ -282,6 +285,7 @@
     <button type="button" class="kw" data-w="akk" aria-pressed="false">🎸 Akkorde spielen</button>
     <button type="button" class="kw" data-w="imp" aria-pressed="false">🎲 Improvisieren</button>
   </div>
+  <div id="spielZeile"><button class="knopf" id="vollbild" title="Zum Spielen">▶ Spielen</button></div>
   <div class="leiste" id="mitLeiste" hidden>
     <div class="modi" id="spielart" role="group" aria-label="Spielart beim Mitspielen">
       <button data-s="reihum" title="Jede Berührung (egal welcher SoundWhacker) spielt den nächsten Ton oder Akkord">🔁 SW spielt Melodie / Akkorde</button>
@@ -878,7 +882,9 @@ function modus(m){
   nummernZeigen();
   $('tempoLabel').hidden=m!=='vor';   /* Tempo nur beim Vorspielen; der Start-Knopf heißt beim Mitspielen „Von vorne“ */ $('start').textContent=m==='mit'?'↺ Von vorne':'▶ Start';
   /* Beim Einspielen nur das Nötige zeigen: Klaviatur bzw. Akkordwahl – keine Leisten, keine Spielarten */
-  $('hauptLeiste').hidden=m==='lieder'||m==='imp';   /* beim Einspielen nur der Klang (CSS), bei „Meine Lieder“ gar nichts */ $('mitLeiste').hidden=m!=='mit'; $('info').hidden=ein; $('schlagInfo').hidden=ein||!istSchlag(); spielartZeigen();
+  $('hauptLeiste').hidden=m==='lieder';   /* Improvisation: Klang + Hall wie beim Einspielen */
+  document.body.classList.toggle('modus-lieder',m==='lieder');
+  { const z=$('spielZeile'), pn={auf:'aufPanel',akk:'akkPanel',imp:'impPanel'}[m]; if(pn) $(pn).after(z); else $('kWahl').after(z); }   /* beim Einspielen nur der Klang (CSS), bei „Meine Lieder“ gar nichts */ $('mitLeiste').hidden=m!=='mit'; $('info').hidden=ein; $('schlagInfo').hidden=ein||!istSchlag(); spielartZeigen();
   pos=0; zug=0; spieler=[]; bandBauen(); info(); if(typeof anzeigeKnopfZeigen==='function'){ anzeigeKnopfZeigen(); vorspielKnopfZeigen(); } setTimeout(buehneAnpassen,30); setTimeout(buehneAnpassen,700);
 }
 // Akkordwahl: für jeden SoundWhacker ein großer Farbknopf, Grundton und Art
@@ -889,8 +895,8 @@ function akkWahlBauen(){
     const w=document.createElement('select'); w.setAttribute('aria-label','Grundton für SW'+(i+1)); WURZEL.forEach((n,j)=>w.appendChild(new Option(n,j)));
     const ar=document.createElement('select'); ar.setAttribute('aria-label','Akkordart für SW'+(i+1)); ARTNAME.forEach((n,j)=>ar.appendChild(new Option(n,j)));
     w.value=akkW(a); ar.value=akkA(a);
-    const neu=()=>{ st.akkSet[i]=akkId(+w.value,+ar.value); merke(); k.textContent='SW'+(i+1)+' · '+akkName(st.akkSet[i]); nummernZeigen(); info(); w.blur(); ar.blur(); };
-    w.onchange=neu; ar.onchange=neu; k.textContent='SW'+(i+1)+' · '+akkName(a);
+    const neu=()=>{ st.akkSet[i]=akkId(+w.value,+ar.value); merke(); k.textContent=akkName(st.akkSet[i]); nummernZeigen(); info(); w.blur(); ar.blur(); };
+    w.onchange=neu; ar.onchange=neu; k.textContent=akkName(a);   /* nur der Akkordname, kein „SW1“ – Wunsch Nutzer */
     k.addEventListener('pointerdown',e=>{ e.preventDefault(); spielerTon(i); });
     ['pointerup','pointercancel','pointerleave'].forEach(ev=>k.addEventListener(ev,()=>{ loslassen(i); akkKnopf(i,false); }));
     z.append(k,w,ar); box.appendChild(z); });

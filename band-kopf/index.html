@@ -275,8 +275,11 @@
   #recKugeln[hidden]{display:none}
   #recKugeln .kugel{min-width:40px;height:40px;padding:0 6px;border-radius:20px;border:2px solid #46b37b;background:#eef3f1;color:#111;font:800 15px/1 inherit;cursor:pointer;touch-action:manipulation}
   #recKugeln .kugel:last-child{background:#46b37b;color:#fff}
+  #recKugeln.hoeren .kugel:last-child{background:#eef3f1;color:#111}
   #recKugeln .kugel.akk{padding:0 10px}
   #recWeiter{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}   /* weiter = grün, „Neu aufnehmen“ bleibt gelb */
+  #klavier .gruen{background:#46b37b!important;color:#fff!important}
+  #recKugeln .kugel.spielt{background:#46b37b!important;color:#fff!important;transform:scale(1.18);box-shadow:0 0 0 3px #fff}
 </style>
 </head>
 <body>
@@ -827,8 +830,15 @@ $('recZurueck').onclick=()=>{ $('recZurueck').blur(); if(!rec.ev.length) return;
 $('recWeg').onclick=()=>{ rec.ev=[]; rec.noten=null; $('recDanach').hidden=true; $('recStart').textContent='● Aufnahme starten'; recInfo(); };
 $('recHoeren').onclick=()=>{ if(!rec.noten) return; const alt=LIED, altT=TOENE, altF=FIGTON;
   LIED={titel:'Aufnahme',tempo:60,schlag:!!rec.schlag,akk:!!rec.akk,set:rec.akk?rec.set.slice():null,noten:rec.noten.map(x=>({m:x.m,dur:x.d,l:x.l}))}; setzeToene();
-  bandBauen(); const merkT=st.tempo; st.tempo=100; start(); st.tempo=merkT;
-  const ende=LIED.noten.reduce((a,x)=>a+x.dur,0)*1000+1200; setTimeout(()=>{ LIED=alt; TOENE=altT; FIGTON=altF; nummernZeigen(); bandBauen(); },ende); };
+  bandBauen(); HOER.an=true; HOER.k=0; hoerAus(); const merkT=st.tempo; st.tempo=100; start(); st.tempo=merkT;
+  const ende=LIED.noten.reduce((a,x)=>a+x.dur,0)*1000+1200; clearTimeout(HOER.t); HOER.t=setTimeout(()=>{ HOER.an=false; hoerAus(); LIED=alt; TOENE=altT; FIGTON=altF; nummernZeigen(); bandBauen(); },ende+(puffer[st.klang]?0:3000)); };
+/* Beim Anhören (Wunsch Nutzer): die jeweilige Kugel wird markiert, die Taste auf der Klaviatur wird grün und geht nach unten */
+var HOER={an:false,k:0,t:0};
+function hoerAus(){ $('recKugeln').classList.toggle('hoeren',HOER.an); document.querySelectorAll('#recKugeln .kugel.spielt').forEach(b=>b.classList.remove('spielt')); }
+function hoerZeige(midi,wann,dauer){ const k=HOER.k++, warte=wann&&ctx?Math.max(0,(wann-ctx.currentTime)*1000):0, lang=Math.max(350,Math.min(1500,(dauer||.4)*1000));
+  setTimeout(()=>{ if(!HOER.an) return; hoerAus(); const b=document.querySelector('#recKugeln .kugel[data-k="'+k+'"]'); if(b){ b.classList.add('spielt'); if(typeof anschlag==='function') anschlag(b); }
+    const t=istAkk(midi)?akkToene(midi).slice(1):[midi];
+    document.querySelectorAll('#klavier [data-m]').forEach(d=>{ if(t.includes(+d.dataset.m)){ d.classList.add('gruen'); if(typeof anschlag==='function') anschlag(d); clearTimeout(d._ht); d._ht=setTimeout(()=>d.classList.remove('gruen'),lang); } }); },warte); }
 $('recSpeichern').onclick=()=>{
   const name=$('recName').value.trim(); if(!name){ $('recName').focus(); return toast('Bitte einen Namen eingeben'); }
   const l=eigene(); const i=l.findIndex(x=>x.name===name);
@@ -1396,7 +1406,7 @@ function tastenHalten(h,midi){ tastenFrei(h); if(midi==null) return; const t=ist
   setTimeout(()=>{ h.gruen=[]; TK.forEach((k,j)=>{ const d=box.children[j]; if(d&&t.includes(k.m)){ clearTimeout(d._t); d.classList.add('an'); h.gruen.push(d); } });
     if(istAkk(midi)) [...$('akkReihe').children].forEach(b=>{ if(FIGTON[+b.dataset.fig]===midi){ clearTimeout(b._t); b.classList.add('an'); h.gruen.push(b); } }); },30); }
 function tastenFrei(h){ (h.gruen||[]).forEach(d=>d.classList.remove('an')); h.gruen=[]; }
-var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ letzterTon=midi; const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
+var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ letzterTon=midi; if(HOER.an&&laeuft) try{ hoerZeige(midi,wann,dauer); }catch(e){} const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
 (function(){ const box=$('tasten'), gedrueckt=new Map();
   box.addEventListener('pointerdown',e=>{ const d=e.target.closest('.ta'); if(!d) return; e.preventDefault(); audio();
     try{ d.releasePointerCapture&&d.releasePointerCapture(e.pointerId); }catch(x){}

@@ -84,7 +84,13 @@
   #tasten .ta.s.naechst{background:linear-gradient(#3fbf6f,#23874a);color:#fff}
   #tasten .ta.w.an{background:linear-gradient(#5fd48a,#36b866);color:#0d2a17}   /* klingende Taste wird grün (Wunsch Nutzer) */
   #tasten .ta.s.an{background:linear-gradient(#3fbf6f,#23874a);color:#fff}
-  @media (prefers-reduced-motion:reduce){#tasten .ta{transition:none}}
+  /* Anschlag wie bei einer echten Klaviertaste: Taste geht kurz nach unten (auch bei mehrmaligem Drücken derselben Taste) */
+  #tasten .ta{transform-origin:50% 0}
+  #tasten .ta.druck{animation:anschlag .26s ease-out}
+  @keyframes anschlag{0%{transform:perspective(600px) rotateX(0)} 25%{transform:perspective(600px) rotateX(-9deg) translateY(3px);box-shadow:inset 0 10px 14px rgba(0,0,0,.35)} 100%{transform:perspective(600px) rotateX(0)}}
+  #akkReihe button.druck{animation:knopfDruck .22s ease-out}
+  @keyframes knopfDruck{30%{transform:translateY(3px) scale(.95)}}
+  @media (prefers-reduced-motion:reduce){#tasten .ta{transition:none} #tasten .ta.druck,#akkReihe button.druck{animation:none}}
   /* Akkorde: Akkordnamen über der Klaviatur, die Tasten des Akkords werden grün */
   #akkReihe{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 12px 0}
   #akkReihe[hidden]{display:none}
@@ -1292,7 +1298,8 @@ function tastenNaechst(){ const box=$('tasten'); if(!box) return;   /* markiert 
   const soll=n?(istAkk(n.m)?akkDrei(n.m):[n.m]):[];
   [...box.children].forEach((d,j)=>d.classList.toggle('naechst',!!TK[j]&&soll.includes(TK[j].m)));
   [...$('akkReihe').children].forEach(b=>b.classList.toggle('naechst',!!n&&FIGTON[+b.dataset.fig]===n.m)); }
-function blitzEl(d,warte,lang){ setTimeout(()=>{ d.classList.add('an'); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove('an'),lang); },warte); }
+function anschlag(d){ d.classList.remove('druck'); void d.offsetWidth; d.classList.add('druck'); }   // Animation jedes Mal neu starten
+function blitzEl(d,warte,lang){ setTimeout(()=>{ anschlag(d); d.classList.add('an'); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove('an'),lang); },warte); }
 function tasteBlitz(pred,wann,dauer,midi){ const box=$('tasten'); if(!box) return;   // alle passenden Tasten werden grün (bei Akkorden der ganze Dreiklang)
   const warte=wann&&ctx?Math.max(0,(wann-ctx.currentTime)*1000):0, lang=Math.max(180,Math.min(700,(dauer||.35)*1000));
   TK.forEach((k,j)=>{ if(pred(k)&&box.children[j]) blitzEl(box.children[j],warte,lang); });

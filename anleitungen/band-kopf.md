@@ -29,7 +29,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 ## Spielen
 
-Oben rechts **„▶ Spielen“** antippen. Zu sehen ist nur die Klaviatur. Die Taste, die als Nächstes dran ist, ist leicht grau mit einem Strich unten; jede klingende Taste wird kurz grau. Unten die Knöpfe:
+Oben rechts **„▶ Spielen“** antippen. Zu sehen ist nur eine kleine Klaviatur in der Mitte. Die Taste, die als Nächstes dran ist, ist leicht grau mit einem Strich unten; die Taste, die gerade klingt, wird grün. Unten die Knöpfe:
 
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
 - **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten gehen mit

@@ -90,7 +90,7 @@ window.APPS = [
   },
   {
     id: "band-kopf",
-    version: 3, update: "2026-12-04", neu: "Neuer Name „Kopf-Keyboard“: echte schwarz-weiße Klaviatur statt Figuren",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 4, update: "2026-12-04", neu: "Neuer Name „Kopf-Keyboard“: kleine schwarz-weiße Klaviatur statt Figuren, klingende Taste wird grün",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes. Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch antippen oder mit SoundWhackern 1–5.",

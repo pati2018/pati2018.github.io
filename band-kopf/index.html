@@ -70,19 +70,19 @@
   /* Kopf-Keyboard: statt der Figuren ein echtes Klavier in Schwarz-Weiß (Wunsch Nutzer 04.12.2026) – keine Notenkugeln, keine Farben */
   #svg{display:none!important} #schiebKnopf,#schiebHinweis,#figurKnopf{display:none!important}
   body.vollbild #band{display:none!important}
-  .buehne{display:flex;flex-direction:column;justify-content:center}
+  .buehne{display:flex;flex-direction:column;justify-content:center;align-items:center}
   #tasten{position:relative;flex:none;margin:clamp(10px,2vw,24px);height:min(calc(100vh - 250px),40vw);min-height:150px;touch-action:none}
   #tasten .ta{position:absolute;top:0;box-sizing:border-box;padding:0 0 12px;margin:0;font:inherit;font-weight:800;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent;transition:background .06s}
   #tasten .ta.w{height:100%;background:linear-gradient(#fdfdfd,#eef0f4);color:#2a2f3a;border:1.5px solid #6b7280;border-radius:0 0 10px 10px;z-index:1}
   #tasten .ta.s{height:62%;background:linear-gradient(#2b2f38,#0d0f14);color:#d6dae3;border:1.5px solid #000;border-radius:0 0 7px 7px;z-index:2;padding-bottom:8px}
-  #tasten .ta b{font-size:clamp(16px,2.6vw,34px);line-height:1}
-  #tasten .ta.s b{font-size:clamp(11px,1.5vw,18px)}
-  #tasten .ta small{font-size:clamp(11px,1.4vw,17px);font-weight:700;opacity:.8}
-  #tasten .ta .nr{font-size:clamp(12px,1.5vw,18px);border:1.5px solid currentColor;border-radius:99px;padding:0 8px;opacity:.7}
+  #tasten .ta b{font-size:clamp(13px,2vw,24px);line-height:1}
+  #tasten .ta.s b{font-size:clamp(10px,1.2vw,14px)}
+  #tasten .ta small{font-size:clamp(10px,1.1vw,14px);font-weight:700;opacity:.8}
+  #tasten .ta .nr{font-size:clamp(11px,1.2vw,15px);border:1.5px solid currentColor;border-radius:99px;padding:0 8px;opacity:.7}
   #tasten .ta.w.naechst{background:linear-gradient(#fdfdfd,#d9dde5);box-shadow:inset 0 -7px 0 #8a93a6}
   #tasten .ta.s.naechst{background:linear-gradient(#3a3f4b,#22262f);box-shadow:inset 0 -6px 0 #8a93a6}
-  #tasten .ta.w.an{background:linear-gradient(#d4d8e0,#c3c8d2)}
-  #tasten .ta.s.an{background:linear-gradient(#4a505d,#30343e)}
+  #tasten .ta.w.an{background:linear-gradient(#5fd48a,#36b866);color:#0d2a17}   /* klingende Taste wird grün (Wunsch Nutzer) */
+  #tasten .ta.s.an{background:linear-gradient(#3fbf6f,#23874a);color:#fff}
   @media (prefers-reduced-motion:reduce){#tasten .ta{transition:none}}
   /* Aufstellung „Frei“: Figuren verschieben/vergrößern (nur im Vollbild, Wunsch Nutzer 04.12.2026) */
   body.verschieben #svg{touch-action:none;cursor:grab}
@@ -961,7 +961,9 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   const frei=Math.max(170,vh-oben-(voll?Math.max(76,(($('vollLeiste')||{}).offsetHeight||0)+28):14));
   bu.style.height=frei+'px';
   const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
-  sv.style.height=Math.round(Math.max(130,Math.min(frei-rand,560,Math.max(r.width*.5,(frei-rand)*.7))))+'px';
+  /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
+  const weisse=Math.max(1,(TK||[]).filter(k=>k.w).length), kw=Math.min(72,(r.width-rand)/weisse,(frei-rand)/4.2);
+  sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(kw*4.2)+'px';
 }
 var anpT=0; function spaeterAnpassen(){ clearTimeout(anpT); anpT=setTimeout(buehneAnpassen,60); }
 window.addEventListener('resize',spaeterAnpassen); window.addEventListener('orientationchange',()=>setTimeout(buehneAnpassen,350));
@@ -1267,7 +1269,7 @@ function tastenBauen(){ const box=$('tasten'); if(!box||!LIED) return;
     if(k.w){ st_='left:'+(wi*bw)+'%;width:'+bw+'%'; wi++; } else st_='left:'+(wi*bw-bw*.31)+'%;width:'+(bw*.62)+'%';
     return '<button type="button" tabindex="-1" class="ta '+(k.w?'w':'s')+'" data-k="'+j+'" style="'+st_+'">'+(k.nr?'<span class="nr">'+k.nr+'</span>':'')+'<b></b>'+(k.s?'<small></small>':'')+'</button>'; }).join('');
   [...box.children].forEach((d,j)=>{ d.querySelector('b').textContent=TK[j].b; if(TK[j].s) d.querySelector('small').textContent=TK[j].s; d.setAttribute('aria-label',(TK[j].nr?'SW'+TK[j].nr+' ':'')+(TK[j].b||TK[j].s||(TK[j].m!=null?tonName(TK[j].m):''))); });
-  tastenNaechst(); }
+  tastenNaechst(); if(typeof buehneAnpassen==='function') buehneAnpassen(); }
 function tastenNaechst(){ const box=$('tasten'); if(!box) return; const n=st.modus==='mit'&&st.spielart!=='imp'&&LIED&&LIED.noten[pos];
   [...box.children].forEach((d,j)=>d.classList.toggle('naechst',!!n&&!!TK[j]&&TK[j].m===n.m)); }
 function tasteBlitz(pred,wann,dauer){ const box=$('tasten'); if(!box) return; const j=TK.findIndex(pred); if(j<0) return; const d=box.children[j]; if(!d) return;

@@ -1380,7 +1380,7 @@ function tastenBauen(){ const box=$('tasten'); if(!box||!LIED) return;
     return '<button type="button" tabindex="-1" class="ta '+(k.w?'w':'s')+'" data-k="'+j+'" style="'+st_+'">'+(k.nr?'<span class="nr">'+k.nr+'</span>':'')+'<b></b>'+(k.s?'<small></small>':'')+'</button>'; }).join('');
   [...box.children].forEach((d,j)=>{ d.querySelector('b').textContent=TK[j].b; if(TK[j].s) d.querySelector('small').textContent=TK[j].s; d.setAttribute('aria-label',(TK[j].nr?'SW'+TK[j].nr+' ':'')+(TK[j].b||TK[j].s||(TK[j].m!=null?tonName(TK[j].m):''))); });
   const ar=$('akkReihe'), akk=!imp&&!!LIED.akk; ar.hidden=!akk;
-  ar.innerHTML=akk?FIGTON.map((m,i)=>m==null?'':'<button type="button" tabindex="-1" data-fig="'+i+'"><span class="nr">'+(i+1)+'</span>'+akkName(m)+'</button>').join(''):'';
+  ar.innerHTML=akk?FIGTON.map((m,i)=>m==null?'':'<button type="button" tabindex="-1" data-fig="'+i+'">'+akkName(m)+'</button>').join(''):'';
   tastenNaechst(); if(typeof buehneAnpassen==='function') buehneAnpassen(); }
 const akkDrei=m=>akkToene(m).slice(1);   // Töne des Akkords auf der Klaviatur (ohne tiefen Bass)
 function tastenNaechst(){ const box=$('tasten'); if(!box) return;   /* markiert ist immer der AKTUELLE Ton/Akkord (der zuletzt gespielte), nicht der nächste – Wunsch Nutzer */

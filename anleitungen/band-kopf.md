@@ -8,8 +8,8 @@ Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Ha
 
 | Knopf | Was passiert |
 |---|---|
-| ● Lied einspielen | Eigenes Lied mit SoundWhackern oder Klaviatur aufnehmen und speichern |
-| 🎸 Akkorde einspielen | Jedem SoundWhacker einen Akkord geben und eine Akkordfolge aufnehmen |
+| ● Lied einspielen | Eigenes Lied mit SoundWhackern oder Klaviatur aufnehmen und speichern. Falscher Ton? **„⌫ Letzten Ton löschen“** – geht beim Aufnehmen und danach |
+| 🎸 Akkorde einspielen | Jedem SoundWhacker einen Akkord geben und eine Akkordfolge aufnehmen (falscher Akkord: **„⌫ Letzten Akkord löschen“**) |
 | 🎲 Improvisation einstellen | Klang, Hall, Tonart, Skala und Anzahl Töne |
 | 💾 Meine Lieder | Eigene Lieder auswählen, umbenennen, herunterladen, löschen |
 

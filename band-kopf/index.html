@@ -342,6 +342,7 @@
     <h2>● Eigenes Lied einspielen</h2>
     <div class="zeile" id="recZeile">
       <button class="gross" id="recStart">● Aufnahme starten</button>
+      <button class="knopf" id="recZurueck" hidden>⌫ Letzten Ton löschen</button>
       <span id="recInfo" class="hinweis"></span>
     </div>
     <div id="klavier" aria-label="Klaviatur"></div>
@@ -780,14 +781,21 @@ function recInfo(){
   else if(toene.length) txt+=' · Töne: '+toene.map(tonName).join(' ');
   if(!rec.akk&&toene.length>5) txt+=' · <span class="ok">'+toene.length+' verschiedene Töne – geht mit „SW spielt Melodie / Akkorde“ und „Feste SW-Reihenfolge“ (ohne ⭐)</span>';
   $('recInfo').innerHTML=txt; $('recSpeichern').disabled=!rec.noten;
+  const z=$('recZurueck'); z.hidden=!rec.ev.length; z.textContent=rec.akk?'⌫ Letzten Akkord löschen':'⌫ Letzten Ton löschen';
 }
 $('recStart').onclick=()=>{
   audio();
   if(!rec.an){ rec.an=true; rec.ev=[]; rec.noten=null; rec.akk=st.modus==='akk'; rec.set=st.akkSet.slice(); akkWahlSperren(true); $('recStart').textContent='■ Aufnahme beenden'; $('recDanach').hidden=true; recInfo(); }
   else { rec.an=false; akkWahlSperren(false); $('recStart').textContent='● Neu aufnehmen';
-    if(rec.ev.length){ rec.noten=rec.ev.map((x,k)=>{ const d=+(k<rec.ev.length-1?(rec.ev[k+1].t-x.t)/1000:Math.max(1,x.l||0)).toFixed(3); const n={m:x.m,d}; if(x.l!=null&&x.l<d*.9) n.l=+x.l.toFixed(3); return n; }); $('recDanach').hidden=false; }
+    if(rec.ev.length){ recNoten(); $('recDanach').hidden=false; }
     recInfo(); }
 };
+function recNoten(){ rec.noten=rec.ev.map((x,k)=>{ const d=+(k<rec.ev.length-1?(rec.ev[k+1].t-x.t)/1000:Math.max(1,x.l||0)).toFixed(3); const n={m:x.m,d}; if(x.l!=null&&x.l<d*.9) n.l=+x.l.toFixed(3); return n; }); }
+/* „⌫ Letzten Ton löschen“ (Wunsch Nutzer): beim Aufnehmen und danach – der zuletzt gespielte Ton/Akkord fliegt raus, der Rest bleibt */
+$('recZurueck').onclick=()=>{ $('recZurueck').blur(); if(!rec.ev.length) return; const k=rec.ev.length-1; rec.ev.pop();
+  for(let i=0;i<5;i++) if(recIdx[i]===k) recIdx[i]=null;
+  if(!rec.an){ if(rec.ev.length) recNoten(); else { $('recWeg').click(); return; } }
+  recInfo(); };
 $('recWeg').onclick=()=>{ rec.ev=[]; rec.noten=null; $('recDanach').hidden=true; $('recStart').textContent='● Aufnahme starten'; recInfo(); };
 $('recHoeren').onclick=()=>{ if(!rec.noten) return; const alt=LIED, altT=TOENE, altF=FIGTON;
   LIED={titel:'Aufnahme',tempo:60,schlag:!!rec.schlag,akk:!!rec.akk,set:rec.akk?rec.set.slice():null,noten:rec.noten.map(x=>({m:x.m,dur:x.d,l:x.l}))}; setzeToene();
@@ -1019,7 +1027,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',

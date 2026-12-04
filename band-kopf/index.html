@@ -1140,8 +1140,8 @@ try{ const e=JSON.parse(localStorage.getItem('whacker-band-kopf')||'{}'); if(e.g
 const kopfMerke=()=>{ try{ localStorage.setItem('whacker-band-kopf',JSON.stringify(KOPF.einst)); }catch(e){} };
 const KOPF_BASIS=new URL('../tischharfe/kopf/',location.href).href, KOPF_AUS=.2, KOPF_MITTE=.11;
 const kopfStatus=t=>{ $('kopfStatus').textContent=t; };
-const kopfHinweis=()=>KOPF.einst.richtung==='nicken'?L('Nicken (hoch oder runter) = nächster Ton. Danach kurz zur Mitte.','Nod (up or down) = next note. Then briefly back to the middle.')
-  :L('Kopf nach links oder rechts drehen = nächster Ton. Danach kurz zur Mitte.','Turn your head left or right = next note. Then briefly back to the middle.');
+const kopfHinweis=()=>KOPF.einst.richtung==='nicken'?L('Nicken (hoch oder runter) = nächster Ton. Er klingt bis zur nächsten Bewegung. Danach kurz zur Mitte.','Nod (up or down) = next note. It sounds until the next movement. Then briefly back to the middle.')
+  :L('Kopf nach links oder rechts drehen = nächster Ton. Er klingt bis zur nächsten Bewegung. Danach kurz zur Mitte.','Turn your head left or right = next note. It sounds until the next movement. Then briefly back to the middle.');
 function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=document.body;
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&(st.modus==='mit'||st.modus==='vor');
   if(!ok&&KOPF.an) kopfStop();
@@ -1177,7 +1177,8 @@ async function kopfStart(){
     const m={NotAllowedError:L('Kamera nicht erlaubt – in Safari: aA → Website-Einstellungen → Kamera erlauben','Camera not allowed – in Safari: aA → Website Settings → allow Camera'),NotFoundError:L('Keine Kamera gefunden','No camera found'),NotReadableError:L('Kamera wird von einer anderen App benutzt','Camera is used by another app')};
     const t=m[e&&e.name]||(L('Kopfsteuerung startet nicht: ','Head control does not start: ')+((e&&e.message)||e)); kopfStop(); KOPF.an=true; kopfKnopfZeigen(); kopfStatus(t); KOPF.an=false; }
 }
-function kopfStop(){ KOPF.an=false; cancelAnimationFrame(KOPF.loop);
+function kopfLoslassen(){ if(KOPF.halte!=null){ loslassen(KOPF.halte); KOPF.halte=null; } tastenFrei(KOPF); }
+function kopfStop(){ kopfLoslassen(); KOPF.an=false; cancelAnimationFrame(KOPF.loop);
   if(KOPF.stream){ KOPF.stream.getTracks().forEach(t=>t.stop()); KOPF.stream=null; }
   const v=$('kopfVideo'); if(v) v.srcObject=null; KOPF.gefunden=false; KOPF.bereit=true;
   const k=$('kopfKnopf'); if(k){ k.textContent=L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } document.body.classList.remove('kopfAn'); kopfAufZeigen(); }
@@ -1219,7 +1220,8 @@ function kopfNaechsterTon(){
   if(a==='imp') i=Math.floor(Math.random()*5);
   else if(a==='reihe') i=zug%st.reiheN;
   else { if(pos>=LIED.noten.length) pos=0; i=figFuer(pos); }
-  spielerTon(i); setTimeout(()=>loslassen(i),260);
+  /* Kopf-Keyboard (Wunsch Nutzer): Ton/Akkord klingt, bis die nächste Kopfbewegung kommt – so gehen auch lange Töne */
+  kopfLoslassen(); spielerTon(i); KOPF.halte=i; tastenHalten(KOPF,letzterTon);
 }
 function kopfFeldZeigen(){ const ri=KOPF.einst.richtung, A=KOPF_AUS, M=KOPF_MITTE;
   const zone=(el,d)=>{ const ix=ri==='nicken'?0:.5-d, iy=ri==='seite'?0:.5-d; Object.assign(el.style,{left:ix*100+'%',top:iy*100+'%',width:(1-2*ix)*100+'%',height:(1-2*iy)*100+'%'}); };
@@ -1294,23 +1296,29 @@ function tasteBlitz(pred,wann,dauer,midi){ const box=$('tasten'); if(!box) retur
   TK.forEach((k,j)=>{ if(pred(k)&&box.children[j]) blitzEl(box.children[j],warte,lang); });
   if(midi!=null&&istAkk(midi)) [...$('akkReihe').children].forEach(b=>{ if(FIGTON[+b.dataset.fig]===midi) blitzEl(b,warte,lang); }); }
 // Jeder Ton lässt seine Taste aufleuchten (auch beim Vorspielen und per Kopf), beim Improvisieren die Taste des SoundWhackers
-var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ const v=tonOhneBlitz.apply(this,arguments); try{ if(!(st.modus==='mit'&&st.spielart==='imp')) { const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); } }catch(e){} return v; };
+var letzterTon=null;
+// gehaltene Töne: Tasten bleiben grün, bis losgelassen wird (Kopf: bis zur nächsten Bewegung, Finger: bis zum Abheben)
+function tastenHalten(h,midi){ tastenFrei(h); if(midi==null||st.modus==='mit'&&st.spielart==='imp') return; const t=istAkk(midi)?akkDrei(midi):[midi], box=$('tasten');
+  setTimeout(()=>{ h.gruen=[]; TK.forEach((k,j)=>{ const d=box.children[j]; if(d&&t.includes(k.m)){ clearTimeout(d._t); d.classList.add('an'); h.gruen.push(d); } });
+    if(istAkk(midi)) [...$('akkReihe').children].forEach(b=>{ if(FIGTON[+b.dataset.fig]===midi){ clearTimeout(b._t); b.classList.add('an'); h.gruen.push(b); } }); },30); }
+function tastenFrei(h){ (h.gruen||[]).forEach(d=>d.classList.remove('an')); h.gruen=[]; }
+var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ letzterTon=midi; const v=tonOhneBlitz.apply(this,arguments); try{ if(!(st.modus==='mit'&&st.spielart==='imp')) { const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); } }catch(e){} return v; };
 var schlagOhneBlitz=schlag; schlag=function(i,w,l){ schlagOhneBlitz(i,w,l); try{ if(st.modus==='mit'&&st.spielart==='imp') tasteBlitz(k=>k.fig===i,0,.3); }catch(e){} };
 (function(){ const box=$('tasten'), gedrueckt=new Map();
   box.addEventListener('pointerdown',e=>{ const d=e.target.closest('.ta'); if(!d) return; e.preventDefault(); audio();
     try{ d.releasePointerCapture&&d.releasePointerCapture(e.pointerId); }catch(x){}
     const k=TK[+d.dataset.k]; if(!k) return;
-    if(k.fig!=null){ gedrueckt.set(e.pointerId,{fig:k.fig}); spielerTon(k.fig); return; }
+    if(k.fig!=null){ const g={fig:k.fig}; gedrueckt.set(e.pointerId,g); letzterTon=null; spielerTon(k.fig); tastenHalten(g,letzterTon); return; }
     const n=LIED&&LIED.noten[pos];
-    if(st.modus==='mit'&&!laeuft&&n&&istAkk(n.m)&&akkDrei(n.m).includes(k.m)){ const f=FIGTON.indexOf(n.m); gedrueckt.set(e.pointerId,{fig:f}); spielerTon(f); return; }   // Taste des nächsten Akkords: Akkord klingt, Folge geht weiter
-    if(st.modus==='mit'&&!laeuft&&n&&n.m===k.m){ gedrueckt.set(e.pointerId,{fig:0}); spielerTon(0); }   // richtiger Ton: das Lied geht weiter
-    else gedrueckt.set(e.pointerId,{v:ton(0,k.m,0,0,true)});   // anderer Ton: klingt, das Lied wartet
+    if(st.modus==='mit'&&!laeuft&&n&&istAkk(n.m)&&akkDrei(n.m).includes(k.m)){ const f=FIGTON.indexOf(n.m), g={fig:f}; gedrueckt.set(e.pointerId,g); spielerTon(f); tastenHalten(g,n.m); return; }   // Taste des nächsten Akkords: Akkord klingt, Folge geht weiter
+    if(st.modus==='mit'&&!laeuft&&n&&n.m===k.m){ const g={fig:0}; gedrueckt.set(e.pointerId,g); spielerTon(0); tastenHalten(g,k.m); }   // richtiger Ton: das Lied geht weiter
+    else { const g={v:ton(0,k.m,0,0,true)}; gedrueckt.set(e.pointerId,g); tastenHalten(g,k.m); }   // anderer Ton: klingt, das Lied wartet
   });
-  const los=e=>{ const g=gedrueckt.get(e.pointerId); if(!g) return; gedrueckt.delete(e.pointerId);
+  const los=e=>{ const g=gedrueckt.get(e.pointerId); if(!g) return; gedrueckt.delete(e.pointerId); setTimeout(()=>tastenFrei(g),40);
     if(g.fig!=null) loslassen(g.fig); else if(g.v&&ctx) aus(g.v,Math.max(ctx.currentTime,g.v.t0+.25)); };
   ['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,los));
   window.addEventListener('resize',()=>{ clearTimeout(box._rt); box._rt=setTimeout(tastenBauen,120); });
-  $('akkReihe').addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(!b) return; e.preventDefault(); audio(); gedrueckt.set(e.pointerId,{fig:+b.dataset.fig}); spielerTon(+b.dataset.fig); });
+  $('akkReihe').addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(!b) return; e.preventDefault(); audio(); const g={fig:+b.dataset.fig}; gedrueckt.set(e.pointerId,g); spielerTon(g.fig); tastenHalten(g,FIGTON[g.fig]); });
 })();
 figurenZeigen();
 akkWahlBauen(); impWahlBauen(); liedListe(); liedSetzen(); aufstellen(true); modus(st.modus); meineZeigen(); klavierBeschriften(); buehneAnpassen(); if(EN) ueKnoten(document.body); if(document.fonts) document.fonts.ready.then(buehneAnpassen);

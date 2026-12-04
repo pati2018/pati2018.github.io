@@ -33,7 +33,7 @@ Oben rechts **„▶ Spielen“** antippen. Zu sehen ist nur eine kleine Klaviat
 
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
 - **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten gehen mit
-- **😶 Kopf** – Kopfsteuerung an (Kamera erlauben). Jede Kopfbewegung spielt den nächsten Ton. Danach kurz zurück zur Mitte.
+- **😶 Kopf** – Kopfsteuerung an (Kamera erlauben). Jede Kopfbewegung spielt den nächsten Ton oder Akkord. **Er klingt so lange, bis die nächste Kopfbewegung kommt** – so gehen auch lange Töne. Danach kurz zurück zur Mitte.
   Im Kästchen links: **↔ Links/rechts** oder **↕ Nicken**, Regler **grob – fein**, **⌖ Mitte neu setzen**.
   Mit **„▾ Einstellungen ausblenden“** verschwindet das Kästchen; der Knopf **„⚙ Einstellen“** holt es zurück. Sein Punkt zeigt: blau = bereit, orange = erst zurück zur Mitte, grau = kein Gesicht.
 - **↩ Zurück** – zurück zur Hauptseite zum Einstellen (auch Esc)

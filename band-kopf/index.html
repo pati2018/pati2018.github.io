@@ -272,6 +272,17 @@
   #btOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #46b37b;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer}
   #btOben[hidden]{display:none}
   #btOben[aria-pressed="true"]{background:#46b37b;color:#fff}
+  /* Hauptseite (Wunsch Nutzer 04.12.2026): statt Lied/Klang/Hall ein großes Logo – Lied, Klang und Hall gibt es jetzt auf der Spielen-Seite */
+  body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel{display:none!important}
+  #logoMitte{display:none}
+  body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(720px,100%);margin:26px auto 0}
+  #logoMitte svg{display:block;width:100%;height:auto;max-height:42vh}
+  .lgKopf{animation:lgDreh 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes lgDreh{0%,100%{transform:translate(450px,98px) rotate(0)}25%{transform:translate(436px,98px) rotate(-7deg)}75%{transform:translate(464px,98px) rotate(7deg)}}
+  .lgNote{animation:lgSchweb 3.2s ease-in-out infinite}
+  @keyframes lgSchweb{0%,100%{opacity:.95}50%{opacity:.55}}
+  .lgTaste{animation:lgTaste 2.4s ease-in-out infinite} @keyframes lgTaste{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){ .lgKopf,.lgNote,.lgTaste{animation:none} }
   /* Lied · Klang · Hall in einer Reihe über der Klaviatur (nur Spielen-Seite) */
   #spielOben{display:none}
   body.vollbild:not(.einspielen) #spielOben{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin:6px auto 0;padding:0 12px;max-width:1100px}
@@ -358,6 +369,25 @@
     <div hidden><button class="gross" id="start">▶ Start</button><label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label></div>
     <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKopfKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="btKnopf" aria-pressed="false" hidden></button></span>
   </div>
+<div id="logoMitte" aria-hidden="true"><svg viewBox="0 0 900 370" role="img">
+  <defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7eaf0"/></linearGradient>
+    <linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#0d0f14"/></linearGradient>
+    <radialGradient id="lgGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3f8ee8" stop-opacity=".45"/><stop offset="1" stop-color="#3f8ee8" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="450" cy="300" rx="380" ry="70" fill="url(#lgGlow)"/>
+  <rect x="136" y="184" width="628" height="174" rx="20" fill="#121a33" stroke="#2c3a66" stroke-width="3"/>
+  <rect x="150" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="210" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="270" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="330" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="390" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="450" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="510" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="570" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="630" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="690" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="390" y="196" width="56" height="150" rx="8" fill="#46b37b" class="lgTaste"/><rect x="189" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="249" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="369" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="429" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="489" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="609" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="669" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/>
+  <path d="M372 150 Q402 178 410 214" stroke="#9fc4f3" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M528 150 Q498 178 490 214" stroke="#9fc4f3" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <g class="lgKopf" transform="translate(450 98)">
+    <circle r="84" fill="#3f8ee8" stroke="#fff" stroke-width="8"/>
+    <circle r="44" cy="6" fill="#f2d4bd"/>
+    <path d="M-44,0 C-44,-46 -11,-48 0,-48 C19,-48 44,-41 44,0 C36,-21 19,-27 0,-27 C-19,-27 -36,-21 -44,0Z" fill="#5a3b2a"/>
+    <circle cx="-15" cy="6" r="5.5" fill="#1b2a3a"/><circle cx="15" cy="6" r="5.5" fill="#1b2a3a"/>
+    <path d="M-14,25 Q0,35 14,25" stroke="#7a2d2d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M338 86 l-18 14 l18 14 M562 86 l18 14 l-18 14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" class="lgPfeile"/>
+  <g class="lgNote" style="animation-delay:0.00s" transform="translate(118 112) rotate(-8)"><path d="M8 -30 L8 4" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#e5484d"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#e5484d"/></g><g class="lgNote" style="animation-delay:0.55s" transform="translate(232 62) rotate(6)"><path d="M8 -30 L8 4" stroke="#f08c2e" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#f08c2e"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#f08c2e"/></g><g class="lgNote" style="animation-delay:1.10s" transform="translate(668 58) rotate(-6)"><path d="M8 -30 L8 4" stroke="#46b37b" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#46b37b"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#46b37b"/></g><g class="lgNote" style="animation-delay:1.65s" transform="translate(784 118) rotate(8)"><path d="M8 -30 L8 4" stroke="#3f8ee8" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#3f8ee8"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#3f8ee8"/></g><g class="lgNote" style="animation-delay:2.20s" transform="translate(560 30) rotate(0)"><path d="M8 -30 L8 4" stroke="#f2cf3a" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#f2cf3a"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#f2cf3a"/></g>
+</svg></div>
   <div class="leiste" id="kWahl" role="group" aria-label="Was wird gespielt?">
     <button type="button" class="kw" data-w="lied" aria-pressed="false">🎵 Lied spielen</button>
     <button type="button" class="kw" data-w="akk" aria-pressed="false">🎸 Akkorde spielen</button>

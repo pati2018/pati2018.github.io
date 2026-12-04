@@ -16,10 +16,9 @@ Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Ha
 Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 „Meine Lieder“ teilt sich die App mit der SoundWhacker Band.
 
-**Mitte – Lied und Klang**
+**Mitte – das Logo**
 
-- **Lied:** bei „Lied spielen“ die Melodien, bei „Akkorde spielen“ die Akkordfolgen (⭐ = höchstens 5 Töne).
-- **Klang** mit breitem **Hallregler** darunter (gut mit dem Finger zu schieben).
+In der Mitte steht das große Kopf-Keyboard-Logo. **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
 
 **Unten – was wird gespielt?**
 

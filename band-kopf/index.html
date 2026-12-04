@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SoundWhacker Band Kopfsteuerung</title>
-<meta name="description" content="Fünf animierte Figuren spielen mit SoundWhackern ein Lied vor – danach spielen echte Teilnehmer live mit. Mit Aufnahmemodus für eigene Lieder.">
+<title>Kopf-Keyboard</title>
+<meta name="description" content="Kopf-Keyboard: große bunte Tasten in Boomwhacker-Farben – spielen per Antippen, SoundWhacker, Taste 1–5 oder Kopfbewegung.">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="SoundWhacker Band">
+<meta name="apple-mobile-web-app-title" content="Kopf-Keyboard">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script data-goatcounter="https://pati2018.goatcounter.com/count" data-goatcounter-settings='{"path":"/band-kopf/"}' async src="//gc.zgo.at/count.js"></script>
@@ -67,6 +67,23 @@
   body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{position:static}
   body.vollbild #ansichtKnoepfe .knopf{min-height:52px;padding:6px 18px;font-size:19px;font-weight:700;color:#e8ecf6;background:#243052;border:2px solid #3a4a78!important}
   body.ohneFiguren #svg{display:none}
+  /* Kopf-Keyboard: statt der Figuren die Tasten des Liedes – groß, in Boomwhacker-Farben */
+  #svg{display:none!important} #schiebKnopf,#schiebHinweis{display:none!important}
+  #tasten{display:flex;gap:clamp(6px,1.4vw,18px);padding:clamp(10px,2vw,26px);height:min(calc(100vh - 250px),47.5vw);min-height:220px;box-sizing:border-box;align-items:stretch;justify-content:center;touch-action:none}
+  #tasten.zwei{flex-wrap:wrap;align-content:stretch}
+  #tasten .ta{flex:1 1 0;max-width:230px;min-width:0;border:0;border-radius:14px 14px 22px 22px;background:var(--c);color:var(--t);font:inherit;font-weight:800;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:10px 4px 14px;position:relative;
+    box-shadow:inset 0 -14px 0 rgba(0,0,0,.18),0 6px 0 rgba(0,0,0,.35);transition:transform .08s,filter .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+  #tasten.zwei .ta{flex-basis:calc(25% - 18px);max-height:calc(50% - 6px)}
+  #tasten .ta b{font-size:clamp(22px,4.2vw,54px);line-height:1}
+  #tasten .ta small{font-size:clamp(12px,1.6vw,20px);opacity:.85;font-weight:700}
+  #tasten .ta .nr{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:clamp(13px,1.7vw,20px);background:rgba(0,0,0,.28);color:#fff;border-radius:99px;padding:1px 10px}
+  #tasten .ta.halb{margin-top:0}
+  #tasten .ta.naechst{outline:5px solid #fff;outline-offset:-5px}
+  #tasten .ta.an{transform:translateY(6px) scale(.98);filter:brightness(1.3) saturate(1.15);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 34px var(--c)}
+  #tasten .ta.nein{animation:tnein .3s}
+  @keyframes tnein{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  @media (prefers-reduced-motion:reduce){#tasten .ta{transition:none}}
   /* Aufstellung „Frei“: Figuren verschieben/vergrößern (nur im Vollbild, Wunsch Nutzer 04.12.2026) */
   body.verschieben #svg{touch-action:none;cursor:grab}
   body.verschieben #svg .fig{cursor:grab}
@@ -112,6 +129,7 @@
   /* Vollbild / Bühnenansicht: nur Spielarten, Notenband und Bühne – Höhe passt sich dem Bildschirm an */
   body.vollbild .top, body.vollbild #hauptLeiste, body.vollbild #mitLeiste, body.vollbild #info, body.vollbild #schlagInfo{display:none!important}
   body.vollbild .buehne svg{min-height:0}
+  body.vollbild #tasten{min-height:0}
   /* Vollbild: Seite festhalten – beim Antippen der Figuren darf nichts rutschen (iPad) */
   html:has(body.vollbild){overflow:hidden;overscroll-behavior:none}
   body.vollbild{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
@@ -159,7 +177,10 @@
   #klavier .dn{writing-mode:vertical-rl;transform:rotate(180deg);line-height:1.05;max-height:calc(100% - 8px);overflow:hidden;font-size:13px;white-space:nowrap}
   #klavier .s .dn{font-size:10.5px}
   #schlagInfo span{display:inline-block;padding:2px 10px;border-radius:99px;color:#111;font-weight:700;margin:2px 4px}
-  #klavier .an{background:var(--gold)!important;color:#111!important}
+  #klavier .w,#klavier .s{background:var(--c)!important;color:var(--t)!important}
+  #klavier .s{border:2px solid #10131c;box-shadow:inset 0 -10px 0 rgba(0,0,0,.25)}
+  #klavier .w{border:1px solid rgba(0,0,0,.45)}
+  #klavier .an{filter:brightness(1.3);box-shadow:inset 0 0 0 4px #fff!important}
   .liste{display:flex;flex-direction:column;gap:6px}
   .liste .eintrag{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--linie);padding-top:6px}
   .liste .eintrag b{flex:1;min-width:160px}
@@ -198,7 +219,7 @@
   #hauptLeiste, #kWahl{background:none;border:0;padding:0}
   .kFeld label{width:100%} .leiste .kFeld select{max-width:none}
   #hall{width:100%!important}
-  #hauptLeiste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:34px}
+  #hauptLeiste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:34px}
   #hauptLeiste > #ansichtKnoepfe{grid-column:1/-1}
   .kFeld{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.04);border:1.5px solid var(--linie);border-radius:16px;padding:14px}
   .kFeld label{display:flex;flex-direction:column;gap:6px;font-size:18px;font-weight:700}
@@ -228,7 +249,7 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <h1><img src="icons/icon.svg" alt="" width="44" height="44" style="border-radius:11px"> SoundWhacker Band Kopfsteuerung</h1>
+    <h1><img src="icons/icon.svg" alt="" width="44" height="44" style="border-radius:11px"> Kopf-Keyboard</h1>
     <div class="modi" role="group" aria-label="Modus">
       <button data-m="vor" aria-pressed="true">▶ Vorspielen</button>
       <button data-m="mit" aria-pressed="false">🙌 Mitspielen</button>
@@ -246,7 +267,7 @@
     <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label></div>
     <div class="kFeld" id="klangLabel"><label>Klang <select id="klang"></select></label>
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label></div>
-    <div class="kFeld" id="kfAuf"><label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label></div>
+    <div class="kFeld" id="kfAuf" hidden><label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label></div>
     <div hidden><button class="gross" id="start">▶ Start</button><label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label></div>
     <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button></span>
   </div>
@@ -270,7 +291,8 @@
   <div id="buehnenBox"><div class="innen">
   <div id="band" aria-hidden="true"></div>
   <div class="buehne" id="buehne">
-    <svg id="svg" viewBox="0 150 1600 760" role="img" aria-label="Fünf Figuren mit SoundWhackern"></svg>
+    <svg id="svg" viewBox="0 150 1600 760" aria-hidden="true"></svg>
+    <div id="tasten" role="group" aria-label="Tasten des Liedes"></div>
     <div id="schiebHinweis">✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner</div>
   </div>
   </div></div>
@@ -532,7 +554,7 @@ let LIED=null, TOENE=[60,62,64,65,67], FIGTON=[60,62,64,65,67];
 function setzeToene(){
   if(LIED.akk){ const S=[0,1,2,3,4].map(i=>LIED.set&&LIED.set[i]!=null?LIED.set[i]:null); TOENE=S; FIGTON=S.slice(); }
   else { TOENE=toeneVon(LIED.noten); FIGTON=[0,1,2,3,4].map(i=>TOENE[i]!==undefined?TOENE[i]:null); }
-  if(typeof nummernZeigen==='function') nummernZeigen(); }
+  if(typeof nummernZeigen==='function') nummernZeigen(); if(typeof tastenBauen==='function') tastenBauen(); }
 function liedSetzen(){
   stopp(); LIED=liedDaten(st.lied)||liedDaten('lied:freude');
   setzeToene();
@@ -627,15 +649,15 @@ function schlag(i, wannMs, live){ const f=F[i]; f.hit=wannMs; f.live=!!live; }
 let pos=0;
 let zug=0, spieler=[];   // Feste Reihenfolge: wer als Nächstes dran ist · SW spielt Melodie: wer welchen Ton gespielt hat
 const spielart=()=>st.modus!=='mit'?'fest':(st.spielart==='fest'&&!fuenf()?'reihum':st.spielart);   /* 'imp' = Improvisieren */   // Feste SW-Töne gehen nur mit ⭐-Liedern
-function punktFarbe(k,n){
+function punktFarbe(k,n){ return bwFarbe(n.m);   /* Kopf-Keyboard: jede Kugel in der Boomwhacker-Farbe ihres Tons */
   const a=spielart();
   if(a==='reihum') return spieler[k]!=null?FARBE[spieler[k]]:'#c7d0e3';   // noch offen: hell-grau, gespielt: Farbe des Spielers
   if(a==='reihe') return FARBE[k%st.reiheN];
   return FARBE[figFuer(k)];
 }
 function bandBauen(){ /* „SW spielt Melodie“: Punkte überflüssig (jeder darf) – nur bei Akkordfolgen bleiben sie wegen der Akkordnamen */
-  const ohne=st.modus==='mit'&&(spielart()==='imp'||(spielart()==='reihum'&&!(LIED&&LIED.akk)&&!st.figurenAus)); if($('band').hidden!==ohne){ $('band').hidden=ohne; spaeterAnpassen(); }
-  $('band').innerHTML=LIED.noten.map((n,k)=>istAkk(n.m)?'<span class="akk" style="background:'+punktFarbe(k,n)+'">'+akkName(n.m)+'</span>':'<span style="background:'+punktFarbe(k,n)+'"></span>').join(''); bandGroesse(); bandZeigen(); }
+  const ohne=st.modus==='mit'&&spielart()==='imp';   /* Kopf-Keyboard: Notenreihe immer zeigen (außer Improvisieren) */ if($('band').hidden!==ohne){ $('band').hidden=ohne; spaeterAnpassen(); }
+  $('band').innerHTML=LIED.noten.map((n,k)=>istAkk(n.m)?'<span class="akk" style="background:'+punktFarbe(k,n)+'">'+akkName(n.m)+'</span>':'<span style="background:'+punktFarbe(k,n)+'"></span>').join(''); bandGroesse(); bandZeigen(); tastenBauen(); }
 /* Notenkugeln so groß wie möglich, aber alle sichtbar: so wenige Zeilen wie nötig (meist 1–3) über die ganze Breite */
 function bandGroesse(){
   const b=$('band'); if(!b||b.hidden||!LIED) return;
@@ -667,7 +689,7 @@ function bandZeigen(){ const sp=$('band').children, a0=anzeigeArt();
   if(!b.classList.contains('zeilen')){ if(pos===0) b.scrollLeft=0;
     else if(cur){ const r=cur.getBoundingClientRect(), rb=b.getBoundingClientRect(), x=r.left-rb.left; b.scrollLeft=Math.max(0,b.scrollLeft+x-rb.width*0.3); } }
   const a=spielart(), soll=LIED&&LIED.noten[pos];
-  F.forEach((f,i)=>f.hint= st.modus==='mit' && !!soll && (a==='reihe'? i===zug%st.reiheN : a==='fest'? figFuer(pos)===i : false)); }
+  F.forEach((f,i)=>f.hint= st.modus==='mit' && !!soll && (a==='reihe'? i===zug%st.reiheN : a==='fest'? figFuer(pos)===i : false)); tastenNaechst(); }
 
 // ---------- Vorspielen ----------
 let laeuft=false, timer=0, plan=[];
@@ -699,7 +721,7 @@ function spielerTon(i){
     if(a==='reihe'){ if(i>=st.reiheN) return; if(i!==zug%st.reiheN){ F[i].nein=performance.now(); return; } zug++; }   // wer nicht dran ist, bleibt stumm
     if(pos>=LIED.noten.length) pos=0;
     const n=LIED.noten[pos]; ton(i,n.m); schlag(i,performance.now(),true);
-    spieler[pos]=i; const sp=$('band').children[pos]; if(sp) sp.style.background=FARBE[i];
+    spieler[pos]=i; 
     pos++; if(pos>=LIED.noten.length) return liedRundeFertig();
     bandZeigen(); return;
   }
@@ -830,15 +852,15 @@ function info(){
   const t={vor:'Die Band spielt „'+LIED.titel+'“ vor. Start mit dem Knopf oder der Leertaste.',
            mit:{reihum:'SW spielt Melodie / Akkorde: Jede Berührung – egal welcher SoundWhacker – spielt den nächsten Ton oder Akkord. Die Punkte färben sich in der Farbe von dem, der gespielt hat.',
                 reihe:'Feste SW-Reihenfolge: SW1 → SW2 → … – wer dran ist, leuchtet schon leicht. Wer nicht dran ist, bleibt stumm.',
-                fest:'Feste SW-Töne / Akkorde: Jeder SoundWhacker hat seinen eigenen Ton oder Akkord. Die Figur, die als Nächstes dran ist, leuchtet schon leicht'+(st.festFrei?' – alle dürfen jederzeit mitspielen, das Lied geht weiter, wenn die Richtige spielt.':' – nur sie klingt, alle anderen bleiben stumm.')}[spielart()]+(st.spielart==='fest'&&!fuenf()?' (Dieses Lied hat mehr als 5 Töne – „Feste SW-Töne / Akkorde“ geht nur mit ⭐-Liedern und Akkordfolgen.)':''),
+                fest:'Feste SW-Töne / Akkorde: Jeder SoundWhacker hat seinen eigenen Ton oder Akkord. Die Taste, die als Nächstes dran ist, hat einen weißen Rahmen'+(st.festFrei?' – alle dürfen jederzeit mitspielen, das Lied geht weiter, wenn die Richtige spielt.':' – nur sie klingt, alle anderen bleiben stumm.')}[spielart()]+(st.spielart==='fest'&&!fuenf()?' (Dieses Lied hat mehr als 5 Töne – „Feste SW-Töne / Akkorde“ geht nur mit ⭐-Liedern und Akkordfolgen.)':''),
            auf:'Spiele eine Melodie ein. Mit höchstens 5 verschiedenen Tönen wird sie ein ⭐-Lied.',
            akk:'Gib jedem SoundWhacker einen Akkord und spiele die Akkordfolge ein.',
            lieder:'Meine Lieder: auswählen, umbenennen, herunterladen, hochladen.', imp:'Improvisation einstellen.'}[st.modus];
   if(st.modus==='mit'&&st.spielart==='imp'){ $('info').textContent='🎲 Improvisieren: Jede Berührung spielt einen Zufallston aus '+(SKALEN[st.imp.skala]||SKALEN.durpenta).n+' in '+WURZEL[st.imp.wurzel]+' – jeder SoundWhacker mit seinem eigenen Instrument. Alle dürfen jederzeit spielen.'; return; }
   if(st.modus==='akk'){ $('info').textContent=t+'  Akkorde: '+st.akkSet.map((a,i)=>'SW'+(i+1)+' '+akkName(a)).join(' · '); return; }
-  if(LIED.akk&&st.modus!=='auf'){ $('info').textContent=t+'  Akkorde der Figuren: '+FIGTON.map((a,i)=>'SW'+(i+1)+' '+akkName(a)).join(' · '); return; }
+  if(LIED.akk&&st.modus!=='auf'){ $('info').textContent=t+'  Akkorde: '+FIGTON.map((a,i)=>'SW'+(i+1)+' '+akkName(a)).join(' · '); return; }
   if(istSchlag()&&st.modus==='auf'){ $('info').textContent=setVon()===SETS.fx?'Spiele eine Geräusch-Geschichte ein – mit SW1–5 oder auf der Klaviatur. Jede Taste ist ein anderes Geräusch.':'Spiele einen Rhythmus ein – mit SW1–5 oder auf der Klaviatur. Jede Taste ist ein anderes Schlaginstrument.'; return; }
-  $('info').textContent=t+(fuenf()?'  Töne der Figuren: '+FIGTON.map((m,i)=>m===null?'–':tonName(m)).join(' · '):'  Dieses Lied hat '+TOENE.length+' verschiedene Töne – die Figuren spielen reihum.');
+  $('info').textContent=t+(fuenf()?'  Töne: '+FIGTON.map((m,i)=>m===null?'–':tonName(m)).join(' · '):'  Dieses Lied hat '+TOENE.length+' verschiedene Töne – jede Taste klingt, der richtige Ton bringt das Lied weiter.');
 }
 function modus(m){
   stopp(); st.modus=m; merke();
@@ -937,10 +959,10 @@ function tempoZeigen(){ const v=st.tempo; $('tempoWert').textContent=v+' % '+(v<
 $('tempo').value=st.tempo; tempoZeigen(); $('tempo').oninput=()=>{ st.tempo=+$('tempo').value; merke(); tempoZeigen(); };
 // Bühne passt sich dem freien Platz an: alle Figuren sind ohne Scrollen zu sehen (iPad, iPhone, PC)
 function buehneAnpassen(){
-  const sv=$('svg'); if(!sv||document.body.classList.contains('einspielen')||document.body.classList.contains('ohneFiguren')) return;
+  const sv=$('tasten'); if(!sv||document.body.classList.contains('einspielen')||document.body.classList.contains('ohneFiguren')) return;
   const r=sv.getBoundingClientRect(), oben=r.top+window.scrollY, vh=window.visualViewport?visualViewport.height:innerHeight;
-  const maxH=r.width*760/1600;   // mehr Höhe bringt nichts: die Bühne ist 1600 × 760 groß
-  sv.style.height=Math.round(Math.max(document.body.classList.contains('vollbild')?150:200,Math.min(vh-oben-(document.body.classList.contains('vollbild')?76:14),maxH)))+'px';
+  const maxH=640;   /* Kopf-Keyboard: Tasten dürfen höher sein als die alte Bühne */   // mehr Höhe bringt nichts: die Bühne ist 1600 × 760 groß
+  sv.style.height=Math.round(Math.max(document.body.classList.contains('vollbild')?150:200,Math.min(vh-oben-(document.body.classList.contains('vollbild')?Math.max(76,(($('vollLeiste')||{}).offsetHeight||0)+28):14),maxH)))+'px';
 }
 var anpT=0; function spaeterAnpassen(){ clearTimeout(anpT); anpT=setTimeout(buehneAnpassen,60); }
 window.addEventListener('resize',spaeterAnpassen); window.addEventListener('orientationchange',()=>setTimeout(buehneAnpassen,350));
@@ -1009,20 +1031,20 @@ const UE={'▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along',
   'Jede Berührung = ein Zufallston aus der eingestellten Skala – alle dürfen jederzeit spielen':'Every touch = a random note from the chosen scale – everyone may play at any time',
   'Nur der SoundWhacker, der dran ist, klingt – die anderen bleiben stumm':'Only the SoundWhacker whose turn it is sounds – the others stay silent',
   'Jeder SoundWhacker klingt jederzeit mit seinem Ton/Akkord – das Lied geht weiter, wenn der Richtige spielt':'Every SoundWhacker sounds at any time with its note/chord – the song continues when the right one plays',
-  'Nur bei ⭐-Liedern (höchstens 5 Töne)':'Only for ⭐ songs (at most 5 notes)','Fünf Figuren mit SoundWhackern':'Five figures with SoundWhackers',
+  'Nur bei ⭐-Liedern (höchstens 5 Töne)':'Only for ⭐ songs (at most 5 notes)','Fünf Figuren mit SoundWhackern':'Five figures with SoundWhackers','Kopf-Keyboard':'Head Keyboard','Tasten des Liedes':'Keys of the song',
   'Vollbild beenden (Esc)':'Exit full screen (Esc)','Vollbild beenden':'Exit full screen','Klaviatur':'Keyboard','Name des Liedes':'Name of the song','Antippen = ein Zufallston zur Probe':'Tap = one random note to try',
   'Lieder (⭐ = höchstens 5 Töne)':'Songs (⭐ = at most 5 notes)','🎸 Akkordfolgen':'🎸 Chord progressions','Meine Lieder':'My songs','Meine Akkordfolgen':'My chord progressions'};
 const UE_RE=[
   [/Die Band spielt „(.*?)“ vor\. Start mit dem Knopf oder der Leertaste\./,'The band plays “$1”. Start with the button or the space bar.'],
   ['SW spielt Melodie / Akkorde: Jede Berührung – egal welcher SoundWhacker – spielt den nächsten Ton oder Akkord. Die Punkte färben sich in der Farbe von dem, der gespielt hat.','Any SW plays melody / chords: every touch – no matter which SoundWhacker – plays the next note or chord. The dots take the color of whoever played.'],
   ['Feste SW-Reihenfolge: SW1 → SW2 → … – wer dran ist, leuchtet schon leicht. Wer nicht dran ist, bleibt stumm.','Fixed SW order: SW1 → SW2 → … – whoever is next already glows softly. Whoever is not next stays silent.'],
-  ['Feste SW-Töne / Akkorde: Jeder SoundWhacker hat seinen eigenen Ton oder Akkord. Die Figur, die als Nächstes dran ist, leuchtet schon leicht','Fixed SW notes / chords: every SoundWhacker has its own note or chord. The figure that is next already glows softly'],
+  ['Feste SW-Töne / Akkorde: Jeder SoundWhacker hat seinen eigenen Ton oder Akkord. Die Taste, die als Nächstes dran ist, hat einen weißen Rahmen','Fixed SW notes / chords: every SoundWhacker has its own note or chord. The key that is next has a white frame'],
   [' – alle dürfen jederzeit mitspielen, das Lied geht weiter, wenn die Richtige spielt.',' – everyone may play along at any time, the song continues when the right one plays.'],
   [' – nur sie klingt, alle anderen bleiben stumm.',' – only it sounds, all others stay silent.'],
   [' (Dieses Lied hat mehr als 5 Töne – „Feste SW-Töne / Akkorde“ geht nur mit ⭐-Liedern und Akkordfolgen.)',' (This song has more than 5 notes – “Fixed SW notes / chords” only works with ⭐ songs and chord progressions.)'],
   ['Gib jedem SoundWhacker einen Akkord und spiele die Akkordfolge ein.','Give each SoundWhacker a chord and record the chord progression.'],
-  ['  Akkorde der Figuren: ','  Chords of the figures: '],['  Akkorde: ','  Chords: '],['  Töne der Figuren: ','  Notes of the figures: '],
-  [/ {2}Dieses Lied hat (\d+) verschiedene Töne – die Figuren spielen reihum\./,'  This song has $1 different notes – the figures take turns.'],
+  ['  Akkorde der Figuren: ','  Chords of the figures: '],['  Akkorde: ','  Chords: '],['  Töne: ','  Notes: '],['  Töne der Figuren: ','  Notes of the figures: '],
+  [/ {2}Dieses Lied hat (\d+) verschiedene Töne – jede Taste klingt, der richtige Ton bringt das Lied weiter\./,'  This song has $1 different notes – every key sounds, the right note moves the song on.'],[/ {2}Dieses Lied hat (\d+) verschiedene Töne – die Figuren spielen reihum\./,'  This song has $1 different notes – the figures take turns.'],
   [/🎲 Improvisieren: Jede Berührung spielt einen Zufallston aus (.*?) in (\S+) – jeder SoundWhacker mit seinem eigenen Instrument\. Alle dürfen jederzeit spielen\./,'🎲 Improvise: every touch plays a random note from $1 in $2 – each SoundWhacker with its own instrument. Everyone may play at any time.'],
   ['Aufnahme läuft – ','Recording – '],[/(\d+) verschiedene Töne – geht mit „SW spielt Melodie \/ Akkorde“ und „Feste SW-Reihenfolge“ \(ohne ⭐\)/,'$1 different notes – works with “Any SW plays melody / chords” and “Fixed SW order” (without ⭐)'],
   [' Akkorde aufgenommen',' chords recorded'],[' Töne aufgenommen',' notes recorded'],[' · Töne: ',' · Notes: '],[/(\d+) Akkorde/g,'$1 chords'],[/(\d+) Töne/g,'$1 notes'],
@@ -1061,8 +1083,8 @@ function nachVorspielen(){ $('start').textContent=st.modus==='mit'?L('↺ Von vo
   if(st.modus==='mit'){ pos=0; zug=0; spieler=[]; bandBauen(); } vorspielKnopfZeigen(); }
 if($('anzeigeKnopf')) $('anzeigeKnopf').onclick=()=>{ st.anzeige=anzeigeArt()==='aktuell'?'naechster':'aktuell'; merke(); $('anzeigeKnopf').blur(); anzeigeKnopfZeigen(); bandZeigen(); };
 function figurenZeigen(){ const aus=!!st.figurenAus&&document.body.classList.contains('vollbild'); document.body.classList.toggle('ohneFiguren',aus);   // Figuren ausblenden gilt nur im Vollbild
-  const k=$('figurKnopf'); k.textContent=aus?L('👥 Figuren an','👥 Figures on'):L('👥 Figuren aus','👥 Figures off'); k.setAttribute('aria-pressed',aus);
-  k.title=aus?L('Die fünf Figuren wieder zeigen','Show the five figures again'):L('Nur die Notenreihen zeigen','Show only the rows of notes');
+  const k=$('figurKnopf'); k.textContent=aus?L('🎹 Tasten an','🎹 Keys on'):L('🎹 Tasten aus','🎹 Keys off'); k.setAttribute('aria-pressed',aus);
+  k.title=aus?L('Die Tasten wieder zeigen','Show the keys again'):L('Nur die Notenreihen zeigen','Show only the rows of notes');
   anzeigeKnopfZeigen(); vorspielKnopfZeigen(); schiebKnopfZeigen(); kopfKnopfZeigen();
   bandGroesse(); setTimeout(()=>{ bandGroesse(); buehneAnpassen(); },60); }
 $('figurKnopf').onclick=()=>{ st.figurenAus=!st.figurenAus; merke(); $('figurKnopf').blur(); figurenZeigen(); if(LIED) bandBauen(); };
@@ -1232,6 +1254,47 @@ document.querySelectorAll('.top .modi button').forEach(b=>b.addEventListener('cl
 // „▶ Spielen“: aus jedem Einstell-Bereich direkt ins Spielen (Vollbild)
 $('vollbild').addEventListener('click',()=>{ if(st.modus!=='mit') wahlSetzen(st.wahl); },true);
 kWahlZeigen();
+/* ---- Kopf-Keyboard (Wunsch Nutzer 04.12.2026): statt der Figuren genau die Tasten, die das Lied braucht – groß, in Boomwhacker-Farben ---- */
+var BW=['#e5262f','#f0582a','#f5921e','#fbb829','#f7e017','#8dc63f','#3fb34f','#0f9d8f','#2d8fd5','#5a4fcf','#9b4dca','#e0479e'];   // c cis d dis e f fis g gis a b h
+function bwPc(m){ return istAkk(m)?akkW(m):((m%12)+12)%12; }
+function bwFarbe(m){ return BW[bwPc(m)]; }
+function bwText(m){ return [2,3,4,5,6].includes(bwPc(m))?'#16181f':'#fff'; }
+var TK=[];
+// Klaviatur beim Einspielen in denselben Farben
+document.querySelectorAll('#klavier [data-m]').forEach(d=>{ const m=+d.dataset.m; d.style.setProperty('--c',bwFarbe(m)); d.style.setProperty('--t',bwText(m)); });
+function tastenBauen(){ const box=$('tasten'); if(!box||!LIED) return;
+  const imp=st.modus==='mit'&&st.spielart==='imp';
+  if(imp) TK=[0,1,2,3,4].map(i=>({fig:i,c:FARBE[i],t:i===2?'#16181f':'#fff',b:String(i+1),s:(KLAENGE[st.imp.klang[i]]||{n:''}).n.split(' (')[0]}));
+  else if(LIED.akk) TK=FIGTON.map((m,i)=>m==null?null:{fig:i,m,nr:i+1,b:akkName(m)}).filter(Boolean);
+  else if(fuenf()) TK=FIGTON.map((m,i)=>m==null?null:{fig:i,m,nr:i+1,b:tonName(m)}).filter(Boolean);
+  else TK=TOENE.map(m=>({m,b:tonName(m)}));
+  TK.forEach(k=>{ if(k.m!=null){ k.c=bwFarbe(k.m); k.t=bwText(k.m); } });
+  box.classList.toggle('zwei',TK.length>12||(TK.length>7&&(box.clientWidth||innerWidth)<760));
+  box.innerHTML=TK.map((k,j)=>'<button type="button" tabindex="-1" class="ta" data-k="'+j+'" style="--c:'+k.c+';--t:'+k.t+'">'+(k.nr?'<span class="nr">'+k.nr+'</span>':'')+'<b></b>'+(k.s?'<small></small>':'')+'</button>').join('');
+  [...box.children].forEach((d,j)=>{ d.querySelector('b').textContent=TK[j].b; if(TK[j].s) d.querySelector('small').textContent=TK[j].s; d.setAttribute('aria-label',(TK[j].nr?'SW'+TK[j].nr+' ':'')+TK[j].b); });
+  tastenNaechst(); }
+function tastenNaechst(){ const box=$('tasten'); if(!box) return; const n=st.modus==='mit'&&st.spielart!=='imp'&&LIED&&LIED.noten[pos];
+  [...box.children].forEach((d,j)=>d.classList.toggle('naechst',!!n&&!!TK[j]&&TK[j].m===n.m)); }
+function tasteBlitz(pred,wann,dauer){ const box=$('tasten'); if(!box) return; const j=TK.findIndex(pred); if(j<0) return; const d=box.children[j]; if(!d) return;
+  const warte=wann&&ctx?Math.max(0,(wann-ctx.currentTime)*1000):0, lang=Math.max(180,Math.min(600,(dauer||.35)*1000));
+  setTimeout(()=>{ d.classList.add('an'); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove('an'),lang); },warte); }
+// Jeder Ton lässt seine Taste aufleuchten (auch beim Vorspielen und per Kopf), beim Improvisieren die Taste des SoundWhackers
+var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ const v=tonOhneBlitz.apply(this,arguments); try{ if(!(st.modus==='mit'&&st.spielart==='imp')) tasteBlitz(k=>k.m===midi,wann,dauer); }catch(e){} return v; };
+var schlagOhneBlitz=schlag; schlag=function(i,w,l){ schlagOhneBlitz(i,w,l); try{ if(st.modus==='mit'&&st.spielart==='imp') tasteBlitz(k=>k.fig===i,0,.3); }catch(e){} };
+(function(){ const box=$('tasten'), gedrueckt=new Map();
+  box.addEventListener('pointerdown',e=>{ const d=e.target.closest('.ta'); if(!d) return; e.preventDefault(); audio();
+    try{ d.releasePointerCapture&&d.releasePointerCapture(e.pointerId); }catch(x){}
+    const k=TK[+d.dataset.k]; if(!k) return;
+    if(k.fig!=null){ gedrueckt.set(e.pointerId,{fig:k.fig}); spielerTon(k.fig); return; }
+    const n=LIED&&LIED.noten[pos];
+    if(st.modus==='mit'&&!laeuft&&n&&n.m===k.m){ gedrueckt.set(e.pointerId,{fig:0}); spielerTon(0); }   // richtiger Ton: das Lied geht weiter
+    else gedrueckt.set(e.pointerId,{v:ton(0,k.m,0,0,true)});   // anderer Ton: klingt, das Lied wartet
+  });
+  const los=e=>{ const g=gedrueckt.get(e.pointerId); if(!g) return; gedrueckt.delete(e.pointerId);
+    if(g.fig!=null) loslassen(g.fig); else if(g.v&&ctx) aus(g.v,Math.max(ctx.currentTime,g.v.t0+.25)); };
+  ['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,los));
+  window.addEventListener('resize',()=>{ clearTimeout(box._rt); box._rt=setTimeout(tastenBauen,120); });
+})();
 figurenZeigen();
 akkWahlBauen(); impWahlBauen(); liedListe(); liedSetzen(); aufstellen(true); modus(st.modus); meineZeigen(); klavierBeschriften(); buehneAnpassen(); if(EN) ueKnoten(document.body); if(document.fonts) document.fonts.ready.then(buehneAnpassen);
 // Offline: App und alle Klänge im Gerät speichern (Service Worker)
@@ -1396,8 +1459,8 @@ if($('testKnopf')) $('testKnopf').onclick=()=>{ $('testKnopf').blur(); testmodus
 if(/[?&]test\b/.test(location.search)) testmodus(true);
 
 if(window.RiffSteuerung) RiffSteuerung.registriere({
-  id:'band-kopf', name:'SoundWhacker Band Kopfsteuerung', kuerzel:'bandkopf',
-  hinweis:'SoundWhacker 1–5 = Figuren 1–5 (rot, lila, gelb, grün, blau). ⭐-Lieder: jeder SW hat einen festen Ton.',
+  id:'band-kopf', name:'Kopf-Keyboard', kuerzel:'bandkopf',
+  hinweis:'Kopf-Keyboard: statt Figuren große Tasten in Boomwhacker-Farben. SoundWhacker 1–5 = Tasten 1–5. ⭐-Lieder: jeder SW hat einen festen Ton.',
   befehle:[
     {name:'lied_waehlen', beschreibung:'Lied wählen (Teil des Titels, z. B. „Freude“). ⭐ = höchstens 5 Töne, ideal zum Üben.', parameter:{suche:{type:'string'}},
       aus:async(p,H)=>{ const o=liedSuchen(p.suche); if(!o) return {ok:false,text:'Kein Lied gefunden. ⭐-Lieder: '+[...$('lied').options].filter(x=>x.text.startsWith('⭐')).slice(0,12).map(x=>x.text.slice(2)).join(', ')};

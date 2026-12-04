@@ -1,6 +1,6 @@
-# SoundWhacker Band Kopfsteuerung
+# Kopf-Keyboard
 
-Die SoundWhacker Band – eingerichtet zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit **„▶ Spielen“** geht es auf die Bühne. Dort spielt jede Kopfbewegung den nächsten Ton der Notenreihe. SoundWhacker (Tasten 1–5) und Antippen der Figuren gehen weiterhin.
+Große bunte Tasten zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit **„▶ Spielen“** geht es zum Spielen. Dort stehen **genau die Tasten, die das Lied braucht** – groß und in den **Boomwhacker-Farben** (c rot, d orange, e gelb, f hellgrün, g türkis, a lila, h pink; Halbtöne dazwischen). Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch.
 
 ## Die Hauptseite
 
@@ -14,27 +14,26 @@ Die SoundWhacker Band – eingerichtet zum **Spielen mit dem Kopf**. Auf der Hau
 | 💾 Meine Lieder | Eigene Lieder auswählen, umbenennen, herunterladen, löschen |
 
 Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
-„Meine Lieder“ teilt sich die App mit der SoundWhacker Band.
+„Meine Lieder“ teilt sich die App mit der SoundWhacker Band. Die Klaviatur beim Einspielen ist ebenfalls in Boomwhacker-Farben.
 
-**Mitte – Lied, Klang, Aufstellung**
+**Mitte – Lied und Klang**
 
 - **Lied:** bei „Lied spielen“ die Melodien, bei „Akkorde spielen“ die Akkordfolgen (⭐ = höchstens 5 Töne).
 - **Klang** mit breitem **Hallregler** darunter (gut mit dem Finger zu schieben).
-- **Aufstellung:** Reihe, Halbkreis, Kreis, offenes U oder ✋ Frei (im Spielen-Bildschirm selbst verschieben).
 
 **Unten – was wird gespielt?**
 
-- **🎵 Lied spielen** – jeder SoundWhacker hat seinen festen Ton, die Kugeln oben zeigen, wer dran ist.
-- **🎸 Akkorde spielen** – jeder SoundWhacker hat seinen Akkord.
-- **🎲 Improvisieren** – jede Berührung spielt einen Zufallston aus der eingestellten Tonleiter.
+- **🎵 Lied spielen** – ⭐-Lieder (höchstens 5 Töne): jede Taste = ein SoundWhacker (Nummer oben auf der Taste). Lieder mit mehr Tönen: alle Töne des Liedes als Tasten; jede Taste klingt, der richtige Ton bringt das Lied weiter.
+- **🎸 Akkorde spielen** – je Akkord eine Taste (Farbe des Grundtons).
+- **🎲 Improvisieren** – fünf Tasten mit dem Instrument je SoundWhacker; jede Berührung spielt einen Zufallston aus der eingestellten Tonleiter.
 
 ## Spielen
 
-Oben rechts **„▶ Spielen“** antippen. Zu sehen sind nur noch die Notenreihe und die Bühne. Unten die Knöpfe:
+Oben rechts **„▶ Spielen“** antippen. Zu sehen sind die Notenreihe (Kugeln in den Tonfarben) und darunter die Tasten. Die Taste, die als Nächstes dran ist, hat einen weißen Rahmen; jede klingende Taste leuchtet auf. Unten die Knöpfe:
 
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
-- **▶ Vorspielen** – die Band spielt das Lied einmal vor
-- **👥 Figuren aus/an** – nur die Notenreihe, schön groß
+- **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten leuchten mit
+- **🎹 Tasten aus/an** – nur die Notenreihe, schön groß
 - **😶 Kopf** – Kopfsteuerung an (Kamera erlauben). Jede Kopfbewegung spielt den nächsten Ton. Danach kurz zurück zur Mitte.
   Im Kästchen links: **↔ Links/rechts** oder **↕ Nicken**, Regler **grob – fein**, **⌖ Mitte neu setzen**.
   Mit **„▾ Einstellungen ausblenden“** verschwindet das Kästchen; der Knopf **„⚙ Einstellen“** holt es zurück. Sein Punkt zeigt: blau = bereit, orange = erst zurück zur Mitte, grau = kein Gesicht.

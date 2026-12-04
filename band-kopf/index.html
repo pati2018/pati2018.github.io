@@ -1513,7 +1513,7 @@ function tastenHalten(h,midi){ tastenFrei(h); if(midi==null||impWartet()) return
     if(istAkk(midi)) [...$('akkReihe').children].forEach(b=>{ if(FIGTON[+b.dataset.fig]===midi){ clearTimeout(b._t); b.classList.add('an'); h.gruen.push(b); } }); },30); }
 function tastenFrei(h){ (h.gruen||[]).forEach(d=>d.classList.remove('an')); h.gruen=[]; }
 /* Beim Improvisieren klingt erst etwas, wenn der Backing-Track läuft (Wunsch Nutzer 04.12.2026) – sonst blinkt der Knopf „▶ Backing-Track starten“ */
-function impWartet(){ const B=document.body; return B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp'&&!(typeof BT!=='undefined'&&BT&&BT.an); }
+function impWartet(){ const B=document.body; return B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp'&&+st.imp.wurzel===7&&['dur','durpenta'].includes(st.imp.skala)&&!(typeof BT!=='undefined'&&BT&&BT.an); }   /* nur bei G-Dur (passend zum Backing-Track) – andere Tonarten klingen sofort (Wunsch Nutzer) */
 var btHinweisT=0; function btHinweis(){ const n=performance.now(); if(n-btHinweisT<700) return; btHinweisT=n;
   ['btKnopf','btOben'].forEach(id=>{ const k=$(id); if(!k||k.hidden||!k.offsetParent||!k.animate) return;
     k.animate([{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'},{transform:'scale(1.12)',boxShadow:'0 0 0 10px rgba(70,179,123,.7)'},{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'}],{duration:600,easing:'ease-out'}); }); }

@@ -63,7 +63,7 @@
   #vollLeiste{display:none}
   body.vollbild #vollLeiste{display:flex;position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));justify-content:space-evenly;align-items:center;flex-wrap:wrap;gap:10px;z-index:60;padding:0 max(12px,env(safe-area-inset-left))}
   #vollLeiste #ansichtKnoepfe{display:contents}
-  @media (max-width:900px){ body.vollbild #vollLeiste .knopf, body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{font-size:16px!important;padding:6px 11px!important} }
+  @media (max-width:900px){ body.vollbild #vollLeiste .knopf, body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{font-size:16px!important;padding:6px 11px!important} body.vollbild.kopfAn #vollLeiste .knopf, body.vollbild.kopfAn #vollLeiste #vonVorne, body.vollbild.kopfAn #vollLeiste #vollAus{font-size:14px!important;padding:6px 8px!important} }
   body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{position:static}
   body.vollbild #ansichtKnoepfe .knopf{min-height:52px;padding:6px 18px;font-size:19px;font-weight:700;color:#e8ecf6;background:#243052;border:2px solid #3a4a78!important}
   body.ohneFiguren #svg{display:none}
@@ -92,12 +92,11 @@
   #kopfStatus{min-height:1.2em;line-height:1.25;margin-top:4px}
   /* Einstellungen aus- und einblenden (Wunsch Nutzer): eingeklappt bleibt nur ein kleiner Knopf, die Kamera läuft weiter */
   #kopfBox #kopfZu{display:block;width:100%;min-height:34px;margin-bottom:6px;font-size:14px}
-  #kopfBox #kopfAuf{display:none}
-  #kopfBox.zu{width:auto;padding:4px}
-  #kopfBox.zu > :not(#kopfAuf):not(video){display:none}
-  #kopfBox.zu #kopfAuf{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:15px}
+  #kopfBox.zu{width:2px;height:2px;padding:0;border:0;background:none;box-shadow:none;overflow:hidden}
+  #kopfBox.zu > :not(video){display:none}
+  #kopfAuf .punkt{display:inline-block;vertical-align:middle;margin-right:6px}
   #kopfBox.zu video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
-  #kopfAuf .punkt{width:14px;height:14px;border-radius:50%;background:#3f8ee8;border:2px solid #fff}
+  #kopfAuf .punkt{display:inline-block;width:14px;height:14px;border-radius:50%;background:#3f8ee8;border:2px solid #fff}
   #kopfAuf .punkt.wartet{background:#b0611a} #kopfAuf .punkt.weg{background:#777}
   @media (max-height:500px){ #kopfBox{width:230px;bottom:auto;top:8px;font-size:12px;padding:6px} #kopfBox video{display:none} #kopfFeld{height:30px;margin:0} #kopfBox .zeile{margin-top:4px} #kopfBox button{min-height:32px;font-size:13px} }
   @media (max-width:900px){ #schiebHinweis{font-size:13px;padding:4px 10px} }
@@ -214,7 +213,7 @@
   <div class="leiste" id="hauptLeiste">
     <label>Lied <select id="lied"></select></label>
     <button class="gross" id="start">▶ Start</button>
-    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button></span>
+    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button></span>
     <label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label>
     <label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label>
     <label id="klangLabel">Klang <select id="klang"></select></label>
@@ -242,7 +241,7 @@
   </div></div>
   <p class="hinweis" id="schlagInfo" hidden></p>
   <div id="kopfBox" aria-label="Kopfsteuerung">
-    <button type="button" id="kopfZu"></button><button type="button" id="kopfAuf"></button>
+    <button type="button" id="kopfZu"></button>
     <video id="kopfVideo" playsinline muted autoplay></video>
     <div id="kopfFeld"><i id="kopfInnen"></i><i id="kopfMitteZone"></i><span id="kopfPunkt"></span></div>
     <div class="zeile"><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button></div>
@@ -1080,7 +1079,8 @@ function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=docum
   if(!ok&&KOPF.an) kopfStop();
   k.hidden=!ok; k.textContent=KOPF.an?L('😶 Kopf: an','😶 Head: on'):L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',KOPF.an);
   k.title=L('Kopfsteuerung: jede Kopfbewegung spielt den nächsten Ton','Head control: every head movement plays the next note');
-  B.classList.toggle('kopfAn',KOPF.an); }
+  B.classList.toggle('kopfAn',KOPF.an); kopfAufZeigen(); }
+function kopfAufZeigen(){ const a=$('kopfAuf'); if(a) a.hidden=!(KOPF.an&&KOPF.einst.zu&&!$('kopfKnopf').hidden); }
 async function kopfStart(){
   if(KOPF.an) return; KOPF.an=true; kopfKnopfZeigen(); kopfFeldZeigen(); audio();
   try{
@@ -1112,7 +1112,7 @@ async function kopfStart(){
 function kopfStop(){ KOPF.an=false; cancelAnimationFrame(KOPF.loop);
   if(KOPF.stream){ KOPF.stream.getTracks().forEach(t=>t.stop()); KOPF.stream=null; }
   const v=$('kopfVideo'); if(v) v.srcObject=null; KOPF.gefunden=false; KOPF.bereit=true;
-  const k=$('kopfKnopf'); if(k){ k.textContent=L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } document.body.classList.remove('kopfAn'); }
+  const k=$('kopfKnopf'); if(k){ k.textContent=L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } document.body.classList.remove('kopfAn'); kopfAufZeigen(); }
 const kopfWinkelDiff=(a,b)=>((a-b+540)%360)-180;
 function kopfNeigung(lm,v){ const a=lm[10],b=lm[152]; if(!a||!b||typeof a.z!=='number'||typeof b.z!=='number') return null;
   const s=(v.videoHeight||480)/(v.videoWidth||640); return Math.atan2(b.z-a.z,(b.y-a.y)*s)*180/Math.PI; }
@@ -1162,7 +1162,7 @@ function kopfFeldZeigen(){ const ri=KOPF.einst.richtung, A=KOPF_AUS, M=KOPF_MITT
   $('kopfEmpf').setAttribute('aria-label',L('Empfindlichkeit: grob bis fein','Sensitivity: coarse to fine'));
   $('kopfEmpf').value=ri==='nicken'?kopfVonNick(KOPF.einst.nick):kopfVonGain(KOPF.einst.gain);
   $('kopfZu').textContent=L('▾ Einstellungen ausblenden','▾ Hide settings');
-  $('kopfAuf').innerHTML='<span class="punkt weg"></span>'+L('⚙ Kopf einstellen','⚙ Head settings');
+  $('kopfAuf').innerHTML='<span class="punkt weg"></span>'+L('⚙ Einstellen','⚙ Settings');
   $('kopfAuf').title=L('Kamerabild und Einstellungen wieder zeigen','Show camera picture and settings again');
   $('kopfBox').classList.toggle('zu',!!KOPF.einst.zu); }
 // Regler 0 (grob) … 100 (fein), logarithmisch – Werte wie in der Tischharfe
@@ -1175,8 +1175,8 @@ $('kopfNicken').onclick=()=>{ $('kopfNicken').blur(); kopfRichtung('nicken'); };
 $('kopfMitte').onclick=()=>{ $('kopfMitte').blur(); KOPF.cx=null; kopfStatus(L('Mitte neu gesetzt. ','Middle set again. ')+kopfHinweis()); };
 $('kopfEmpf').oninput=e=>{ const v=+e.target.value; if(KOPF.einst.richtung==='nicken') KOPF.einst.nick=kopfZuNick(v); else KOPF.einst.gain=kopfZuGain(v); kopfMerke(); };
 $('kopfEmpf').onchange=e=>e.target.blur();
-$('kopfZu').onclick=()=>{ $('kopfZu').blur(); KOPF.einst.zu=true; kopfMerke(); $('kopfBox').classList.add('zu'); };
-$('kopfAuf').onclick=()=>{ $('kopfAuf').blur(); KOPF.einst.zu=false; kopfMerke(); $('kopfBox').classList.remove('zu'); };
+$('kopfZu').onclick=()=>{ $('kopfZu').blur(); KOPF.einst.zu=true; kopfMerke(); $('kopfBox').classList.add('zu'); kopfAufZeigen(); };
+$('kopfAuf').onclick=()=>{ $('kopfAuf').blur(); KOPF.einst.zu=false; kopfMerke(); $('kopfBox').classList.remove('zu'); kopfAufZeigen(); };
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&KOPF.an){ kopfStop(); kopfKnopfZeigen(); } });
 kopfFeldZeigen();
 if(/[?&]test\b/.test(location.search)) window.__kopfNaechster=kopfNaechsterTon;   // nur zum Testen

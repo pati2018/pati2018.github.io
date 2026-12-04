@@ -1508,11 +1508,16 @@ function tasteBlitz(pred,wann,dauer,midi){ const box=$('tasten'); if(!box) retur
 // Jeder Ton lässt seine Taste aufleuchten (auch beim Vorspielen und per Kopf), beim Improvisieren die Taste des SoundWhackers
 var letzterTon=null;
 // gehaltene Töne: Tasten bleiben grün, bis losgelassen wird (Kopf: bis zur nächsten Bewegung, Finger: bis zum Abheben)
-function tastenHalten(h,midi){ tastenFrei(h); if(midi==null) return; const t=istAkk(midi)?akkDrei(midi):[midi], box=$('tasten');
+function tastenHalten(h,midi){ tastenFrei(h); if(midi==null||impWartet()) return; const t=istAkk(midi)?akkDrei(midi):[midi], box=$('tasten');
   setTimeout(()=>{ h.gruen=[]; TK.forEach((k,j)=>{ const d=box.children[j]; if(d&&t.includes(k.m)){ clearTimeout(d._t); d.classList.add('an'); h.gruen.push(d); } });
     if(istAkk(midi)) [...$('akkReihe').children].forEach(b=>{ if(FIGTON[+b.dataset.fig]===midi){ clearTimeout(b._t); b.classList.add('an'); h.gruen.push(b); } }); },30); }
 function tastenFrei(h){ (h.gruen||[]).forEach(d=>d.classList.remove('an')); h.gruen=[]; }
-var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ letzterTon=midi; if(HOER.an&&laeuft) try{ hoerZeige(midi,wann,dauer); }catch(e){} const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
+/* Beim Improvisieren klingt erst etwas, wenn der Backing-Track läuft (Wunsch Nutzer 04.12.2026) – sonst blinkt der Knopf „▶ Backing-Track starten“ */
+function impWartet(){ const B=document.body; return B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp'&&!(typeof BT!=='undefined'&&BT&&BT.an); }
+var btHinweisT=0; function btHinweis(){ const n=performance.now(); if(n-btHinweisT<700) return; btHinweisT=n;
+  ['btKnopf','btOben'].forEach(id=>{ const k=$(id); if(!k||k.hidden||!k.offsetParent||!k.animate) return;
+    k.animate([{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'},{transform:'scale(1.12)',boxShadow:'0 0 0 10px rgba(70,179,123,.7)'},{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'}],{duration:600,easing:'ease-out'}); }); }
+var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ if(impWartet()){ letzterTon=null; btHinweis(); return null; } letzterTon=midi; if(HOER.an&&laeuft) try{ hoerZeige(midi,wann,dauer); }catch(e){} const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
 (function(){ const box=$('tasten'), gedrueckt=new Map();
   box.addEventListener('pointerdown',e=>{ const d=e.target.closest('.ta'); if(!d) return; e.preventDefault(); audio();
     try{ d.releasePointerCapture&&d.releasePointerCapture(e.pointerId); }catch(x){}

@@ -1259,6 +1259,7 @@ function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=docum
 /* 😶 Kopf = Vollbild wie Touchpad/Live spielen (Wunsch Nutzer 04.12.2026); Beenden nur durch Halten des roten Knopfs oben rechts oder Esc */
 function kopfVollZeigen(){ const H=document.documentElement, B=document.body, vor=H.classList.contains('kopfVoll');
   const an=KOPF.an&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an);
+  if(vor&&!an&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&typeof btAusBeimVerlassen==='function') btAusBeimVerlassen();
   H.classList.toggle('kopfVoll',an); const a=$('kopfAus'); if(a){ a.hidden=!an; a.querySelector('span').textContent=L('✕ Kopf aus (halten)','✕ Head off (hold)'); }
   if(an!==vor&&typeof buehneAnpassen==='function'){ buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
   if(typeof btKnopfZeigen==='function') btKnopfZeigen(); }
@@ -1401,6 +1402,7 @@ function btLautSetzen(){ if(BT.gain&&ctx) BT.gain.gain.setTargetAtTime(Math.pow(
 function btGdur(){ /* der Backing-Track ist in G-Dur: Tonart passend stellen */
   let w=false; if(+st.imp.wurzel!==7){ st.imp.wurzel=7; w=true; } if(!['dur','durpenta'].includes(st.imp.skala)){ st.imp.skala='durpenta'; w=true; }
   if(w){ merke(); try{ $('impWurzel').value=7; $('impSkala').value=st.imp.skala; }catch(e){} try{ tastenBauen(); }catch(e){} toast(L('Tonart auf G-Dur gestellt – passend zum Backing-Track','Key set to G major to match the backing track')); } }
+function btAusBeimVerlassen(){ if(BT&&BT.an){ BT.an=false; btStill(); btKnopfZeigen(); } }   /* Touchpad / Live / Kopf verlassen = Backing-Track aus (Wunsch Nutzer 04.12.2026) */
 function btSchalten(an){ BT.an=an; if(an){ BT.probe=false; btProbeZeigen(); btGdur(); btStart(); } else btStill(); btKnopfZeigen(); }
 function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=document.body;
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp';
@@ -1424,7 +1426,7 @@ $('btKnopf').onclick=()=>{ $('btKnopf').blur(); btSchalten(!BT.an); };
   /* Probe hört auf, wenn man den Einstell-Bereich verlässt */
   new MutationObserver(()=>{ if(BT.probe&&$('impPanel').hidden){ BT.probe=false; btProbeZeigen(); if(!BT.an) btStill(); } }).observe($('impPanel'),{attributes:true,attributeFilter:['hidden']});
 })();
-function live(an,art){ if(an&&LIVE.an&&LIVE.art!==(art||'touch')) live(false);   /* von Touch zu Kopf wechseln */
+function live(an,art){ if(an&&LIVE.an&&LIVE.art!==(art||'touch')) live(false); if(!an&&LIVE.an) btAusBeimVerlassen();   /* von Touch zu Kopf wechseln */
   LIVE.an=an; if(an) LIVE.art=art||'touch'; if(an&&TP.an) touchpad(false); document.body.classList.toggle('liveAn',an); document.documentElement.classList.toggle('liveAn',an);
   const kopf=an&&LIVE.art==='kopf'; document.documentElement.classList.toggle('liveKopf',kopf); $('kopfZeiger').toggleAttribute('hidden',!kopf); lkLos();
   if(kopf){ if(!KOPF.an){ LIVE.kopfVonLive=true; kopfStart(); } else KOPF.cx=null; }   /* Kopf-Mitte neu = Zeiger startet in der Mitte */
@@ -1460,7 +1462,7 @@ function lkZeiger(px,da){ const z=$('kopfZeiger'), box=$('tasten'); if(!box) ret
   if(!da){ lkLos(); return; }
   const d=(document.elementsFromPoint(x,y)||[]).map(e=>e.closest&&e.closest('#tasten .ta')).find(Boolean);   /* auch wenn das Kopf-Kästchen darüber liegt */ if(!d){ return; } const j=+d.dataset.k; if(j===LKH.k) return; const k=TK[j]; if(!k||k.m==null) return;
   lkLos(); audio(); LKH.k=j; LKH.v=ton(0,k.m,0,0,true); tastenHalten(LKH,k.m); }
-function touchpad(an){ if(an&&LIVE.an) live(false); TP.an=an; $('touchPad').hidden=!an; document.documentElement.classList.toggle('tpAn',an); touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
+function touchpad(an){ if(an&&LIVE.an) live(false); if(!an&&TP.an) btAusBeimVerlassen(); TP.an=an; $('touchPad').hidden=!an; document.documentElement.classList.toggle('tpAn',an); touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
   $('touchAus').querySelector('span').textContent=L('✕ Touchpad aus (halten)','✕ Touchpad off (hold)'); if(an) audio(); btKnopfZeigen(); }
 function touchFrei(){ const g=TP.halt; if(g){ tastenFrei(g); loslassen(g.fig); } TP.halt=null; TP.finger.clear(); }
 $('touchKnopf').onclick=()=>{ $('touchKnopf').blur(); touchpad(!TP.an); };

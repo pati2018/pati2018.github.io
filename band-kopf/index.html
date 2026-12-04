@@ -266,7 +266,13 @@
   #touchPad{position:fixed;inset:0;z-index:9000;touch-action:none;background:rgba(70,179,123,.06);box-shadow:inset 0 0 0 6px rgba(70,179,123,.55);cursor:pointer;-webkit-user-select:none;user-select:none}
   #touchPad[hidden]{display:none}
   #touchPad .welle{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:rgba(70,179,123,.45);pointer-events:none}
-  #touchAus{position:absolute;right:18px;top:18px;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #fff;background:#e5484d;color:#fff;font:800 19px/1.2 inherit;overflow:hidden;touch-action:none}
+  #touchAus{position:absolute;right:18px;top:18px;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #fff;background:#e5484d;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;overflow:hidden;touch-action:none}
+  #liveAus{position:fixed;right:18px;top:14px;z-index:9500;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #fff;background:#e5484d;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;overflow:hidden;touch-action:none}
+  #liveAus[hidden]{display:none}
+  #liveAus i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none}
+  #liveAus span{position:relative}
+  html.liveAn, html.liveAn body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}   /* Live spielen: Seite steht fest, nur die Klaviatur (Wunsch Nutzer) */
+  html.liveAn #vollLeiste, html.liveAn #vonVorne, html.liveAn #vollAus, html.liveAn #ansichtKnoepfe, html.liveAn #kopfBox{display:none!important}
   #touchAus i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none}
   #touchAus span{position:relative}
   html.tpAn, html.tpAn body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}   /* Touchpad: Seite steht ganz fest */
@@ -345,6 +351,7 @@
     <div id="kopfStatus" aria-live="polite"></div>
   </div>
   <button class="knopf" id="vonVorne" title="Lied von vorne beginnen">↺ Von vorne</button>
+  <button type="button" id="liveAus" hidden><i></i><span></span></button>
   <div id="touchPad" hidden role="button" aria-label="Touchpad: tippen spielt den nächsten Ton"><button type="button" id="touchAus"><i></i><span></span></button></div>
   <button class="knopf" id="vollAus" title="Zurück zum Einstellen (Esc)" aria-label="Zurück zum Einstellen">↩ Zurück</button>
   <p class="hinweis" id="info" style="display:none"></p>   <!-- Erklärtexte auf Wunsch Nutzer ausgeblendet -->
@@ -1023,12 +1030,13 @@ $('tempo').value=st.tempo; tempoZeigen(); $('tempo').oninput=()=>{ st.tempo=+$('
 function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, das Klavier steht senkrecht in der Mitte */
   const sv=$('tasten'), bu=$('buehne'); if(!sv||document.body.classList.contains('einspielen')) return;
   const voll=document.body.classList.contains('vollbild'), r=bu.getBoundingClientRect(), oben=r.top+window.scrollY, vh=window.visualViewport?visualViewport.height:innerHeight;
-  const frei=Math.max(170,vh-oben-(voll?Math.max(76,(($('vollLeiste')||{}).offsetHeight||0)+28):14));
+  const liveAn=document.body.classList.contains('liveAn'), frei=Math.max(170,vh-oben-(liveAn?14:voll?Math.max(76,(($('vollLeiste')||{}).offsetHeight||0)+28):14));
   bu.style.height=frei+'px';
-  const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
+  sv.style.marginTop=''; const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
   const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length), kw=Math.min(document.body.classList.contains('liveAn')?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2);   /* Live spielen: Klaviatur so groß wie möglich */
-  sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(kw*4.2)+'px';
+  sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(liveAn?Math.max(kw*3,frei-rand-110):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
+  sv.style.marginTop=liveAn?'96px':'';
 }
 var anpT=0; function spaeterAnpassen(){ clearTimeout(anpT); anpT=setTimeout(buehneAnpassen,60); }
 window.addEventListener('resize',spaeterAnpassen); window.addEventListener('orientationchange',()=>setTimeout(buehneAnpassen,350));
@@ -1068,7 +1076,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'✕ Live spielen aus (halten)':'✕ Play live off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
@@ -1323,7 +1331,17 @@ function liveKnopfZeigen(){ const k=$('liveKnopf'); if(!k||!LIVE) return; const 
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp';
   if(!ok&&LIVE.an) live(false);
   k.hidden=!ok; k.textContent=L('🎹 Live spielen','🎹 Play live'); k.setAttribute('aria-pressed',LIVE.an); }
-function live(an){ LIVE.an=an; if(an&&TP.an) touchpad(false); const k=$('liveKnopf'); if(k) k.setAttribute('aria-pressed',an); document.body.classList.toggle('liveAn',an); if(an) audio(); buehneAnpassen(); }
+function live(an){ LIVE.an=an; if(an&&TP.an) touchpad(false); const k=$('liveKnopf'); if(k) k.setAttribute('aria-pressed',an); document.body.classList.toggle('liveAn',an); document.documentElement.classList.toggle('liveAn',an);
+  const a=$('liveAus'); a.hidden=!an; a.querySelector('span').textContent=L('✕ Live spielen aus (halten)','✕ Play live off (hold)'); if(an) audio(); buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
+(function(){ const aus=$('liveAus'), balken=aus.querySelector('i'); let t0=0, raf=0; const HALT=1500;   /* Beenden nur durch Halten – wie beim Touchpad */
+  const stop=()=>{ cancelAnimationFrame(raf); t0=0; balken.style.width='0'; };
+  aus.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); t0=performance.now();
+    const lauf=()=>{ if(!t0) return; const f=Math.min(1,(performance.now()-t0)/HALT); balken.style.width=(f*100)+'%'; if(f>=1){ stop(); live(false); return; } raf=requestAnimationFrame(lauf); }; lauf(); });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>aus.addEventListener(ev,stop));
+  aus.addEventListener('contextmenu',e=>e.preventDefault());
+  window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&LIVE.an){ e.stopImmediatePropagation(); live(false); } },true);
+  ['touchmove','gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>{ if(LIVE.an) e.preventDefault(); },{passive:false}));   // kein Wackeln/Wischen beim Live-Spielen
+})();
 $('liveKnopf').onclick=()=>{ $('liveKnopf').blur(); live(!LIVE.an); };
 function touchpad(an){ if(an&&LIVE.an) live(false); TP.an=an; $('touchPad').hidden=!an; document.documentElement.classList.toggle('tpAn',an); touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
   $('touchAus').querySelector('span').textContent=L('✕ Touchpad aus (halten)','✕ Touchpad off (hold)'); if(an) audio(); }

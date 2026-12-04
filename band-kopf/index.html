@@ -254,6 +254,12 @@
   @media (max-width:1000px){ .top .modi{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:8px} .top .modi button{min-height:56px;font-size:15px;white-space:normal} }
   @media (max-width:600px){ .top h1{white-space:normal;font-size:21px} .top .modi{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:8px} .top .modi button{min-height:56px;font-size:15px} }
   @media (max-width:700px){ #hauptLeiste, #kWahl{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px} #kWahl .kw{min-height:64px;font-size:20px} }
+  /* Einstell-Knöpfe größer (Wunsch Nutzer) – Regeln stehen nach den @media-Regeln, darum gewinnen sie */
+  .top .modi button{min-height:72px!important;font-size:clamp(16px,1.7vw,21px)!important;border-radius:16px}
+  @media (max-width:600px){ .top .modi button{min-height:64px!important;font-size:16px!important} }
+  /* Spiel-Wahl in Grün, damit sie sich von den gelben Einstell-Knöpfen absetzt (Wunsch Nutzer) */
+  #kWahl .kw{border-color:#46b37b!important;border-width:2.5px}
+  #kWahl .kw[aria-pressed="true"]{background:#46b37b;color:#fff}
 </style>
 </head>
 <body>

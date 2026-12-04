@@ -23,7 +23,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 **Unten – was wird gespielt?**
 
-- **🎵 Lied spielen** – ⭐-Lieder (höchstens 5 Töne): jede Taste = ein SoundWhacker (Nummer oben auf der Taste). Lieder mit mehr Tönen: jede Taste klingt, der richtige Ton bringt das Lied weiter.
+- **🎵 Lied spielen** – ⭐-Lieder (höchstens 5 Töne): jede Taste = ein SoundWhacker (SW1 = tiefster Ton, SW5 = höchster; auf den Tasten stehen nur die Tonnamen). Lieder mit mehr Tönen: jede Taste klingt, der richtige Ton bringt das Lied weiter.
 - **🎸 Akkorde spielen** – eine Taste des nächsten Akkords antippen = der Akkord spielt. Der aktuelle Akkord ist grün – alle seine Tasten.
 - **🎲 Improvisieren** – die Klaviatur zeigt nur die Tasten der eingestellten Tonart und Skala. Eine Taste antippen = genau dieser Ton. SoundWhacker oder Kopfbewegung = ein Zufallston aus der Skala, seine Taste wird grün.
 

@@ -1483,8 +1483,8 @@ function tastenBauen(){ const box=$('tasten'); if(!box||!LIED) return;
   const weiss=TK.filter(k=>k.w).length, bw=100/weiss; let wi=0;
   box.innerHTML=TK.map((k,j)=>{ let st_;
     if(k.w){ st_='left:'+(wi*bw)+'%;width:'+bw+'%'; wi++; } else st_='left:'+(wi*bw-bw*.31)+'%;width:'+(bw*.62)+'%';
-    return '<button type="button" tabindex="-1" class="ta '+(k.w?'w':'s')+'" data-k="'+j+'" style="'+st_+'">'+(k.nr?'<span class="nr">'+k.nr+'</span>':'')+'<b></b>'+(k.s?'<small></small>':'')+'</button>'; }).join('');
-  [...box.children].forEach((d,j)=>{ d.querySelector('b').textContent=TK[j].b; if(TK[j].s) d.querySelector('small').textContent=TK[j].s; d.setAttribute('aria-label',(TK[j].nr?'SW'+TK[j].nr+' ':'')+(TK[j].b||TK[j].s||(TK[j].m!=null?tonName(TK[j].m):''))); });
+    return '<button type="button" tabindex="-1" class="ta '+(k.w?'w':'s')+'" data-k="'+j+'" style="'+st_+'">'+'<b></b>'+(k.s?'<small></small>':'')+'</button>'; }).join('');
+  [...box.children].forEach((d,j)=>{ d.querySelector('b').textContent=TK[j].b; if(TK[j].s) d.querySelector('small').textContent=TK[j].s; d.setAttribute('aria-label',(TK[j].b||TK[j].s||(TK[j].m!=null?tonName(TK[j].m):''))); });
   const ar=$('akkReihe'), akk=!imp&&!!LIED.akk; ar.hidden=true; // Akkordreihe aus (Wunsch Nutzer)
   ar.innerHTML=akk?FIGTON.map((m,i)=>m==null?'':'<button type="button" tabindex="-1" data-fig="'+i+'">'+akkName(m)+'</button>').join(''):'';
   tastenNaechst(); if(typeof buehneAnpassen==='function') buehneAnpassen(); }

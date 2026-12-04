@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kopf-Keyboard</title>
-<meta name="description" content="Kopf-Keyboard: große bunte Tasten in Boomwhacker-Farben – spielen per Antippen, SoundWhacker, Taste 1–5 oder Kopfbewegung.">
+<meta name="description" content="Kopf-Keyboard: eine schwarz-weiße Klaviatur – spielen per Antippen, SoundWhacker, Taste 1–5 oder Kopfbewegung.">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1455,7 +1455,7 @@ if(/[?&]test\b/.test(location.search)) testmodus(true);
 
 if(window.RiffSteuerung) RiffSteuerung.registriere({
   id:'band-kopf', name:'Kopf-Keyboard', kuerzel:'bandkopf',
-  hinweis:'Kopf-Keyboard: statt Figuren große Tasten in Boomwhacker-Farben. SoundWhacker 1–5 = Tasten 1–5. ⭐-Lieder: jeder SW hat einen festen Ton.',
+  hinweis:'Kopf-Keyboard: statt Figuren eine schwarz-weiße Klaviatur. SoundWhacker 1–5 = Tasten 1–5. ⭐-Lieder: jeder SW hat einen festen Ton.',
   befehle:[
     {name:'lied_waehlen', beschreibung:'Lied wählen (Teil des Titels, z. B. „Freude“). ⭐ = höchstens 5 Töne, ideal zum Üben.', parameter:{suche:{type:'string'}},
       aus:async(p,H)=>{ const o=liedSuchen(p.suche); if(!o) return {ok:false,text:'Kein Lied gefunden. ⭐-Lieder: '+[...$('lied').options].filter(x=>x.text.startsWith('⭐')).slice(0,12).map(x=>x.text.slice(2)).join(', ')};

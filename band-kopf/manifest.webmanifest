@@ -1,7 +1,7 @@
 {
   "name": "Kopf-Keyboard",
   "short_name": "Kopf-Keyboard",
-  "description": "Große bunte Tasten in Boomwhacker-Farben – spielen per Antippen, SoundWhacker oder Kopfbewegung.",
+  "description": "Schwarz-weiße Klaviatur – spielen per Antippen, SoundWhacker oder Kopfbewegung.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

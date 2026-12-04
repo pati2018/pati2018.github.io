@@ -271,6 +271,11 @@
   html.tpAn, html.tpAn body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}   /* Touchpad: Seite steht ganz fest */
   #recInfo{display:none!important}   /* keine Bemerkung „10 Töne aufgenommen …“ beim Einspielen – Wunsch Nutzer */
   html.tpAn #vollLeiste, html.tpAn #vonVorne, html.tpAn #vollAus, html.tpAn #ansichtKnoepfe{display:none!important}   /* Touchpad an: untere Knöpfe weg, erst nach „Touchpad aus“ wieder da – Wunsch Nutzer */
+  #recKugeln{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+  #recKugeln[hidden]{display:none}
+  #recKugeln .kugel{min-width:40px;height:40px;padding:0 6px;border-radius:20px;border:2px solid #46b37b;background:#eef3f1;color:#111;font:800 15px/1 inherit;cursor:pointer;touch-action:manipulation}
+  #recKugeln .kugel:last-child{background:#46b37b;color:#fff}
+  #recKugeln .kugel.akk{padding:0 10px}
 </style>
 </head>
 <body>
@@ -347,6 +352,7 @@
       <button class="knopf" id="recZurueck" hidden>⌫ Letzten Ton löschen</button>
       <span id="recInfo" class="hinweis"></span>
     </div>
+    <div id="recKugeln" aria-label="Aufgenommene Töne" hidden></div>
     <div id="klavier" aria-label="Klaviatur"></div>
     <div class="zeile" id="recDanach" hidden>
       <button class="knopf" id="recHoeren">▶ Anhören</button>
@@ -792,6 +798,8 @@ function recInfo(){
   else if(toene.length) txt+=' · Töne: '+toene.map(tonName).join(' ');
   if(!rec.akk&&toene.length>5) txt+=' · <span class="ok">'+toene.length+' verschiedene Töne – geht mit „SW spielt Melodie / Akkorde“ und „Feste SW-Reihenfolge“ (ohne ⭐)</span>';
   $('recInfo').innerHTML=txt; $('recSpeichern').disabled=!rec.noten;
+  { const kb=$('recKugeln'); kb.hidden=!rec.ev.length;   /* aufgenommene Töne als kleine Kugeln (Wunsch Nutzer) – nur welche Töne, keine Notenwerte */
+    kb.innerHTML=rec.ev.map((x,k)=>'<button type="button" class="kugel'+(rec.akk?' akk':'')+'" data-k="'+k+'">'+(rec.akk?akkName(x.m):tonName(x.m))+'</button>').join(''); }
   const z=$('recZurueck'); z.hidden=!rec.ev.length; z.textContent=rec.akk?'⌫ Letzten Akkord löschen':'⌫ Letzten Ton löschen';
 }
 $('recStart').onclick=()=>{
@@ -803,6 +811,7 @@ $('recStart').onclick=()=>{
 };
 function recNoten(){ rec.noten=rec.ev.map((x,k)=>{ const d=+(k<rec.ev.length-1?(rec.ev[k+1].t-x.t)/1000:Math.max(1,x.l||0)).toFixed(3); const n={m:x.m,d}; if(x.l!=null&&x.l<d*.9) n.l=+x.l.toFixed(3); return n; }); }
 /* „⌫ Letzten Ton löschen“ (Wunsch Nutzer): beim Aufnehmen und danach – der zuletzt gespielte Ton/Akkord fliegt raus, der Rest bleibt */
+$('recKugeln').addEventListener('pointerdown',e=>{ const b=e.target.closest('.kugel'); if(!b) return; e.preventDefault(); audio(); const x=rec.ev[+b.dataset.k]; if(x) ton(0,x.m,0,.6,true); });   // Kugel antippen = Ton hören
 $('recZurueck').onclick=()=>{ $('recZurueck').blur(); if(!rec.ev.length) return; const k=rec.ev.length-1; rec.ev.pop();
   for(let i=0;i<5;i++) if(recIdx[i]===k) recIdx[i]=null;
   if(!rec.an){ if(rec.ev.length) recNoten(); else { $('recWeg').click(); return; } }
@@ -912,8 +921,8 @@ function modus(m){
   if(rec.an) $('recStart').click();
   // eine fertige Aufnahme gehört zu ihrem Modus: beim Wechsel Melodie ↔ Akkorde nicht mitnehmen
   if(rec.noten&&(m==='auf'||m==='akk')&&(m==='akk')!==!!rec.akk) $('recWeg').click();
-  if(m==='auf'){ $('klavier').before($('recZeile')); $('klavier').after($('recDanach')); }
-  if(m==='akk'){ $('akkPanel').append($('recZeile'),$('recDanach')); }
+  if(m==='auf'){ $('klavier').before($('recZeile'),$('recKugeln')); $('klavier').after($('recDanach')); }
+  if(m==='akk'){ $('akkPanel').append($('recZeile'),$('recKugeln'),$('recDanach')); }
   nummernZeigen();
   $('tempoLabel').hidden=m!=='vor';   /* Tempo nur beim Vorspielen; der Start-Knopf heißt beim Mitspielen „Von vorne“ */ $('start').textContent=m==='mit'?'↺ Von vorne':'▶ Start';
   /* Beim Einspielen nur das Nötige zeigen: Klaviatur bzw. Akkordwahl – keine Leisten, keine Spielarten */

@@ -260,6 +260,14 @@
   /* Spiel-Wahl in Grün, damit sie sich von den gelben Einstell-Knöpfen absetzt (Wunsch Nutzer) */
   #kWahl .kw{border-color:#46b37b!important;border-width:2.5px}
   #kWahl .kw[aria-pressed="true"]{background:#46b37b;color:#fff}
+  /* 👆 Touchpad (Wunsch Nutzer 04.12.2026): der ganze Bildschirm ist eine Taste – jedes Tippen = nächster Ton/Akkord bzw. Zufallston */
+  #touchKnopf[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
+  #touchPad{position:fixed;inset:0;z-index:9000;touch-action:none;background:rgba(70,179,123,.06);box-shadow:inset 0 0 0 6px rgba(70,179,123,.55);cursor:pointer;-webkit-user-select:none;user-select:none}
+  #touchPad[hidden]{display:none}
+  #touchPad .welle{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:rgba(70,179,123,.45);pointer-events:none}
+  #touchAus{position:absolute;right:18px;top:18px;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #fff;background:#e5484d;color:#fff;font:800 19px/1.2 inherit;overflow:hidden;touch-action:none}
+  #touchAus i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none}
+  #touchAus span{position:relative}
 </style>
 </head>
 <body>
@@ -284,7 +292,7 @@
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label></div>
     <div class="kFeld" id="kfAuf" hidden><label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label></div>
     <div hidden><button class="gross" id="start">▶ Start</button><label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label></div>
-    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button></span>
+    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button></span>
   </div>
   <div class="leiste" id="kWahl" role="group" aria-label="Was wird gespielt?">
     <button type="button" class="kw" data-w="lied" aria-pressed="false">🎵 Lied spielen</button>
@@ -324,6 +332,7 @@
     <div id="kopfStatus" aria-live="polite"></div>
   </div>
   <button class="knopf" id="vonVorne" title="Lied von vorne beginnen">↺ Von vorne</button>
+  <div id="touchPad" hidden role="button" aria-label="Touchpad: tippen spielt den nächsten Ton"><button type="button" id="touchAus"><i></i><span></span></button></div>
   <button class="knopf" id="vollAus" title="Zurück zum Einstellen (Esc)" aria-label="Zurück zum Einstellen">↩ Zurück</button>
   <p class="hinweis" id="info" style="display:none"></p>   <!-- Erklärtexte auf Wunsch Nutzer ausgeblendet -->
 
@@ -1145,7 +1154,7 @@ function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=docum
   if(!ok&&KOPF.an) kopfStop();
   k.hidden=!ok; k.textContent=KOPF.an?L('😶 Kopf: an','😶 Head: on'):L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',KOPF.an);
   k.title=L('Kopfsteuerung: jede Kopfbewegung spielt den nächsten Ton','Head control: every head movement plays the next note');
-  B.classList.toggle('kopfAn',KOPF.an); kopfAufZeigen(); }
+  B.classList.toggle('kopfAn',KOPF.an); kopfAufZeigen(); if(typeof touchKnopfZeigen==='function') touchKnopfZeigen(); }
 function kopfAufZeigen(){ const a=$('kopfAuf'); if(a) a.hidden=!(KOPF.an&&KOPF.einst.zu&&!$('kopfKnopf').hidden); }
 async function kopfStart(){
   if(KOPF.an) return; KOPF.an=true; kopfKnopfZeigen(); kopfFeldZeigen(); audio();
@@ -1221,6 +1230,10 @@ function kopfNaechsterTon(){
   /* Kopf-Keyboard (Wunsch Nutzer): Ton/Akkord klingt, bis die nächste Kopfbewegung kommt – so gehen auch lange Töne */
   kopfLoslassen(); spielerTon(i); KOPF.halte=i; tastenHalten(KOPF,letzterTon);
 }
+/* Welcher SoundWhacker ist als Nächstes dran? (für Kopf und Touchpad gleich) */
+function naechsteFig(){ if(st.modus!=='mit') modus('mit'); if(laeuft) stopp(); const a=spielart();
+  if(a==='imp') return Math.floor(Math.random()*5); if(a==='reihe') return zug%st.reiheN;
+  if(pos>=LIED.noten.length) pos=0; return figFuer(pos); }
 function kopfFeldZeigen(){ const ri=KOPF.einst.richtung, A=KOPF_AUS, M=KOPF_MITTE;
   const zone=(el,d)=>{ const ix=ri==='nicken'?0:.5-d, iy=ri==='seite'?0:.5-d; Object.assign(el.style,{left:ix*100+'%',top:iy*100+'%',width:(1-2*ix)*100+'%',height:(1-2*iy)*100+'%'}); };
   zone($('kopfInnen'),A); zone($('kopfMitteZone'),M);
@@ -1246,6 +1259,38 @@ $('kopfEmpf').onchange=e=>e.target.blur();
 $('kopfZu').onclick=()=>{ $('kopfZu').blur(); KOPF.einst.zu=true; kopfMerke(); $('kopfBox').classList.add('zu'); kopfAufZeigen(); };
 $('kopfAuf').onclick=()=>{ $('kopfAuf').blur(); KOPF.einst.zu=false; kopfMerke(); $('kopfBox').classList.remove('zu'); kopfAufZeigen(); };
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&KOPF.an){ kopfStop(); kopfKnopfZeigen(); } });
+/* ---- 👆 Touchpad (Wunsch Nutzer 04.12.2026): Knopf neben „😶 Kopf“. Dann ist der ganze Bildschirm eine einzige Taste:
+   jedes Tippen spielt den nächsten Ton der Melodie bzw. den nächsten Akkord (beim Improvisieren einen Zufallston) – solange der Finger liegt, klingt er.
+   Zurück: Knopf „✕ Touchpad aus“ unten rechts 1,5 s gedrückt HALTEN (kurzes Antippen reicht nicht – sonst beendet man es aus Versehen), oder Esc. ---- */
+var TP={an:false,finger:new Map()};
+function touchKnopfZeigen(){ const k=$('touchKnopf'); if(!k) return; const B=document.body;
+  const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&(st.modus==='mit'||st.modus==='vor');
+  if(!ok&&TP.an) touchpad(false);
+  k.hidden=!ok; k.textContent=L('👆 Touchpad','👆 Touchpad'); k.setAttribute('aria-pressed',TP.an); }
+function touchpad(an){ TP.an=an; $('touchPad').hidden=!an; touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
+  $('touchAus').querySelector('span').textContent=L('✕ Touchpad aus (halten)','✕ Touchpad off (hold)'); if(an) audio(); }
+function touchFrei(){ TP.finger.forEach(g=>{ tastenFrei(g); loslassen(g.fig); }); TP.finger.clear(); }
+$('touchKnopf').onclick=()=>{ $('touchKnopf').blur(); touchpad(!TP.an); };
+(function(){ const pad=$('touchPad'), aus=$('touchAus'), balken=aus.querySelector('i');
+  pad.addEventListener('pointerdown',e=>{ if(e.target.closest('#touchAus')) return; e.preventDefault(); audio();
+    if(!LIED||!LIED.noten||!LIED.noten.length) return;
+    const i=naechsteFig(); letzterTon=null; spielerTon(i); const g={fig:i}; TP.finger.set(e.pointerId,g); tastenHalten(g,letzterTon);
+    const w=document.createElement('span'); w.className='welle'; w.style.left=e.clientX+'px'; w.style.top=e.clientY+'px'; pad.appendChild(w);
+    const an=w.animate?w.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(1.6)',opacity:0}],{duration:450,easing:'ease-out'}):null; setTimeout(()=>w.remove(),460); });
+  const hoch=e=>{ const g=TP.finger.get(e.pointerId); if(!g) return; TP.finger.delete(e.pointerId); loslassen(g.fig); setTimeout(()=>tastenFrei(g),40); };
+  ['pointerup','pointercancel'].forEach(ev=>pad.addEventListener(ev,hoch));
+  pad.addEventListener('contextmenu',e=>e.preventDefault());
+  // Beenden nur durch Halten
+  let t0=0, raf=0; const HALT=1500;
+  const stop=()=>{ cancelAnimationFrame(raf); t0=0; balken.style.width='0'; };
+  aus.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); t0=performance.now();
+    const lauf=()=>{ if(!t0) return; const f=Math.min(1,(performance.now()-t0)/HALT); balken.style.width=(f*100)+'%'; if(f>=1){ stop(); touchpad(false); return; } raf=requestAnimationFrame(lauf); }; lauf(); });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>aus.addEventListener(ev,stop));
+  window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&TP.an){ e.stopImmediatePropagation(); touchpad(false); } },true);
+})();
+function touchLos(){}
+touchKnopfZeigen();
+
 kopfFeldZeigen();
 if(/[?&]test\b/.test(location.search)) window.__kopfNaechster=kopfNaechsterTon;   // nur zum Testen
 /* ---- Hauptseite der Kopfsteuerungs-App: oben Einspielen/Einstellen (nochmal tippen = zurück), Mitte Lied/Klang/Aufstellung, unten Lied | Akkorde | Improvisieren ---- */

@@ -34,6 +34,7 @@ Den großen blauen Knopf **„▶ Spielen“** unter den drei Wahl-Knöpfen anti
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
 - **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten gehen mit
 - **😶 Kopf** – Kopfsteuerung an (Kamera erlauben). Jede Kopfbewegung spielt den nächsten Ton oder Akkord. **Er klingt so lange, bis die nächste Kopfbewegung kommt** – so gehen auch lange Töne. Danach kurz zurück zur Mitte.
+- **👆 Touchpad** – der ganze Bildschirm wird eine einzige große Taste. Jedes Tippen, egal wo, spielt den nächsten Ton der Melodie, den nächsten Akkord oder beim Improvisieren einen Zufallston. Solange der Finger liegt, klingt der Ton. **Zurück:** den roten Knopf „✕ Touchpad aus“ oben rechts **gedrückt halten**, bis der Balken voll ist (kurzes Antippen reicht absichtlich nicht). Am PC geht auch die Esc-Taste.
   Im Kästchen links: **↔ Links/rechts** oder **↕ Nicken**, Regler **grob – fein**, **⌖ Mitte neu setzen**.
   Mit **„▾ Einstellungen ausblenden“** verschwindet das Kästchen; der Knopf **„⚙ Einstellen“** holt es zurück. Sein Punkt zeigt: blau = bereit, orange = erst zurück zur Mitte, grau = kein Gesicht.
 - **↩ Zurück** – zurück zur Hauptseite zum Einstellen (auch Esc)

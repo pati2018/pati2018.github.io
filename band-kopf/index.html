@@ -1077,7 +1077,16 @@ for(const [titel,ids] of RUBRIKEN){ const og=document.createElement('optgroup');
 for(const id in KLAENGE) if(!schonDrin.has(id)) ks.appendChild(new Option(KLAENGE[id].n,id));   /* falls ein neuer Klang noch keine Rubrik hat */
 ks.value=st.klang;
 ks.onchange=()=>{ st.klang=ks.value; merke(); audio(); ladeKlang(st.klang); klavierBeschriften(); info(); ks.blur(); };
-$('hall').addEventListener('change',()=>$('hall').blur());   /* danach wieder SoundWhacker-Tasten 1–5, nicht den Regler */
+$('hall').addEventListener('change',()=>$('hall').blur());
+/* Hallregler selbst ziehen (Fehler 04.12.2026: auf der Spielen-Seite ließ er sich am iPad nicht bedienen – die Seite ist dort festgestellt) */
+(function(){ const h=$('hall'); let id=null;
+  const setze=e=>{ const r=h.getBoundingClientRect(), d=18, f=Math.min(1,Math.max(0,(e.clientX-r.left-d)/Math.max(1,r.width-2*d)));
+    const v=Math.round(f*100/5)*5; if(+h.value!==v){ h.value=v; h.dispatchEvent(new Event('input',{bubbles:true})); } };
+  h.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); id=e.pointerId; try{ h.setPointerCapture(id); }catch(_){ } setze(e); });
+  h.addEventListener('pointermove',e=>{ if(e.pointerId===id) setze(e); });
+  const los=e=>{ if(e.pointerId!==id) return; id=null; h.dispatchEvent(new Event('change',{bubbles:true})); };
+  h.addEventListener('pointerup',los); h.addEventListener('pointercancel',los);
+})();   /* danach wieder SoundWhacker-Tasten 1–5, nicht den Regler */
 function hallZeigen(){ const v=st.hall; $('hallWert').textContent=v+' % '+(v===0?'(trocken)':v<=25?'(kleiner Raum)':v<=60?'(Saal)':'(Kirche)'); if(wet) wet.gain.setTargetAtTime(hallWert(),ctx.currentTime,.05); }
 /* Nach einer Unterbrechung (Anruf, andere App, GarageBand) Ton wieder einschalten */
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); });
@@ -1124,7 +1133,7 @@ $('vollAus').onclick=()=>{ $('vollAus').blur(); vollbild(false); };
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{ const echt=!!(document.fullscreenElement||document.webkitFullscreenElement); document.body.classList.toggle('echt',echt&&navigator.maxTouchPoints>0); if(!echt) document.body.classList.remove('vollbild'); spaeterAnpassen(); setTimeout(buehneAnpassen,450); }));
 window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('vollbild')) vollbild(false); });
 // iPad: im Vollbild jedes Wischen unterdrücken, sonst wackelt die Seite beim Antippen der Figuren
-document.addEventListener('touchmove',e=>{ const B=document.body; if(!B.classList.contains('vollbild')||e.target.closest('#vollAus,#kopfBox')) return;
+document.addEventListener('touchmove',e=>{ const B=document.body; if(!B.classList.contains('vollbild')||e.target.closest('#vollAus,#kopfBox,#spielOben')) return;
   const w=document.querySelector('.wrap'), rollt=B.classList.contains('einspielen')&&w.scrollHeight>w.clientHeight+2;
   if(e.touches.length>1||!rollt||e.target.closest('#klavier')) e.preventDefault(); },{passive:false});   // zwei Finger = nie zoomen
 /* iPad-Safari: Zwei-Finger-Zoom und Doppeltipp-Zoom im Vollbild unterbinden (Safari hält sich sonst nicht an touch-action) */

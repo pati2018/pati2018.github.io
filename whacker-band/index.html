@@ -67,6 +67,15 @@
   body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{position:static}
   body.vollbild #ansichtKnoepfe .knopf{min-height:52px;padding:6px 18px;font-size:19px;font-weight:700;color:#e8ecf6;background:#243052;border:2px solid #3a4a78!important}
   body.ohneFiguren #svg{display:none}
+  /* Aufstellung „Frei“: Figuren verschieben/vergrößern (nur im Vollbild, Wunsch Nutzer 04.12.2026) */
+  body.verschieben #svg{touch-action:none;cursor:grab}
+  body.verschieben #svg .fig{cursor:grab}
+  body.verschieben #svg .fig.zieh{cursor:grabbing}
+  body.verschieben .buehne{outline:3px dashed var(--gold);outline-offset:-6px}
+  #schiebKnopf[aria-pressed="true"]{background:var(--gold)!important;color:#1b1b1b!important;border-color:var(--gold)!important}
+  #schiebHinweis{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(15,20,40,.9);color:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px 14px;font-size:16px;font-weight:700;pointer-events:none;text-align:center;max-width:92%}
+  body:not(.verschieben) #schiebHinweis{display:none}
+  @media (max-width:900px){ #schiebHinweis{font-size:13px;padding:4px 10px} }
   body.ohneFiguren .buehne{display:none}
   body.ohneFiguren #band{padding-top:18px;padding-bottom:18px}
   #akkWahl{display:grid;gap:8px}
@@ -180,9 +189,9 @@
   <div class="leiste" id="hauptLeiste">
     <label>Lied <select id="lied"></select></label>
     <button class="gross" id="start">▶ Start</button>
-    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button></span>
+    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button></span>
     <label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label>
-    <label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option></select></label>
+    <label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label>
     <label id="klangLabel">Klang <select id="klang"></select></label>
     <label>Hall <input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"> <span id="hallWert"></span></label>
   </div>
@@ -203,6 +212,7 @@
   <div id="band" aria-hidden="true"></div>
   <div class="buehne" id="buehne">
     <svg id="svg" viewBox="0 150 1600 760" role="img" aria-label="Fünf Figuren mit SoundWhackern"></svg>
+    <div id="schiebHinweis">✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner</div>
   </div>
   </div></div>
   <p class="hinweis" id="schlagInfo" hidden></p>
@@ -496,7 +506,8 @@ for(let i=0;i<5;i++){
   f.hand=el('circle',{r:17,fill:'#f2d4bd'},g);
   f.nr=el('text',{x:0,y:44,'text-anchor':'middle','font-size':30,'font-weight':800,fill:c},g); f.nr.textContent=i+1;
   g.style.cursor='pointer';
-  g.addEventListener('pointerdown',e=>{ e.preventDefault(); spielerTon(i); });
+  g.classList.add('fig'); g.dataset.fig=i;
+  g.addEventListener('pointerdown',e=>{ e.preventDefault(); if(document.body.classList.contains('verschieben')) return; spielerTon(i); });
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>g.addEventListener(ev,()=>loslassen(i)));
   F.push(f);
 }
@@ -507,6 +518,7 @@ function positionen(art){
     if(art==='reihe'){ x=240+i*280; y=800; }
     else if(art==='halbkreis'){ const a=Math.PI-i*Math.PI/4; x=800+560*Math.cos(a); y=820-250*Math.sin(a); }
     else if(art==='kreis'){ const a=Math.PI/2+ (i-2)*2*Math.PI/5; x=800+560*Math.cos(a); y=640+190*Math.sin(a); }
+    else if(art==='frei'&&Array.isArray(st.frei)&&st.frei[i]){ P.push(st.frei[i].slice(0,3)); continue; }
     else { const U=[[290,820],[400,580],[800,520],[1200,580],[1310,820]]; x=U[i][0]; y=U[i][1]; }
     const s=.62+.38*Math.max(0,Math.min(1,(y-440)/380));
     P.push([x,y,s]);
@@ -833,7 +845,7 @@ $('vonVorne').onclick=()=>{ $('vonVorne').blur(); vonVorne(); };
 /* Start-/Von-vorne-Knopf nur beim Vorspielen und Mitspielen mit Lied (nicht beim Improvisieren) */
 function vonVorneZeigen(){ const ok=st.modus==='vor'||(st.modus==='mit'&&st.spielart!=='imp'); $('start').hidden=!ok||st.modus==='mit'; document.body.classList.toggle('vonVorneOk',ok); }   // Hauptseite: kein „Von vorne“ beim Mitspielen (Wunsch Nutzer) – im Vollbild gibt es ihn unten
 $('lied').onchange=()=>{ st.lied=$('lied').value; merke(); liedSetzen(); $('lied').blur(); };
-$('aufstellung').value=st.aufstellung; $('aufstellung').onchange=()=>{ st.aufstellung=$('aufstellung').value; merke(); aufstellen(false); $('aufstellung').blur(); };
+$('aufstellung').value=st.aufstellung; $('aufstellung').onchange=()=>{ const alt=st.aufstellung; st.aufstellung=$('aufstellung').value; if(st.aufstellung==='frei'&&!(Array.isArray(st.frei)&&st.frei.length===5)) st.frei=positionen(alt).map(p=>p.map(v=>+v.toFixed(3))); merke(); schiebKnopfZeigen(); aufstellen(false); $('aufstellung').blur(); };
 // Klangauswahl in Rubriken
 const RUBRIKEN=[['🎹 Tasteninstrumente',['klavier','epiano']],
   ['🎶 Schlaginstrumente (Xylophon & Co.)',['marimba','xylophon','vibraphon','spieluhr','kalimba','steeldrums']],
@@ -899,7 +911,7 @@ document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textare
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
 const UE={'▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','Anleitung':'Guide',
-  'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
+  'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
   'Mitspieler:':'Players:','Wer darf spielen?':'Who may play?','🎯 Nur wer dran ist':'🎯 Only whose turn it is','🎶 Alle jederzeit':'🎶 Everyone, any time','✕ Vollbild aus':'✕ Exit full screen',
   '● Eigenes Lied einspielen':'● Record your own song',
@@ -981,9 +993,44 @@ if($('anzeigeKnopf')) $('anzeigeKnopf').onclick=()=>{ st.anzeige=anzeigeArt()===
 function figurenZeigen(){ const aus=!!st.figurenAus&&document.body.classList.contains('vollbild'); document.body.classList.toggle('ohneFiguren',aus);   // Figuren ausblenden gilt nur im Vollbild
   const k=$('figurKnopf'); k.textContent=aus?L('👥 Figuren an','👥 Figures on'):L('👥 Figuren aus','👥 Figures off'); k.setAttribute('aria-pressed',aus);
   k.title=aus?L('Die fünf Figuren wieder zeigen','Show the five figures again'):L('Nur die Notenreihen zeigen','Show only the rows of notes');
-  anzeigeKnopfZeigen(); vorspielKnopfZeigen();
+  anzeigeKnopfZeigen(); vorspielKnopfZeigen(); schiebKnopfZeigen();
   bandGroesse(); setTimeout(()=>{ bandGroesse(); buehneAnpassen(); },60); }
 $('figurKnopf').onclick=()=>{ st.figurenAus=!st.figurenAus; merke(); $('figurKnopf').blur(); figurenZeigen(); if(LIED) bandBauen(); };
+/* ---- Aufstellung „Frei“: Figuren im Vollbild verschieben und vergrößern/verkleinern (Finger, Maus, Mausrad) ---- */
+let schieben=false;
+function schiebKnopfZeigen(){ const k=$('schiebKnopf'); if(!k) return;
+  const ok=st.aufstellung==='frei'&&document.body.classList.contains('vollbild')&&!document.body.classList.contains('ohneFiguren')&&!document.body.classList.contains('einspielen');
+  if(!ok) schieben=false;
+  k.hidden=!ok; document.body.classList.toggle('verschieben',schieben);
+  k.textContent=schieben?L('✓ Fertig','✓ Done'):L('✋ Verschieben','✋ Move');
+  k.setAttribute('aria-pressed',schieben); k.title=L('Figuren verschieben und größer/kleiner machen','Move the figures and make them bigger/smaller'); }
+$('schiebKnopf').onclick=()=>{ schieben=!schieben; $('schiebKnopf').blur(); schiebKnopfZeigen(); };
+(function(){
+  const sv=$('svg'), Z=new Map(); let fig=null, start=null;
+  const punkt=e=>{ const m=sv.getScreenCTM(); if(!m) return {x:0,y:0}; const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()); return {x:p.x,y:p.y}; };
+  const grenz=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function setze(f,x,y,s){ f.zx=f.x=grenz(x,60,1540); f.zy=f.y=grenz(y,330,905); f.zs=f.s=grenz(s,.3,Math.min(1.8,(f.zy-160)/410)); }   // Kopf bleibt sichtbar
+  function sichern(){ st.frei=F.map(f=>[+f.zx.toFixed(1),+f.zy.toFixed(1),+f.zs.toFixed(3)]); merke(); }
+  const an=()=>document.body.classList.contains('verschieben');
+  sv.addEventListener('pointerdown',e=>{ if(!an()) return; e.preventDefault();
+    const p=punkt(e); Z.set(e.pointerId,p); try{ sv.setPointerCapture(e.pointerId); }catch(_){}
+    const g=e.target.closest&&e.target.closest('.fig');
+    if(Z.size===1){ fig=g?F[+g.dataset.fig]:null; if(fig){ fig.g.classList.add('zieh'); start={p,x:fig.zx,y:fig.zy,s:fig.zs}; } }
+    else if(Z.size===2&&fig){ const [a,b]=[...Z.values()]; start={zwei:true,d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:fig.zs,x:fig.zx,y:fig.zy,m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}; }
+  });
+  sv.addEventListener('pointermove',e=>{ if(!an()||!Z.has(e.pointerId)||!fig||!start) return; e.preventDefault();
+    Z.set(e.pointerId,punkt(e));
+    if(start.zwei&&Z.size>=2){ const [a,b]=[...Z.values()], d=Math.hypot(a.x-b.x,a.y-b.y), m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+      setze(fig,start.x+m.x-start.m.x,start.y+m.y-start.m.y,start.s*d/start.d); }
+    else if(!start.zwei){ const p=Z.get(e.pointerId); setze(fig,start.x+p.x-start.p.x,start.y+p.y-start.p.y,start.s); }
+  });
+  const ende=e=>{ if(!Z.has(e.pointerId)) return; Z.delete(e.pointerId);
+    if(fig&&Z.size===1){ const p=[...Z.values()][0]; start={p,x:fig.zx,y:fig.zy,s:fig.zs}; }   // von zwei auf einen Finger: weiter schieben
+    if(Z.size===0){ if(fig){ fig.g.classList.remove('zieh'); sichern(); } fig=null; start=null; } };
+  ['pointerup','pointercancel'].forEach(ev=>sv.addEventListener(ev,ende));
+  sv.addEventListener('wheel',e=>{ if(!an()) return; const g=e.target.closest&&e.target.closest('.fig'); if(!g) return; e.preventDefault();
+    const f=F[+g.dataset.fig]; setze(f,f.zx,f.zy,f.zs*Math.exp(-e.deltaY*0.0015)); clearTimeout(sv._rad); sv._rad=setTimeout(sichern,300); },{passive:false});
+})();
 figurenZeigen();
 akkWahlBauen(); impWahlBauen(); liedListe(); liedSetzen(); aufstellen(true); modus(st.modus); meineZeigen(); klavierBeschriften(); buehneAnpassen(); if(EN) ueKnoten(document.body); if(document.fonts) document.fonts.ready.then(buehneAnpassen);
 // Offline: App und alle Klänge im Gerät speichern (Service Worker)

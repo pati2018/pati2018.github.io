@@ -23,7 +23,7 @@ Der SoundWhacker ist eine weiße Röhre mit **zwei schwarzen Ringen** – einer 
 | Start / Stopp beim Vorspielen | Knopf **▶ Start** oder **Leertaste** |
 | Mitspielen neu beginnen | **↺ Von vorne** |
 | Tempo | Regler von **40 %** („langsam zum Üben“) über **100 %** („normal“) bis 130 % |
-| Aufstellung | **Reihe, Halbkreis** (Standard), **Kreis** oder **offenes U** – die Figuren laufen sanft an ihren neuen Platz |
+| Aufstellung | **Reihe, Halbkreis** (Standard), **Kreis** oder **offenes U** – die Figuren laufen sanft an ihren neuen Platz. **✋ Frei (selbst schieben):** Im Vollbild erscheint unten der Knopf „✋ Verschieben“. Dann eine Figur mit dem Finger oder der Maus ziehen = verschieben; zwei Finger auseinander/zusammen oder Mausrad = größer/kleiner. „✓ Fertig“ – jetzt spielen die Figuren wieder. Die Aufstellung bleibt gespeichert. |
 | Klang | Nach **Rubriken** sortiert: 🎹 Tasteninstrumente (Klavier, E-Piano) – 🎶 Schlaginstrumente (Marimba, Xylophon, Vibraphon, Spieluhr, Kalimba, Steeldrums) – 🎸 Gitarren & Zupfinstrumente (Gitarre, Harfe, Koto, verzerrte Gitarren) – 🎺 Blasinstrumente (Flöten, Klarinette, Saxophone) – 🥁 Schlagzeug – ✨ Geräusche & Effekte |
 | Schlagzeug | 6 Sets: **Standard, Rock, Elektro, 808, Jazz, Besen** (unten in der Klangauswahl) – siehe „Schlagzeug“ |
 | Geräusche | **✨ Geräusche & Effekte** (ganz unten in der Klangauswahl) – siehe „Geräusche & Effekte“ |

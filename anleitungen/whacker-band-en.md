@@ -26,7 +26,7 @@ The SoundWhacker is a white tube with **two black rings** – one at the top, on
 | Start / stop (Band plays) | **▶ Start** button or the **space bar** |
 | Start the song again | **↺ From the start** – in the bar and, in full screen, at the bottom left |
 | Tempo | Slider from **40 %** (“slow, for practice”) via **100 %** (“normal”) up to 130 % |
-| Formation | **Row, Semicircle** (default), **Circle** or **Open U** – the figures walk smoothly to their new places |
+| Formation | **Row, Semicircle** (default), **Circle** or **Open U** – the figures walk smoothly to their new places. **✋ Free (move yourself):** in full screen the button “✋ Move” appears at the bottom. Drag a figure with your finger or the mouse to move it; pinch with two fingers or use the mouse wheel to make it bigger/smaller. “✓ Done” – now the figures play again. The formation is saved. |
 | Sound | Sorted into **groups**: 🎹 Keyboards (piano, electric piano) – 🎶 Mallets (marimba, xylophone, vibraphone, music box, kalimba, steel drums) – 🎸 Guitars & plucked strings (guitar, harp, koto, distorted guitars) – 🎺 Wind instruments (flutes, clarinet, saxophones) – 🥁 Drums – ✨ Noises & effects |
 | Drums | 6 kits: **Standard, Rock, Electronic, 808, Jazz, Brushes** – see “Drums” |
 | Noises | **✨ Noises & effects** – see “Noises & effects” |

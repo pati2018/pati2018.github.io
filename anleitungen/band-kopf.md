@@ -1,6 +1,6 @@
 # Kopf-Keyboard
 
-Große bunte Tasten zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit **„▶ Spielen“** geht es zum Spielen. Dort stehen **genau die Tasten, die das Lied braucht** – groß und in den **Boomwhacker-Farben** (c rot, d orange, e gelb, f hellgrün, g türkis, a lila, h pink; Halbtöne dazwischen). Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch.
+Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit **„▶ Spielen“** geht es zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch.
 
 ## Die Hauptseite
 
@@ -14,7 +14,7 @@ Große bunte Tasten zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles 
 | 💾 Meine Lieder | Eigene Lieder auswählen, umbenennen, herunterladen, löschen |
 
 Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
-„Meine Lieder“ teilt sich die App mit der SoundWhacker Band. Die Klaviatur beim Einspielen ist ebenfalls in Boomwhacker-Farben.
+„Meine Lieder“ teilt sich die App mit der SoundWhacker Band.
 
 **Mitte – Lied und Klang**
 
@@ -23,17 +23,16 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 **Unten – was wird gespielt?**
 
-- **🎵 Lied spielen** – ⭐-Lieder (höchstens 5 Töne): jede Taste = ein SoundWhacker (Nummer oben auf der Taste). Lieder mit mehr Tönen: alle Töne des Liedes als Tasten; jede Taste klingt, der richtige Ton bringt das Lied weiter.
-- **🎸 Akkorde spielen** – je Akkord eine Taste (Farbe des Grundtons).
+- **🎵 Lied spielen** – ⭐-Lieder (höchstens 5 Töne): jede Taste = ein SoundWhacker (Nummer oben auf der Taste). Lieder mit mehr Tönen: jede Taste klingt, der richtige Ton bringt das Lied weiter.
+- **🎸 Akkorde spielen** – je Akkord eine weiße Taste mit dem Akkordnamen.
 - **🎲 Improvisieren** – fünf Tasten mit dem Instrument je SoundWhacker; jede Berührung spielt einen Zufallston aus der eingestellten Tonleiter.
 
 ## Spielen
 
-Oben rechts **„▶ Spielen“** antippen. Zu sehen sind die Notenreihe (Kugeln in den Tonfarben) und darunter die Tasten. Die Taste, die als Nächstes dran ist, hat einen weißen Rahmen; jede klingende Taste leuchtet auf. Unten die Knöpfe:
+Oben rechts **„▶ Spielen“** antippen. Zu sehen ist nur die Klaviatur. Die Taste, die als Nächstes dran ist, ist leicht grau mit einem Strich unten; jede klingende Taste wird kurz grau. Unten die Knöpfe:
 
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
-- **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten leuchten mit
-- **🎹 Tasten aus/an** – nur die Notenreihe, schön groß
+- **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten gehen mit
 - **😶 Kopf** – Kopfsteuerung an (Kamera erlauben). Jede Kopfbewegung spielt den nächsten Ton. Danach kurz zurück zur Mitte.
   Im Kästchen links: **↔ Links/rechts** oder **↕ Nicken**, Regler **grob – fein**, **⌖ Mitte neu setzen**.
   Mit **„▾ Einstellungen ausblenden“** verschwindet das Kästchen; der Knopf **„⚙ Einstellen“** holt es zurück. Sein Punkt zeigt: blau = bereit, orange = erst zurück zur Mitte, grau = kein Gesicht.

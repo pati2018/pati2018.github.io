@@ -90,10 +90,10 @@ window.APPS = [
   },
   {
     id: "band-kopf",
-    version: 2, update: "2026-12-04", neu: "Neuer Name „Kopf-Keyboard“: große bunte Tasten in Boomwhacker-Farben statt Figuren, bunte Klaviatur",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 3, update: "2026-12-04", neu: "Neuer Name „Kopf-Keyboard“: echte schwarz-weiße Klaviatur statt Figuren",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
-    kurz: "Große bunte Tasten in Boomwhacker-Farben – genau die Töne, die das Lied braucht. Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch antippen oder mit SoundWhackern 1–5.",
+    kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes. Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch antippen oder mit SoundWhackern 1–5.",
     link: "https://pati2018.github.io/band-kopf/",
     repo: "https://github.com/pati2018/pati2018.github.io/tree/main/band-kopf",
     kategorie: "Musik",

@@ -1262,22 +1262,23 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden&&KOPF.an){
 /* ---- 👆 Touchpad (Wunsch Nutzer 04.12.2026): Knopf neben „😶 Kopf“. Dann ist der ganze Bildschirm eine einzige Taste:
    jedes Tippen spielt den nächsten Ton der Melodie bzw. den nächsten Akkord (beim Improvisieren einen Zufallston) – solange der Finger liegt, klingt er.
    Zurück: Knopf „✕ Touchpad aus“ unten rechts 1,5 s gedrückt HALTEN (kurzes Antippen reicht nicht – sonst beendet man es aus Versehen), oder Esc. ---- */
-var TP={an:false,finger:new Map()};
+var TP={an:false,finger:new Set(),halt:null};   /* mehrere Finger zählen wie EIN Finger (Wunsch Nutzer): Ton nur beim ersten Finger, aus erst wenn alle oben sind */
 function touchKnopfZeigen(){ const k=$('touchKnopf'); if(!k) return; const B=document.body;
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&(st.modus==='mit'||st.modus==='vor');
   if(!ok&&TP.an) touchpad(false);
   k.hidden=!ok; k.textContent=L('👆 Touchpad','👆 Touchpad'); k.setAttribute('aria-pressed',TP.an); }
 function touchpad(an){ TP.an=an; $('touchPad').hidden=!an; touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
   $('touchAus').querySelector('span').textContent=L('✕ Touchpad aus (halten)','✕ Touchpad off (hold)'); if(an) audio(); }
-function touchFrei(){ TP.finger.forEach(g=>{ tastenFrei(g); loslassen(g.fig); }); TP.finger.clear(); }
+function touchFrei(){ const g=TP.halt; if(g){ tastenFrei(g); loslassen(g.fig); } TP.halt=null; TP.finger.clear(); }
 $('touchKnopf').onclick=()=>{ $('touchKnopf').blur(); touchpad(!TP.an); };
 (function(){ const pad=$('touchPad'), aus=$('touchAus'), balken=aus.querySelector('i');
   pad.addEventListener('pointerdown',e=>{ if(e.target.closest('#touchAus')) return; e.preventDefault(); audio();
+    const schonDa=TP.finger.size>0; TP.finger.add(e.pointerId); if(schonDa) return;   // weiterer Finger: kein neuer Ton
     if(!LIED||!LIED.noten||!LIED.noten.length) return;
-    const i=naechsteFig(); letzterTon=null; spielerTon(i); const g={fig:i}; TP.finger.set(e.pointerId,g); tastenHalten(g,letzterTon);
+    const i=naechsteFig(); letzterTon=null; spielerTon(i); const g={fig:i}; TP.halt=g; tastenHalten(g,letzterTon);
     const w=document.createElement('span'); w.className='welle'; w.style.left=e.clientX+'px'; w.style.top=e.clientY+'px'; pad.appendChild(w);
     const an=w.animate?w.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(1.6)',opacity:0}],{duration:450,easing:'ease-out'}):null; setTimeout(()=>w.remove(),460); });
-  const hoch=e=>{ const g=TP.finger.get(e.pointerId); if(!g) return; TP.finger.delete(e.pointerId); loslassen(g.fig); setTimeout(()=>tastenFrei(g),40); };
+  const hoch=e=>{ if(!TP.finger.delete(e.pointerId)||TP.finger.size) return; const g=TP.halt; TP.halt=null; if(!g) return; loslassen(g.fig); setTimeout(()=>tastenFrei(g),40); };
   ['pointerup','pointercancel'].forEach(ev=>pad.addEventListener(ev,hoch));
   pad.addEventListener('contextmenu',e=>e.preventDefault());
   // Beenden nur durch Halten

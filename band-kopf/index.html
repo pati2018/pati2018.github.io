@@ -268,6 +268,7 @@
   #touchAus{position:absolute;right:18px;top:18px;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #fff;background:#e5484d;color:#fff;font:800 19px/1.2 inherit;overflow:hidden;touch-action:none}
   #touchAus i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none}
   #touchAus span{position:relative}
+  html.tpAn, html.tpAn body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}   /* Touchpad: Seite steht ganz fest */
 </style>
 </head>
 <body>
@@ -1267,7 +1268,7 @@ function touchKnopfZeigen(){ const k=$('touchKnopf'); if(!k) return; const B=doc
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&(st.modus==='mit'||st.modus==='vor');
   if(!ok&&TP.an) touchpad(false);
   k.hidden=!ok; k.textContent=L('👆 Touchpad','👆 Touchpad'); k.setAttribute('aria-pressed',TP.an); }
-function touchpad(an){ TP.an=an; $('touchPad').hidden=!an; touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
+function touchpad(an){ TP.an=an; $('touchPad').hidden=!an; document.documentElement.classList.toggle('tpAn',an); touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
   $('touchAus').querySelector('span').textContent=L('✕ Touchpad aus (halten)','✕ Touchpad off (hold)'); if(an) audio(); }
 function touchFrei(){ const g=TP.halt; if(g){ tastenFrei(g); loslassen(g.fig); } TP.halt=null; TP.finger.clear(); }
 $('touchKnopf').onclick=()=>{ $('touchKnopf').blur(); touchpad(!TP.an); };
@@ -1281,6 +1282,10 @@ $('touchKnopf').onclick=()=>{ $('touchKnopf').blur(); touchpad(!TP.an); };
   const hoch=e=>{ if(!TP.finger.delete(e.pointerId)||TP.finger.size) return; const g=TP.halt; TP.halt=null; if(!g) return; loslassen(g.fig); setTimeout(()=>tastenFrei(g),40); };
   ['pointerup','pointercancel'].forEach(ev=>pad.addEventListener(ev,hoch));
   pad.addEventListener('contextmenu',e=>e.preventDefault());
+  /* Wackeln/Wischen sperren (Wunsch Nutzer): jede Berührung auf dem Touchpad bleibt beim Touchpad – kein Rollen, Zoomen, Zurückwischen der Seite.
+     (Die Systemgesten des iPads mit 4–5 Fingern kann eine Web-App nicht sperren – dafür „Geführter Zugriff“ bzw. Multitasking-Gesten in den iPad-Einstellungen ausschalten.) */
+  ['touchstart','touchmove','touchend'].forEach(ev=>pad.addEventListener(ev,e=>{ if(!e.target.closest('#touchAus')||ev!=='touchend') e.preventDefault(); },{passive:false}));
+  ['gesturestart','gesturechange','gestureend'].forEach(ev=>pad.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
   // Beenden nur durch Halten
   let t0=0, raf=0; const HALT=1500;
   const stop=()=>{ cancelAnimationFrame(raf); t0=0; balken.style.width='0'; };

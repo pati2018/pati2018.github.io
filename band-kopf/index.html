@@ -368,6 +368,7 @@
     <div class="zeile impZeile">
       <label>Tonart <select id="impWurzel"></select></label>
       <label>Skala <select id="impSkala"></select></label>
+      <label>Oktave <select id="impOktave"><option value="-2">sehr tief</option><option value="-1">tief</option><option value="0">mittel</option><option value="1">hoch</option><option value="2">sehr hoch</option></select></label>
       <label>Anzahl Töne <input type="range" id="impAnzahl" min="3" max="15" step="1"> <b id="impAnzahlWert"></b></label>
     </div>
   </div>
@@ -531,7 +532,7 @@ function aus(v,wann){ if(!v||v.los) return; v.los=true; const t=Math.max(wann||0
 function loslassen(fig){ impStop(fig); const v=stimmen[fig]; if(v&&ctx) aus(v,Math.max(ctx.currentTime,v.t0+.25)); if(typeof recLos==='function'){ recLos(recIdx[fig]); recIdx[fig]=null; } }
 
 // Zufallstöne aus der eingestellten Skala – jede Berührung eines SoundWhackers spielt einen Ton, jeder darf jederzeit
-function impToene(){ const sk=SKALEN[st.imp.skala]||SKALEN.durpenta; let b=60+(+st.imp.wurzel||0); if(b>64) b-=12; const t=[];
+function impToene(){ const sk=SKALEN[st.imp.skala]||SKALEN.durpenta; let b=60+(+st.imp.wurzel||0); if(b>64) b-=12; b+=12*(+st.imp.okt||0);   /* Oktave wählbar (Wunsch Nutzer) */ const t=[];
   for(let o=0;t.length<st.imp.anzahl;o++) for(const iv of sk.iv){ if(t.length<st.imp.anzahl) t.push(b+12*o+iv); } return t; }
 let impIdx=-1;
 function impNote(i){ const T=impToene(); let k;
@@ -931,6 +932,7 @@ function impWahlBauen(){
   const w=$('impWurzel'); WURZEL.forEach((n,j)=>w.appendChild(new Option(n,j))); w.value=st.imp.wurzel;
   const sk=$('impSkala'); for(const k in SKALEN) sk.appendChild(new Option(SKALEN[k].n,k)); sk.value=st.imp.skala;
   const an=$('impAnzahl'); an.value=st.imp.anzahl;
+  const ok=$('impOktave'); ok.value=String(+st.imp.okt||0); ok.onchange=()=>{ st.imp.okt=+ok.value; merke(); ok.blur(); };
   const zeig=()=>{ $('impAnzahlWert').textContent=st.imp.anzahl; };
   w.onchange=()=>{ st.imp.wurzel=+w.value; merke(); zeig(); w.blur(); }; sk.onchange=()=>{ st.imp.skala=sk.value; merke(); zeig(); sk.blur(); };
   an.oninput=()=>{ st.imp.anzahl=+an.value; merke(); zeig(); };
@@ -1029,7 +1031,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',

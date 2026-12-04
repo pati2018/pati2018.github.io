@@ -84,6 +84,13 @@
   #tasten .ta.w.an{background:linear-gradient(#5fd48a,#36b866);color:#0d2a17}   /* klingende Taste wird grün (Wunsch Nutzer) */
   #tasten .ta.s.an{background:linear-gradient(#3fbf6f,#23874a);color:#fff}
   @media (prefers-reduced-motion:reduce){#tasten .ta{transition:none}}
+  /* Akkorde: Akkordnamen über der Klaviatur, die Tasten des Akkords werden grün */
+  #akkReihe{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 12px 0}
+  #akkReihe[hidden]{display:none}
+  #akkReihe button{min-width:84px;min-height:56px;padding:6px 14px;border-radius:12px;border:2px solid #6b7280;background:#f4f5f8;color:#1d2230;font:inherit;font-weight:800;font-size:22px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+  #akkReihe button .nr{font-size:14px;opacity:.65;margin-right:6px}
+  #akkReihe button.naechst{background:#d9dde5;box-shadow:inset 0 -5px 0 #8a93a6}
+  #akkReihe button.an{background:#5fd48a;border-color:#36b866;color:#0d2a17}
   /* Aufstellung „Frei“: Figuren verschieben/vergrößern (nur im Vollbild, Wunsch Nutzer 04.12.2026) */
   body.verschieben #svg{touch-action:none;cursor:grab}
   body.verschieben #svg .fig{cursor:grab}
@@ -289,6 +296,7 @@
   <div id="band" aria-hidden="true"></div>
   <div class="buehne" id="buehne">
     <svg id="svg" viewBox="0 150 1600 760" aria-hidden="true"></svg>
+    <div id="akkReihe" role="group" aria-label="Akkorde" hidden></div>
     <div id="tasten" role="group" aria-label="Tasten des Liedes"></div>
     <div id="schiebHinweis">✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner</div>
   </div>
@@ -962,7 +970,7 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   bu.style.height=frei+'px';
   const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
-  const weisse=Math.max(1,(TK||[]).filter(k=>k.w).length), kw=Math.min(72,(r.width-rand)/weisse,(frei-rand)/4.2);
+  const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length), kw=Math.min(96,(r.width-rand)/weisse,(frei-rand-ah)/4.2);
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(kw*4.2)+'px';
 }
 var anpT=0; function spaeterAnpassen(){ clearTimeout(anpT); anpT=setTimeout(buehneAnpassen,60); }
@@ -1260,7 +1268,10 @@ var TK=[];
 function tastenBauen(){ const box=$('tasten'); if(!box||!LIED) return;
   const imp=st.modus==='mit'&&st.spielart==='imp', schwarz=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
   if(imp) TK=[0,1,2,3,4].map(i=>({fig:i,w:1,nr:i+1,b:'',s:(KLAENGE[st.imp.klang[i]]||{n:''}).n.split(' (')[0]}));
-  else if(LIED.akk) TK=FIGTON.map((m,i)=>m==null?null:{fig:i,m,w:1,nr:i+1,b:akkName(m)}).filter(Boolean);
+  else if(LIED.akk){ // Akkorde: Klaviatur über alle Töne der Dreiklänge (ohne den tiefen Bass), Akkordnamen darüber
+    const alle=[]; FIGTON.forEach(m=>{ if(m!=null) alle.push(...akkToene(m).slice(1)); });
+    let lo=Math.min(...alle), hi=Math.max(...alle); if(schwarz(lo)) lo--; if(schwarz(hi)) hi++;
+    TK=[]; for(let m=lo;m<=hi;m++) TK.push({m,w:!schwarz(m),b:''}); }
   else { // Melodie: echte Klaviatur vom tiefsten bis zum höchsten Ton des Liedes (an den Rändern immer weiße Tasten)
     let lo=Math.min(...TOENE), hi=Math.max(...TOENE); if(schwarz(lo)) lo--; if(schwarz(hi)) hi++;
     TK=[]; for(let m=lo;m<=hi;m++){ const f=fuenf()?FIGTON.indexOf(m):-1, k={m,w:!schwarz(m),b:TOENE.includes(m)?tonName(m):''}; if(f>=0){ k.fig=f; k.nr=f+1; } TK.push(k); } }
@@ -1269,14 +1280,21 @@ function tastenBauen(){ const box=$('tasten'); if(!box||!LIED) return;
     if(k.w){ st_='left:'+(wi*bw)+'%;width:'+bw+'%'; wi++; } else st_='left:'+(wi*bw-bw*.31)+'%;width:'+(bw*.62)+'%';
     return '<button type="button" tabindex="-1" class="ta '+(k.w?'w':'s')+'" data-k="'+j+'" style="'+st_+'">'+(k.nr?'<span class="nr">'+k.nr+'</span>':'')+'<b></b>'+(k.s?'<small></small>':'')+'</button>'; }).join('');
   [...box.children].forEach((d,j)=>{ d.querySelector('b').textContent=TK[j].b; if(TK[j].s) d.querySelector('small').textContent=TK[j].s; d.setAttribute('aria-label',(TK[j].nr?'SW'+TK[j].nr+' ':'')+(TK[j].b||TK[j].s||(TK[j].m!=null?tonName(TK[j].m):''))); });
+  const ar=$('akkReihe'), akk=!imp&&!!LIED.akk; ar.hidden=!akk;
+  ar.innerHTML=akk?FIGTON.map((m,i)=>m==null?'':'<button type="button" tabindex="-1" data-fig="'+i+'"><span class="nr">'+(i+1)+'</span>'+akkName(m)+'</button>').join(''):'';
   tastenNaechst(); if(typeof buehneAnpassen==='function') buehneAnpassen(); }
+const akkDrei=m=>akkToene(m).slice(1);   // Töne des Akkords auf der Klaviatur (ohne tiefen Bass)
 function tastenNaechst(){ const box=$('tasten'); if(!box) return; const n=st.modus==='mit'&&st.spielart!=='imp'&&LIED&&LIED.noten[pos];
-  [...box.children].forEach((d,j)=>d.classList.toggle('naechst',!!n&&!!TK[j]&&TK[j].m===n.m)); }
-function tasteBlitz(pred,wann,dauer){ const box=$('tasten'); if(!box) return; const j=TK.findIndex(pred); if(j<0) return; const d=box.children[j]; if(!d) return;
-  const warte=wann&&ctx?Math.max(0,(wann-ctx.currentTime)*1000):0, lang=Math.max(180,Math.min(600,(dauer||.35)*1000));
-  setTimeout(()=>{ d.classList.add('an'); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove('an'),lang); },warte); }
+  const soll=n?(istAkk(n.m)?akkDrei(n.m):[n.m]):[];
+  [...box.children].forEach((d,j)=>d.classList.toggle('naechst',!!TK[j]&&soll.includes(TK[j].m)));
+  [...$('akkReihe').children].forEach(b=>b.classList.toggle('naechst',!!n&&FIGTON[+b.dataset.fig]===n.m)); }
+function blitzEl(d,warte,lang){ setTimeout(()=>{ d.classList.add('an'); clearTimeout(d._t); d._t=setTimeout(()=>d.classList.remove('an'),lang); },warte); }
+function tasteBlitz(pred,wann,dauer,midi){ const box=$('tasten'); if(!box) return;   // alle passenden Tasten werden grün (bei Akkorden der ganze Dreiklang)
+  const warte=wann&&ctx?Math.max(0,(wann-ctx.currentTime)*1000):0, lang=Math.max(180,Math.min(700,(dauer||.35)*1000));
+  TK.forEach((k,j)=>{ if(pred(k)&&box.children[j]) blitzEl(box.children[j],warte,lang); });
+  if(midi!=null&&istAkk(midi)) [...$('akkReihe').children].forEach(b=>{ if(FIGTON[+b.dataset.fig]===midi) blitzEl(b,warte,lang); }); }
 // Jeder Ton lässt seine Taste aufleuchten (auch beim Vorspielen und per Kopf), beim Improvisieren die Taste des SoundWhackers
-var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ const v=tonOhneBlitz.apply(this,arguments); try{ if(!(st.modus==='mit'&&st.spielart==='imp')) tasteBlitz(k=>k.m===midi,wann,dauer); }catch(e){} return v; };
+var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ const v=tonOhneBlitz.apply(this,arguments); try{ if(!(st.modus==='mit'&&st.spielart==='imp')) { const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); } }catch(e){} return v; };
 var schlagOhneBlitz=schlag; schlag=function(i,w,l){ schlagOhneBlitz(i,w,l); try{ if(st.modus==='mit'&&st.spielart==='imp') tasteBlitz(k=>k.fig===i,0,.3); }catch(e){} };
 (function(){ const box=$('tasten'), gedrueckt=new Map();
   box.addEventListener('pointerdown',e=>{ const d=e.target.closest('.ta'); if(!d) return; e.preventDefault(); audio();
@@ -1284,6 +1302,7 @@ var schlagOhneBlitz=schlag; schlag=function(i,w,l){ schlagOhneBlitz(i,w,l); try{
     const k=TK[+d.dataset.k]; if(!k) return;
     if(k.fig!=null){ gedrueckt.set(e.pointerId,{fig:k.fig}); spielerTon(k.fig); return; }
     const n=LIED&&LIED.noten[pos];
+    if(st.modus==='mit'&&!laeuft&&n&&istAkk(n.m)&&akkDrei(n.m).includes(k.m)){ const f=FIGTON.indexOf(n.m); gedrueckt.set(e.pointerId,{fig:f}); spielerTon(f); return; }   // Taste des nächsten Akkords: Akkord klingt, Folge geht weiter
     if(st.modus==='mit'&&!laeuft&&n&&n.m===k.m){ gedrueckt.set(e.pointerId,{fig:0}); spielerTon(0); }   // richtiger Ton: das Lied geht weiter
     else gedrueckt.set(e.pointerId,{v:ton(0,k.m,0,0,true)});   // anderer Ton: klingt, das Lied wartet
   });
@@ -1291,6 +1310,7 @@ var schlagOhneBlitz=schlag; schlag=function(i,w,l){ schlagOhneBlitz(i,w,l); try{
     if(g.fig!=null) loslassen(g.fig); else if(g.v&&ctx) aus(g.v,Math.max(ctx.currentTime,g.v.t0+.25)); };
   ['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,los));
   window.addEventListener('resize',()=>{ clearTimeout(box._rt); box._rt=setTimeout(tastenBauen,120); });
+  $('akkReihe').addEventListener('pointerdown',e=>{ const b=e.target.closest('button'); if(!b) return; e.preventDefault(); audio(); gedrueckt.set(e.pointerId,{fig:+b.dataset.fig}); spielerTon(+b.dataset.fig); });
 })();
 figurenZeigen();
 akkWahlBauen(); impWahlBauen(); liedListe(); liedSetzen(); aufstellen(true); modus(st.modus); meineZeigen(); klavierBeschriften(); buehneAnpassen(); if(EN) ueKnoten(document.body); if(document.fonts) document.fonts.ready.then(buehneAnpassen);

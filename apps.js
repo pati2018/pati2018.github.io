@@ -89,6 +89,19 @@ window.APPS = [
     datum: "2026-11-26"
   },
   {
+    id: "band-kopf",
+    version: 1, update: "2026-12-04", neu: "Erste Version",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    zaehler: "/band-kopf/",
+    titel: "SoundWhacker Band Kopfsteuerung",
+    kurz: "Die SoundWhacker Band zum Spielen mit Kopfbewegungen: Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch mit SoundWhackern 1–5.",
+    link: "https://pati2018.github.io/band-kopf/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/band-kopf",
+    kategorie: "Musik",
+    symbol: "😶",
+    bild: "band-kopf/icons/icon-192.png",
+    datum: "2026-12-04"
+  },
+  {
     id: "whacker-band",
     version: 86, update: "2026-12-04", neu: "Kopfsteuerung im Vollbild (Links/rechts oder Nicken, Einstellungen ausblendbar) · Aufstellung „✋ Frei“",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md

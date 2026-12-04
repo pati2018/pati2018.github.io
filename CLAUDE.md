@@ -67,7 +67,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
 
 - **Veröffentlichung:** GitHub Pages direkt aus `main`. Nach dem Push ist die
   Änderung nach 1–2 Minuten online.
-- **Sicherungen:** Stabile Stände liegen als eigene Branches (`stabil-v1` bis `stabil-v13`,
+- **Sicherungen:** Stabile Stände liegen als eigene Branches (`stabil-v1` bis `stabil-v14`,
   `stabil/tischharfe-v1.0`, `stabil/trommelball-v1.0`, `stabil/motion-watch-v1.0`).
   Vor größeren Umbauen einen neuen Stand sichern.
 - **Apps:** Die Liste aller Apps steht in `apps.js` (`window.APPS`).
@@ -128,6 +128,11 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
       **Ton-Freigabe (01.12.2026, Fehler: Band „spielte“ in Riffs Rahmen stumm und holte alles erst beim nächsten Tippen nach):** Browser (v. a. Safari) lassen den AudioContext erst nach einem Tippen IN der Seite laufen.
       Band stellt `window.__tonFrei()` bereit; Riff ruft es bei jedem echten Tippen/jeder Taste bei sich synchron auf (`tonImRahmenFrei`). `vorspielen` prüft vorher `tonSicherstellen()` – noch gesperrt → großer gelber Knopf „🔊 Einmal hier tippen“ + Fehlermeldung an Riff,
       zweiter Aufruf wartet bis 30 s aufs Tippen. Test mit nachgebildeter Sperre: Scratchpad `kap1/test-ton.js` (ohne / riff-tipp / band-tipp).
+    - `band-kopf/` – **SoundWhacker Band Kopfsteuerung** (04.12.2026, Wunsch Nutzer; eigenständige Kopie der Band, Sicherung der Band davor Branch `stabil-v14`). Gleicher Code wie `whacker-band/index.html` (bei Fehlerkorrekturen in der Band prüfen, ob sie auch hier hingehören), aber **Einstell-Hauptseite**:
+      oben 4 Knöpfe Lied einspielen · Akkorde einspielen · Improvisation einstellen · Meine Lieder (Vorspielen/Mitspielen-Knöpfe ausgeblendet; aktiven Knopf nochmal tippen = zurück), darunter mit Abstand 3 Kästchen Lied | Klang + breiter Hallregler | Aufstellung (`.kFeld` im Gitter `#hauptLeiste`),
+      darunter 3 große Knöpfe `#kWahl` 🎵 Lied spielen | 🎸 Akkorde spielen | 🎲 Improvisieren (`st.wahl`, `wahlSetzen()` klickt die versteckten Spielart-Knöpfe: fest + Alle jederzeit bzw. imp; Liedliste nach Wahl gefiltert, je Wahl eigenes Lied `st.lied_<wahl>`). Bühne nur im Spielen-Bildschirm.
+      „⛶ Vollbild“ heißt **„▶ Spielen“**, „✕ Vollbild aus“ heißt **„↩ Zurück“**; Spielen-Bildschirm wie in der Band (Von vorne, Vorspielen, Figuren aus, 😶 Kopf …). Einstellungen in `band-kopf`, eigene Lieder geteilt (`whacker-band-lieder`), Kopf-Einstellungen geteilt (`whacker-band-kopf`).
+      Eigener Service Worker (`sw-bandkopf-…`, löscht nur eigene Caches), GoatCounter `/band-kopf/`, Riff-Kürzel `bandkopf`, Symbol = Band-Symbol mit blauem Kopf-Abzeichen. Anleitung `anleitungen/band-kopf.md` (noch ohne englische Anleitung, noch ohne Kachel in `ki-betriebssystem/` – dort ist das Raster voll).
   - **Achtung:** `tischharfe/lieder.js` lädt auch SoundWhacker Spielen (Gemeinsame Melodie), das Fagott und die SoundWhacker Band.
     Wer Lieder ändert, ändert sie in beiden Apps – und erhöht in `SoundWhacker_Spielen.html`
     die Nummer bei `../tischharfe/lieder.js?v=…`, sonst bleibt dort die alte Liste im Speicher.

@@ -86,7 +86,7 @@
   #kopfPunkt{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#3f8ee8;border:2px solid #fff;transition:background .15s}
   #kopfPunkt.wartet{background:#b0611a}
   #kopfBox .zeile{display:flex;gap:6px;align-items:center;margin-top:6px}
-  #kopfBox button{flex:1;padding:0 4px;min-height:40px;border-radius:10px;border:2px solid #3a4a78;background:#243052;color:#fff;font-size:15px;font-weight:700;font-family:inherit}
+  #kopfBox button{flex:1;min-height:40px;border-radius:10px;border:2px solid #3a4a78;background:#243052;color:#fff;font-size:15px;font-weight:700;font-family:inherit}
   #kopfBox button[aria-pressed="true"]{background:#3f8ee8;border-color:#3f8ee8}
   #kopfBox input[type=range]{flex:1;min-width:0;accent-color:#3f8ee8}
   #kopfStatus{min-height:1.2em;line-height:1.25;margin-top:4px}
@@ -244,7 +244,7 @@
     <button type="button" id="kopfZu"></button>
     <video id="kopfVideo" playsinline muted autoplay></video>
     <div id="kopfFeld"><i id="kopfInnen"></i><i id="kopfMitteZone"></i><span id="kopfPunkt"></span></div>
-    <div class="zeile"><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button><button type="button" id="kopfBeide"></button></div>
+    <div class="zeile"><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button></div>
     <div class="zeile"><small id="kopfGrob"></small><input id="kopfEmpf" type="range" min="0" max="100" step="1"><small id="kopfFein"></small></div>
     <div class="zeile"><button type="button" id="kopfMitte"></button></div>
     <div id="kopfStatus" aria-live="polite"></div>
@@ -1068,11 +1068,11 @@ $('schiebKnopf').onclick=()=>{ schieben=!schieben; $('schiebKnopf').blur(); schi
    Gesichtserkennung (MediaPipe) läuft auf dem Gerät, Modell aus ../tischharfe/kopf/. Danach erst zurück zur Mitte, dann zählt die nächste Bewegung. ---- */
 const KOPF={an:false,stream:null,face:null,loop:0,lastT:-1,cx:null,cy:null,n0:null,px:.5,py:.5,gefunden:false,verloren:0,bereit:true,zuletzt:0,verlauf:[],
   einst:{gain:9,nick:2.5,richtung:'seite',zu:false}};
-try{ const e=JSON.parse(localStorage.getItem('whacker-band-kopf')||'{}'); if(e.gain) KOPF.einst.gain=e.gain; if(e.nick) KOPF.einst.nick=e.nick; if(['seite','nicken','beide'].includes(e.richtung)) KOPF.einst.richtung=e.richtung; KOPF.einst.zu=!!e.zu; }catch(e){}
+try{ const e=JSON.parse(localStorage.getItem('whacker-band-kopf')||'{}'); if(e.gain) KOPF.einst.gain=e.gain; if(e.nick) KOPF.einst.nick=e.nick; if(['seite','nicken'].includes(e.richtung)) KOPF.einst.richtung=e.richtung; KOPF.einst.zu=!!e.zu; }catch(e){}
 const kopfMerke=()=>{ try{ localStorage.setItem('whacker-band-kopf',JSON.stringify(KOPF.einst)); }catch(e){} };
 const KOPF_BASIS=new URL('../tischharfe/kopf/',location.href).href, KOPF_AUS=.2, KOPF_MITTE=.11;
 const kopfStatus=t=>{ $('kopfStatus').textContent=t; };
-const kopfHinweis=()=>KOPF.einst.richtung==='beide'?L('Nicken oder Kopf nach links/rechts drehen = nächster Ton. Danach kurz zur Mitte.','Nod or turn your head left/right = next note. Then briefly back to the middle.'):KOPF.einst.richtung==='nicken'?L('Nicken (hoch oder runter) = nächster Ton. Danach kurz zur Mitte.','Nod (up or down) = next note. Then briefly back to the middle.')
+const kopfHinweis=()=>KOPF.einst.richtung==='nicken'?L('Nicken (hoch oder runter) = nächster Ton. Danach kurz zur Mitte.','Nod (up or down) = next note. Then briefly back to the middle.')
   :L('Kopf nach links oder rechts drehen = nächster Ton. Danach kurz zur Mitte.','Turn your head left or right = next note. Then briefly back to the middle.');
 function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=document.body;
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&(st.modus==='mit'||st.modus==='vor');
@@ -1156,9 +1156,8 @@ function kopfNaechsterTon(){
 function kopfFeldZeigen(){ const ri=KOPF.einst.richtung, A=KOPF_AUS, M=KOPF_MITTE;
   const zone=(el,d)=>{ const ix=ri==='nicken'?0:.5-d, iy=ri==='seite'?0:.5-d; Object.assign(el.style,{left:ix*100+'%',top:iy*100+'%',width:(1-2*ix)*100+'%',height:(1-2*iy)*100+'%'}); };
   zone($('kopfInnen'),A); zone($('kopfMitteZone'),M);
-  $('kopfSeite').textContent=L('↔ Seite','↔ Side'); $('kopfNicken').textContent=L('↕ Nicken','↕ Nod'); $('kopfBeide').textContent=L('✥ Beides','✥ Both');
-  $('kopfSeite').title=L('Kopf nach links oder rechts drehen','Turn head left or right'); $('kopfNicken').title=L('Kopf hoch oder runter (Nicken)','Head up or down (nod)'); $('kopfBeide').title=L('Nicken oder links/rechts – beides zählt','Nod or left/right – both count');
-  $('kopfSeite').setAttribute('aria-pressed',ri==='seite'); $('kopfNicken').setAttribute('aria-pressed',ri==='nicken'); $('kopfBeide').setAttribute('aria-pressed',ri==='beide');
+  $('kopfSeite').textContent=L('↔ Links/rechts','↔ Left/right'); $('kopfNicken').textContent=L('↕ Nicken','↕ Nod');
+  $('kopfSeite').setAttribute('aria-pressed',ri==='seite'); $('kopfNicken').setAttribute('aria-pressed',ri==='nicken');
   $('kopfMitte').textContent=L('⌖ Mitte neu setzen','⌖ Set middle again'); $('kopfGrob').textContent=L('grob','coarse'); $('kopfFein').textContent=L('fein','fine');
   $('kopfEmpf').setAttribute('aria-label',L('Empfindlichkeit: grob bis fein','Sensitivity: coarse to fine'));
   $('kopfEmpf').value=ri==='nicken'?kopfVonNick(KOPF.einst.nick):kopfVonGain(KOPF.einst.gain);
@@ -1173,9 +1172,8 @@ $('kopfKnopf').onclick=()=>{ $('kopfKnopf').blur(); KOPF.an?(kopfStop(),kopfKnop
 const kopfRichtung=ri=>{ KOPF.einst.richtung=ri; kopfMerke(); KOPF.bereit=true; kopfFeldZeigen(); if(KOPF.gefunden) kopfStatus(kopfHinweis()); };
 $('kopfSeite').onclick=()=>{ $('kopfSeite').blur(); kopfRichtung('seite'); };
 $('kopfNicken').onclick=()=>{ $('kopfNicken').blur(); kopfRichtung('nicken'); };
-$('kopfBeide').onclick=()=>{ $('kopfBeide').blur(); kopfRichtung('beide'); };
 $('kopfMitte').onclick=()=>{ $('kopfMitte').blur(); KOPF.cx=null; kopfStatus(L('Mitte neu gesetzt. ','Middle set again. ')+kopfHinweis()); };
-$('kopfEmpf').oninput=e=>{ const v=+e.target.value; const ri=KOPF.einst.richtung; if(ri!=='seite') KOPF.einst.nick=kopfZuNick(v); if(ri!=='nicken') KOPF.einst.gain=kopfZuGain(v); /* „Beides“: ein Regler für beide Richtungen */ kopfMerke(); };
+$('kopfEmpf').oninput=e=>{ const v=+e.target.value; if(KOPF.einst.richtung==='nicken') KOPF.einst.nick=kopfZuNick(v); else KOPF.einst.gain=kopfZuGain(v); kopfMerke(); };
 $('kopfEmpf').onchange=e=>e.target.blur();
 $('kopfZu').onclick=()=>{ $('kopfZu').blur(); KOPF.einst.zu=true; kopfMerke(); $('kopfBox').classList.add('zu'); kopfAufZeigen(); };
 $('kopfAuf').onclick=()=>{ $('kopfAuf').blur(); KOPF.einst.zu=false; kopfMerke(); $('kopfBox').classList.remove('zu'); kopfAufZeigen(); };

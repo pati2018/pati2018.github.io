@@ -285,7 +285,17 @@
   html.kopfVoll #kopfBox.zu > :not(video):not(#kopfZu){display:block} html.kopfVoll #kopfBox.zu > .zeile{display:flex}
   html.kopfVoll #kopfFeld{height:34px;margin:0}
   html.kopfVoll #kopfBox .zeile{margin-top:4px} html.kopfVoll #kopfBox button{min-height:36px;font-size:14px}
-  @media (max-height:500px){ html.kopfVoll #kopfFeld{display:none} html.kopfVoll #kopfBox button{min-height:30px;font-size:13px} html.kopfVoll #kopfBox .zeile{margin-top:3px} }
+  /* Kopf-Kästchen im Vollbild schöner: mittig, mehr Luft (Wunsch Nutzer 04.12.2026) */
+  html.kopfVoll #kopfBox, html.liveAn.liveKopf #kopfBox{width:310px;padding:12px 14px;border-radius:18px;text-align:center}
+  html.kopfVoll #kopfBox .zeile, html.liveKopf #kopfBox .zeile{justify-content:center;gap:10px;margin-top:10px}
+  html.kopfVoll #kopfFeld{height:40px;margin:0 0 2px}
+  html.kopfVoll #kopfBox button, html.liveKopf #kopfBox button{min-height:42px;font-size:15px;border-radius:12px;white-space:nowrap;padding:0 8px}
+  html.kopfVoll #kopfBox small, html.liveKopf #kopfBox small{font-size:14px;opacity:.85;flex:0 0 auto}
+  html.kopfVoll #kopfBox input[type=range], html.liveKopf #kopfBox input[type=range]{height:28px}
+  html.kopfVoll #kopfBox #kopfMitte, html.liveKopf #kopfBox #kopfMitte{flex:0 1 auto;width:88%;margin:2px auto 0}
+  html.kopfVoll #kopfStatus, html.liveKopf #kopfStatus{margin-top:8px;font-size:14px}
+  html.kopfVoll #kopfStatus:empty, html.liveKopf #kopfStatus:empty{display:none!important}
+  @media (max-height:500px){ html.kopfVoll #kopfBox, html.liveAn.liveKopf #kopfBox{width:270px;padding:8px 10px} html.kopfVoll #kopfBox .zeile, html.liveKopf #kopfBox .zeile{margin-top:5px} html.kopfVoll #kopfBox button, html.liveKopf #kopfBox button{min-height:32px;font-size:13px} html.kopfVoll #kopfStatus, html.liveKopf #kopfStatus{margin-top:4px;font-size:12px} html.kopfVoll #kopfFeld{display:none} html.kopfVoll #kopfBox button{min-height:30px;font-size:13px} html.kopfVoll #kopfBox .zeile{margin-top:3px} }
   html.liveAn, html.liveAn body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}   /* Live spielen: Seite steht fest, nur die Klaviatur (Wunsch Nutzer) */
   html.liveAn #vollLeiste, html.liveAn #vonVorne, html.liveAn #vollAus, html.liveAn #ansichtKnoepfe, html.liveAn #kopfBox{display:none!important}
   /* 😶 Live spielen Kopf: Kopf schiebt einen Mauszeiger über die Tasten; kleines Kopf-Kästchen oben links (Empfindlichkeit, Mitte, Meldungen) */

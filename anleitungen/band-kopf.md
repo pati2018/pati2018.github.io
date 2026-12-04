@@ -10,7 +10,7 @@ Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Ha
 |---|---|
 | ● Lied einspielen | Eigenes Lied mit SoundWhackern oder Klaviatur aufnehmen und speichern |
 | 🎸 Akkorde einspielen | Jedem SoundWhacker einen Akkord geben und eine Akkordfolge aufnehmen |
-| 🎲 Improvisation einstellen | Grundton, Tonleiter, Anzahl Töne und Instrument je SoundWhacker |
+| 🎲 Improvisation einstellen | Tonart, Skala und Anzahl Töne – sonst nichts (das Instrument ist der Klang von der Hauptseite) |
 | 💾 Meine Lieder | Eigene Lieder auswählen, umbenennen, herunterladen, löschen |
 
 Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
@@ -25,7 +25,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 - **🎵 Lied spielen** – ⭐-Lieder (höchstens 5 Töne): jede Taste = ein SoundWhacker (Nummer oben auf der Taste). Lieder mit mehr Tönen: jede Taste klingt, der richtige Ton bringt das Lied weiter.
 - **🎸 Akkorde spielen** – über der Klaviatur stehen die Akkordnamen (antippen = Akkord spielt). Der aktuelle Akkord ist grün – alle seine Tasten und sein Knopf.
-- **🎲 Improvisieren** – fünf Tasten mit dem Instrument je SoundWhacker; jede Berührung spielt einen Zufallston aus der eingestellten Tonleiter.
+- **🎲 Improvisieren** – die Klaviatur zeigt nur die Tasten der eingestellten Tonart und Skala. Eine Taste antippen = genau dieser Ton. SoundWhacker oder Kopfbewegung = ein Zufallston aus der Skala, seine Taste wird grün.
 
 ## Spielen
 

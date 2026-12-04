@@ -315,12 +315,11 @@
   </div>
   <button class="knopf" id="vonVorne" title="Lied von vorne beginnen">↺ Von vorne</button>
   <button class="knopf" id="vollAus" title="Zurück zum Einstellen (Esc)" aria-label="Zurück zum Einstellen">↩ Zurück</button>
-  <p class="hinweis" id="info"></p>
+  <p class="hinweis" id="info" style="display:none"></p>   <!-- Erklärtexte auf Wunsch Nutzer ausgeblendet -->
 
   <!-- Lied einspielen -->
   <div class="panel" id="aufPanel" hidden>
     <h2>● Eigenes Lied einspielen</h2>
-    <p class="hinweis">Mit den SoundWhackern (Tasten 1–5) oder auf der Klaviatur spielen. Die App merkt sich Reihenfolge und Rhythmus.</p>
     <div class="zeile" id="recZeile">
       <button class="gross" id="recStart">● Aufnahme starten</button>
       <span id="recInfo" class="hinweis"></span>
@@ -337,21 +336,17 @@
   <!-- Akkorde einspielen -->
   <div class="panel" id="akkPanel" hidden>
     <h2>🎸 Akkorde einspielen</h2>
-    <p class="hinweis">Gib jedem SoundWhacker einen Akkord (Dur, Moll oder Septim). Dann „● Aufnahme starten“ und die Akkordfolge mit SW1–5 spielen – mit den SoundWhackern, den Tasten 1–5 oder den farbigen Knöpfen.</p>
     <div id="akkWahl"></div>
   </div>
 
   <!-- Improvisation einstellen -->
   <div class="panel" id="impPanel" hidden>
     <h2>🎲 Improvisation einstellen</h2>
-    <p class="hinweis">Beim Mitspielen mit „🎲 Improvisieren“ spielt jede Berührung eines SoundWhackers einen Zufallston aus dieser Tonart und Skala – jeder SoundWhacker mit seinem eigenen Instrument. Alle dürfen jederzeit spielen.</p>
     <div class="zeile impZeile">
       <label>Tonart <select id="impWurzel"></select></label>
       <label>Skala <select id="impSkala"></select></label>
       <label>Anzahl Töne <input type="range" id="impAnzahl" min="3" max="15" step="1"> <b id="impAnzahlWert"></b></label>
     </div>
-    <div class="hinweis" id="impToeneInfo"></div>
-    <div id="impWahl"></div>
   </div>
 
   <!-- Meine Lieder -->
@@ -519,10 +514,10 @@ let impIdx=-1;
 function impNote(i){ const T=impToene(); let k;
   if(impIdx<0||impIdx>=T.length||Math.random()<.3) k=Math.floor(Math.random()*T.length);
   else k=Math.max(0,Math.min(T.length-1,impIdx+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));
-  impIdx=k; ton(i,T[k],0,undefined,false,st.imp.klang[i]); schlag(i,performance.now(),true); }
+  impIdx=k; ton(i,T[k],0,undefined,false,st.klang); schlag(i,performance.now(),true); }   /* Instrument = Klang der Hauptseite */
 function impStart(i){ impLaden(); impNote(i); }   /* jede Berührung = genau ein Zufallston */
 function impStop(){}
-function impLaden(){ if(ctx) st.imp.klang.forEach(k=>ladeKlang(k)); }
+function impLaden(){ if(ctx) ladeKlang(st.klang); }
 
 // ---------- Lieder ----------
 function eigene(){ try{ const l=JSON.parse(localStorage.getItem(LKEY)||'[]'); return Array.isArray(l)?l.filter(x=>x&&x.name&&x.noten):[]; }catch(e){ return []; } }
@@ -904,19 +899,9 @@ function impWahlBauen(){
   const w=$('impWurzel'); WURZEL.forEach((n,j)=>w.appendChild(new Option(n,j))); w.value=st.imp.wurzel;
   const sk=$('impSkala'); for(const k in SKALEN) sk.appendChild(new Option(SKALEN[k].n,k)); sk.value=st.imp.skala;
   const an=$('impAnzahl'); an.value=st.imp.anzahl;
-  const zeig=()=>{ $('impAnzahlWert').textContent=st.imp.anzahl; $('impToeneInfo').textContent='Töne: '+impToene().map(tonName).join(' · '); };
+  const zeig=()=>{ $('impAnzahlWert').textContent=st.imp.anzahl; };
   w.onchange=()=>{ st.imp.wurzel=+w.value; merke(); zeig(); w.blur(); }; sk.onchange=()=>{ st.imp.skala=sk.value; merke(); zeig(); sk.blur(); };
   an.oninput=()=>{ st.imp.anzahl=+an.value; merke(); zeig(); };
-  const box=$('impWahl'); box.innerHTML='';
-  st.imp.klang.forEach((k,i)=>{ const z=document.createElement('div'); z.className='akkZeile';
-    const kn=document.createElement('button'); kn.className='swk imp'; kn.style.background=FARBE[i]; kn.dataset.i=i; kn.textContent='SW'+(i+1)+' 🎲';
-    kn.title='Antippen = ein Zufallston zur Probe';
-    const sel=document.createElement('select'); sel.setAttribute('aria-label','Instrument für SW'+(i+1));
-    RUBRIKEN.filter(rb=>!rb[1].some(id=>KLAENGE[id]&&KLAENGE[id].schlag)).forEach(([titel,ids])=>{ const og=document.createElement('optgroup'); og.label=titel; ids.forEach(id=>KLAENGE[id]&&og.appendChild(new Option(KLAENGE[id].n,id))); sel.appendChild(og); });
-    sel.value=k; sel.onchange=()=>{ st.imp.klang[i]=sel.value; merke(); ladeKlang(sel.value); nummernZeigen(); sel.blur(); };
-    kn.addEventListener('pointerdown',e=>{ e.preventDefault(); spielerTon(i); });
-    ['pointerup','pointercancel','pointerleave'].forEach(ev=>kn.addEventListener(ev,()=>{ loslassen(i); impKnopf(i,false); }));
-    z.append(kn,sel); box.appendChild(z); });
   zeig();
 }
 function impKnopf(i,an){ document.querySelectorAll('#impWahl .swk').forEach((k,j)=>k.classList.toggle('an',an&&j===i)); }
@@ -1270,7 +1255,7 @@ kWahlZeigen();
 var TK=[];
 function tastenBauen(){ const box=$('tasten'); if(!box||!LIED) return;
   const imp=st.modus==='mit'&&st.spielart==='imp', schwarz=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
-  if(imp) TK=[0,1,2,3,4].map(i=>({fig:i,w:1,nr:i+1,b:'',s:(KLAENGE[st.imp.klang[i]]||{n:''}).n.split(' (')[0]}));
+  if(imp) TK=impToene().map(m=>({m,w:1,b:tonName(m)}));   /* Improvisieren: nur die Tasten der eingestellten Tonart und Skala (Wunsch Nutzer) */
   else if(LIED.akk){ // Akkorde: Klaviatur über alle Töne der Dreiklänge (ohne den tiefen Bass), Akkordnamen darüber
     const alle=[]; FIGTON.forEach(m=>{ if(m!=null) alle.push(...akkToene(m).slice(1)); });
     let lo=Math.min(...alle), hi=Math.max(...alle); if(schwarz(lo)) lo--; if(schwarz(hi)) hi++;
@@ -1306,18 +1291,17 @@ function tasteBlitz(pred,wann,dauer,midi){ const box=$('tasten'); if(!box) retur
 // Jeder Ton lässt seine Taste aufleuchten (auch beim Vorspielen und per Kopf), beim Improvisieren die Taste des SoundWhackers
 var letzterTon=null;
 // gehaltene Töne: Tasten bleiben grün, bis losgelassen wird (Kopf: bis zur nächsten Bewegung, Finger: bis zum Abheben)
-function tastenHalten(h,midi){ tastenFrei(h); if(midi==null||st.modus==='mit'&&st.spielart==='imp') return; const t=istAkk(midi)?akkDrei(midi):[midi], box=$('tasten');
+function tastenHalten(h,midi){ tastenFrei(h); if(midi==null) return; const t=istAkk(midi)?akkDrei(midi):[midi], box=$('tasten');
   setTimeout(()=>{ h.gruen=[]; TK.forEach((k,j)=>{ const d=box.children[j]; if(d&&t.includes(k.m)){ clearTimeout(d._t); d.classList.add('an'); h.gruen.push(d); } });
     if(istAkk(midi)) [...$('akkReihe').children].forEach(b=>{ if(FIGTON[+b.dataset.fig]===midi){ clearTimeout(b._t); b.classList.add('an'); h.gruen.push(b); } }); },30); }
 function tastenFrei(h){ (h.gruen||[]).forEach(d=>d.classList.remove('an')); h.gruen=[]; }
-var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ letzterTon=midi; const v=tonOhneBlitz.apply(this,arguments); try{ if(!(st.modus==='mit'&&st.spielart==='imp')) { const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); } }catch(e){} return v; };
-var schlagOhneBlitz=schlag; schlag=function(i,w,l){ schlagOhneBlitz(i,w,l); try{ if(st.modus==='mit'&&st.spielart==='imp') tasteBlitz(k=>k.fig===i,0,.3); }catch(e){} };
+var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ letzterTon=midi; const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
 (function(){ const box=$('tasten'), gedrueckt=new Map();
   box.addEventListener('pointerdown',e=>{ const d=e.target.closest('.ta'); if(!d) return; e.preventDefault(); audio();
     try{ d.releasePointerCapture&&d.releasePointerCapture(e.pointerId); }catch(x){}
     const k=TK[+d.dataset.k]; if(!k) return;
     if(k.fig!=null){ const g={fig:k.fig}; gedrueckt.set(e.pointerId,g); letzterTon=null; spielerTon(k.fig); tastenHalten(g,letzterTon); return; }
-    const n=LIED&&LIED.noten[pos];
+    const n=!(st.modus==='mit'&&st.spielart==='imp')&&LIED&&LIED.noten[pos];   /* Improvisieren: Taste = genau dieser Ton */
     if(st.modus==='mit'&&!laeuft&&n&&istAkk(n.m)&&akkDrei(n.m).includes(k.m)){ const f=FIGTON.indexOf(n.m), g={fig:f}; gedrueckt.set(e.pointerId,g); spielerTon(f); tastenHalten(g,n.m); return; }   // Taste des nächsten Akkords: Akkord klingt, Folge geht weiter
     if(st.modus==='mit'&&!laeuft&&n&&n.m===k.m){ const g={fig:0}; gedrueckt.set(e.pointerId,g); spielerTon(0); tastenHalten(g,k.m); }   // richtiger Ton: das Lied geht weiter
     else { const g={v:ton(0,k.m,0,0,true)}; gedrueckt.set(e.pointerId,g); tastenHalten(g,k.m); }   // anderer Ton: klingt, das Lied wartet

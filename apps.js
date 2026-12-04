@@ -90,7 +90,7 @@ window.APPS = [
   },
   {
     id: "band-kopf",
-    version: 6, update: "2026-12-04", neu: "Kopf hält den Ton: er klingt bis zur nächsten Kopfbewegung · kleine schwarz-weiße Klaviatur, klingende Tasten grün (auch der ganze Akkord)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 7, update: "2026-12-04", neu: "Markiert ist immer der aktuelle Ton (grün) · Kopf hält den Ton bis zur nächsten Bewegung · kleine schwarz-weiße Klaviatur, klingende Tasten grün (auch der ganze Akkord)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes. Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch antippen oder mit SoundWhackern 1–5.",

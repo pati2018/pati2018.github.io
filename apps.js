@@ -90,6 +90,7 @@ window.APPS = [
   },
   {
     id: "band-kopf",
+    privat: 1,   // Wunsch Nutzer 04.12.2026: nur im privaten Bereich verlinkt, nicht auf der Übersicht (Anleitung bleibt erreichbar)
     version: 7, update: "2026-12-04", neu: "Markiert ist immer der aktuelle Ton (grün) · Kopf hält den Ton bis zur nächsten Bewegung · kleine schwarz-weiße Klaviatur, klingende Tasten grün (auch der ganze Akkord)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
@@ -103,7 +104,7 @@ window.APPS = [
   },
   {
     id: "whacker-band",
-    version: 86, update: "2026-12-04", neu: "Kopfsteuerung im Vollbild (Links/rechts oder Nicken, Einstellungen ausblendbar) · Aufstellung „✋ Frei“",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 87, update: "2026-12-04", neu: "Kopfsteuerung wieder entfernt (gibt es jetzt im Kopf-Keyboard) · Aufstellung „✋ Frei“",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md
     zaehler: "/whacker-band/",
     titel: "SoundWhacker Band",

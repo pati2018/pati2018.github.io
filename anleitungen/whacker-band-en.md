@@ -76,8 +76,6 @@ In **full screen**, at the bottom centre, there is a **“👥 Hide figures”**
 
 **▶ Play the song.** The button in the same row plays the song once – even while playing along. Afterwards play-along starts again from the first note.
 
-**😶 Head control (full screen only):** tap “😶 Head” at the bottom and allow the camera. Every head movement plays the **next note of the row** – like the SoundWhacker whose turn it is. Then move your head briefly back to the middle; after that the next movement counts. In the box on the left choose **↔ Left/right** (turn your head) or **↕ Nod**, set it from **coarse to fine** with the slider and **set the middle again** if needed. With **“▾ Hide settings”** the box disappears while playing – only the button **“⚙ Settings”** (next to “😶 Head: on”) in the button bar at the bottom stays (its dot still shows whether the head is detected); head control keeps running. The blue dot shows where your head is (orange = back to the middle first). Face detection runs only on the device – no picture leaves the iPad.
-
 **Marker:** the white ring always shows the note being played or just played. Played notes disappear – the coloured row shows what comes next.
 
 ## Songs

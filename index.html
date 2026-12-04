@@ -39,7 +39,7 @@
     const alsApp = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const rang = a => a.ganzOben ? Number(a.ganzOben) - 1000 : Number(a.ganzUnten || 0);
-    const apps = [...(window.APPS || [])].sort((a, b) => rang(a) - rang(b) || String(b.datum).localeCompare(String(a.datum)));
+    const apps = [...(window.APPS || [])].filter(a => !a.privat).sort((a, b) => rang(a) - rang(b) || String(b.datum).localeCompare(String(a.datum)));
     const kurzDatum = d => { const t = new Date(d); return isNaN(t) ? "" : t.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }); };
     const frisch = d => (Date.now() - new Date(d)) < 7 * 864e5;   // Update in den letzten 7 Tagen → hervorgehoben
     const fmt = d => { const t = new Date(d); return isNaN(t) ? "" : t.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }); };

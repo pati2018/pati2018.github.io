@@ -90,6 +90,15 @@
   #kopfBox button[aria-pressed="true"]{background:#3f8ee8;border-color:#3f8ee8}
   #kopfBox input[type=range]{flex:1;min-width:0;accent-color:#3f8ee8}
   #kopfStatus{min-height:1.2em;line-height:1.25;margin-top:4px}
+  /* Einstellungen aus- und einblenden (Wunsch Nutzer): eingeklappt bleibt nur ein kleiner Knopf, die Kamera läuft weiter */
+  #kopfBox #kopfZu{display:block;width:100%;min-height:34px;margin-bottom:6px;font-size:14px}
+  #kopfBox #kopfAuf{display:none}
+  #kopfBox.zu{width:auto;padding:4px}
+  #kopfBox.zu > :not(#kopfAuf):not(video){display:none}
+  #kopfBox.zu #kopfAuf{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:15px}
+  #kopfBox.zu video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+  #kopfAuf .punkt{width:14px;height:14px;border-radius:50%;background:#3f8ee8;border:2px solid #fff}
+  #kopfAuf .punkt.wartet{background:#b0611a} #kopfAuf .punkt.weg{background:#777}
   @media (max-height:500px){ #kopfBox{width:230px;bottom:auto;top:8px;font-size:12px;padding:6px} #kopfBox video{display:none} #kopfFeld{height:30px;margin:0} #kopfBox .zeile{margin-top:4px} #kopfBox button{min-height:32px;font-size:13px} }
   @media (max-width:900px){ #schiebHinweis{font-size:13px;padding:4px 10px} }
   body.ohneFiguren .buehne{display:none}
@@ -233,6 +242,7 @@
   </div></div>
   <p class="hinweis" id="schlagInfo" hidden></p>
   <div id="kopfBox" aria-label="Kopfsteuerung">
+    <button type="button" id="kopfZu"></button><button type="button" id="kopfAuf"></button>
     <video id="kopfVideo" playsinline muted autoplay></video>
     <div id="kopfFeld"><i id="kopfInnen"></i><i id="kopfMitteZone"></i><span id="kopfPunkt"></span></div>
     <div class="zeile"><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button></div>
@@ -1058,8 +1068,8 @@ $('schiebKnopf').onclick=()=>{ schieben=!schieben; $('schiebKnopf').blur(); schi
 /* ---- Kopfsteuerung im Vollbild (wie in der Tischharfe, Wunsch Nutzer 04.12.2026): jede Kopfbewegung spielt den nächsten Ton der Notenreihe.
    Gesichtserkennung (MediaPipe) läuft auf dem Gerät, Modell aus ../tischharfe/kopf/. Danach erst zurück zur Mitte, dann zählt die nächste Bewegung. ---- */
 const KOPF={an:false,stream:null,face:null,loop:0,lastT:-1,cx:null,cy:null,n0:null,px:.5,py:.5,gefunden:false,verloren:0,bereit:true,zuletzt:0,verlauf:[],
-  einst:{gain:9,nick:2.5,richtung:'seite'}};
-try{ const e=JSON.parse(localStorage.getItem('whacker-band-kopf')||'{}'); if(e.gain) KOPF.einst.gain=e.gain; if(e.nick) KOPF.einst.nick=e.nick; if(['seite','nicken'].includes(e.richtung)) KOPF.einst.richtung=e.richtung; }catch(e){}
+  einst:{gain:9,nick:2.5,richtung:'seite',zu:false}};
+try{ const e=JSON.parse(localStorage.getItem('whacker-band-kopf')||'{}'); if(e.gain) KOPF.einst.gain=e.gain; if(e.nick) KOPF.einst.nick=e.nick; if(['seite','nicken'].includes(e.richtung)) KOPF.einst.richtung=e.richtung; KOPF.einst.zu=!!e.zu; }catch(e){}
 const kopfMerke=()=>{ try{ localStorage.setItem('whacker-band-kopf',JSON.stringify(KOPF.einst)); }catch(e){} };
 const KOPF_BASIS=new URL('../tischharfe/kopf/',location.href).href, KOPF_AUS=.2, KOPF_MITTE=.11;
 const kopfStatus=t=>{ $('kopfStatus').textContent=t; };
@@ -1111,7 +1121,7 @@ function kopfSchleife(){
   const v=$('kopfVideo'); if(!v||v.readyState<2||v.currentTime===KOPF.lastT) return; KOPF.lastT=v.currentTime;
   let r; try{ r=KOPF.face.detectForVideo(v,performance.now()); }catch(e){ return; }
   const lm=r&&r.faceLandmarks&&r.faceLandmarks[0], now=performance.now();
-  if(!lm){ if(!KOPF.verloren) KOPF.verloren=now; if(now-KOPF.verloren>600){ KOPF.gefunden=false; kopfStatus(L('Kein Gesicht erkannt','No face detected')); } return; }
+  if(!lm){ if(!KOPF.verloren) KOPF.verloren=now; if(now-KOPF.verloren>600){ KOPF.gefunden=false; const Q=$('kopfAuf').querySelector('.punkt'); if(Q) Q.classList.add('weg'); kopfStatus(L('Kein Gesicht erkannt','No face detected')); } return; }
   KOPF.verloren=0;
   const nx=lm[1].x, ny=lm[1].y, neig=kopfNeigung(lm,v);
   if(KOPF.cx==null){ KOPF.cx=nx; KOPF.cy=ny; KOPF.n0=neig; KOPF.px=.5; KOPF.py=.5; KOPF.bereit=true; KOPF.verlauf=[]; }
@@ -1130,6 +1140,7 @@ function kopfSchleife(){
   else if(!KOPF.bereit&&inMitte) KOPF.bereit=true;
   if(KOPF.bereit&&inMitte){ KOPF.cx+=(nx-KOPF.cx)*.01; KOPF.cy+=(ny-KOPF.cy)*.01; if(neig!=null&&KOPF.n0!=null) KOPF.n0+=kopfWinkelDiff(neig,KOPF.n0)*.01; }
   const P=$('kopfPunkt'); P.style.left=(KOPF.px*100)+'%'; P.style.top=(KOPF.py*100)+'%'; P.classList.toggle('wartet',!KOPF.bereit);
+  const Q=$('kopfAuf').querySelector('.punkt'); if(Q){ Q.classList.toggle('wartet',!KOPF.bereit); Q.classList.remove('weg'); }
 }
 // nächster Ton der Notenreihe – wie wenn der SoundWhacker spielt, der gerade dran ist
 function kopfNaechsterTon(){
@@ -1149,7 +1160,11 @@ function kopfFeldZeigen(){ const ri=KOPF.einst.richtung, A=KOPF_AUS, M=KOPF_MITT
   $('kopfSeite').setAttribute('aria-pressed',ri==='seite'); $('kopfNicken').setAttribute('aria-pressed',ri==='nicken');
   $('kopfMitte').textContent=L('⌖ Mitte neu setzen','⌖ Set middle again'); $('kopfGrob').textContent=L('grob','coarse'); $('kopfFein').textContent=L('fein','fine');
   $('kopfEmpf').setAttribute('aria-label',L('Empfindlichkeit: grob bis fein','Sensitivity: coarse to fine'));
-  $('kopfEmpf').value=ri==='nicken'?kopfVonNick(KOPF.einst.nick):kopfVonGain(KOPF.einst.gain); }
+  $('kopfEmpf').value=ri==='nicken'?kopfVonNick(KOPF.einst.nick):kopfVonGain(KOPF.einst.gain);
+  $('kopfZu').textContent=L('▾ Einstellungen ausblenden','▾ Hide settings');
+  $('kopfAuf').innerHTML='<span class="punkt weg"></span>'+L('⚙ Kopf einstellen','⚙ Head settings');
+  $('kopfAuf').title=L('Kamerabild und Einstellungen wieder zeigen','Show camera picture and settings again');
+  $('kopfBox').classList.toggle('zu',!!KOPF.einst.zu); }
 // Regler 0 (grob) … 100 (fein), logarithmisch – Werte wie in der Tischharfe
 const kopfZuGain=v=>3*Math.pow(34/3,v/100), kopfVonGain=g=>Math.round(100*Math.log(g/3)/Math.log(34/3));
 const kopfZuNick=v=>8*Math.pow(.65/8,v/100), kopfVonNick=d=>Math.round(100*Math.log(d/8)/Math.log(.65/8));
@@ -1160,6 +1175,8 @@ $('kopfNicken').onclick=()=>{ $('kopfNicken').blur(); kopfRichtung('nicken'); };
 $('kopfMitte').onclick=()=>{ $('kopfMitte').blur(); KOPF.cx=null; kopfStatus(L('Mitte neu gesetzt. ','Middle set again. ')+kopfHinweis()); };
 $('kopfEmpf').oninput=e=>{ const v=+e.target.value; if(KOPF.einst.richtung==='nicken') KOPF.einst.nick=kopfZuNick(v); else KOPF.einst.gain=kopfZuGain(v); kopfMerke(); };
 $('kopfEmpf').onchange=e=>e.target.blur();
+$('kopfZu').onclick=()=>{ $('kopfZu').blur(); KOPF.einst.zu=true; kopfMerke(); $('kopfBox').classList.add('zu'); };
+$('kopfAuf').onclick=()=>{ $('kopfAuf').blur(); KOPF.einst.zu=false; kopfMerke(); $('kopfBox').classList.remove('zu'); };
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&KOPF.an){ kopfStop(); kopfKnopfZeigen(); } });
 kopfFeldZeigen();
 if(/[?&]test\b/.test(location.search)) window.__kopfNaechster=kopfNaechsterTon;   // nur zum Testen

@@ -276,6 +276,7 @@
   #recKugeln .kugel{min-width:40px;height:40px;padding:0 6px;border-radius:20px;border:2px solid #46b37b;background:#eef3f1;color:#111;font:800 15px/1 inherit;cursor:pointer;touch-action:manipulation}
   #recKugeln .kugel:last-child{background:#46b37b;color:#fff}
   #recKugeln .kugel.akk{padding:0 10px}
+  #recWeiter{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}   /* weiter = grün, „Neu aufnehmen“ bleibt gelb */
 </style>
 </head>
 <body>
@@ -349,6 +350,7 @@
     <h2>● Eigenes Lied einspielen</h2>
     <div class="zeile" id="recZeile">
       <button class="gross" id="recStart">● Aufnahme starten</button>
+      <button class="gross" id="recWeiter" hidden>● Weiter aufnehmen</button>
       <button class="knopf" id="recZurueck" hidden>⌫ Letzten Ton löschen</button>
       <span id="recInfo" class="hinweis"></span>
     </div>
@@ -786,7 +788,9 @@ window.addEventListener('keydown',e=>{
 
 // ---------- Aufnahme ----------
 const rec={an:false,t0:0,ev:[],noten:null};
-function recTon(m){ const t=performance.now(); if(!rec.ev.length){ rec.t0=t; rec.schlag=!rec.akk&&istSchlag(); } rec.ev.push({m,t:t-rec.t0}); recInfo(); return rec.ev.length-1; }
+function recTon(m){ const t=performance.now(); if(!rec.ev.length){ rec.t0=t; rec.schlag=!rec.akk&&istSchlag(); }
+  else if(rec.weiter!=null){ const z=rec.ev[rec.ev.length-1]; rec.t0=t-(z.t+rec.weiter*1000); }   /* weiter aufnehmen: neuer Ton schließt mit kleiner Pause an */
+  rec.weiter=null; rec.ev.push({m,t:t-rec.t0}); recInfo(); return rec.ev.length-1; }
 // Loslassen während der Aufnahme: merkt sich, wie lange der Ton gehalten wurde
 function recLos(k){ if(!rec.an||k==null||!rec.ev[k]||rec.ev[k].l!=null) return; rec.ev[k].l=Math.max(.15,(performance.now()-rec.t0-rec.ev[k].t)/1000); }
 const recIdx=[null,null,null,null,null];
@@ -800,11 +804,12 @@ function recInfo(){
   $('recInfo').innerHTML=txt; $('recSpeichern').disabled=!rec.noten;
   { const kb=$('recKugeln'); kb.hidden=!rec.ev.length;   /* aufgenommene Töne als kleine Kugeln (Wunsch Nutzer) – nur welche Töne, keine Notenwerte */
     kb.innerHTML=rec.ev.map((x,k)=>'<button type="button" class="kugel'+(rec.akk?' akk':'')+'" data-k="'+k+'">'+(rec.akk?akkName(x.m):tonName(x.m))+'</button>').join(''); }
+  $('recWeiter').hidden=rec.an||!rec.ev.length;
   const z=$('recZurueck'); z.hidden=!rec.ev.length; z.textContent=rec.akk?'⌫ Letzten Akkord löschen':'⌫ Letzten Ton löschen';
 }
 $('recStart').onclick=()=>{
   audio();
-  if(!rec.an){ rec.an=true; rec.ev=[]; rec.noten=null; rec.akk=st.modus==='akk'; rec.set=st.akkSet.slice(); akkWahlSperren(true); $('recStart').textContent='■ Aufnahme beenden'; $('recDanach').hidden=true; recInfo(); }
+  if(!rec.an){ rec.an=true; rec.ev=[]; rec.noten=null; rec.weiter=null; rec.akk=st.modus==='akk'; rec.set=st.akkSet.slice(); akkWahlSperren(true); $('recStart').textContent='■ Aufnahme beenden'; $('recDanach').hidden=true; recInfo(); }
   else { rec.an=false; akkWahlSperren(false); $('recStart').textContent='● Neu aufnehmen';
     if(rec.ev.length){ recNoten(); $('recDanach').hidden=false; }
     recInfo(); }
@@ -812,6 +817,9 @@ $('recStart').onclick=()=>{
 function recNoten(){ rec.noten=rec.ev.map((x,k)=>{ const d=+(k<rec.ev.length-1?(rec.ev[k+1].t-x.t)/1000:Math.max(1,x.l||0)).toFixed(3); const n={m:x.m,d}; if(x.l!=null&&x.l<d*.9) n.l=+x.l.toFixed(3); return n; }); }
 /* „⌫ Letzten Ton löschen“ (Wunsch Nutzer): beim Aufnehmen und danach – der zuletzt gespielte Ton/Akkord fliegt raus, der Rest bleibt */
 $('recKugeln').addEventListener('pointerdown',e=>{ const b=e.target.closest('.kugel'); if(!b) return; e.preventDefault(); audio(); const x=rec.ev[+b.dataset.k]; if(x) ton(0,x.m,0,.6,true); });   // Kugel antippen = Ton hören
+/* „● Weiter aufnehmen“ (Wunsch Nutzer): nach dem Löschen nicht neu anfangen, sondern hinten weiter aufnehmen – danach speichern */
+$('recWeiter').onclick=()=>{ $('recWeiter').blur(); audio(); if(rec.an||!rec.ev.length) return; const z=rec.ev[rec.ev.length-1];
+  rec.weiter=Math.max(.4,Math.min(1.5,z.l||.6)); rec.an=true; akkWahlSperren(true); $('recStart').textContent='■ Aufnahme beenden'; $('recDanach').hidden=true; recInfo(); };
 $('recZurueck').onclick=()=>{ $('recZurueck').blur(); if(!rec.ev.length) return; const k=rec.ev.length-1; rec.ev.pop();
   for(let i=0;i<5;i++) if(recIdx[i]===k) recIdx[i]=null;
   if(!rec.an){ if(rec.ev.length) recNoten(); else { $('recWeg').click(); return; } }
@@ -1049,7 +1057,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',

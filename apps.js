@@ -90,7 +90,7 @@ window.APPS = [
   },
   {
     id: "whacker-band",
-    version: 79, update: "2026-12-04", neu: "Markiert ist immer der gerade gespielte Ton (Umschalter entfernt)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 80, update: "2026-12-04", neu: "Markiert ist immer der gerade gespielte Ton; „Vollbild aus“ jetzt hellblau wie „Vollbild“",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md
     zaehler: "/whacker-band/",
     titel: "SoundWhacker Band",

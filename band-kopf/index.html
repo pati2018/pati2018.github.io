@@ -476,10 +476,16 @@ function stummHinweis(){ const ios=navigator.maxTouchPoints>0||/iPad|iPhone|iPod
   const iphone=/iPhone|iPod/.test(navigator.userAgent);   // iPhone: bei jedem Start erinnern (Stummschalter), iPad: nur einmal
   if(!iphone) try{ if(localStorage.getItem('whacker-band-stummhinweis')) return; localStorage.setItem('whacker-band-stummhinweis','1'); }catch(e){}
   setTimeout(()=>toast(L('🔔 Kein Ton? Stummschalter / Glocke im Kontrollzentrum am iPad bzw. iPhone ausschalten.','🔔 No sound? Turn off silent mode / the bell in Control Center on the iPad or iPhone.'),7000),600); }
+/* Ton nach App-Wechsel (Wunsch Nutzer 04.12.2026: GarageBand-Backing-Track starten, zurück → Kopf-Keyboard stumm):
+   iOS unterbricht den AudioContext („interrupted“) und lässt ihn oft nicht mehr weiterlaufen. Darum bei JEDER Berührung/Taste (auch SoundWhacker)
+   Audio-Art neu setzen und fortsetzen; hängt er (unterbrochen oder nach dem Laufen wieder angehalten), wird er sofort neu gebaut – noch im selben Tippen. */
 function audio(){
-  if(ctx){ if(ctx.state!=='running') ctx.resume().catch(()=>{}); return; }
+  if(ctx){ if(ctx.state==='running') return; sitzung();
+    if(ctx.state==='interrupted'||(ctx._lief&&ctx.state!=='running'&&ctx._weck&&performance.now()-ctx._weck<4000)){ tonNeu(); return; }
+    ctx._weck=performance.now(); ctx.resume().catch(()=>{}); return; }
   sitzung(); stummHinweis();
   ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+  ctx.onstatechange=function(){ if(this.state==='running') this._lief=true; };
   const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-10; comp.ratio.value=3; comp.attack.value=.003; comp.release.value=.2;
   master=ctx.createGain(); master.gain.value=.9; master.connect(comp); comp.connect(ctx.destination);
   dry=ctx.createGain(); wet=ctx.createGain(); dry.gain.value=.9; wet.gain.value=hallWert(); dry.connect(master); wet.connect(master);
@@ -488,6 +494,8 @@ function audio(){
   conv.buffer=b; conv.connect(wet); wet._in=conv;
   ladeKlang(st.klang); if(st.modus==='imp'||st.spielart==='imp') st.imp.klang.forEach(k=>ladeKlang(k));
 }
+function tonNeu(){ const alt=ctx; ctx=null; try{ alt.close(); }catch(e){} /* geladene Klänge (AudioBuffer) gelten auch im neuen Context – nichts neu laden */
+  for(let i=0;i<stimmen.length;i++) stimmen[i]=null; audio(); if(ctx.state!=='running') ctx.resume().catch(()=>{}); }
 async function ladeKlang(id){
   const K=KLAENGE[id]; if(!K||!ctx||lade[id]) return; lade[id]='laedt'; const b={};
   try{ await Promise.all(Object.entries(K.toene).map(async([name,midi])=>{ const r=await fetch(K.pfad+name+'.mp3'); if(!r.ok) throw 0; const ab=await r.arrayBuffer(); b[midi]=await new Promise((ok,no)=>ctx.decodeAudioData(ab,ok,no)); }));
@@ -1026,7 +1034,8 @@ const VP=document.querySelector('meta[name=viewport]'), VP0=VP.getAttribute('con
 function zoomSperre(an){ VP.setAttribute('content',an?VP0+', maximum-scale=1, user-scalable=no':VP0); }   /* setzt auch einen schon vorhandenen Zoom zurück */
 let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ e=document.createElement('div'); e.className='toast'; e.setAttribute('role','status'); document.body.appendChild(e); } e.textContent=t; e.hidden=false; clearTimeout(tT); tT=setTimeout(()=>e.hidden=true,ms||2200); }
 // Ton erst nach der ersten Berührung (Browser-Regel) – jede Berührung startet den Klang
-['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,()=>audio(),{once:true,passive:true}));
+['pointerdown','keydown','touchstart','touchend'].forEach(ev=>window.addEventListener(ev,()=>audio(),{capture:true,passive:true}));   /* jedes Mal – auch nach App-Wechsel (GarageBand) */
+['visibilitychange','pageshow','focus'].forEach(ev=>window.addEventListener(ev,()=>{ if(!document.hidden){ sitzung(); if(ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); } }));
 // Kein Kontextmenü bei langem Drücken (außer im Namensfeld)
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 

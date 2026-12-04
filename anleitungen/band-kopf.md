@@ -29,7 +29,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 ## Spielen
 
-Den großen blauen Knopf **„▶ Spielen“** unter den drei Wahl-Knöpfen antippen. Zu sehen ist nur eine kleine Klaviatur in der Mitte. Grün markiert ist immer der aktuelle Ton – die Taste, die zuletzt gespielt wurde. Sie bleibt grün, bis der nächste Ton kommt. Bei jedem Ton drückt sich die Taste sichtbar nach unten wie bei einem echten Klavier – auch wenn dieselbe Taste zweimal hintereinander kommt. Unten die Knöpfe:
+Den großen blauen Knopf **„▶ Spielen“** unter den drei Wahl-Knöpfen antippen. Zu sehen ist eine kleine Klaviatur in der Mitte. Darüber stehen in einer Reihe **Lied**, **Klang** und **Hall** – so kannst du direkt beim Spielen ein anderes Lied oder einen anderen Klang wählen (beim Improvisieren nur Klang und Hall). Grün markiert ist immer der aktuelle Ton – die Taste, die zuletzt gespielt wurde. Sie bleibt grün, bis der nächste Ton kommt. Bei jedem Ton drückt sich die Taste sichtbar nach unten wie bei einem echten Klavier – auch wenn dieselbe Taste zweimal hintereinander kommt. Unten die Knöpfe:
 
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
 - **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten gehen mit

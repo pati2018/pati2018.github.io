@@ -272,6 +272,18 @@
   #btOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #46b37b;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer}
   #btOben[hidden]{display:none}
   #btOben[aria-pressed="true"]{background:#46b37b;color:#fff}
+  /* Lied · Klang · Hall in einer Reihe über der Klaviatur (nur Spielen-Seite) */
+  #spielOben{display:none}
+  body.vollbild:not(.einspielen) #spielOben{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin:6px auto 0;padding:0 12px;max-width:1100px}
+  html.tpAn #spielOben, html.liveAn #spielOben, html.kopfVoll #spielOben{display:none!important}
+  #spielOben .kFeld, #spielOben #klangLabel{flex-direction:row;align-items:center;gap:12px;padding:8px 14px;border-radius:14px;max-width:none;width:auto;margin:0}
+  #spielOben .kFeld label{flex-direction:row;align-items:center;gap:8px;width:auto;font-size:16px;white-space:nowrap}
+  #spielOben .kFeld select{width:auto;min-width:150px;max-width:280px;min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--gold);background:#0f1730;color:var(--text)}
+  #spielOben #hallWert{display:none}   /* nur der Regler, keine Erklärung */
+  #spielOben .hallL{flex-direction:row!important;align-items:center;gap:10px} #spielOben .hallKopf{width:auto;gap:6px} #spielOben #hall{width:min(200px,26vw)}
+  @media (max-width:1000px){ #spielOben .kFeld select{min-width:0;max-width:200px} #spielOben #hall{width:140px} }
+  @media (max-width:800px){ #spielOben .kFeld select{max-width:165px;font-size:15px} #spielOben #hall{width:105px} #spielOben .kFeld, #spielOben #klangLabel{padding:6px 10px;gap:8px} }
+  @media (max-width:700px){ #spielOben{gap:8px} #spielOben .kFeld, #spielOben #klangLabel{padding:6px 10px;gap:8px} #spielOben .kFeld select{min-width:0;max-width:150px;font-size:15px} #spielOben #hall{width:90px} #spielOben .kFeld label{font-size:14px;gap:6px} }
   #liveAus, #kopfAus{position:fixed;right:18px;top:14px;z-index:9500;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #fff;background:#e5484d;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;overflow:hidden;touch-action:none}
   #liveAus[hidden], #kopfAus[hidden]{display:none}
   #liveAus i, #kopfAus i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none}
@@ -1065,6 +1077,7 @@ for(const [titel,ids] of RUBRIKEN){ const og=document.createElement('optgroup');
 for(const id in KLAENGE) if(!schonDrin.has(id)) ks.appendChild(new Option(KLAENGE[id].n,id));   /* falls ein neuer Klang noch keine Rubrik hat */
 ks.value=st.klang;
 ks.onchange=()=>{ st.klang=ks.value; merke(); audio(); ladeKlang(st.klang); klavierBeschriften(); info(); ks.blur(); };
+$('hall').addEventListener('change',()=>$('hall').blur());   /* danach wieder SoundWhacker-Tasten 1–5, nicht den Regler */
 function hallZeigen(){ const v=st.hall; $('hallWert').textContent=v+' % '+(v===0?'(trocken)':v<=25?'(kleiner Raum)':v<=60?'(Saal)':'(Kirche)'); if(wet) wet.gain.setTargetAtTime(hallWert(),ctx.currentTime,.05); }
 /* Nach einer Unterbrechung (Anruf, andere App, GarageBand) Ton wieder einschalten */
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); });
@@ -1094,6 +1107,11 @@ function vollbild(an){ setTimeout(()=>{ try{ bandGroesse(); }catch(e){} },80);
     const g=$('ansichtKnoepfe'), vv=$('vonVorne'), va=$('vollAus');
     if(an){ if(!vv._heim){ vv._heim=vv.parentNode; vv._nach=vv.nextSibling; } L_.append(vv,g,va); }   // im Vollbild: eine Leiste unten, gleichmäßig verteilt
     else { $('start').after(g); vv._heim.insertBefore(vv,vv._nach&&vv._nach.parentNode===vv._heim?vv._nach:null); vv.after(va); } }
+  /* Spielen-Seite (Wunsch Nutzer 04.12.2026): Lied, Klang und Hall in einer Reihe über der Klaviatur – die echten Felder werden hierher umgehängt */
+  { let R=$('spielOben'); if(!R){ R=document.createElement('div'); R.id='spielOben'; $('buehne').before(R); }
+    const kl=$('kfLied'), kk=$('klangLabel'), heim=$('hauptLeiste');
+    if(an&&!document.body.classList.contains('einspielen')) R.append(kl,kk);
+    else if(kl.parentNode===R){ heim.prepend(kl,kk); } }
   setTimeout(()=>{ try{ figurenZeigen(); }catch(e){} },0);
   const d=document, de=d.documentElement; document.body.classList.toggle('vollbild',an); zoomSperre(an); document.querySelector('.wrap').scrollTop=0;
   const touch=navigator.maxTouchPoints>0||/iPad|iPhone|iPod/.test(navigator.userAgent);

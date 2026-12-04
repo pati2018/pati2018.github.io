@@ -76,7 +76,7 @@ In **full screen**, at the bottom centre, there is a **“👥 Hide figures”**
 
 **▶ Play the song.** The button in the same row plays the song once – even while playing along. Afterwards play-along starts again from the first note.
 
-**Marker: next or current note.** The button next to it switches which ball has the white ring: **⏭ next note** (the one to play next) or **🔊 current note** (the one sounding / just played).
+**Marker:** the white ring always shows the note being played or just played. Played notes disappear – the coloured row shows what comes next.
 
 ## Songs
 

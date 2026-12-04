@@ -180,7 +180,7 @@
   <div class="leiste" id="hauptLeiste">
     <label>Lied <select id="lied"></select></label>
     <button class="gross" id="start">▶ Start</button>
-    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="anzeigeKnopf"></button></span>
+    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button></span>
     <label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label>
     <label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option></select></label>
     <label id="klangLabel">Klang <select id="klang"></select></label>
@@ -964,7 +964,7 @@ $('sprache').onclick=()=>{ stopp(); st.sprache=EN?'de':'en'; merke(); location.r
 
 /* Markierung im Notenband: ⏭ nächster Ton (wer ist als Nächstes dran) oder 🔊 aktueller Ton (was gerade klingt / zuletzt gespielt wurde).
    Ohne eigene Wahl wie bisher: Mitspielen = nächster, Vorspielen = aktueller Ton. */
-const anzeigeArt=()=>st.anzeige||(st.modus==='mit'?'naechster':'aktuell');
+const anzeigeArt=()=>'aktuell';   // immer der gerade gespielte Ton (Wunsch Nutzer 04.12.2026) – den nächsten sieht man an der Notenreihe
 function anzeigeKnopfZeigen(){ const k=$('anzeigeKnopf'); if(!k) return; const a=anzeigeArt();
   k.textContent=a==='aktuell'?L('🔊 Aktueller Ton','🔊 Current note'):L('⏭ Nächster Ton','⏭ Next note');
   k.title=L('Umschalten: Markierung beim nächsten oder beim gerade gespielten Ton','Switch: mark the next note or the note being played'); }
@@ -977,7 +977,7 @@ $('vorspielKnopf').onclick=()=>{ $('vorspielKnopf').blur(); audio();
   const w=()=>{ if(laeuft) return setTimeout(w,200); nachVorspielen(); }; setTimeout(w,400); };
 function nachVorspielen(){ $('start').textContent=st.modus==='mit'?L('↺ Von vorne','↺ From the start'):L('▶ Start','▶ Start');
   if(st.modus==='mit'){ pos=0; zug=0; spieler=[]; bandBauen(); } vorspielKnopfZeigen(); }
-$('anzeigeKnopf').onclick=()=>{ st.anzeige=anzeigeArt()==='aktuell'?'naechster':'aktuell'; merke(); $('anzeigeKnopf').blur(); anzeigeKnopfZeigen(); bandZeigen(); };
+if($('anzeigeKnopf')) $('anzeigeKnopf').onclick=()=>{ st.anzeige=anzeigeArt()==='aktuell'?'naechster':'aktuell'; merke(); $('anzeigeKnopf').blur(); anzeigeKnopfZeigen(); bandZeigen(); };
 function figurenZeigen(){ const aus=!!st.figurenAus&&document.body.classList.contains('vollbild'); document.body.classList.toggle('ohneFiguren',aus);   // Figuren ausblenden gilt nur im Vollbild
   const k=$('figurKnopf'); k.textContent=aus?L('👥 Figuren an','👥 Figures on'):L('👥 Figuren aus','👥 Figures off'); k.setAttribute('aria-pressed',aus);
   k.title=aus?L('Die fünf Figuren wieder zeigen','Show the five figures again'):L('Nur die Notenreihen zeigen','Show only the rows of notes');

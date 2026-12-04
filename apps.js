@@ -91,7 +91,7 @@ window.APPS = [
   {
     id: "band-kopf",
     privat: 1,   // Wunsch Nutzer 04.12.2026: nur im privaten Bereich verlinkt, nicht auf der Übersicht (Anleitung bleibt erreichbar)
-    version: 39, update: "2026-12-04", neu: "Backing-Track-Knopf: bei Kopf und Live Kopf in der Mitte, bei Touchpad und Live Touch ganz links · Live spielen Kopf: Regler grob–fein wirkt jetzt immer · Backing-Track geht beim Verlassen von Touchpad, Live spielen und Kopf aus · Kopf-Einstellungen im Vollbild schöner: mittig, mehr Abstand · 😶 Kopf öffnet einen großen Bildschirm wie das Touchpad (oben Kopf-Einstellungen, Backing-Track, roter Halte-Knopf) · Backing-Track-Knopf nur noch oben · Sperre bis zum Backing-Track nur bei G-Dur · Keine Nummern mehr auf den Tasten · Improvisieren klingt erst mit gestartetem Backing-Track · Live spielen Kopf: eine Note wandert über die Tasten · „Backing-Track starten/stoppen“ · Backing-Track-Knopf auch oben bei Touchpad und Live spielen · 😶 Live spielen Kopf: Kopf schiebt einen Mauszeiger über die Tasten · „Live spielen Touch“ · 🥁 Backing-Track in G-Dur zum Improvisieren (3 Tempi, eigene Lautstärke) · 🎹 Live spielen als Vollbild: nur große Klaviatur, über die Tasten gleiten, roter Knopf oben rechts (halten) = zurück · Anhören: Kugel und Taste leuchten mit · Einspielen: „Weiter aufnehmen“ · Einspielen: aufgenommene Töne als Kugeln · Ton kommt nach dem Wechsel zu GarageBand wieder · Improvisation: Oktave wählbar · Touchpad blendet die unteren Knöpfe aus · Einspielen ohne Bemerkungstext · Beim Einspielen: „Letzten Ton löschen“ · Touchpad: Bildschirm wackelt und rollt nicht mehr · Neu: 👆 Touchpad – der ganze Bildschirm ist eine Taste, jedes Tippen spielt den nächsten Ton (mehrere Finger zählen wie einer) · Größere Einstell-Knöpfe, Spiel-Wahl in Grün · „Spielen“ groß unter den Wahl-Knöpfen · Improvisieren mit Klang und Hall · Akkord-Knöpfe zeigen nur den Akkordnamen · Improvisieren: nur Tasten der gewählten Tonart und Skala · Erklärtexte entfernt · Knopf „Mitte neu setzen“ rot, ohne Hinweistext · Tasten drücken sich (jetzt auch am iPad) sichtbar nach unten wie beim echten Klavier · Markiert ist immer der aktuelle Ton (grün) · Kopf hält den Ton bis zur nächsten Bewegung · kleine schwarz-weiße Klaviatur, klingende Tasten grün (auch der ganze Akkord)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 40, update: "2026-12-04", neu: "🎄 26 neue Weihnachtslieder · Liederliste gruppiert: Weihnachtslieder, weitere Lieder, Meine Lieder · Backing-Track-Knopf: bei Kopf und Live Kopf in der Mitte, bei Touchpad und Live Touch ganz links · Live spielen Kopf: Regler grob–fein wirkt jetzt immer · Backing-Track geht beim Verlassen von Touchpad, Live spielen und Kopf aus · Kopf-Einstellungen im Vollbild schöner: mittig, mehr Abstand · 😶 Kopf öffnet einen großen Bildschirm wie das Touchpad (oben Kopf-Einstellungen, Backing-Track, roter Halte-Knopf) · Backing-Track-Knopf nur noch oben · Sperre bis zum Backing-Track nur bei G-Dur · Keine Nummern mehr auf den Tasten · Improvisieren klingt erst mit gestartetem Backing-Track · Live spielen Kopf: eine Note wandert über die Tasten · „Backing-Track starten/stoppen“ · Backing-Track-Knopf auch oben bei Touchpad und Live spielen · 😶 Live spielen Kopf: Kopf schiebt einen Mauszeiger über die Tasten · „Live spielen Touch“ · 🥁 Backing-Track in G-Dur zum Improvisieren (3 Tempi, eigene Lautstärke) · 🎹 Live spielen als Vollbild: nur große Klaviatur, über die Tasten gleiten, roter Knopf oben rechts (halten) = zurück · Anhören: Kugel und Taste leuchten mit · Einspielen: „Weiter aufnehmen“ · Einspielen: aufgenommene Töne als Kugeln · Ton kommt nach dem Wechsel zu GarageBand wieder · Improvisation: Oktave wählbar · Touchpad blendet die unteren Knöpfe aus · Einspielen ohne Bemerkungstext · Beim Einspielen: „Letzten Ton löschen“ · Touchpad: Bildschirm wackelt und rollt nicht mehr · Neu: 👆 Touchpad – der ganze Bildschirm ist eine Taste, jedes Tippen spielt den nächsten Ton (mehrere Finger zählen wie einer) · Größere Einstell-Knöpfe, Spiel-Wahl in Grün · „Spielen“ groß unter den Wahl-Knöpfen · Improvisieren mit Klang und Hall · Akkord-Knöpfe zeigen nur den Akkordnamen · Improvisieren: nur Tasten der gewählten Tonart und Skala · Erklärtexte entfernt · Knopf „Mitte neu setzen“ rot, ohne Hinweistext · Tasten drücken sich (jetzt auch am iPad) sichtbar nach unten wie beim echten Klavier · Markiert ist immer der aktuelle Ton (grün) · Kopf hält den Ton bis zur nächsten Bewegung · kleine schwarz-weiße Klaviatur, klingende Tasten grün (auch der ganze Akkord)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes. Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch antippen oder mit SoundWhackern 1–5.",
@@ -104,7 +104,7 @@ window.APPS = [
   },
   {
     id: "whacker-band",
-    version: 87, update: "2026-12-04", neu: "Kopfsteuerung wieder entfernt (gibt es jetzt im Kopf-Keyboard) · Aufstellung „✋ Frei“",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 88, update: "2026-12-04", neu: "🎄 26 neue Weihnachtslieder · Liederliste gruppiert: Weihnachtslieder, weitere Lieder, Meine Lieder · Kopfsteuerung wieder entfernt (gibt es jetzt im Kopf-Keyboard) · Aufstellung „✋ Frei“",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md
     zaehler: "/whacker-band/",
     titel: "SoundWhacker Band",
@@ -121,7 +121,7 @@ window.APPS = [
   },
   {
     id: "fagott",
-    version: 3, update: "2026-11-19", neu: "Aufrufzähler",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 4, update: "2026-12-04", neu: "🎄 26 neue Weihnachtslieder in der neuen Gruppe „Weihnachten“ · Aufrufzähler",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/fagott/",
     titel: "Fagott",
     kurz: "Ein echtes Fagott zum Antippen: frei spielen in jeder Tonart (Dur/Moll, tief/mittel/hoch) – der Ton klingt, solange man hält. Oder Lieder Ton für Ton: jeder Schlag spielt den nächsten Ton. Auch mit den SoundWhackern 1–5.",
@@ -148,7 +148,7 @@ window.APPS = [
   },
   {
     id: "tischharfe",
-    version: 41, update: "2026-11-20", neu: "Neue Klänge: Geräusche & Effekte",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 42, update: "2026-12-04", neu: "🎄 26 neue Weihnachtslieder in der neuen Gruppe „Weihnachten“ · Neue Klänge: Geräusche & Effekte",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/tischharfe/",
     titel: "Tischharfe",
     kurz: "Eine Tischharfe im Browser: Das Notenblatt liegt unter den Saiten, man zupft einfach der Punktlinie nach – ganz ohne Notenkenntnisse. Mit echtem Harfenklang und zehn weiteren Instrumenten (Klavier, E-Piano, Marimba …), Übe- und Vorspielmodus, 18 oder 25 Saiten und Video-Aufnahme – spielbar auch mit den SoundWhackern oder mit dem Kopf.",
@@ -183,7 +183,7 @@ window.APPS = [
   },
   {
     id: "soundwhacker-spielen",
-    version: 106, update: "2026-11-29", neu: "Riff kann jetzt die ganze App bedienen (alle Bereiche)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 107, update: "2026-12-04", neu: "🎄 Gemeinsame Melodie: 26 neue Weihnachtslieder (eigene Gruppe „Weihnachten“) · Riff kann jetzt die ganze App bedienen (alle Bereiche)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Smart Control", kurz: "Turns the SoundWhackers into a musical instrument: chords, notes, melodies, arpeggios, improvisation, shared melody, looper and arpeggio maker – for inclusive music making on iPad and PC. English and German." },   // englische Anleitung: anleitungen/soundwhacker-spielen-en.md
     video: [
       { src: "videos/soundwhacker-smart-control.mp4", bild: "videos/soundwhacker-smart-control.jpg", titel: "Die App: SoundWhacker Smart Control", datei: "SoundWhacker-Smart-Control.mp4" },

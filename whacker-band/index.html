@@ -269,7 +269,7 @@
   </div>
 </div>
 
-<script src="../tischharfe/lieder.js?v=36"></script>
+<script src="../tischharfe/lieder.js?v=37"></script>
 <script src="../riff-steuerung.js?v=3"></script>
 <script>
 (function(){
@@ -344,7 +344,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
   AKK_DEMOS[0].titel='Pop chords (C – G – Am – F)'; AKK_DEMOS[1].titel='Cadence (C – F – G7 – C)';
 }
-const LIED_EN={leiter:'Exercise: scale up and down',entchen:'All My Little Ducklings',haenschen:'Little Hans',jakob:'Are You Sleeping, Brother John?',
+const LIED_EN={allejahre:'Every Year Again (Alle Jahre wieder)',tannenbaum:'O Christmas Tree',ihrkinderlein:'O Come, Little Children',odufroehliche:'O How Joyfully',leiserieselt:'Softly Falls the Snow',schneefloeckchen:'Little Snowflake',tochterzion:'Daughter of Zion, Rejoice',rosentsprungen:'Lo, How a Rose E\'er Blooming',vomhimmelhoch:'From Heaven Above to Earth I Come',herbei:'O Come, All Ye Faithful',engel:'Angels We Have Heard on High',freuedich:'Joy to the World',emmanuel:'O Come, O Come, Emmanuel',leiter:'Exercise: scale up and down',entchen:'All My Little Ducklings',haenschen:'Little Hans',jakob:'Are You Sleeping, Brother John?',
   weihnachtsmann:'Twinkle, Twinkle, Little Star',stillenacht:'Silent Night',geburtstag:'Happy Birthday',freude:'Ode to Joy',elise:'Für Elise (theme)'};
 const liedTitel=l=>EN&&LIED_EN[l.id]||l.titel;
 for(const id in KLAENGE){ const K=KLAENGE[id]; if(!K.pfad){ K.pfad='../tischharfe/klaenge/'+id+'/'; K.toene=Object.fromEntries((K.schlag?SCHLAG_NAME.map((x,i)=>55+i):ST_TOENE).map(m=>[m,m])); } }
@@ -447,12 +447,15 @@ function liedListe(){
   const s=$('lied'); s.innerHTML='';
   // ⭐ = höchstens 5 Töne: jede Figur hat ihren eigenen Ton (Vorspielen nach Tonhöhe, „Feste SW-Töne“ möglich)
   const stern=(titel,d)=>(toeneVon(d.noten).length<=5?'⭐ ':'')+titel;
-  const g1=document.createElement('optgroup'); g1.label='Lieder (⭐ = höchstens 5 Töne)';
-  (window.HARFE?HARFE.LIEDER:[]).filter(l=>!l.eigen).forEach(l=>{ try{ const d=liedDaten('lied:'+l.id); if(d&&d.noten.length) g1.appendChild(new Option(stern(liedTitel(l),d),'lied:'+l.id)); }catch(e){} });
-  s.appendChild(g1);
+  const g1=document.createElement('optgroup'); g1.label='🎵 Weitere Lieder (⭐ = höchstens 5 Töne)';
+  const gw=document.createElement('optgroup'); gw.label='🎄 Weihnachtslieder';   /* gruppiert: Weihnachtslieder · weitere Lieder · Meine Lieder (Wunsch Nutzer 04.12.2026) */
+  (window.HARFE?HARFE.LIEDER:[]).filter(l=>!l.eigen).map(l=>{ try{ const d=liedDaten('lied:'+l.id); return d&&d.noten.length?{l,d,t:liedTitel(l)}:null; }catch(e){ return null; } }).filter(Boolean)
+    .sort((a,b)=>a.l.gruppe==='Weihnachten'&&b.l.gruppe==='Weihnachten'?a.t.localeCompare(b.t,'de'):0)
+    .forEach(({l,d,t})=>(l.gruppe==='Weihnachten'?gw:g1).appendChild(new Option(stern(t,d),'lied:'+l.id)));
+  s.appendChild(gw); s.appendChild(g1);
   const ga=document.createElement('optgroup'); ga.label='🎸 Akkordfolgen'; AKK_DEMOS.forEach(d=>ga.appendChild(new Option('🎸 '+d.titel,'akk:'+d.id))); s.appendChild(ga);
   const e=eigene(), el_=e.filter(l=>!l.akk), ea=e.filter(l=>l.akk);
-  if(el_.length){ const g2=document.createElement('optgroup'); g2.label='Meine Lieder'; el_.forEach(l=>{ const d=liedDaten('eigen:'+l.name); g2.appendChild(new Option(d?stern(l.name,d):l.name,'eigen:'+l.name)); }); s.appendChild(g2); }
+  if(el_.length){ const g2=document.createElement('optgroup'); g2.label='💾 Meine Lieder'; el_.forEach(l=>{ const d=liedDaten('eigen:'+l.name); g2.appendChild(new Option(d?stern(l.name,d):l.name,'eigen:'+l.name)); }); s.appendChild(g2); }
   if(ea.length){ const g3=document.createElement('optgroup'); g3.label='Meine Akkordfolgen'; ea.forEach(l=>g3.appendChild(new Option('🎸 '+l.name,'eigen:'+l.name))); s.appendChild(g3); }
   if(![...s.options].some(o=>o.value===st.lied)) st.lied='lied:freude';
   s.value=st.lied;
@@ -941,7 +944,7 @@ const UE={'▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along',
   'Jeder SoundWhacker klingt jederzeit mit seinem Ton/Akkord – das Lied geht weiter, wenn der Richtige spielt':'Every SoundWhacker sounds at any time with its note/chord – the song continues when the right one plays',
   'Nur bei ⭐-Liedern (höchstens 5 Töne)':'Only for ⭐ songs (at most 5 notes)','Fünf Figuren mit SoundWhackern':'Five figures with SoundWhackers',
   'Vollbild beenden (Esc)':'Exit full screen (Esc)','Vollbild beenden':'Exit full screen','Klaviatur':'Keyboard','Name des Liedes':'Name of the song','Antippen = ein Zufallston zur Probe':'Tap = one random note to try',
-  'Lieder (⭐ = höchstens 5 Töne)':'Songs (⭐ = at most 5 notes)','🎸 Akkordfolgen':'🎸 Chord progressions','Meine Lieder':'My songs','Meine Akkordfolgen':'My chord progressions'};
+  'Lieder (⭐ = höchstens 5 Töne)':'Songs (⭐ = at most 5 notes)','🎵 Weitere Lieder (⭐ = höchstens 5 Töne)':'🎵 More songs (⭐ = at most 5 notes)','🎄 Weihnachtslieder':'🎄 Christmas songs','💾 Meine Lieder':'💾 My songs','🎸 Akkordfolgen':'🎸 Chord progressions','Meine Lieder':'My songs','Meine Akkordfolgen':'My chord progressions'};
 const UE_RE=[
   [/Die Band spielt „(.*?)“ vor\. Start mit dem Knopf oder der Leertaste\./,'The band plays “$1”. Start with the button or the space bar.'],
   ['SW spielt Melodie / Akkorde: Jede Berührung – egal welcher SoundWhacker – spielt den nächsten Ton oder Akkord. Die Punkte färben sich in der Farbe von dem, der gespielt hat.','Any SW plays melody / chords: every touch – no matter which SoundWhacker – plays the next note or chord. The dots take the color of whoever played.'],

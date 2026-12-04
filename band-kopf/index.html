@@ -1413,9 +1413,13 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
   k.hidden=true; k.textContent=bt; k.setAttribute('aria-pressed',BT.an);   /* unten nicht mehr nötig – nur noch oben in Touchpad / Live / Kopf (Wunsch Nutzer) */
   const o=$('btOben'), rot=TP.an?$('touchAus'):LIVE.an?$('liveAus'):document.documentElement.classList.contains('kopfVoll')?$('kopfAus'):null, zeig=ok&&!!rot; o.hidden=!zeig;
   if(zeig){ o.textContent=bt; o.setAttribute('aria-pressed',BT.an);
-    requestAnimationFrame(()=>{ const r=rot.getBoundingClientRect(); o.style.top=''; o.style.right=Math.round(innerWidth-r.left+12)+'px';   /* direkt links neben dem roten Knopf */
-      const kb=$('kopfBox'), q=kb&&kb.getBoundingClientRect(), b=o.getBoundingClientRect();
-      if(q&&q.width>20&&getComputedStyle(kb).display!=='none'&&b.left<q.right+8){ o.style.top=Math.round(r.bottom+10)+'px'; o.style.right=Math.round(innerWidth-r.right)+'px'; } }); } }   /* kleiner Bildschirm: unter den roten Knopf, damit nichts das Kopf-Kästchen verdeckt */
+    requestAnimationFrame(()=>{ const r=rot.getBoundingClientRect(), w=o.offsetWidth, kb=$('kopfBox'), q=kb&&getComputedStyle(kb).display!=='none'&&kb.getBoundingClientRect();
+      const links=q&&q.width>20?q.right+12:18, frei=r.left-12;   /* Platz zwischen Kopf-Kästchen (oder linkem Rand) und rotem Knopf */
+      /* Wunsch Nutzer 04.12.2026: Touchpad und Live Touch = ganz links, Kopf und Live Kopf = genau in der Mitte */
+      let x=(q&&q.width>20)?Math.round((innerWidth-w)/2):18;
+      if(x<links) x=links; o.style.right='auto';
+      if(x+w>frei){ o.style.top=Math.round(r.bottom+10)+'px'; o.style.left=Math.round(r.right-w)+'px'; }   /* kein Platz (iPhone): unter den roten Knopf */
+      else { o.style.top=''; o.style.left=x+'px'; } }); } }
 $('btOben').addEventListener('pointerdown',e=>e.stopPropagation());
 $('btOben').onclick=()=>{ $('btOben').blur(); btSchalten(!BT.an); };
 window.addEventListener('resize',()=>{ if(!$('btOben').hidden) btKnopfZeigen(); });

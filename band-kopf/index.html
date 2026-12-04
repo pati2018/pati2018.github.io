@@ -1350,7 +1350,7 @@ function kopfFeldZeigen(){ const ri=KOPF.einst.richtung, A=KOPF_AUS, M=KOPF_MITT
   $('kopfSeite').setAttribute('aria-pressed',ri==='seite'); $('kopfNicken').setAttribute('aria-pressed',ri==='nicken');
   $('kopfMitte').textContent=L('⌖ Mitte neu setzen','⌖ Set middle again'); $('kopfGrob').textContent=L('grob','coarse'); $('kopfFein').textContent=L('fein','fine');
   $('kopfEmpf').setAttribute('aria-label',L('Empfindlichkeit: grob bis fein','Sensitivity: coarse to fine'));
-  $('kopfEmpf').value=ri==='nicken'?kopfVonNick(KOPF.einst.nick):kopfVonGain(KOPF.einst.gain);
+  $('kopfEmpf').value=kopfReglerNick()?kopfVonNick(KOPF.einst.nick):kopfVonGain(KOPF.einst.gain);
   $('kopfZu').textContent=L('▾ Einstellungen ausblenden','▾ Hide settings');
   $('kopfAuf').innerHTML='<span class="punkt weg"></span>'+L('⚙ Einstellen','⚙ Settings');
   $('kopfAuf').title=L('Kamerabild und Einstellungen wieder zeigen','Show camera picture and settings again');
@@ -1363,7 +1363,9 @@ const kopfRichtung=ri=>{ KOPF.einst.richtung=ri; kopfMerke(); KOPF.bereit=true; 
 $('kopfSeite').onclick=()=>{ $('kopfSeite').blur(); kopfRichtung('seite'); };
 $('kopfNicken').onclick=()=>{ $('kopfNicken').blur(); kopfRichtung('nicken'); };
 $('kopfMitte').onclick=()=>{ $('kopfMitte').blur(); KOPF.cx=null; kopfStatus(L('Mitte neu gesetzt.','Middle set again.')); setTimeout(()=>{ if($('kopfStatus').textContent===L('Mitte neu gesetzt.','Middle set again.')) kopfStatus(''); },2000); };
-$('kopfEmpf').oninput=e=>{ const v=+e.target.value; if(KOPF.einst.richtung==='nicken') KOPF.einst.nick=kopfZuNick(v); else KOPF.einst.gain=kopfZuGain(v); kopfMerke(); };
+/* Live spielen Kopf schiebt die Note nur links/rechts → dort regelt der Regler immer links/rechts (Fehler: bei „Nicken“ tat er dort nichts) */
+function kopfReglerNick(){ return KOPF.einst.richtung==='nicken'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an&&LIVE.art==='kopf'); }
+$('kopfEmpf').oninput=e=>{ const v=+e.target.value; if(kopfReglerNick()) KOPF.einst.nick=kopfZuNick(v); else KOPF.einst.gain=kopfZuGain(v); kopfMerke(); };
 $('kopfEmpf').onchange=e=>e.target.blur();
 $('kopfZu').onclick=()=>{ $('kopfZu').blur(); KOPF.einst.zu=true; kopfMerke(); $('kopfBox').classList.add('zu'); kopfAufZeigen(); };
 $('kopfAuf').onclick=()=>{ $('kopfAuf').blur(); KOPF.einst.zu=false; kopfMerke(); $('kopfBox').classList.remove('zu'); kopfAufZeigen(); };
@@ -1431,7 +1433,7 @@ function live(an,art){ if(an&&LIVE.an&&LIVE.art!==(art||'touch')) live(false); i
   const kopf=an&&LIVE.art==='kopf'; document.documentElement.classList.toggle('liveKopf',kopf); $('kopfZeiger').toggleAttribute('hidden',!kopf); lkLos();
   if(kopf){ if(!KOPF.an){ LIVE.kopfVonLive=true; kopfStart(); } else KOPF.cx=null; }   /* Kopf-Mitte neu = Zeiger startet in der Mitte */
   else if(!an&&LIVE.kopfVonLive){ LIVE.kopfVonLive=false; kopfStop(); kopfKnopfZeigen(); }
-  liveKnopfZeigen();
+  liveKnopfZeigen(); kopfFeldZeigen();
   const a=$('liveAus'); a.hidden=!an; a.querySelector('span').textContent=L('✕ Live spielen aus (halten)','✕ Play live off (hold)'); if(an) audio(); buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
 (function(){ const aus=$('liveAus'), balken=aus.querySelector('i'); let t0=0, raf=0; const HALT=1500;   /* Beenden nur durch Halten – wie beim Touchpad */
   const stop=()=>{ cancelAnimationFrame(raf); t0=0; balken.style.width='0'; };

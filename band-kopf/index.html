@@ -262,6 +262,7 @@
   #kWahl .kw[aria-pressed="true"]{background:#46b37b;color:#fff}
   /* 👆 Touchpad (Wunsch Nutzer 04.12.2026): der ganze Bildschirm ist eine Taste – jedes Tippen = nächster Ton/Akkord bzw. Zufallston */
   #touchKnopf[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
+  #btKnopf[aria-pressed="true"],#btProbe[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
   #liveKnopf[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}   /* 🎹 Live spielen: mit dem Finger über die Tasten gleiten */
   #touchPad{position:fixed;inset:0;z-index:9000;touch-action:none;background:rgba(70,179,123,.06);box-shadow:inset 0 0 0 6px rgba(70,179,123,.55);cursor:pointer;-webkit-user-select:none;user-select:none}
   #touchPad[hidden]{display:none}
@@ -311,7 +312,7 @@
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label></div>
     <div class="kFeld" id="kfAuf" hidden><label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label></div>
     <div hidden><button class="gross" id="start">▶ Start</button><label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label></div>
-    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKnopf" aria-pressed="false" hidden></button></span>
+    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="btKnopf" aria-pressed="false" hidden></button></span>
   </div>
   <div class="leiste" id="kWahl" role="group" aria-label="Was wird gespielt?">
     <button type="button" class="kw" data-w="lied" aria-pressed="false">🎵 Lied spielen</button>
@@ -389,6 +390,11 @@
       <label>Skala <select id="impSkala"></select></label>
       <label>Oktave <select id="impOktave"><option value="-2">sehr tief</option><option value="-1">tief</option><option value="0">mittel</option><option value="1">hoch</option><option value="2">sehr hoch</option></select></label>
       <label>Anzahl Töne <input type="range" id="impAnzahl" min="3" max="15" step="1"> <b id="impAnzahlWert"></b></label>
+    </div>
+    <div class="zeile impZeile">
+      <label>🥁 Backing-Track (G-Dur) <select id="btTempo"><option value="80">langsam</option><option value="95">mittel</option><option value="110">schnell</option></select></label>
+      <label>Lautstärke Backing-Track <input type="range" id="btLaut" min="0" max="100" step="5"> <b id="btLautWert"></b></label>
+      <button type="button" class="knopf" id="btProbe">▶ Probe hören</button>
     </div>
   </div>
 
@@ -514,7 +520,8 @@ function audio(){
   ladeKlang(st.klang); if(st.modus==='imp'||st.spielart==='imp') st.imp.klang.forEach(k=>ladeKlang(k));
 }
 function tonNeu(){ const alt=ctx; ctx=null; try{ alt.close(); }catch(e){} /* geladene Klänge (AudioBuffer) gelten auch im neuen Context – nichts neu laden */
-  for(let i=0;i<stimmen.length;i++) stimmen[i]=null; audio(); if(ctx.state!=='running') ctx.resume().catch(()=>{}); }
+  for(let i=0;i<stimmen.length;i++) stimmen[i]=null; audio(); if(ctx.state!=='running') ctx.resume().catch(()=>{});
+  if(typeof BT!=='undefined'&&BT&&(BT.an||BT.probe)){ BT.src=null; BT.gain=null; btStart(); } }   /* Backing-Track läuft nach dem Neubau weiter */
 async function ladeKlang(id){
   const K=KLAENGE[id]; if(!K||!ctx||lade[id]) return; lade[id]='laedt'; const b={};
   try{ await Promise.all(Object.entries(K.toene).map(async([name,midi])=>{ const r=await fetch(K.pfad+name+'.mp3'); if(!r.ok) throw 0; const ab=await r.arrayBuffer(); b[midi]=await new Promise((ok,no)=>ctx.decodeAudioData(ab,ok,no)); }));
@@ -1076,7 +1083,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'✕ Live spielen aus (halten)':'✕ Play live off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
@@ -1330,7 +1337,39 @@ var LIVE={an:false};
 function liveKnopfZeigen(){ const k=$('liveKnopf'); if(!k||!LIVE) return; const B=document.body;
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp';
   if(!ok&&LIVE.an) live(false);
-  k.hidden=!ok; k.textContent=L('🎹 Live spielen','🎹 Play live'); k.setAttribute('aria-pressed',LIVE.an); }
+  k.hidden=!ok; k.textContent=L('🎹 Live spielen','🎹 Play live'); k.setAttribute('aria-pressed',LIVE.an); btKnopfZeigen(); }
+/* ---- 🥁 Backing-Track G-Dur (Wunsch Nutzer 04.12.2026): selbst komponiert und gemischt (G–D–Em–C, Schlagzeug, Bass, Akustikgitarre, Pad, E-Piano;
+   Klänge GeneralUser GS, frei nutzbar), 16 Takte, nahtlose Schleife; drei Tempi 80/95/110 als backing/g-dur-<bpm>.mp3. Läuft direkt in den Ausgang (nicht durch den Hall der App). ---- */
+var BT={an:false,probe:false,src:null,gain:null,puffer:{},laedt:{}};
+if(st.imp&&st.imp.bt==null) st.imp.bt=95; if(st.imp&&st.imp.btLaut==null) st.imp.btLaut=70;
+async function btPuffer(bpm){ if(BT.puffer[bpm]) return BT.puffer[bpm]; if(BT.laedt[bpm]) return BT.laedt[bpm];
+  return BT.laedt[bpm]=(async()=>{ try{ const r=await fetch('backing/g-dur-'+bpm+'.mp3'); if(!r.ok) throw 0; const ab=await r.arrayBuffer();
+    const b=await new Promise((ok,no)=>ctx.decodeAudioData(ab,ok,no)); BT.puffer[bpm]=b; return b; } catch(e){ toast(L('Backing-Track konnte nicht geladen werden','Backing track could not be loaded')); return null; } finally{ BT.laedt[bpm]=null; } })(); }
+function btStill(sofort){ const s=BT.src, g=BT.gain; BT.src=null; BT.gain=null; if(!s) return;
+  try{ const t=ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value,t); g.gain.linearRampToValueAtTime(0,t+(sofort?.03:.5)); s.stop(t+(sofort?.05:.55)); }catch(e){} }
+async function btStart(){ audio(); if(!ctx) return; const bpm=+st.imp.bt||95, b=await btPuffer(bpm); if(!b||!(BT.an||BT.probe)) return; btStill(true);
+  const s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=b; s.loop=true;
+  const L=Math.round(16*4*60/bpm*b.sampleRate); if(b.length!==L){ const v=Math.max(0,Math.min(b.length-L,1105)); s.loopStart=v/b.sampleRate; s.loopEnd=(v+L)/b.sampleRate; }   /* falls der Browser die MP3-Vorlaufzeit nicht abschneidet */
+  const ziel=Math.pow((+st.imp.btLaut||0)/100,1.6)*1.1, t=ctx.currentTime; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(ziel,t+.25);
+  s.connect(g); g.connect(ctx.destination); s.start(t,s.loopStart||0); BT.src=s; BT.gain=g; }
+function btLautSetzen(){ if(BT.gain&&ctx) BT.gain.gain.setTargetAtTime(Math.pow((+st.imp.btLaut||0)/100,1.6)*1.1,ctx.currentTime,.05); }
+function btGdur(){ /* der Backing-Track ist in G-Dur: Tonart passend stellen */
+  let w=false; if(+st.imp.wurzel!==7){ st.imp.wurzel=7; w=true; } if(!['dur','durpenta'].includes(st.imp.skala)){ st.imp.skala='durpenta'; w=true; }
+  if(w){ merke(); try{ $('impWurzel').value=7; $('impSkala').value=st.imp.skala; }catch(e){} try{ tastenBauen(); }catch(e){} toast(L('Tonart auf G-Dur gestellt – passend zum Backing-Track','Key set to G major to match the backing track')); } }
+function btSchalten(an){ BT.an=an; if(an){ BT.probe=false; btProbeZeigen(); btGdur(); btStart(); } else btStill(); btKnopfZeigen(); }
+function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=document.body;
+  const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp';
+  if(!ok&&BT.an){ BT.an=false; btStill(); }
+  k.hidden=!ok; k.textContent=L('🥁 Backing-Track','🥁 Backing track'); k.setAttribute('aria-pressed',BT.an); }
+function btProbeZeigen(){ const k=$('btProbe'); if(k){ k.setAttribute('aria-pressed',BT.probe); k.textContent=BT.probe?L('■ Probe stoppen','■ Stop preview'):L('▶ Probe hören','▶ Preview'); } }
+$('btKnopf').onclick=()=>{ $('btKnopf').blur(); btSchalten(!BT.an); };
+(function(){ const t=$('btTempo'), l=$('btLaut'); t.value=String(st.imp.bt); l.value=st.imp.btLaut; $('btLautWert').textContent=st.imp.btLaut+' %';
+  t.onchange=()=>{ st.imp.bt=+t.value; merke(); t.blur(); if(BT.an||BT.probe) btStart(); };
+  l.oninput=()=>{ st.imp.btLaut=+l.value; $('btLautWert').textContent=l.value+' %'; merke(); btLautSetzen(); };
+  $('btProbe').onclick=()=>{ $('btProbe').blur(); BT.probe=!BT.probe; btProbeZeigen(); if(BT.probe) btStart(); else if(!BT.an) btStill(); };
+  /* Probe hört auf, wenn man den Einstell-Bereich verlässt */
+  new MutationObserver(()=>{ if(BT.probe&&$('impPanel').hidden){ BT.probe=false; btProbeZeigen(); if(!BT.an) btStill(); } }).observe($('impPanel'),{attributes:true,attributeFilter:['hidden']});
+})();
 function live(an){ LIVE.an=an; if(an&&TP.an) touchpad(false); const k=$('liveKnopf'); if(k) k.setAttribute('aria-pressed',an); document.body.classList.toggle('liveAn',an); document.documentElement.classList.toggle('liveAn',an);
   const a=$('liveAus'); a.hidden=!an; a.querySelector('span').textContent=L('✕ Live spielen aus (halten)','✕ Play live off (hold)'); if(an) audio(); buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
 (function(){ const aus=$('liveAus'), balken=aus.querySelector('i'); let t0=0, raf=0; const HALT=1500;   /* Beenden nur durch Halten – wie beim Touchpad */

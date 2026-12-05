@@ -18,7 +18,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 **Mitte – das Logo**
 
-In der Mitte steht das große Kopf-Keyboard-Logo. **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
+In der Mitte steht das große Kopf-Keyboard-Logo – **es ist zugleich der Spielen-Knopf**: grüner Rahmen, Pfeile von links und rechts und „▶ Hier tippen zum Spielen“. Logo antippen (oder mit der Tastatur Enter) = Spielen. **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
 
 **Unten – was wird gespielt?**
 
@@ -28,7 +28,7 @@ In der Mitte steht das große Kopf-Keyboard-Logo. **Lied, Klang und Hall** wähl
 
 ## Spielen
 
-Den großen blauen Knopf **„▶ Spielen“** unter den drei Wahl-Knöpfen antippen. Zu sehen ist eine kleine Klaviatur in der Mitte. Darüber stehen in einer Reihe **Lied**, **Klang** und **Hall** – so kannst du direkt beim Spielen ein anderes Lied oder einen anderen Klang wählen (beim Improvisieren nur Klang und Hall). Grün markiert ist immer der aktuelle Ton – die Taste, die zuletzt gespielt wurde. Sie bleibt grün, bis der nächste Ton kommt. Bei jedem Ton drückt sich die Taste sichtbar nach unten wie bei einem echten Klavier – auch wenn dieselbe Taste zweimal hintereinander kommt. Unten die Knöpfe:
+Auf der Hauptseite erst oben „Lied spielen“, „Akkorde spielen“ oder „Improvisieren“ wählen, dann **das große Logo** („▶ Hier tippen zum Spielen“) antippen. In den Einstell-Bereichen steht weiterhin der Knopf **„▶ Spielen“** unter dem Kasten. Zu sehen ist eine kleine Klaviatur in der Mitte. Darüber stehen in einer Reihe **Lied**, **Klang** und **Hall** – so kannst du direkt beim Spielen ein anderes Lied oder einen anderen Klang wählen (beim Improvisieren nur Klang und Hall). Grün markiert ist immer der aktuelle Ton – die Taste, die zuletzt gespielt wurde. Sie bleibt grün, bis der nächste Ton kommt. Bei jedem Ton drückt sich die Taste sichtbar nach unten wie bei einem echten Klavier – auch wenn dieselbe Taste zweimal hintereinander kommt. Unten die Knöpfe:
 
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
 - **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten gehen mit

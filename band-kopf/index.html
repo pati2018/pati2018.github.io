@@ -276,13 +276,26 @@
   body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel{display:none!important}
   #logoMitte{display:none}
   body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(720px,100%);margin:26px auto 0}
-  #logoMitte svg{display:block;width:100%;height:auto;max-height:42vh}
+  #logoMitte{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:28px;padding:10px 6px 14px;border:3px solid #46b37b;box-shadow:0 0 0 0 rgba(70,179,123,.55);animation:lgRing 2.2s ease-out infinite;transition:transform .12s}
+  #logoMitte:hover{background:rgba(70,179,123,.08)} #logoMitte:active{transform:scale(.97)}
+  #logoMitte:focus-visible{outline:4px solid #f2cf3a;outline-offset:4px}
+  @keyframes lgRing{0%{box-shadow:0 0 0 0 rgba(70,179,123,.55)}70%{box-shadow:0 0 0 18px rgba(70,179,123,0)}100%{box-shadow:0 0 0 0 rgba(70,179,123,0)}}
+  #logoReihe{display:flex;align-items:center;justify-content:center;gap:4px}
+  #logoMitte svg{display:block;flex:1 1 auto;min-width:0;width:100%;height:auto;max-height:38vh}
+  .lgPfeil{flex:0 0 auto;display:flex;color:#46b37b;font-size:clamp(26px,5vw,52px);font-weight:900;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .lgPfeil b{display:block;animation:lgPfeilL 1.2s ease-in-out infinite}
+  .lgPfeil b+b{animation-delay:.2s;margin-left:-.35em}
+  .lgR{transform:scaleX(-1)}
+  @keyframes lgPfeilL{0%,100%{transform:translateX(-6px);opacity:.45}50%{transform:translateX(8px);opacity:1}}
+  #logoTipp{display:table;margin:6px auto 0;background:#46b37b;color:#fff;font-weight:800;font-size:clamp(20px,3.2vw,30px);padding:12px 30px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:lgTipp 1.6s ease-in-out infinite;white-space:nowrap}
+  @keyframes lgTipp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  body:not(.vollbild):not(.einspielen) #spielZeile{display:none!important}
   .lgKopf{animation:lgDreh 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes lgDreh{0%,100%{transform:translate(450px,98px) rotate(0)}25%{transform:translate(436px,98px) rotate(-7deg)}75%{transform:translate(464px,98px) rotate(7deg)}}
   .lgNote{animation:lgSchweb 3.2s ease-in-out infinite}
   @keyframes lgSchweb{0%,100%{opacity:.95}50%{opacity:.55}}
   .lgTaste{animation:lgTaste 2.4s ease-in-out infinite} @keyframes lgTaste{0%,100%{opacity:1}50%{opacity:.35}}
-  @media (prefers-reduced-motion:reduce){ .lgKopf,.lgNote,.lgTaste{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .lgKopf,.lgNote,.lgTaste,#logoMitte,.lgPfeil b,#logoTipp{animation:none} }
   /* Lied · Klang · Hall in einer Reihe über der Klaviatur (nur Spielen-Seite) */
   #spielOben{display:none}
   body.vollbild:not(.einspielen) #spielOben{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin:6px auto 0;padding:0 12px;max-width:1100px}
@@ -369,7 +382,7 @@
     <div hidden><button class="gross" id="start">▶ Start</button><label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label></div>
     <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKopfKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="btKnopf" aria-pressed="false" hidden></button></span>
   </div>
-<div id="logoMitte" aria-hidden="true"><svg viewBox="0 0 900 370" role="img">
+<div id="logoMitte" role="button" tabindex="0" aria-label="Spielen"><div id="logoReihe"><span class="lgPfeil lgL" aria-hidden="true"><b>➜</b><b>➜</b></span><svg viewBox="0 0 900 370" aria-hidden="true">
   <defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7eaf0"/></linearGradient>
     <linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#0d0f14"/></linearGradient>
     <radialGradient id="lgGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3f8ee8" stop-opacity=".45"/><stop offset="1" stop-color="#3f8ee8" stop-opacity="0"/></radialGradient></defs>
@@ -387,7 +400,7 @@
   </g>
   <path d="M338 86 l-18 14 l18 14 M562 86 l18 14 l-18 14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" class="lgPfeile"/>
   <g class="lgNote" style="animation-delay:0.00s" transform="translate(118 112) rotate(-8)"><path d="M8 -30 L8 4" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#e5484d"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#e5484d"/></g><g class="lgNote" style="animation-delay:0.55s" transform="translate(232 62) rotate(6)"><path d="M8 -30 L8 4" stroke="#f08c2e" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#f08c2e"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#f08c2e"/></g><g class="lgNote" style="animation-delay:1.10s" transform="translate(668 58) rotate(-6)"><path d="M8 -30 L8 4" stroke="#46b37b" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#46b37b"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#46b37b"/></g><g class="lgNote" style="animation-delay:1.65s" transform="translate(784 118) rotate(8)"><path d="M8 -30 L8 4" stroke="#3f8ee8" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#3f8ee8"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#3f8ee8"/></g><g class="lgNote" style="animation-delay:2.20s" transform="translate(560 30) rotate(0)"><path d="M8 -30 L8 4" stroke="#f2cf3a" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#f2cf3a"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#f2cf3a"/></g>
-</svg></div>
+</svg><span class="lgPfeil lgR" aria-hidden="true"><b>➜</b><b>➜</b></span></div><div id="logoTipp">▶ Hier tippen zum Spielen</div></div>
   <div class="leiste" id="kWahl" role="group" aria-label="Was wird gespielt?">
     <button type="button" class="kw" data-w="lied" aria-pressed="false">🎵 Lied spielen</button>
     <button type="button" class="kw" data-w="akk" aria-pressed="false">🎸 Akkorde spielen</button>
@@ -1159,6 +1172,8 @@ function vollbild(an){ setTimeout(()=>{ try{ bandGroesse(); }catch(e){} },80);
   window.scrollTo(0,0); spaeterAnpassen(); setTimeout(buehneAnpassen,450);
 }
 $('vollbild').onclick=()=>{ $('vollbild').blur(); vollbild(true); };
+{ const lg=$('logoMitte'); lg.addEventListener('click',()=>$('vollbild').click());
+  lg.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('vollbild').click(); } }); }
 $('vollAus').onclick=()=>{ $('vollAus').blur(); vollbild(false); };
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{ const echt=!!(document.fullscreenElement||document.webkitFullscreenElement); document.body.classList.toggle('echt',echt&&navigator.maxTouchPoints>0); if(!echt) document.body.classList.remove('vollbild'); spaeterAnpassen(); setTimeout(buehneAnpassen,450); }));
 window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('vollbild')) vollbild(false); });
@@ -1180,7 +1195,7 @@ document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textare
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
 const UE={'▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
-  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
+  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
   'Mitspieler:':'Players:','Wer darf spielen?':'Who may play?','🎯 Nur wer dran ist':'🎯 Only whose turn it is','🎶 Alle jederzeit':'🎶 Everyone, any time','✕ Vollbild aus':'✕ Exit full screen',

@@ -275,7 +275,9 @@
   /* Hauptseite (Wunsch Nutzer 04.12.2026): statt Lied/Klang/Hall ein großes Logo – Lied, Klang und Hall gibt es jetzt auf der Spielen-Seite */
   body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel{display:none!important}
   #logoMitte{display:none}
-  body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(720px,100%);margin:26px auto 0}
+  body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(720px,100%);margin:30px auto 0}
+  body:not(.vollbild):not(.einspielen) #hauptLeiste{margin-top:0}   /* Abstand über dem Logo = Abstand unter dem Logo (Wunsch Nutzer) */
+  @media (max-width:700px){ body:not(.vollbild):not(.einspielen) #logoMitte{margin-top:12px} }
   #logoMitte{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:28px;padding:10px 6px 14px;border:3px solid #46b37b;box-shadow:0 0 0 0 rgba(70,179,123,.55);animation:lgRing 2.2s ease-out infinite;transition:transform .12s}
   #logoMitte:hover{background:rgba(70,179,123,.08)} #logoMitte:active{transform:scale(.97)}
   #logoMitte:focus-visible{outline:4px solid #f2cf3a;outline-offset:4px}

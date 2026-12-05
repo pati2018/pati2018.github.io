@@ -350,7 +350,7 @@
   html.liveKopf #kopfBox #kopfZu, html.liveKopf #kopfFeld, html.liveKopf #kopfSeite, html.liveKopf #kopfNicken{display:none!important}
   html.liveKopf #kopfBox.zu > .zeile{display:flex} html.liveKopf #kopfBox.zu > #kopfStatus{display:block}
   /* 👀 Augen links/rechts statt Kopf (Wunsch Nutzer 05.12.2026): bei Augen gibt es nur links/rechts – die Zeile Links/rechts | Nicken verschwindet */
-  #kopfBox.augen #kopfRiZeile{display:none!important} html.liveKopf #kopfRiZeile{display:none!important}
+  html.liveKopf #kopfRiZeile{display:none!important}
   #kopfTeilAugen[aria-pressed="true"]{background:#46b37b!important;border-color:#46b37b!important}
   #kopfZeiger{position:fixed;left:0;top:0;z-index:9400;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));transition:opacity .2s}
   #kopfZeiger[hidden]{display:none}
@@ -1346,7 +1346,7 @@ const KOPF={an:false,stream:null,face:null,loop:0,lastT:-1,cx:null,cy:null,n0:nu
 try{ const e=JSON.parse(localStorage.getItem('whacker-band-kopf')||'{}'); if(e.gain) KOPF.einst.gain=e.gain; if(e.nick) KOPF.einst.nick=e.nick; if(['seite','nicken'].includes(e.richtung)) KOPF.einst.richtung=e.richtung; if(e.teil==='augen') KOPF.einst.teil='augen'; KOPF.einst.zu=!!e.zu; }catch(e){}
 const kopfMerke=()=>{ try{ localStorage.setItem('whacker-band-kopf',JSON.stringify(KOPF.einst)); }catch(e){} };
 const kopfAugen=()=>KOPF.einst.teil==='augen';
-const kopfRi=()=>kopfAugen()?'seite':KOPF.einst.richtung;   /* Augen: nur links/rechts */
+const kopfRi=()=>KOPF.einst.richtung;   /* Augen: links/rechts oder hoch/runter (wie Nicken) */
 const KOPF_AUGEN=.28;   /* Blick ist viel kleiner als eine Kopfdrehung: Pupille um ~8 % der Augenbreite = Auslösen (wie MIGA) */
 const KOPF_BASIS=new URL('../tischharfe/kopf/',location.href).href, KOPF_AUS=.2, KOPF_MITTE=.11;
 const kopfStatus=t=>{ $('kopfStatus').textContent=t; };
@@ -1410,20 +1410,21 @@ function kopfSchleife(){
   KOPF.verloren=0;
   const nx=lm[1].x, ny=lm[1].y, neig=kopfNeigung(lm,v);
   /* 👀 Augen: Lage der Pupille im Auge (Augenwinkel 33/133 und 362/263, Iris 468/473) – wie in MIGA; + = Blick nach links (aus Sicht des Spielers) */
-  let blick=null;
+  let blick=null, blickY=null;
   if(kopfAugen()){
     const sh=r.faceBlendshapes&&r.faceBlendshapes[0]?r.faceBlendshapes[0].categories:null, b={}; if(sh) sh.forEach(c=>{ b[c.categoryName]=c.score; });
     if(((b.eyeBlinkLeft||0)+(b.eyeBlinkRight||0))/2>.45) return;   /* Augen zu / Blinzeln zählt nicht */
     const auge=(ia,ib,ic)=>{ const A=lm[ia],B=lm[ib],C=lm[ic]; if(!A||!B||!C) return null; const w=Math.abs(B.x-A.x); return w>1e-4?(C.x-(A.x+B.x)/2)/w:null; };
     const g=[auge(33,133,468),auge(362,263,473)].filter(x=>x!=null);
     if(!g.length){ kopfStatus(L('Augen nicht erkannt','Eyes not detected')); return; }
-    blick=g.reduce((a,x)=>a+x,0)/g.length; }
-  if(KOPF.cx==null){ KOPF.cx=nx; KOPF.cy=ny; KOPF.n0=neig; KOPF.g0=blick; KOPF.px=.5; KOPF.py=.5; KOPF.bereit=true; KOPF.verlauf=[]; }
-  if(blick!=null&&KOPF.g0==null) KOPF.g0=blick;
+    blick=g.reduce((a,x)=>a+x,0)/g.length;
+    if(sh) blickY=((b.eyeLookDownLeft||0)+(b.eyeLookDownRight||0)-(b.eyeLookUpLeft||0)-(b.eyeLookUpRight||0))/2; }   /* + = nach unten schauen */
+  if(KOPF.cx==null){ KOPF.cx=nx; KOPF.cy=ny; KOPF.n0=neig; KOPF.g0=blick; KOPF.gy0=blickY; KOPF.px=.5; KOPF.py=.5; KOPF.bereit=true; KOPF.verlauf=[]; }
+  if(blick!=null&&KOPF.g0==null) KOPF.g0=blick; if(blickY!=null&&KOPF.gy0==null) KOPF.gy0=blickY;
   if(KOPF.n0==null&&neig!=null) KOPF.n0=neig;
   if(!KOPF.gefunden) kopfStatus(kopfHinweis()); KOPF.gefunden=true;
   const gain=KOPF.einst.gain, nick=KOPF.einst.nick;
-  const dy=neig!=null&&KOPF.n0!=null?kopfWinkelDiff(neig,KOPF.n0)*KOPF_AUS/nick:(ny-KOPF.cy)*(60/nick)*2.2;
+  const dy=blick!=null?(blickY!=null&&KOPF.gy0!=null?(blickY-KOPF.gy0)*2.5/nick:0):neig!=null&&KOPF.n0!=null?kopfWinkelDiff(neig,KOPF.n0)*KOPF_AUS/nick:(ny-KOPF.cy)*(60/nick)*2.2;
   const tx=Math.min(1,Math.max(0,blick!=null?.5-(blick-KOPF.g0)*gain*KOPF_AUGEN:.5+(KOPF.cx-nx)*gain)), ty=Math.min(1,Math.max(0,.5+dy));
   KOPF.verlauf.push([tx,ty]); if(KOPF.verlauf.length>5) KOPF.verlauf.shift();
   const med=i=>{ const a=KOPF.verlauf.map(q=>q[i]).sort((x,y)=>x-y); return a[a.length>>1]; };
@@ -1434,7 +1435,7 @@ function kopfSchleife(){
   const weg=Math.max(ax,ay), inMitte=ax<KOPF_MITTE&&ay<KOPF_MITTE;
   if(KOPF.bereit&&weg>KOPF_AUS&&now-KOPF.zuletzt>150){ KOPF.bereit=false; KOPF.zuletzt=now; kopfNaechsterTon(); }
   else if(!KOPF.bereit&&inMitte) KOPF.bereit=true;
-  if(KOPF.bereit&&inMitte){ KOPF.cx+=(nx-KOPF.cx)*.01; KOPF.cy+=(ny-KOPF.cy)*.01; if(neig!=null&&KOPF.n0!=null) KOPF.n0+=kopfWinkelDiff(neig,KOPF.n0)*.01; if(blick!=null&&KOPF.g0!=null) KOPF.g0+=(blick-KOPF.g0)*.01; }
+  if(KOPF.bereit&&inMitte){ KOPF.cx+=(nx-KOPF.cx)*.01; KOPF.cy+=(ny-KOPF.cy)*.01; if(neig!=null&&KOPF.n0!=null) KOPF.n0+=kopfWinkelDiff(neig,KOPF.n0)*.01; if(blick!=null&&KOPF.g0!=null) KOPF.g0+=(blick-KOPF.g0)*.01; if(blickY!=null&&KOPF.gy0!=null) KOPF.gy0+=(blickY-KOPF.gy0)*.01; }
   const P=$('kopfPunkt'); P.style.left=(KOPF.px*100)+'%'; P.style.top=(KOPF.py*100)+'%'; P.classList.toggle('wartet',!KOPF.bereit);
   const Q=$('kopfAuf').querySelector('.punkt'); if(Q){ Q.classList.toggle('wartet',!KOPF.bereit); Q.classList.remove('weg'); }
 }
@@ -1460,7 +1461,7 @@ function kopfFeldZeigen(){ const ri=kopfRi(), A=KOPF_AUS, M=KOPF_MITTE;
   $('kopfBox').setAttribute('aria-label',kopfAugen()?L('Augensteuerung','Eye control'):L('Kopfsteuerung','Head control'));
   const zone=(el,d)=>{ const ix=ri==='nicken'?0:.5-d, iy=ri==='seite'?0:.5-d; Object.assign(el.style,{left:ix*100+'%',top:iy*100+'%',width:(1-2*ix)*100+'%',height:(1-2*iy)*100+'%'}); };
   zone($('kopfInnen'),A); zone($('kopfMitteZone'),M);
-  $('kopfSeite').textContent=L('↔ Links/rechts','↔ Left/right'); $('kopfNicken').textContent=L('↕ Nicken','↕ Nod');
+  $('kopfSeite').textContent=L('↔ Links/rechts','↔ Left/right'); $('kopfNicken').textContent=kopfAugen()?L('↕ Hoch/runter','↕ Up/down'):L('↕ Nicken','↕ Nod');
   $('kopfSeite').setAttribute('aria-pressed',ri==='seite'); $('kopfNicken').setAttribute('aria-pressed',ri==='nicken');
   $('kopfMitte').textContent=L('⌖ Mitte neu setzen','⌖ Set middle again'); $('kopfGrob').textContent=L('grob','coarse'); $('kopfFein').textContent=L('fein','fine');
   $('kopfEmpf').setAttribute('aria-label',L('Empfindlichkeit: grob bis fein','Sensitivity: coarse to fine'));

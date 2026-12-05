@@ -349,6 +349,9 @@
   html.liveKopf #kopfBox video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
   html.liveKopf #kopfBox #kopfZu, html.liveKopf #kopfFeld, html.liveKopf #kopfSeite, html.liveKopf #kopfNicken{display:none!important}
   html.liveKopf #kopfBox.zu > .zeile{display:flex} html.liveKopf #kopfBox.zu > #kopfStatus{display:block}
+  /* 👀 Augen links/rechts statt Kopf (Wunsch Nutzer 05.12.2026): bei Augen gibt es nur links/rechts – die Zeile Links/rechts | Nicken verschwindet */
+  #kopfBox.augen #kopfRiZeile{display:none!important} html.liveKopf #kopfRiZeile{display:none!important}
+  #kopfTeilAugen[aria-pressed="true"]{background:#46b37b!important;border-color:#46b37b!important}
   #kopfZeiger{position:fixed;left:0;top:0;z-index:9400;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));transition:opacity .2s}
   #kopfZeiger[hidden]{display:none}
   #kopfZeiger.weg{opacity:.3}
@@ -444,7 +447,8 @@
     <button type="button" id="kopfZu"></button>
     <video id="kopfVideo" playsinline muted autoplay></video>
     <div id="kopfFeld"><i id="kopfInnen"></i><i id="kopfMitteZone"></i><span id="kopfPunkt"></span></div>
-    <div class="zeile"><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button></div>
+    <div class="zeile" id="kopfTeilZeile"><button type="button" id="kopfTeilKopf"></button><button type="button" id="kopfTeilAugen"></button></div>
+    <div class="zeile" id="kopfRiZeile"><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button></div>
     <div class="zeile"><small id="kopfGrob"></small><input id="kopfEmpf" type="range" min="0" max="100" step="1"><small id="kopfFein"></small></div>
     <div class="zeile"><button type="button" id="kopfMitte"></button></div>
     <div id="kopfStatus" aria-live="polite"></div>
@@ -1338,23 +1342,26 @@ $('schiebKnopf').onclick=()=>{ schieben=!schieben; $('schiebKnopf').blur(); schi
 /* ---- Kopfsteuerung im Vollbild (wie in der Tischharfe, Wunsch Nutzer 04.12.2026): jede Kopfbewegung spielt den nächsten Ton der Notenreihe.
    Gesichtserkennung (MediaPipe) läuft auf dem Gerät, Modell aus ../tischharfe/kopf/. Danach erst zurück zur Mitte, dann zählt die nächste Bewegung. ---- */
 const KOPF={an:false,stream:null,face:null,loop:0,lastT:-1,cx:null,cy:null,n0:null,px:.5,py:.5,gefunden:false,verloren:0,bereit:true,zuletzt:0,verlauf:[],
-  einst:{gain:9,nick:2.5,richtung:'seite',zu:false}};
-try{ const e=JSON.parse(localStorage.getItem('whacker-band-kopf')||'{}'); if(e.gain) KOPF.einst.gain=e.gain; if(e.nick) KOPF.einst.nick=e.nick; if(['seite','nicken'].includes(e.richtung)) KOPF.einst.richtung=e.richtung; KOPF.einst.zu=!!e.zu; }catch(e){}
+  einst:{gain:9,nick:2.5,richtung:'seite',teil:'kopf',zu:false},g0:null};
+try{ const e=JSON.parse(localStorage.getItem('whacker-band-kopf')||'{}'); if(e.gain) KOPF.einst.gain=e.gain; if(e.nick) KOPF.einst.nick=e.nick; if(['seite','nicken'].includes(e.richtung)) KOPF.einst.richtung=e.richtung; if(e.teil==='augen') KOPF.einst.teil='augen'; KOPF.einst.zu=!!e.zu; }catch(e){}
 const kopfMerke=()=>{ try{ localStorage.setItem('whacker-band-kopf',JSON.stringify(KOPF.einst)); }catch(e){} };
+const kopfAugen=()=>KOPF.einst.teil==='augen';
+const kopfRi=()=>kopfAugen()?'seite':KOPF.einst.richtung;   /* Augen: nur links/rechts */
+const KOPF_AUGEN=.28;   /* Blick ist viel kleiner als eine Kopfdrehung: Pupille um ~8 % der Augenbreite = Auslösen (wie MIGA) */
 const KOPF_BASIS=new URL('../tischharfe/kopf/',location.href).href, KOPF_AUS=.2, KOPF_MITTE=.11;
 const kopfStatus=t=>{ $('kopfStatus').textContent=t; };
 const kopfHinweis=()=>'';   /* Hinweistext („Nicken … = nächster Ton“) auf Wunsch Nutzer entfernt */
 function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=document.body;
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&(st.modus==='mit'||st.modus==='vor');
   if(!ok&&KOPF.an) kopfStop();
-  k.hidden=!ok; k.textContent=KOPF.an?L('😶 Kopf: an','😶 Head: on'):L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',KOPF.an);
+  k.hidden=!ok; k.textContent=kopfAugen()?(KOPF.an?L('👀 Augen: an','👀 Eyes: on'):L('👀 Augen','👀 Eyes')):(KOPF.an?L('😶 Kopf: an','😶 Head: on'):L('😶 Kopf','😶 Head')); k.setAttribute('aria-pressed',KOPF.an);
   k.title=L('Kopfsteuerung: jede Kopfbewegung spielt den nächsten Ton','Head control: every head movement plays the next note');
   B.classList.toggle('kopfAn',KOPF.an); kopfAufZeigen(); kopfVollZeigen(); if(typeof touchKnopfZeigen==='function') touchKnopfZeigen(); }
 /* 😶 Kopf = Vollbild wie Touchpad/Live spielen (Wunsch Nutzer 04.12.2026); Beenden nur durch Halten des roten Knopfs oben rechts oder Esc */
 function kopfVollZeigen(){ const H=document.documentElement, B=document.body, vor=H.classList.contains('kopfVoll');
   const an=KOPF.an&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an);
   if(vor&&!an&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&typeof btAusBeimVerlassen==='function') btAusBeimVerlassen();
-  H.classList.toggle('kopfVoll',an); const a=$('kopfAus'); if(a){ a.hidden=!an; a.querySelector('span').textContent=L('✕ Kopf aus (halten)','✕ Head off (hold)'); }
+  H.classList.toggle('kopfVoll',an); const a=$('kopfAus'); if(a){ a.hidden=!an; a.querySelector('span').textContent=kopfAugen()?L('✕ Augen aus (halten)','✕ Eyes off (hold)'):L('✕ Kopf aus (halten)','✕ Head off (hold)'); }
   if(an!==vor&&typeof buehneAnpassen==='function'){ buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
   if(typeof btKnopfZeigen==='function') btKnopfZeigen(); }
 function kopfAufZeigen(){ const a=$('kopfAuf'); if(a) a.hidden=!(KOPF.an&&KOPF.einst.zu&&!$('kopfKnopf').hidden); }
@@ -1377,7 +1384,7 @@ async function kopfStart(){
       if(v.readyState<2) throw new Error(L('Kein Kamerabild – Kopf aus und wieder an tippen','No camera picture – switch head control off and on')); }
     if(!KOPF.face){ kopfStatus(L('Gesichtserkennung wird geladen …','Loading face detection …'));
       const vision=await import(KOPF_BASIS+'vision_bundle.mjs'); const fs=await vision.FilesetResolver.forVisionTasks(KOPF_BASIS+'wasm');
-      const opts=d=>({baseOptions:{modelAssetPath:KOPF_BASIS+'face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:1});
+      const opts=d=>({baseOptions:{modelAssetPath:KOPF_BASIS+'face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true});
       try{ KOPF.face=await vision.FaceLandmarker.createFromOptions(fs,opts('GPU')); }catch(e){ KOPF.face=await vision.FaceLandmarker.createFromOptions(fs,opts('CPU')); } }
     if(!KOPF.an) return;
     KOPF.cx=null; kopfStatus(L('Gerade auf den Bildschirm schauen …','Look straight at the screen …'));
@@ -1390,7 +1397,7 @@ function kopfLoslassen(){ if(KOPF.halte!=null){ loslassen(KOPF.halte); KOPF.halt
 function kopfStop(){ kopfLoslassen(); KOPF.an=false; cancelAnimationFrame(KOPF.loop);
   if(KOPF.stream){ KOPF.stream.getTracks().forEach(t=>t.stop()); KOPF.stream=null; }
   const v=$('kopfVideo'); if(v) v.srcObject=null; KOPF.gefunden=false; KOPF.bereit=true;
-  const k=$('kopfKnopf'); if(k){ k.textContent=L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } document.body.classList.remove('kopfAn'); kopfAufZeigen(); kopfVollZeigen(); }
+  const k=$('kopfKnopf'); if(k){ k.textContent=kopfAugen()?L('👀 Augen','👀 Eyes'):L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } document.body.classList.remove('kopfAn'); kopfAufZeigen(); kopfVollZeigen(); }
 const kopfWinkelDiff=(a,b)=>((a-b+540)%360)-180;
 function kopfNeigung(lm,v){ const a=lm[10],b=lm[152]; if(!a||!b||typeof a.z!=='number'||typeof b.z!=='number') return null;
   const s=(v.videoHeight||480)/(v.videoWidth||640); return Math.atan2(b.z-a.z,(b.y-a.y)*s)*180/Math.PI; }
@@ -1402,22 +1409,32 @@ function kopfSchleife(){
   if(!lm){ if(!KOPF.verloren) KOPF.verloren=now; if(now-KOPF.verloren>600){ if(LIVE.an&&LIVE.art==='kopf') lkZeiger(KOPF.px,false); KOPF.gefunden=false; const Q=$('kopfAuf').querySelector('.punkt'); if(Q) Q.classList.add('weg'); kopfStatus(L('Kein Gesicht erkannt','No face detected')); } return; }
   KOPF.verloren=0;
   const nx=lm[1].x, ny=lm[1].y, neig=kopfNeigung(lm,v);
-  if(KOPF.cx==null){ KOPF.cx=nx; KOPF.cy=ny; KOPF.n0=neig; KOPF.px=.5; KOPF.py=.5; KOPF.bereit=true; KOPF.verlauf=[]; }
+  /* 👀 Augen: Lage der Pupille im Auge (Augenwinkel 33/133 und 362/263, Iris 468/473) – wie in MIGA; + = Blick nach links (aus Sicht des Spielers) */
+  let blick=null;
+  if(kopfAugen()){
+    const sh=r.faceBlendshapes&&r.faceBlendshapes[0]?r.faceBlendshapes[0].categories:null, b={}; if(sh) sh.forEach(c=>{ b[c.categoryName]=c.score; });
+    if(((b.eyeBlinkLeft||0)+(b.eyeBlinkRight||0))/2>.45) return;   /* Augen zu / Blinzeln zählt nicht */
+    const auge=(ia,ib,ic)=>{ const A=lm[ia],B=lm[ib],C=lm[ic]; if(!A||!B||!C) return null; const w=Math.abs(B.x-A.x); return w>1e-4?(C.x-(A.x+B.x)/2)/w:null; };
+    const g=[auge(33,133,468),auge(362,263,473)].filter(x=>x!=null);
+    if(!g.length){ kopfStatus(L('Augen nicht erkannt','Eyes not detected')); return; }
+    blick=g.reduce((a,x)=>a+x,0)/g.length; }
+  if(KOPF.cx==null){ KOPF.cx=nx; KOPF.cy=ny; KOPF.n0=neig; KOPF.g0=blick; KOPF.px=.5; KOPF.py=.5; KOPF.bereit=true; KOPF.verlauf=[]; }
+  if(blick!=null&&KOPF.g0==null) KOPF.g0=blick;
   if(KOPF.n0==null&&neig!=null) KOPF.n0=neig;
   if(!KOPF.gefunden) kopfStatus(kopfHinweis()); KOPF.gefunden=true;
   const gain=KOPF.einst.gain, nick=KOPF.einst.nick;
   const dy=neig!=null&&KOPF.n0!=null?kopfWinkelDiff(neig,KOPF.n0)*KOPF_AUS/nick:(ny-KOPF.cy)*(60/nick)*2.2;
-  const tx=Math.min(1,Math.max(0,.5+(KOPF.cx-nx)*gain)), ty=Math.min(1,Math.max(0,.5+dy));
+  const tx=Math.min(1,Math.max(0,blick!=null?.5-(blick-KOPF.g0)*gain*KOPF_AUGEN:.5+(KOPF.cx-nx)*gain)), ty=Math.min(1,Math.max(0,.5+dy));
   KOPF.verlauf.push([tx,ty]); if(KOPF.verlauf.length>5) KOPF.verlauf.shift();
   const med=i=>{ const a=KOPF.verlauf.map(q=>q[i]).sort((x,y)=>x-y); return a[a.length>>1]; };
   const glattX=Math.max(.13,Math.min(.5,8/gain)), glattY=Math.max(.13,Math.min(.5,nick*.16));
   KOPF.px+=(med(0)-KOPF.px)*glattX; KOPF.py+=(med(1)-KOPF.py)*glattY;
   if(LIVE.an&&LIVE.art==='kopf'){ lkZeiger(KOPF.px,true); return; }   /* Live spielen Kopf: kein „nächster Ton“, der Kopf schiebt den Zeiger */
-  const ri=KOPF.einst.richtung, ax=ri==='nicken'?0:Math.abs(KOPF.px-.5), ay=ri==='seite'?0:Math.abs(KOPF.py-.5);
+  const ri=kopfRi(), ax=ri==='nicken'?0:Math.abs(KOPF.px-.5), ay=ri==='seite'?0:Math.abs(KOPF.py-.5);
   const weg=Math.max(ax,ay), inMitte=ax<KOPF_MITTE&&ay<KOPF_MITTE;
   if(KOPF.bereit&&weg>KOPF_AUS&&now-KOPF.zuletzt>150){ KOPF.bereit=false; KOPF.zuletzt=now; kopfNaechsterTon(); }
   else if(!KOPF.bereit&&inMitte) KOPF.bereit=true;
-  if(KOPF.bereit&&inMitte){ KOPF.cx+=(nx-KOPF.cx)*.01; KOPF.cy+=(ny-KOPF.cy)*.01; if(neig!=null&&KOPF.n0!=null) KOPF.n0+=kopfWinkelDiff(neig,KOPF.n0)*.01; }
+  if(KOPF.bereit&&inMitte){ KOPF.cx+=(nx-KOPF.cx)*.01; KOPF.cy+=(ny-KOPF.cy)*.01; if(neig!=null&&KOPF.n0!=null) KOPF.n0+=kopfWinkelDiff(neig,KOPF.n0)*.01; if(blick!=null&&KOPF.g0!=null) KOPF.g0+=(blick-KOPF.g0)*.01; }
   const P=$('kopfPunkt'); P.style.left=(KOPF.px*100)+'%'; P.style.top=(KOPF.py*100)+'%'; P.classList.toggle('wartet',!KOPF.bereit);
   const Q=$('kopfAuf').querySelector('.punkt'); if(Q){ Q.classList.toggle('wartet',!KOPF.bereit); Q.classList.remove('weg'); }
 }
@@ -1437,7 +1454,10 @@ function kopfNaechsterTon(){
 function naechsteFig(){ if(st.modus!=='mit') modus('mit'); if(laeuft) stopp(); const a=spielart();
   if(a==='imp') return Math.floor(Math.random()*5); if(a==='reihe') return zug%st.reiheN;
   if(pos>=LIED.noten.length) pos=0; return figFuer(pos); }
-function kopfFeldZeigen(){ const ri=KOPF.einst.richtung, A=KOPF_AUS, M=KOPF_MITTE;
+function kopfFeldZeigen(){ const ri=kopfRi(), A=KOPF_AUS, M=KOPF_MITTE;
+  $('kopfTeilKopf').textContent=L('😶 Kopf','😶 Head'); $('kopfTeilAugen').textContent=L('👀 Augen','👀 Eyes');
+  $('kopfTeilKopf').setAttribute('aria-pressed',!kopfAugen()); $('kopfTeilAugen').setAttribute('aria-pressed',kopfAugen()); $('kopfBox').classList.toggle('augen',kopfAugen());
+  $('kopfBox').setAttribute('aria-label',kopfAugen()?L('Augensteuerung','Eye control'):L('Kopfsteuerung','Head control'));
   const zone=(el,d)=>{ const ix=ri==='nicken'?0:.5-d, iy=ri==='seite'?0:.5-d; Object.assign(el.style,{left:ix*100+'%',top:iy*100+'%',width:(1-2*ix)*100+'%',height:(1-2*iy)*100+'%'}); };
   zone($('kopfInnen'),A); zone($('kopfMitteZone'),M);
   $('kopfSeite').textContent=L('↔ Links/rechts','↔ Left/right'); $('kopfNicken').textContent=L('↕ Nicken','↕ Nod');
@@ -1456,9 +1476,12 @@ $('kopfKnopf').onclick=()=>{ $('kopfKnopf').blur(); KOPF.an?(kopfStop(),kopfKnop
 const kopfRichtung=ri=>{ KOPF.einst.richtung=ri; kopfMerke(); KOPF.bereit=true; kopfFeldZeigen(); if(KOPF.gefunden) kopfStatus(kopfHinweis()); };
 $('kopfSeite').onclick=()=>{ $('kopfSeite').blur(); kopfRichtung('seite'); };
 $('kopfNicken').onclick=()=>{ $('kopfNicken').blur(); kopfRichtung('nicken'); };
+const kopfTeil=t=>{ KOPF.einst.teil=t; kopfMerke(); KOPF.cx=null; KOPF.bereit=true; kopfLoslassen(); kopfFeldZeigen(); kopfKnopfZeigen(); if(typeof liveKnopfZeigen==='function') liveKnopfZeigen(); };
+$('kopfTeilKopf').onclick=()=>{ $('kopfTeilKopf').blur(); kopfTeil('kopf'); };
+$('kopfTeilAugen').onclick=()=>{ $('kopfTeilAugen').blur(); kopfTeil('augen'); };
 $('kopfMitte').onclick=()=>{ $('kopfMitte').blur(); KOPF.cx=null; kopfStatus(L('Mitte neu gesetzt.','Middle set again.')); setTimeout(()=>{ if($('kopfStatus').textContent===L('Mitte neu gesetzt.','Middle set again.')) kopfStatus(''); },2000); };
 /* Live spielen Kopf schiebt die Note nur links/rechts → dort regelt der Regler immer links/rechts (Fehler: bei „Nicken“ tat er dort nichts) */
-function kopfReglerNick(){ return KOPF.einst.richtung==='nicken'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an&&LIVE.art==='kopf'); }
+function kopfReglerNick(){ return kopfRi()==='nicken'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an&&LIVE.art==='kopf'); }
 $('kopfEmpf').oninput=e=>{ const v=+e.target.value; if(kopfReglerNick()) KOPF.einst.nick=kopfZuNick(v); else KOPF.einst.gain=kopfZuGain(v); kopfMerke(); };
 $('kopfEmpf').onchange=e=>e.target.blur();
 $('kopfZu').onclick=()=>{ $('kopfZu').blur(); KOPF.einst.zu=true; kopfMerke(); $('kopfBox').classList.add('zu'); kopfAufZeigen(); };
@@ -1479,7 +1502,7 @@ function liveKnopfZeigen(){ const k=$('liveKnopf'); if(!k||!LIVE) return; const 
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp';
   if(!ok&&LIVE.an) live(false);
   k.hidden=!ok; k.textContent=L('🎹 Live spielen Touch','🎹 Play live touch'); k.setAttribute('aria-pressed',LIVE.an&&LIVE.art==='touch');
-  const kk=$('liveKopfKnopf'); kk.hidden=!ok; kk.textContent=L('😶 Live spielen Kopf','😶 Play live head'); kk.setAttribute('aria-pressed',LIVE.an&&LIVE.art==='kopf'); btKnopfZeigen(); }
+  const kk=$('liveKopfKnopf'); kk.hidden=!ok; kk.textContent=kopfAugen()?L('👀 Live spielen Augen','👀 Play live eyes'):L('😶 Live spielen Kopf','😶 Play live head'); kk.setAttribute('aria-pressed',LIVE.an&&LIVE.art==='kopf'); btKnopfZeigen(); }
 /* ---- 🥁 Backing-Track G-Dur (Wunsch Nutzer 04.12.2026): selbst komponiert und gemischt (G–D–Em–C, Schlagzeug, Bass, Akustikgitarre, Pad, E-Piano;
    Klänge GeneralUser GS, frei nutzbar), 16 Takte, nahtlose Schleife; drei Tempi 80/95/110 als backing/g-dur-<bpm>.mp3. Läuft direkt in den Ausgang (nicht durch den Hall der App). ---- */
 var BT={an:false,probe:false,src:null,gain:null,puffer:{},laedt:{}};
@@ -1513,7 +1536,15 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
       let x=(q&&q.width>20)?Math.round((innerWidth-w)/2):18;
       if(x<links) x=links; o.style.right='auto';
       if(x+w>frei){ o.style.top=Math.round(r.bottom+10)+'px'; o.style.left=Math.round(r.right-w)+'px'; }   /* kein Platz (iPhone): unter den roten Knopf */
-      else { o.style.top=''; o.style.left=x+'px'; } }); } }
+      else { o.style.top=''; o.style.left=x+'px'; } }); }
+  requestAnimationFrame(kopfBoxPlatz); }
+/* Schmaler Bildschirm (iPhone hochkant): Kopf-Kästchen rutscht unter den roten Knopf und den Backing-Track-Knopf, statt darunter zu liegen */
+function kopfBoxPlatz(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return; const vor=kb.style.top; kb.style.top='';
+  if(H.classList.contains('kopfVoll')||H.classList.contains('liveKopf')){ const q=kb.getBoundingClientRect(); let unten=0;
+    if(q.width>20) ['liveAus','kopfAus','btOben'].forEach(id=>{ const e=$(id); if(!e||e.hidden||!e.getClientRects().length) return; const r=e.getBoundingClientRect();
+      if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top-1) unten=Math.max(unten,r.bottom); });
+    if(unten) kb.style.top=Math.round(unten+10)+'px'; }
+  if(kb.style.top!==vor) buehneAnpassen(); }
 $('btOben').addEventListener('pointerdown',e=>e.stopPropagation());
 $('btOben').onclick=()=>{ $('btOben').blur(); btSchalten(!BT.an); };
 window.addEventListener('resize',()=>{ if(!$('btOben').hidden) btKnopfZeigen(); });
@@ -1554,7 +1585,7 @@ function live(an,art){ if(an&&LIVE.an&&LIVE.art!==(art||'touch')) live(false); i
 })();
 $('liveKnopf').onclick=()=>{ $('liveKnopf').blur(); live(!(LIVE.an&&LIVE.art==='touch'),'touch'); };
 $('liveKopfKnopf').onclick=()=>{ $('liveKopfKnopf').blur(); live(!(LIVE.an&&LIVE.art==='kopf'),'kopf'); };
-if(/[?&]test/.test(location.search)) window.__lk=(px,da)=>lkZeiger(px,da);   /* nur für Tests */
+if(/[?&]test/.test(location.search)) { window.__lk=(px,da)=>lkZeiger(px,da); window.__KOPF=KOPF; window.__pos=()=>pos; }   /* nur für Tests */
 function lkLos(){ if(LKH.v&&ctx) try{ aus(LKH.v,Math.max(ctx.currentTime,LKH.v.t0+.06)); }catch(e){} tastenFrei(LKH); LKH.k=null; LKH.v=null; }
 /* Kopf-Zeiger bewegen (aus der Kopf-Schleife): px 0…1 = ganz links … ganz rechts über die Klaviatur; neue Taste unter dem Zeiger klingt, die vorige hört auf */
 function lkZeiger(px,da){ const z=$('kopfZeiger'), box=$('tasten'); if(!box) return; const r=box.getBoundingClientRect(); if(!r.width) return;

@@ -300,6 +300,8 @@
   #logoTipp{display:table;margin:6px auto 0;background:#46b37b;color:#fff;font-weight:800;font-size:clamp(20px,3.2vw,30px);padding:12px 30px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:lgTipp 1.6s ease-in-out infinite;white-space:nowrap}
   @keyframes lgTipp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
   body:not(.vollbild):not(.einspielen) #spielZeile{display:none!important}
+  body:not(.vollbild):not(.einspielen) #kWahl{margin-top:30px}   /* gleicher Abstand über und unter dem Logo */
+  @media (max-width:700px){ body:not(.vollbild):not(.einspielen) #kWahl{margin-top:12px} }
   .lgKopf{animation:lgDreh 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes lgDreh{0%,100%{transform:translate(450px,98px) rotate(0)}25%{transform:translate(436px,98px) rotate(-7deg)}75%{transform:translate(464px,98px) rotate(7deg)}}
   .lgNote{animation:lgSchweb 3.2s ease-in-out infinite}
@@ -414,7 +416,7 @@
   </g>
   <path d="M338 86 l-18 14 l18 14 M562 86 l18 14 l-18 14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" class="lgPfeile"/>
   <g class="lgNote" style="animation-delay:0.00s" transform="translate(118 112) rotate(-8)"><path d="M8 -30 L8 4" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#e5484d"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#e5484d"/></g><g class="lgNote" style="animation-delay:0.55s" transform="translate(232 62) rotate(6)"><path d="M8 -30 L8 4" stroke="#f08c2e" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#f08c2e"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#f08c2e"/></g><g class="lgNote" style="animation-delay:1.10s" transform="translate(668 58) rotate(-6)"><path d="M8 -30 L8 4" stroke="#46b37b" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#46b37b"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#46b37b"/></g><g class="lgNote" style="animation-delay:1.65s" transform="translate(784 118) rotate(8)"><path d="M8 -30 L8 4" stroke="#3f8ee8" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#3f8ee8"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#3f8ee8"/></g><g class="lgNote" style="animation-delay:2.20s" transform="translate(560 30) rotate(0)"><path d="M8 -30 L8 4" stroke="#f2cf3a" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#f2cf3a"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#f2cf3a"/></g>
-</svg><span class="lgPfeil lgR" aria-hidden="true"><b>➜</b><b>➜</b></span></div><div id="logoTipp">▶ Hier tippen zum Spielen</div></div>
+</svg><span class="lgPfeil lgR" aria-hidden="true"><b>➜</b><b>➜</b></span></div></div>
   <div class="leiste" id="kWahl" role="group" aria-label="Was wird gespielt?">
     <button type="button" class="kw" data-w="lied" aria-pressed="false">🎵 Lied spielen</button>
     <button type="button" class="kw" data-w="akk" aria-pressed="false">🎸 Akkorde spielen</button>
@@ -1635,7 +1637,7 @@ function wahlSetzen(w){
   if(w==='imp') document.querySelector('#spielart [data-s="imp"]').click();
   else { document.querySelector('#spielart [data-s="fest"]').click(); const f=document.querySelector('#festZeile [data-f="1"]'); if(f) f.click(); }
   liedListe(); liedSetzen(); merke(); kWahlZeigen(); }
-document.querySelectorAll('#kWahl .kw').forEach(b=>b.onclick=()=>{ b.blur(); wahlSetzen(b.dataset.w); });
+document.querySelectorAll('#kWahl .kw').forEach(b=>b.onclick=()=>{ b.blur(); wahlSetzen(b.dataset.w); $('vollbild').click(); });   // Wahl-Knopf startet direkt das Spielen (Wunsch Nutzer 05.12.2026)
 // Einspiel-Knöpfe oben: noch einmal tippen = zurück zur Hauptseite
 document.querySelectorAll('.top .modi button').forEach(b=>b.addEventListener('click',e=>{ if(b.dataset.m===st.modus&&b.dataset.m!=='mit'){ e.stopImmediatePropagation(); b.blur(); modus('mit'); wahlSetzen(st.wahl); } },true));
 // „▶ Spielen“: aus jedem Einstell-Bereich direkt ins Spielen (Vollbild)

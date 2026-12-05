@@ -1,6 +1,6 @@
 # Kopf-Keyboard
 
-Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit **„▶ Spielen“** geht es zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch.
+Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit den grünen Knöpfen **„Lied spielen“**, **„Akkorde spielen“** oder **„Improvisieren“** geht es direkt zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch.
 
 ## Die Hauptseite
 
@@ -22,7 +22,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 **Mitte – das Logo**
 
-In der Mitte steht das große Kopf-Keyboard-Logo – **es ist zugleich der Spielen-Knopf**: grüner Rahmen, Pfeile von links und rechts und „▶ Hier tippen zum Spielen“. Logo antippen (oder mit der Tastatur Enter) = Spielen. **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
+In der Mitte steht das große Kopf-Keyboard-Logo mit grünem Rahmen. Darunter die drei grünen Knöpfe **🎵 Lied spielen**, **🎸 Akkorde spielen** und **🎲 Improvisieren** – einer antippen, und es geht sofort los. (Das Logo antippen startet die zuletzt gewählte Art.) **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
 
 **Unten – was wird gespielt?**
 
@@ -32,7 +32,7 @@ In der Mitte steht das große Kopf-Keyboard-Logo – **es ist zugleich der Spiel
 
 ## Spielen
 
-Auf der Hauptseite erst oben „Lied spielen“, „Akkorde spielen“ oder „Improvisieren“ wählen, dann **das große Logo** („▶ Hier tippen zum Spielen“) antippen. In den Einstell-Bereichen steht weiterhin der Knopf **„▶ Spielen“** unter dem Kasten. Zu sehen ist eine kleine Klaviatur in der Mitte. Darüber stehen in einer Reihe **Lied**, **Klang** und **Hall** – so kannst du direkt beim Spielen ein anderes Lied oder einen anderen Klang wählen (beim Improvisieren nur Klang und Hall). Grün markiert ist immer der aktuelle Ton – die Taste, die zuletzt gespielt wurde. Sie bleibt grün, bis der nächste Ton kommt. Bei jedem Ton drückt sich die Taste sichtbar nach unten wie bei einem echten Klavier – auch wenn dieselbe Taste zweimal hintereinander kommt. Unten die Knöpfe:
+Auf der Hauptseite einfach **„Lied spielen“**, **„Akkorde spielen“** oder **„Improvisieren“** antippen – die Spielen-Seite öffnet sich sofort. In den Einstell-Bereichen steht weiterhin der Knopf **„▶ Spielen“** unter dem Kasten. Zu sehen ist eine kleine Klaviatur in der Mitte. Darüber stehen in einer Reihe **Lied**, **Klang** und **Hall** – so kannst du direkt beim Spielen ein anderes Lied oder einen anderen Klang wählen (beim Improvisieren nur Klang und Hall). Grün markiert ist immer der aktuelle Ton – die Taste, die zuletzt gespielt wurde. Sie bleibt grün, bis der nächste Ton kommt. Bei jedem Ton drückt sich die Taste sichtbar nach unten wie bei einem echten Klavier – auch wenn dieselbe Taste zweimal hintereinander kommt. Unten die Knöpfe:
 
 - **↺ Von vorne** – Lied wieder ab dem ersten Ton
 - **▶ Vorspielen** – das Lied wird einmal vorgespielt, die Tasten gehen mit

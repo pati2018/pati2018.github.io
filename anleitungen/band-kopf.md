@@ -4,7 +4,9 @@ Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Ha
 
 ## Die Hauptseite
 
-**Oben – vier Knöpfe zum Einspielen und Einstellen**
+**Oben – „⚙ Einstellungen“: vier Knöpfe zum Einspielen und Einstellen**
+
+Die vier Knöpfe sind zuerst eingeklappt. Oben rechts auf **„⚙ Einstellungen ▾“** tippen – dann klappen sie sanft auf (nochmal tippen = wieder zu). Kommst du aus einem Einstell-Bereich zurück, klappen sie von selbst wieder zu.
 
 | Knopf | Was passiert |
 |---|---|
@@ -14,6 +16,8 @@ Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Ha
 | 💾 Meine Lieder | Eigene Lieder auswählen, umbenennen, herunterladen, löschen |
 
 Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
+
+**Beim Öffnen ist immer „Jingle Bells“ eingestellt** – bei „Lied spielen“ die Melodie, bei „Akkorde spielen“ die Akkordfolge Jingle Bells (C – F – G7 – D7: SW1 = C, SW2 = F, SW3 = G7, SW4 = D7).
 „Meine Lieder“ teilt sich die App mit der SoundWhacker Band.
 
 **Mitte – das Logo**

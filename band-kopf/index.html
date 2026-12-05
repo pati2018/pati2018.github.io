@@ -251,6 +251,14 @@
   #spielZeile #vollbild{font-size:26px;font-weight:800;min-height:84px;min-width:min(420px,100%);border-radius:18px;padding:10px 34px}
   body.vollbild #spielZeile, body.modus-lieder #spielZeile{display:none!important}
   .top .modi{margin-top:26px}   /* mehr Abstand zur Titelzeile */
+  /* Einstell-Knöpfe zusammengeklappt, sanft aufklappen (Wunsch Nutzer 05.12.2026) */
+  .top .modi{max-height:420px;opacity:1;overflow:hidden;transition:max-height .5s ease,opacity .4s ease,margin-top .5s ease}
+  .top.zu .modi{max-height:0;opacity:0;margin-top:0!important;pointer-events:none;visibility:hidden;transition:max-height .45s ease,opacity .3s ease,margin-top .45s ease,visibility 0s .45s}
+  #einstKnopf{order:3;flex:0 0 auto;margin:22px auto 0;min-height:52px;padding:6px 26px;font-size:19px;font-weight:700;border-radius:999px}
+  #einstKnopf i{display:inline-block;font-style:normal;transition:transform .4s ease}
+  #einstKnopf[aria-expanded="true"] i{transform:rotate(180deg)}
+  body.einspielen #einstKnopf, body.vollbild #einstKnopf{display:none}
+  @media (prefers-reduced-motion:reduce){ .top .modi,.top.zu .modi,#einstKnopf i{transition:none} }
   @media (max-width:1000px){ .top .modi{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:8px} .top .modi button{min-height:56px;font-size:15px;white-space:normal} }
   @media (max-width:600px){ .top h1{white-space:normal;font-size:21px} .top .modi{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:8px} .top .modi button{min-height:56px;font-size:15px} }
   @media (max-width:700px){ #hauptLeiste, #kWahl{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px} #kWahl .kw{min-height:64px;font-size:20px} }
@@ -275,9 +283,9 @@
   /* Hauptseite (Wunsch Nutzer 04.12.2026): statt Lied/Klang/Hall ein großes Logo – Lied, Klang und Hall gibt es jetzt auf der Spielen-Seite */
   body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel{display:none!important}
   #logoMitte{display:none}
-  body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(720px,100%);margin:30px auto 0}
+  body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(720px,100%);margin:20px auto 0}
   body:not(.vollbild):not(.einspielen) #hauptLeiste{margin-top:0}   /* Abstand über dem Logo = Abstand unter dem Logo (Wunsch Nutzer) */
-  @media (max-width:700px){ body:not(.vollbild):not(.einspielen) #logoMitte{margin-top:12px} }
+  @media (max-width:700px){ body:not(.vollbild):not(.einspielen) #logoMitte{margin-top:2px} }
   #logoMitte{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:28px;padding:10px 6px 14px;border:3px solid #46b37b;box-shadow:0 0 0 0 rgba(70,179,123,.55);animation:lgRing 2.2s ease-out infinite;transition:transform .12s}
   #logoMitte:hover{background:rgba(70,179,123,.08)} #logoMitte:active{transform:scale(.97)}
   #logoMitte:focus-visible{outline:4px solid #f2cf3a;outline-offset:4px}
@@ -364,7 +372,8 @@
 <div class="wrap">
   <div class="top">
     <h1><img src="icons/icon.svg" alt="" width="44" height="44" style="border-radius:11px"> Kopf-Keyboard</h1>
-    <div class="modi" role="group" aria-label="Modus">
+    <button type="button" class="knopf" id="einstKnopf" aria-expanded="false" aria-controls="modiLeiste"><span>⚙ Einstellungen</span> <i aria-hidden="true">▾</i></button>
+    <div class="modi" id="modiLeiste" role="group" aria-label="Modus">
       <button data-m="vor" aria-pressed="true">▶ Vorspielen</button>
       <button data-m="mit" aria-pressed="false">🙌 Mitspielen</button>
       <button data-m="auf" aria-pressed="false">● Lied einspielen</button>
@@ -519,7 +528,9 @@ let st={lied:'lied:freude',tempo:100,aufstellung:'halbkreis',klang:'marimba',mod
 try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
 /* Beim Öffnen immer: Mitspielen → Feste SW-Töne / Akkorde → Alle jederzeit (Wunsch Nutzer). Lied, Klang usw. bleiben wie zuletzt. */
 if(!['lied','akk','imp'].includes(st.wahl)) st.wahl='lied';
-Object.assign(st,{modus:'mit',spielart:st.wahl==='imp'?'imp':'fest',festFrei:true,figurenAus:false});   // Kopfsteuerungs-App: immer Mitspielen, Art nach der Wahl auf der Hauptseite
+Object.assign(st,{modus:'mit',spielart:st.wahl==='imp'?'imp':'fest',festFrei:true,figurenAus:false});
+/* Beim Öffnen immer Jingle Bells – als Lied und als Akkordfolge (Wunsch Nutzer 05.12.2026) */
+st.lied_lied='lied:jinglebells'; st.lied_akk='akk:jingle'; if(st.wahl!=='imp') st.lied=st['lied_'+st.wahl];   // Kopfsteuerungs-App: immer Mitspielen, Art nach der Wahl auf der Hauptseite
 const EN=st.sprache==='en', L=(de,en)=>EN?en:de;   /* Sprache: Deutsch / English (Schalter oben, Seite lädt neu) */
 // ---------- Akkorde ----------
 // Akkord-Nummer: 1000 + Grundton·3 + Art (0 = Dur, 1 = Moll, 2 = Septim)
@@ -531,6 +542,7 @@ function akkToene(id){ const w=akkW(id), a=akkA(id), b=55+((w-7+12)%12);   // Gr
 if(!Array.isArray(st.akkSet)||st.akkSet.length!==5) st.akkSet=[akkId(0,0),akkId(5,0),akkId(7,0),akkId(9,1),akkId(7,2)];   // C F G Am G7
 // Fertige Akkordfolgen zum Ausprobieren: Folge = [SW-Nummer 1–5, Dauer in Schlägen]
 const AKK_DEMOS=[
+  {id:'jingle',titel:'Jingle Bells (C – F – G7 – D7)',tempo:120,set:[akkId(0,0),akkId(5,0),akkId(7,2),akkId(2,2),null],folge:[[1,4],[1,4],[1,4],[1,4],[2,4],[1,4],[4,4],[3,4],[1,4],[1,4],[1,4],[1,4],[2,4],[1,4],[3,4],[1,4]]},
   {id:'pop',titel:'Pop-Akkorde (C – G – Am – F)',tempo:96,set:[akkId(0,0),akkId(7,0),akkId(9,1),akkId(5,0),null],folge:[[1,2],[2,2],[3,2],[4,2],[1,2],[2,2],[3,2],[4,2]]},
   {id:'kadenz',titel:'Kadenz (C – F – G7 – C)',tempo:90,set:[akkId(0,0),akkId(5,0),akkId(7,2),akkId(9,1),null],folge:[[1,2],[2,2],[3,2],[1,2],[4,2],[2,2],[3,2],[1,4]]},
   {id:'blues',titel:'Blues in C (C7 – F7 – G7)',tempo:100,set:[akkId(0,2),akkId(5,2),akkId(7,2),null,null],folge:[[1,2],[1,2],[1,2],[1,2],[2,2],[2,2],[1,2],[1,2],[3,2],[2,2],[1,2],[3,2]]},
@@ -576,7 +588,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
     panfloete:'Pan flute',piccolo:'Piccolo',okarina:'Ocarina',klarinette:'Clarinet',sopransax:'Soprano saxophone',altsax:'Alto saxophone',tenorsax:'Tenor saxophone',
     effekte:'Noises & effects','schlag-standard':'Drums Standard','schlag-rock':'Drums Rock','schlag-elektro':'Drums Electronic','schlag-808':'Drums 808','schlag-jazz':'Drums Jazz','schlag-besen':'Drums Brushes',harfe:'Harp'};
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
-  AKK_DEMOS[0].titel='Pop chords (C – G – Am – F)'; AKK_DEMOS[1].titel='Cadence (C – F – G7 – C)';
+  AKK_DEMOS[1].titel='Pop chords (C – G – Am – F)'; AKK_DEMOS[2].titel='Cadence (C – F – G7 – C)';
 }
 const LIED_EN={allejahre:'Every Year Again (Alle Jahre wieder)',tannenbaum:'O Christmas Tree',ihrkinderlein:'O Come, Little Children',odufroehliche:'O How Joyfully',leiserieselt:'Softly Falls the Snow',schneefloeckchen:'Little Snowflake',tochterzion:'Daughter of Zion, Rejoice',rosentsprungen:'Lo, How a Rose E\'er Blooming',vomhimmelhoch:'From Heaven Above to Earth I Come',herbei:'O Come, All Ye Faithful',engel:'Angels We Have Heard on High',freuedich:'Joy to the World',emmanuel:'O Come, O Come, Emmanuel',leiter:'Exercise: scale up and down',entchen:'All My Little Ducklings',haenschen:'Little Hans',jakob:'Are You Sleeping, Brother John?',
   weihnachtsmann:'Twinkle, Twinkle, Little Star',stillenacht:'Silent Night',geburtstag:'Happy Birthday',freude:'Ode to Joy',elise:'Für Elise (theme)'};
@@ -1174,6 +1186,11 @@ function vollbild(an){ setTimeout(()=>{ try{ bandGroesse(); }catch(e){} },80);
   window.scrollTo(0,0); spaeterAnpassen(); setTimeout(buehneAnpassen,450);
 }
 $('vollbild').onclick=()=>{ $('vollbild').blur(); vollbild(true); };
+{ const top=document.querySelector('.top'), k=$('einstKnopf');
+  const setze=auf=>{ top.classList.toggle('zu',!auf); k.setAttribute('aria-expanded',auf?'true':'false'); };
+  setze(false); k.onclick=()=>setze(top.classList.contains('zu'));
+  let ein=document.body.classList.contains('einspielen'); if(ein) setze(true);
+  new MutationObserver(()=>{ const jetzt=document.body.classList.contains('einspielen'); if(jetzt!==ein){ setze(jetzt); ein=jetzt; } }).observe(document.body,{attributes:true,attributeFilter:['class']}); }
 { const lg=$('logoMitte'); lg.addEventListener('click',()=>$('vollbild').click());
   lg.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('vollbild').click(); } }); }
 $('vollAus').onclick=()=>{ $('vollAus').blur(); vollbild(false); };
@@ -1197,7 +1214,7 @@ document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textare
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
 const UE={'▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
-  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
+  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
   'Mitspieler:':'Players:','Wer darf spielen?':'Who may play?','🎯 Nur wer dran ist':'🎯 Only whose turn it is','🎶 Alle jederzeit':'🎶 Everyone, any time','✕ Vollbild aus':'✕ Exit full screen',

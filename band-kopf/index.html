@@ -68,7 +68,7 @@
   html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #buehne{visibility:hidden}
   html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #vollLeiste{top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:16px}
   html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #vollLeiste > *, html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #vollLeiste #ansichtKnoepfe > *{width:min(440px,84vw);min-height:68px;font-size:22px!important;padding:8px 16px!important;justify-content:center;text-align:center}
-  html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #kopfKnopf{order:1} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #liveKopfKnopf{order:2} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #touchKnopf{order:3} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #liveKnopf{order:4} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #vollAus{order:5}
+  html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #kopfKnopf{order:1} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #augenKnopf{order:2} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #liveKopfKnopf{order:3} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #touchKnopf{order:4} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #liveKnopf{order:5} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #vollAus{order:6}
   @media (max-height:520px){ html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #vollLeiste{top:94px;bottom:max(6px,env(safe-area-inset-bottom));transform:none;gap:6px} html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #vollLeiste > *, html:not(.tpAn):not(.liveAn):not(.kopfVoll) body.vollbild.impMit:not(.einspielen) #vollLeiste #ansichtKnoepfe > *{flex:1 1 0;min-height:0;max-height:56px;font-size:17px!important;padding:2px 12px!important} }   /* flaches iPhone quer: Knöpfe passen unter Klang/Hall */
   @media (max-width:900px){ body.vollbild #vollLeiste .knopf, body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{font-size:16px!important;padding:6px 11px!important} body.vollbild.kopfAn #vollLeiste .knopf, body.vollbild.kopfAn #vollLeiste #vonVorne, body.vollbild.kopfAn #vollLeiste #vollAus{font-size:14px!important;padding:6px 8px!important} }
   body.vollbild #vollLeiste #vonVorne, body.vollbild #vollLeiste #vollAus{position:static}
@@ -107,7 +107,7 @@
   #schiebHinweis{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(15,20,40,.9);color:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px 14px;font-size:16px;font-weight:700;pointer-events:none;text-align:center;max-width:92%}
   body:not(.verschieben) #schiebHinweis{display:none}
   /* Kopfsteuerung im Vollbild (wie Tischharfe): Kopfbewegung = nächster Ton der Notenreihe */
-  #kopfKnopf[aria-pressed="true"]{background:#3f8ee8!important;color:#fff!important;border-color:#3f8ee8!important}
+  #augenKnopf[aria-pressed="true"],#kopfKnopf[aria-pressed="true"]{background:#3f8ee8!important;color:#fff!important;border-color:#3f8ee8!important}
   #kopfBox{display:none;position:fixed;z-index:62;left:max(12px,env(safe-area-inset-left));bottom:84px;width:190px;background:rgba(15,20,40,.94);border:2px solid #3f8ee8;border-radius:14px;padding:8px;color:#fff;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
   body.vollbild.kopfAn #kopfBox{display:block}
   #kopfBox video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;transform:scaleX(-1);background:#000;display:block}
@@ -404,7 +404,7 @@
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label></div>
     <div class="kFeld" id="kfAuf" hidden><label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label></div>
     <div hidden><button class="gross" id="start">▶ Start</button><label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label></div>
-    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKopfKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="btKnopf" aria-pressed="false" hidden></button></span>
+    <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="augenKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKopfKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="btKnopf" aria-pressed="false" hidden></button></span>
   </div>
 <div id="logoMitte"><div id="logoReihe"><svg viewBox="0 0 900 370" aria-hidden="true">
   <defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7eaf0"/></linearGradient>
@@ -458,7 +458,7 @@
     <button type="button" id="kopfZu"></button>
     <video id="kopfVideo" playsinline muted autoplay></video>
     <div id="kopfFeld"><i id="kopfInnen"></i><i id="kopfMitteZone"></i><span id="kopfPunkt"></span></div>
-    <div class="zeile" id="kopfTeilZeile"><button type="button" id="kopfTeilKopf"></button><button type="button" id="kopfTeilAugen"></button></div>
+    <div class="zeile" id="kopfTeilZeile" hidden><button type="button" id="kopfTeilKopf"></button><button type="button" id="kopfTeilAugen"></button></div>
     <div class="zeile" id="kopfRiZeile"><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button></div>
     <div class="zeile"><small id="kopfGrob"></small><input id="kopfEmpf" type="range" min="0" max="100" step="1"><small id="kopfFein"></small></div>
     <div class="zeile"><button type="button" id="kopfMitte"></button></div>
@@ -1365,7 +1365,9 @@ const kopfHinweis=()=>'';   /* Hinweistext („Nicken … = nächster Ton“) au
 function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=document.body;
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&(st.modus==='mit'||st.modus==='vor');
   if(!ok&&KOPF.an) kopfStop();
-  k.hidden=!ok; k.textContent=kopfAugen()?(KOPF.an?L('👀 Augen: an','👀 Eyes: on'):L('👀 Augen','👀 Eyes')):(KOPF.an?L('😶 Kopf: an','😶 Head: on'):L('😶 Kopf','😶 Head')); k.setAttribute('aria-pressed',KOPF.an);
+  /* Kopf und Augen getrennt (Wunsch Nutzer 05.12.2026): zwei Knöpfe, jeder startet seine Steuerung */
+  k.hidden=!ok; k.textContent=L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',KOPF.an&&!kopfAugen());
+  const ak=$('augenKnopf'); if(ak){ ak.hidden=!ok; ak.textContent=L('👀 Augen','👀 Eyes'); ak.setAttribute('aria-pressed',KOPF.an&&kopfAugen()); ak.title=L('Augensteuerung: Blick links/rechts oder hoch/runter spielt den nächsten Ton','Eye control: looking left/right or up/down plays the next note'); }
   k.title=L('Kopfsteuerung: jede Kopfbewegung spielt den nächsten Ton','Head control: every head movement plays the next note');
   B.classList.toggle('kopfAn',KOPF.an); kopfAufZeigen(); kopfVollZeigen(); if(typeof touchKnopfZeigen==='function') touchKnopfZeigen(); }
 /* 😶 Kopf = Vollbild wie Touchpad/Live spielen (Wunsch Nutzer 04.12.2026); Beenden nur durch Halten des roten Knopfs oben rechts oder Esc */
@@ -1408,7 +1410,7 @@ function kopfLoslassen(){ if(KOPF.halte!=null){ loslassen(KOPF.halte); KOPF.halt
 function kopfStop(){ kopfLoslassen(); KOPF.an=false; cancelAnimationFrame(KOPF.loop);
   if(KOPF.stream){ KOPF.stream.getTracks().forEach(t=>t.stop()); KOPF.stream=null; }
   const v=$('kopfVideo'); if(v) v.srcObject=null; KOPF.gefunden=false; KOPF.bereit=true;
-  const k=$('kopfKnopf'); if(k){ k.textContent=kopfAugen()?L('👀 Augen','👀 Eyes'):L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } document.body.classList.remove('kopfAn'); kopfAufZeigen(); kopfVollZeigen(); }
+  const k=$('kopfKnopf'); if(k){ k.textContent=L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } if($('augenKnopf')) $('augenKnopf').setAttribute('aria-pressed',false); document.body.classList.remove('kopfAn'); kopfAufZeigen(); kopfVollZeigen(); }
 const kopfWinkelDiff=(a,b)=>((a-b+540)%360)-180;
 function kopfNeigung(lm,v){ const a=lm[10],b=lm[152]; if(!a||!b||typeof a.z!=='number'||typeof b.z!=='number') return null;
   const s=(v.videoHeight||480)/(v.videoWidth||640); return Math.atan2(b.z-a.z,(b.y-a.y)*s)*180/Math.PI; }
@@ -1484,7 +1486,8 @@ function kopfFeldZeigen(){ const ri=kopfRi(), A=KOPF_AUS, M=KOPF_MITTE;
 // Regler 0 (grob) … 100 (fein), logarithmisch – Werte wie in der Tischharfe
 const kopfZuGain=v=>3*Math.pow(34/3,v/100), kopfVonGain=g=>Math.round(100*Math.log(g/3)/Math.log(34/3));
 const kopfZuNick=v=>8*Math.pow(.65/8,v/100), kopfVonNick=d=>Math.round(100*Math.log(d/8)/Math.log(.65/8));
-$('kopfKnopf').onclick=()=>{ $('kopfKnopf').blur(); KOPF.an?(kopfStop(),kopfKnopfZeigen()):kopfStart(); };
+$('kopfKnopf').onclick=()=>{ $('kopfKnopf').blur(); if(KOPF.an){ kopfStop(); kopfKnopfZeigen(); return; } kopfTeil('kopf'); kopfStart(); };
+$('augenKnopf').onclick=()=>{ $('augenKnopf').blur(); if(KOPF.an){ kopfStop(); kopfKnopfZeigen(); return; } kopfTeil('augen'); kopfStart(); };
 const kopfRichtung=ri=>{ KOPF.einst.richtung=ri; kopfMerke(); KOPF.bereit=true; kopfFeldZeigen(); if(KOPF.gefunden) kopfStatus(kopfHinweis()); };
 $('kopfSeite').onclick=()=>{ $('kopfSeite').blur(); kopfRichtung('seite'); };
 $('kopfNicken').onclick=()=>{ $('kopfNicken').blur(); kopfRichtung('nicken'); };
@@ -1514,7 +1517,7 @@ function liveKnopfZeigen(){ const k=$('liveKnopf'); if(!k||!LIVE) return; const 
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart==='imp';
   if(!ok&&LIVE.an) live(false);
   k.hidden=!ok; k.textContent=L('🎹 Live spielen Touch','🎹 Play live touch'); k.setAttribute('aria-pressed',LIVE.an&&LIVE.art==='touch');
-  const kk=$('liveKopfKnopf'); kk.hidden=!ok; kk.textContent=kopfAugen()?L('👀 Live spielen Augen','👀 Play live eyes'):L('😶 Live spielen Kopf','😶 Play live head'); kk.setAttribute('aria-pressed',LIVE.an&&LIVE.art==='kopf'); btKnopfZeigen(); }
+  const kk=$('liveKopfKnopf'); kk.hidden=!ok; kk.textContent=L('😶 Live spielen Kopf','😶 Play live head'); kk.setAttribute('aria-pressed',LIVE.an&&LIVE.art==='kopf'); btKnopfZeigen(); }
 /* ---- 🥁 Backing-Track G-Dur (Wunsch Nutzer 04.12.2026): selbst komponiert und gemischt (G–D–Em–C, Schlagzeug, Bass, Akustikgitarre, Pad, E-Piano;
    Klänge GeneralUser GS, frei nutzbar), 16 Takte, nahtlose Schleife; drei Tempi 80/95/110 als backing/g-dur-<bpm>.mp3. Läuft direkt in den Ausgang (nicht durch den Hall der App). ---- */
 var BT={an:false,probe:false,src:null,gain:null,puffer:{},laedt:{}};
@@ -1598,7 +1601,7 @@ function live(an,art){ if(an&&LIVE.an&&LIVE.art!==(art||'touch')) live(false); i
   ['touchmove','gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>{ if(document.documentElement.classList.contains('kopfVoll')&&!(e.target.closest&&e.target.closest('#kopfBox'))) e.preventDefault(); },{passive:false}));
 })();
 $('liveKnopf').onclick=()=>{ $('liveKnopf').blur(); live(!(LIVE.an&&LIVE.art==='touch'),'touch'); };
-$('liveKopfKnopf').onclick=()=>{ $('liveKopfKnopf').blur(); live(!(LIVE.an&&LIVE.art==='kopf'),'kopf'); };
+$('liveKopfKnopf').onclick=()=>{ $('liveKopfKnopf').blur(); if(!(LIVE.an&&LIVE.art==='kopf')&&!KOPF.an) kopfTeil('kopf'); live(!(LIVE.an&&LIVE.art==='kopf'),'kopf'); };   // Live spielen Kopf = immer Kopf
 if(/[?&]test/.test(location.search)) { window.__lk=(px,da)=>lkZeiger(px,da); window.__KOPF=KOPF; window.__pos=()=>pos; }   /* nur für Tests */
 function lkLos(){ if(LKH.v&&ctx) try{ aus(LKH.v,Math.max(ctx.currentTime,LKH.v.t0+.06)); }catch(e){} tastenFrei(LKH); LKH.k=null; LKH.v=null; }
 /* Kopf-Zeiger bewegen (aus der Kopf-Schleife): px 0…1 = ganz links … ganz rechts über die Klaviatur; neue Taste unter dem Zeiger klingt, die vorige hört auf */

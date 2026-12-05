@@ -616,7 +616,8 @@ let ctx=null, master, dry, wet; const hallWert=()=>Math.pow(st.hall/100,1.3)*1.1
    Folge: bei „Stumm“ (Glocke im Kontrollzentrum / Schalter am iPhone) ist die Band nicht zu hören → einmaliger Hinweis */
 function sitzung(){ if(window.top!==window) return;   /* in Riffs Rahmen: Audio-Art nicht umstellen (sonst ggf. Riffs Stimme stumm) */
   try{ if(navigator.audioSession) navigator.audioSession.type='ambient'   /* mischt mit GarageBand – dafür muss der Stummschalter aus sein */; }catch(e){} }
-function stummHinweis(){ const ios=navigator.maxTouchPoints>0||/iPad|iPhone|iPod/.test(navigator.userAgent); if(!ios) return;
+function stummHinweis(){ return;   /* Hinweis „Kein Ton? Stummschalter …“ abgeschaltet (Wunsch Nutzer 05.12.2026) */
+  const ios=navigator.maxTouchPoints>0||/iPad|iPhone|iPod/.test(navigator.userAgent); if(!ios) return;
   const iphone=/iPhone|iPod/.test(navigator.userAgent);   // iPhone: bei jedem Start erinnern (Stummschalter), iPad: nur einmal
   if(!iphone) try{ if(localStorage.getItem('whacker-band-stummhinweis')) return; localStorage.setItem('whacker-band-stummhinweis','1'); }catch(e){}
   setTimeout(()=>toast(L('🔔 Kein Ton? Stummschalter / Glocke im Kontrollzentrum am iPad bzw. iPhone ausschalten.','🔔 No sound? Turn off silent mode / the bell in Control Center on the iPad or iPhone.'),7000),600); }

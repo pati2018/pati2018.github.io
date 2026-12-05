@@ -283,12 +283,10 @@
   /* Hauptseite (Wunsch Nutzer 04.12.2026): statt Lied/Klang/Hall ein großes Logo – Lied, Klang und Hall gibt es jetzt auf der Spielen-Seite */
   body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel{display:none!important}
   #logoMitte{display:none}
-  body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(720px,100%);margin:20px auto 0}
+  body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(900px,100%);margin:20px auto 0}
   body:not(.vollbild):not(.einspielen) #hauptLeiste{margin-top:0}   /* Abstand über dem Logo = Abstand unter dem Logo (Wunsch Nutzer) */
   @media (max-width:700px){ body:not(.vollbild):not(.einspielen) #logoMitte{margin-top:2px} }
-  #logoMitte{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:28px;padding:10px 6px 14px;border:3px solid #46b37b;box-shadow:0 0 0 0 rgba(70,179,123,.55);animation:lgRing 2.2s ease-out infinite;transition:transform .12s}
-  #logoMitte:hover{background:rgba(70,179,123,.08)} #logoMitte:active{transform:scale(.97)}
-  #logoMitte:focus-visible{outline:4px solid #f2cf3a;outline-offset:4px}
+  #logoMitte{border-radius:28px;padding:10px 6px 14px;border:3px solid #46b37b;box-shadow:0 0 0 0 rgba(70,179,123,.55);animation:lgRing 2.2s ease-out infinite;transition:transform .12s}
   @keyframes lgRing{0%{box-shadow:0 0 0 0 rgba(70,179,123,.55)}70%{box-shadow:0 0 0 18px rgba(70,179,123,0)}100%{box-shadow:0 0 0 0 rgba(70,179,123,0)}}
   #logoReihe{display:flex;align-items:center;justify-content:center;gap:4px}
   #logoMitte svg{display:block;flex:1 1 auto;min-width:0;width:100%;height:auto;max-height:38vh}
@@ -300,8 +298,8 @@
   #logoTipp{display:table;margin:6px auto 0;background:#46b37b;color:#fff;font-weight:800;font-size:clamp(20px,3.2vw,30px);padding:12px 30px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:lgTipp 1.6s ease-in-out infinite;white-space:nowrap}
   @keyframes lgTipp{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
   body:not(.vollbild):not(.einspielen) #spielZeile{display:none!important}
-  body:not(.vollbild):not(.einspielen) #kWahl{margin-top:30px}   /* gleicher Abstand über und unter dem Logo */
-  @media (max-width:700px){ body:not(.vollbild):not(.einspielen) #kWahl{margin-top:12px} }
+  body:not(.vollbild):not(.einspielen) #kWahl{margin:14px 10px 0}   /* die drei Wahl-Knöpfe im Logo-Rahmen (Wunsch Nutzer) */
+  @media (max-width:700px){ body:not(.vollbild):not(.einspielen) #kWahl{margin:10px 8px 0} }
   .lgKopf{animation:lgDreh 4.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
   @keyframes lgDreh{0%,100%{transform:translate(450px,98px) rotate(0)}25%{transform:translate(436px,98px) rotate(-7deg)}75%{transform:translate(464px,98px) rotate(7deg)}}
   .lgNote{animation:lgSchweb 3.2s ease-in-out infinite}
@@ -398,7 +396,7 @@
     <div hidden><button class="gross" id="start">▶ Start</button><label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label></div>
     <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKopfKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="btKnopf" aria-pressed="false" hidden></button></span>
   </div>
-<div id="logoMitte" role="button" tabindex="0" aria-label="Spielen"><div id="logoReihe"><span class="lgPfeil lgL" aria-hidden="true"><b>➜</b><b>➜</b></span><svg viewBox="0 0 900 370" aria-hidden="true">
+<div id="logoMitte"><div id="logoReihe"><span class="lgPfeil lgL" aria-hidden="true"><b>➜</b><b>➜</b></span><svg viewBox="0 0 900 370" aria-hidden="true">
   <defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7eaf0"/></linearGradient>
     <linearGradient id="lgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#0d0f14"/></linearGradient>
     <radialGradient id="lgGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3f8ee8" stop-opacity=".45"/><stop offset="1" stop-color="#3f8ee8" stop-opacity="0"/></radialGradient></defs>
@@ -416,12 +414,13 @@
   </g>
   <path d="M338 86 l-18 14 l18 14 M562 86 l18 14 l-18 14" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" class="lgPfeile"/>
   <g class="lgNote" style="animation-delay:0.00s" transform="translate(118 112) rotate(-8)"><path d="M8 -30 L8 4" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#e5484d"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#e5484d"/></g><g class="lgNote" style="animation-delay:0.55s" transform="translate(232 62) rotate(6)"><path d="M8 -30 L8 4" stroke="#f08c2e" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#f08c2e"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#f08c2e"/></g><g class="lgNote" style="animation-delay:1.10s" transform="translate(668 58) rotate(-6)"><path d="M8 -30 L8 4" stroke="#46b37b" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#46b37b"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#46b37b"/></g><g class="lgNote" style="animation-delay:1.65s" transform="translate(784 118) rotate(8)"><path d="M8 -30 L8 4" stroke="#3f8ee8" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#3f8ee8"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#3f8ee8"/></g><g class="lgNote" style="animation-delay:2.20s" transform="translate(560 30) rotate(0)"><path d="M8 -30 L8 4" stroke="#f2cf3a" stroke-width="5" stroke-linecap="round"/><path d="M8 -30 C16 -26 24 -22 24 -12 C20 -18 15 -19 8 -19 Z" fill="#f2cf3a"/><ellipse cx="0" cy="6" rx="10" ry="7.5" transform="rotate(-22)" fill="#f2cf3a"/></g>
-</svg><span class="lgPfeil lgR" aria-hidden="true"><b>➜</b><b>➜</b></span></div></div>
+</svg><span class="lgPfeil lgR" aria-hidden="true"><b>➜</b><b>➜</b></span></div>
   <div class="leiste" id="kWahl" role="group" aria-label="Was wird gespielt?">
     <button type="button" class="kw" data-w="lied" aria-pressed="false">🎵 Lied spielen</button>
     <button type="button" class="kw" data-w="akk" aria-pressed="false">🎸 Akkorde spielen</button>
     <button type="button" class="kw" data-w="imp" aria-pressed="false">🎲 Improvisieren</button>
   </div>
+</div>
   <div id="spielZeile"><button class="knopf" id="vollbild" title="Zum Spielen">▶ Spielen</button></div>
   <div class="leiste" id="mitLeiste" hidden>
     <div class="modi" id="spielart" role="group" aria-label="Spielart beim Mitspielen">
@@ -1074,7 +1073,7 @@ function modus(m){
   /* Beim Einspielen nur das Nötige zeigen: Klaviatur bzw. Akkordwahl – keine Leisten, keine Spielarten */
   $('hauptLeiste').hidden=m==='lieder';   /* Improvisation: Klang + Hall wie beim Einspielen */
   document.body.classList.toggle('modus-lieder',m==='lieder');
-  { const z=$('spielZeile'), pn={auf:'aufPanel',akk:'akkPanel',imp:'impPanel'}[m]; if(pn) $(pn).after(z); else $('kWahl').after(z); }   /* beim Einspielen nur der Klang (CSS), bei „Meine Lieder“ gar nichts */ $('mitLeiste').hidden=m!=='mit'; $('info').hidden=ein; $('schlagInfo').hidden=ein||!istSchlag(); spielartZeigen();
+  { const z=$('spielZeile'), pn={auf:'aufPanel',akk:'akkPanel',imp:'impPanel'}[m]; if(pn) $(pn).after(z); else $('logoMitte').after(z); }   /* beim Einspielen nur der Klang (CSS), bei „Meine Lieder“ gar nichts */ $('mitLeiste').hidden=m!=='mit'; $('info').hidden=ein; $('schlagInfo').hidden=ein||!istSchlag(); spielartZeigen();
   pos=0; zug=0; spieler=[]; bandBauen(); info(); if(typeof anzeigeKnopfZeigen==='function'){ anzeigeKnopfZeigen(); vorspielKnopfZeigen(); } setTimeout(buehneAnpassen,30); setTimeout(buehneAnpassen,700);
 }
 // Akkordwahl: für jeden SoundWhacker ein großer Farbknopf, Grundton und Art
@@ -1198,8 +1197,7 @@ $('vollbild').onclick=()=>{ $('vollbild').blur(); vollbild(true); };
   setze(false); k.onclick=()=>setze(top.classList.contains('zu'));
   let ein=document.body.classList.contains('einspielen'); if(ein) setze(true);
   new MutationObserver(()=>{ const jetzt=document.body.classList.contains('einspielen'); if(jetzt!==ein){ setze(jetzt); ein=jetzt; } }).observe(document.body,{attributes:true,attributeFilter:['class']}); }
-{ const lg=$('logoMitte'); lg.addEventListener('click',()=>$('vollbild').click());
-  lg.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('vollbild').click(); } }); }
+/* Logo ist kein Knopf mehr – die drei Wahl-Knöpfe sitzen im Logo-Rahmen (Wunsch Nutzer 05.12.2026) */
 $('vollAus').onclick=()=>{ $('vollAus').blur(); vollbild(false); };
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{ const echt=!!(document.fullscreenElement||document.webkitFullscreenElement); document.body.classList.toggle('echt',echt&&navigator.maxTouchPoints>0); if(!echt) document.body.classList.remove('vollbild'); spaeterAnpassen(); setTimeout(buehneAnpassen,450); }));
 window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('vollbild')) vollbild(false); });

@@ -22,7 +22,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 **Mitte – das Logo**
 
-In der Mitte steht das große Kopf-Keyboard-Logo mit grünem Rahmen. Darunter die drei grünen Knöpfe **🎵 Lied spielen**, **🎸 Akkorde spielen** und **🎲 Improvisieren** – einer antippen, und es geht sofort los. (Das Logo antippen startet die zuletzt gewählte Art.) **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
+In der Mitte steht das große Kopf-Keyboard-Logo mit grünem Rahmen. Im Rahmen, unter der Grafik, sitzen die drei grünen Knöpfe **🎵 Lied spielen**, **🎸 Akkorde spielen** und **🎲 Improvisieren** – einen antippen, und es geht sofort los. **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
 
 **Unten – was wird gespielt?**
 

@@ -45,7 +45,7 @@ Auf der Hauptseite erst oben „Lied spielen“, „Akkorde spielen“ oder „I
 - **😶 Live spielen Kopf** (nur beim Improvisieren) – genauso großer Bildschirm mit Klaviatur, aber gespielt wird mit dem **Kopf**: Die Kamera startet, eine große **Note** (♪) liegt auf den Tasten. Kopf nach links oder rechts drehen = die Note wandert über die Tasten, jede neue Taste unter der Note klingt. Oben links: Empfindlichkeit (grob/fein) und „⌖ Mitte neu setzen“ (gerade auf den Bildschirm schauen und antippen). Zurück wie bei Live spielen Touch: roten Knopf oben rechts gedrückt halten.
   Im Kästchen links: **↔ Links/rechts** oder **↕ Nicken**, Regler **grob – fein**, **⌖ Mitte neu setzen**.
   Mit **„▾ Einstellungen ausblenden“** verschwindet das Kästchen; der Knopf **„⚙ Einstellen“** holt es zurück. Sein Punkt zeigt: blau = bereit, orange = erst zurück zur Mitte, grau = kein Gesicht.
-- **↩ Zurück** – zurück zur Hauptseite zum Einstellen (auch Esc)
+- **↩ Zurück** – zurück zur Hauptseite zum Einstellen (auch Esc). Läuft gerade das Vorspielen, hört es dabei automatisch auf.
 
 Die Gesichtserkennung läuft nur auf dem Gerät – kein Bild verlässt das iPad.
 

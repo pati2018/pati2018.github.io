@@ -1173,6 +1173,7 @@ if(window.visualViewport) visualViewport.addEventListener('resize',spaeterAnpass
 // Vollbild: echtes Vollbild nur am PC. Auf iPad/iPhone nur die Bühnenansicht – im echten Vollbild warnt Safari bei jedem
 // Tastendruck („Eingabe im Vollbildmodus“), und SoundWhacker sind Bluetooth-Tastaturen.
 function vollbild(an){ setTimeout(()=>{ try{ bandGroesse(); }catch(e){} },80);
+  if(!an && laeuft){ stopp(); nachVorspielen(); }   // Zurück ins Hauptmenü stoppt das Vorspielen (Wunsch Nutzer 05.12.2026)
   { let L_=$('vollLeiste'); if(!L_){ L_=document.createElement('div'); L_.id='vollLeiste'; document.body.appendChild(L_); }
     const g=$('ansichtKnoepfe'), vv=$('vonVorne'), va=$('vollAus');
     if(an){ if(!vv._heim){ vv._heim=vv.parentNode; vv._nach=vv.nextSibling; } L_.append(vv,g,va); }   // im Vollbild: eine Leiste unten, gleichmäßig verteilt

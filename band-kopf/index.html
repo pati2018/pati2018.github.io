@@ -162,6 +162,7 @@
   /* „Von vorne“ im Vollbild: unten links, gleiche dezente Art wie „Vollbild aus“ */
   #vonVorne{display:none;position:fixed;bottom:max(10px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));z-index:60;min-height:52px;padding:6px 20px;font-size:19px;font-weight:700;color:#e8ecf6;background:#243052;border:2px solid #6f7fa8;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
   body.vollbild.vonVorneOk #vonVorne{display:block}
+  body.vollbild #vollLeiste #vonVorne{display:none!important}   /* Spielen-Seite: kein „Von vorne“ unten – nur oben in Touchpad/Kopf (Wunsch Nutzer 05.12.2026) */
   #vollbild{background:#3f8ee8;color:#fff;border-color:#3f8ee8;font-weight:800}   /* hellblau wie SW5, rechts in der Titelzeile */
   .top h1{order:0;flex:1 1 calc(100% - 560px)} #sprache{order:1;margin-left:auto} .top > a{order:1} #vollbild{order:2}
   .top .modi{order:3;flex:1 1 100%}   /* Titel, Anleitung, Vollbild in einer Reihe – darunter alle Modi */
@@ -1539,8 +1540,10 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
   if(!ok&&BT.an){ BT.an=false; btStill(); }
   const bt=BT.an?L('■ Backing-Track stoppen','■ Stop backing track'):L('▶ Backing-Track starten','▶ Start backing track');
   k.hidden=true; k.textContent=bt; k.setAttribute('aria-pressed',BT.an);   /* unten nicht mehr nötig – nur noch oben in Touchpad / Live / Kopf (Wunsch Nutzer) */
-  const o=$('btOben'), rot=TP.an?$('touchAus'):LIVE.an?$('liveAus'):document.documentElement.classList.contains('kopfVoll')?$('kopfAus'):null, zeig=ok&&!!rot; o.hidden=!zeig;
-  if(zeig){ o.textContent=bt; o.setAttribute('aria-pressed',BT.an);
+  const o=$('btOben'), rot=TP.an?$('touchAus'):LIVE.an?$('liveAus'):document.documentElement.classList.contains('kopfVoll')?$('kopfAus'):null;
+  /* Lied/Akkorde: derselbe Platz oben zeigt „↺ Von vorne“ (Wunsch Nutzer 05.12.2026) */
+  const vv=!ok&&!!rot&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.spielart!=='imp'; o.dataset.vv=vv?'1':''; const zeig=(ok||vv)&&!!rot; o.hidden=!zeig;
+  if(zeig){ o.textContent=vv?L('↺ Von vorne','↺ From the start'):bt; o.setAttribute('aria-pressed',vv?false:BT.an);
     requestAnimationFrame(()=>{ const r=rot.getBoundingClientRect(), w=o.offsetWidth, kb=$('kopfBox'), q=kb&&getComputedStyle(kb).display!=='none'&&kb.getBoundingClientRect();
       const links=q&&q.width>20?q.right+12:18, frei=r.left-12;   /* Platz zwischen Kopf-Kästchen (oder linkem Rand) und rotem Knopf */
       /* Wunsch Nutzer 04.12.2026: Touchpad und Live Touch = ganz links, Kopf und Live Kopf = genau in der Mitte */
@@ -1557,7 +1560,7 @@ function kopfBoxPlatz(){ const kb=$('kopfBox'), H=document.documentElement; if(!
     if(unten) kb.style.top=Math.round(unten+10)+'px'; }
   if(kb.style.top!==vor) buehneAnpassen(); }
 $('btOben').addEventListener('pointerdown',e=>e.stopPropagation());
-$('btOben').onclick=()=>{ $('btOben').blur(); btSchalten(!BT.an); };
+$('btOben').onclick=()=>{ $('btOben').blur(); if($('btOben').dataset.vv){ vonVorne(); return; } btSchalten(!BT.an); };
 window.addEventListener('resize',()=>{ if(!$('btOben').hidden) btKnopfZeigen(); });
 function btProbeZeigen(){ const k=$('btProbe'); if(k){ k.setAttribute('aria-pressed',BT.probe); k.textContent=BT.probe?L('■ Probe stoppen','■ Stop preview'):L('▶ Probe hören','▶ Preview'); } }
 $('btKnopf').onclick=()=>{ $('btKnopf').blur(); btSchalten(!BT.an); };

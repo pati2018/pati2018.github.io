@@ -1737,7 +1737,7 @@ function offlinePruefen(){ if(navigator.onLine&&navigator.serviceWorker&&navigat
 window.addEventListener('online',()=>{ offlinePruefen(); for(const id in lade) if(!lade[id]) delete lade[id]; if(ctx) ladeKlang(st.klang); });
 if('serviceWorker' in navigator){ navigator.serviceWorker.addEventListener('message',e=>{ if(e.data&&e.data.offline==='unvollstaendig') toast('⚠ Offline-Speicher noch nicht vollständig – App einmal mit Internet geöffnet lassen'); if(e.data&&e.data.offline==='ok'&&e.data.nachgeladen>0) toast('✓ Offline-Speicher vervollständigt – alle Klänge auch ohne Internet'); });
   navigator.serviceWorker.ready.then(()=>setTimeout(offlinePruefen,4000)); }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{ let neu=true; try{ neu=!localStorage.getItem('band-kopf-offline'); localStorage.setItem('band-kopf-offline','1'); }catch(e){} if(neu) setTimeout(()=>toast('✓ Jetzt auch ohne Internet spielbar'),1500); }).catch(()=>{}); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{ let neu=true; try{ neu=!localStorage.getItem('band-kopf-offline'); localStorage.setItem('band-kopf-offline','1'); }catch(e){} /* Meldung „Jetzt auch ohne Internet spielbar“ abgeschaltet (Wunsch Nutzer 05.12.2026) */ }).catch(()=>{}); }
 
 // ---------- Riffs „Ohr“: Melodie vorspielen, Nachspielen aufnehmen, vergleichen (Workshop-Kapitel 1 „Melodie üben“) ----------
 /* Vorlage = so, wie die Band die Melodie vorspielt (welcher SoundWhacker, wann). Aufnahme = jede Berührung/Taste 1–5 mit Zeit.

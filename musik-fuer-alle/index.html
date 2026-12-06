@@ -75,6 +75,19 @@ footer{font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .small{font-size:14px;opacity:.8}
 .nw{white-space:nowrap}
+/* Anmelde-Knopf soll ohne Scrollen zu sehen sein (Wunsch Nutzer 06.12.2026) */
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 1rem);padding-bottom:clamp(20px,3vw,40px)}
+nav{margin-bottom:clamp(12px,2vw,24px)}
+h1{font-size:clamp(28px,3.6vw,52px)}
+.lead{font-size:clamp(16px,1.5vw,19px);line-height:1.5;margin:10px 0 16px}
+.card{padding:16px 20px;box-shadow:5px 5px 0 var(--ink)}
+.card h2{font-size:clamp(19px,2vw,24px)}
+.meta{gap:2px 12px;margin:8px 0 14px;line-height:1.45}
+.heroGrid{gap:clamp(16px,3vw,40px)}
+@media(min-width:860px){.heroGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.lead{max-width:none}.heroText .card{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:end}.heroText .card h2{grid-column:1/-1}.heroText .card .meta{margin-bottom:0}.heroText .card .btn{margin-bottom:2px}}
+.fig{min-height:340px}
+@media(max-height:460px){.hero{padding-top:8px}nav{margin-bottom:8px}h1{font-size:26px}.card{padding:12px 18px}.meta{margin:6px 0 10px}}
+@media(max-width:859px){.heroText{display:flex;flex-direction:column}.heroText .card{order:2}.heroText .lead{order:3;margin:16px 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -84,14 +97,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  <div class="wrap">
   <nav><span class="logo">Musikinstrumente für alle</span><span><a href="#so-gehts">So geht's</a><a href="#apps">Apps</a><a href="#anmelden">Anmelden</a></span></nav>
   <div class="heroGrid">
-   <div>
+   <div class="heroText">
     <h1>Spiel dein Lieblings-Weihnachtslied, nur mit Kopf oder Augen.</h1>
-    <p class="lead">Ein barrierefreies Musikinstrument für Menschen mit Einschränkungen. Im kostenlosen Live-Webinar kurz vor Weihnachten zeige ich dir das <b class="nw">Kopf-Keyboard</b>: eine kostenlose App, die man nur mit Kopf- oder Augenbewegungen vor der iPad-Kamera spielt. So kannst du beim Weihnachtssingen ganz selbstverständlich mitspielen.</p>
+    <p class="lead">Ein barrierefreies Musikinstrument für Menschen mit Einschränkungen. Im kostenlosen Live-Webinar kurz vor Weihnachten zeige ich dir das <b class="nw">Kopf-Keyboard</b>: eine <b>kostenlose App</b>, die man nur mit Kopf- oder Augenbewegungen vor der iPad-Kamera spielt. So kannst du beim Weihnachtssingen ganz selbstverständlich mitspielen.</p>
     <div class="card">
      <h2>Weihnachts-Webinar: <span class="nw">Das Kopf-Keyboard</span></h2>
      <div class="meta">
       <b>Wann</b><span id="termin">Sonntag, 13. Dezember 2026, 17:00 Uhr</span>
-      <b>Wo</b><span>Online, live</span>
+      <b>Wo</b><span>Online, live in Zoom</span>
       <b>Kosten</b><span>kostenlos</span>
       <b>Für</b><span><b>Alle</b></span>
      </div>

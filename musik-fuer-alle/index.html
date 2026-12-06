@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musikinstrumente für alle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion, warm and inclusive, a friendly invitation
+   IDEA a music-room poster: big piano keys and a child playing with a turn of the head
+   PICTURE an iPad on a stand showing Kopfklavier, a head turning, keys lighting up
+   COLOUR sunny yellow field, deep ink blue, coral accent, teal support
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: title + webinar card left, iPad scene right; phone: title, scene, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14163a);--ink:light-dark(#1b1d4a,#f3f3ff);--sun:light-dark(#ffcf3f,#2a2d6e);--coral:#ff5a4e;--teal:light-dark(#11806f,#3fd1b9);--soft:light-dark(#fff6d6,#1d2052);--line:light-dark(#1b1d4a22,#ffffff22);--key:light-dark(#ffffff,#f3f3ff);--keyink:#1b1d4a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(24px,4vw,48px);font-weight:800}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px}
+nav a:first-child{margin-left:0}
+.logo{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:22px;font-weight:800}
+.legal{border-top:2px solid var(--line)}
+.legal .wrap{display:grid;gap:40px}
+@media(min-width:900px){.legal .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}}
+.legal h2{font-size:clamp(28px,3.5vw,38px);margin-bottom:14px}
+.legal h3{font-size:20px;margin:22px 0 6px}
+.legal p,.legal li{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
+.legal ul{padding-left:1.2em;margin:0 0 8px}
+.blank{background:var(--sun);color:var(--ink);padding:1px 8px;border-radius:6px;font-weight:700}
+footer a{color:var(--ink);margin-left:16px}
+.heroGrid{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+h1{font-size:clamp(44px,7vw,84px);font-weight:800}
+.lead{font-size:clamp(18px,2vw,21px);max-width:34em;margin:18px 0 26px}
+.card{background:var(--bg);border-radius:22px;padding:22px 24px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);max-width:520px}
+.card h2{font-size:26px;margin-bottom:6px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 18px}
+.meta b{white-space:nowrap}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:800;font-size:19px;text-decoration:none;padding:14px 26px;border-radius:999px;border:2px solid var(--ink);min-height:52px}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.fig{position:relative;min-height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{font-size:15px;text-align:center;margin-top:8px}
+h2.sec{font-size:clamp(32px,4.5vw,48px);margin-bottom:24px}
+.steps{display:grid;gap:22px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:var(--soft);border-radius:22px;padding:22px}
+.step svg{width:100%;height:150px;display:block;margin-bottom:12px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{margin:0}
+.two{display:grid;gap:24px}
+@media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.app{border:2px solid var(--ink);border-radius:22px;padding:24px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+.app svg{width:96px;height:96px}
+.app h3{font-size:28px}
+.tag{display:inline-block;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:6px}
+.now{background:var(--teal);color:#fff}
+.soon{background:var(--coral);color:#fff}
+.app p{margin:6px 0 0}
+ul.list{padding-left:1.2em;margin:0;columns:2 18em;column-gap:40px}
+ul.list li{margin-bottom:10px;break-inside:avoid}
+.reg{background:var(--ink);color:var(--bg);text-align:left}
+.reg .wrap{display:grid;gap:24px;align-items:center}
+@media(min-width:760px){.reg .wrap{grid-template-columns:minmax(0,1.4fr) auto}}
+.reg h2{font-size:clamp(32px,4.5vw,48px)}
+.reg p{margin:10px 0 0;max-width:38em}
+footer{font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.small{font-size:14px;opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <nav><span class="logo">Musikinstrumente für alle</span><span><a href="#so-gehts">So geht's</a><a href="#apps">Apps</a><a href="#anmelden">Anmelden</a></span></nav>
+  <div class="heroGrid">
+   <div>
+    <h1>Spiel dein Lieblings-Weihnachtslied, nur mit dem Kopf.</h1>
+    <p class="lead">Barrierefreie Musikinstrumente für Menschen mit Einschränkungen. Im kostenlosen Live-Webinar kurz vor Weihnachten zeige ich das <b>Kopf-Keyboard</b>: eine App, die man nur mit Kopfbewegungen vor der iPad-Kamera spielt. So können Kinder und Erwachsene mit Einschränkungen beim Weihnachtssingen ganz selbstverständlich mitspielen. Musik für alle eben.</p>
+    <div class="card">
+     <h2>Weihnachts-Webinar: Das Kopf-Keyboard</h2>
+     <div class="meta">
+      <b>Wann</b><span id="termin">Sonntag, 13. Dezember 2026, 17:00 Uhr</span>
+      <b>Wo</b><span>Online, live</span>
+      <b>Kosten</b><span>kostenlos</span>
+      <b>Für</b><span>alle: Kinder, Erwachsene, Familien, Lehrkräfte, Therapeut:innen, Betreuer:innen</span>
+     </div>
+     <a class="btn" id="anmeldeBtn" href="#anmelden">Jetzt fürs Webinar anmelden</a>
+    </div>
+   </div>
+   <div>
+    <div class="fig" id="scene" role="img" aria-label="Ein Kind spielt das Kopf-Keyboard auf einem iPad, indem es den Kopf dreht"></div>
+    <p class="hint">Tippe auf eine Taste, oder <button id="song" type="button" style="font:inherit;font-weight:800;background:var(--ink);color:var(--sun);border:0;border-radius:999px;padding:6px 14px;cursor:pointer">♪ Jingle Bells anhören</button></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="so-gehts">
+ <div class="wrap">
+  <h2 class="sec">So spielt man das Kopf-Keyboard</h2>
+  <div class="steps">
+   <div class="step">
+    <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="60" y="14" width="80" height="104" rx="10" fill="var(--ink)"/><rect x="67" y="22" width="66" height="88" rx="4" fill="var(--sun)"/><circle cx="100" cy="18" r="2.2" fill="var(--sun)"/><path d="M100 118v18M76 140h48" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/><g fill="var(--key)" stroke="var(--keyink)" stroke-width="1.5"><rect x="70" y="78" width="15" height="28"/><rect x="85" y="78" width="15" height="28"/><rect x="100" y="78" width="15" height="28"/><rect x="115" y="78" width="15" height="28"/></g></svg>
+    <h3>1. iPad aufstellen</h3>
+    <p>Das iPad steht auf einem Ständer oder ist am Rollstuhl befestigt, die Kamera zeigt aufs Gesicht.</p>
+   </div>
+   <div class="step">
+    <svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="72" r="38" fill="var(--coral)"/><circle cx="88" cy="66" r="4.5" fill="var(--keyink)"/><circle cx="112" cy="66" r="4.5" fill="var(--keyink)"/><path d="M86 86q14 12 28 0" stroke="var(--keyink)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 72h-28m0 0l12-10m-12 10l12 10M152 72h28m0 0l-12-10m12 10l-12 10" stroke="var(--teal)" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+    <h3>2. Kopf bewegen</h3>
+    <p>Jede Kopfbewegung nach links oder rechts spielt den nächsten Ton des Liedes. So entsteht das Weihnachtslied Ton für Ton.</p>
+   </div>
+   <div class="step">
+    <svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="66" r="38" fill="var(--coral)"/><circle cx="88" cy="62" r="4.5" fill="var(--keyink)"/><circle cx="112" cy="62" r="4.5" fill="var(--keyink)"/><path d="M86 82q14 12 28 0" stroke="var(--keyink)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M160 34v60m0 0l-11-12m11 12l11-12" stroke="var(--teal)" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M30 126q14-14 28 0t28 0" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="118" cy="128" r="7" fill="var(--ink)"/><path d="M125 128v-24" stroke="var(--ink)" stroke-width="4"/></svg>
+    <h3>3. Oder nicken</h3>
+    <p>Wer lieber nickt, stellt auf Nicken um: Dann spielt jedes Nicken den nächsten Ton. Ohne Hände, ohne Zusatzgeräte, nur mit iPad und Kamera.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="apps" style="background:var(--soft)">
+ <div class="wrap">
+  <h2 class="sec">Die Instrumente im Webinar</h2>
+  <div class="two">
+   <div class="app" style="background:var(--bg)">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="var(--teal)"/><g fill="#fff" stroke="#1b1d4a" stroke-width="2"><rect x="14" y="28" width="17" height="46" rx="3"/><rect x="31" y="28" width="17" height="46" rx="3"/><rect x="48" y="28" width="17" height="46" rx="3"/><rect x="65" y="28" width="17" height="46" rx="3"/></g><g fill="#1b1d4a"><rect x="26" y="28" width="10" height="26" rx="2"/><rect x="43" y="28" width="10" height="26" rx="2"/><rect x="60" y="28" width="10" height="26" rx="2"/></g></svg>
+    <div><span class="tag now">Schon verfügbar</span><h3>Kopf-Keyboard</h3><p>Weihnachtslieder, Akkorde und freies Spiel – nur mit Kopfbewegungen. Ich zeige live, wie die App funktioniert, wie man sie einrichtet und wie sie im Unterricht und in der Band eingesetzt wird.</p></div>
+   </div>
+   <div class="app" style="background:var(--bg)">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="var(--coral)"/><ellipse cx="40" cy="60" rx="20" ry="18" fill="#ffcf3f" stroke="#1b1d4a" stroke-width="2"/><circle cx="40" cy="60" r="6" fill="#1b1d4a"/><rect x="52" y="22" width="8" height="40" rx="2" transform="rotate(35 56 42)" fill="#1b1d4a"/></svg>
+    <div><span class="tag soon">Kommt bald</span><h3>Kopfgitarre</h3><p>Das nächste Instrument ist in Arbeit: Gitarrenakkorde mit dem Kopf anschlagen. Im Webinar gibt es einen ersten Ausblick.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2 class="sec">Was dich im Webinar erwartet</h2>
+   <ul class="list">
+    <li>Live-Vorführung des Kopf-Keyboards</li>
+    <li>Ein Weihnachtslied Ton für Ton mit dem Kopf spielen</li>
+    <li>Einrichtung Schritt für Schritt: iPad, Ständer, Kamera</li>
+    <li>Praxisbeispiele aus Schule und inklusiver Band</li>
+    <li>Ausblick auf die Kopfgitarre</li>
+    <li>Zeit für deine Fragen</li>
+   </ul>
+  </div>
+  <div>
+   <h2 class="sec">Wer dahinter steckt</h2>
+   <p>Ich bin Patrick Schäfer und entwickle barrierefreie Musikinstrumente, damit alle mitspielen können, egal welche Einschränkung jemand hat. Die Instrumente entstehen in der Praxis und werden mit der inklusiven <b>iBand saar</b> getestet.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band reg" id="anmelden">
+ <div class="wrap">
+  <div>
+   <h2>Sei live dabei!</h2>
+   <p>Die Teilnahme ist kostenlos. Du meldest dich über ein kurzes Formular mit Name und E-Mail an und bekommst vor dem Termin den Zoom-Link per Mail. Ob du später Infos zu neuen Apps erhalten möchtest, entscheidest du freiwillig mit einem eigenen Häkchen. Mehr dazu in der <a href="#datenschutz" style="color:inherit">Datenschutzerklärung</a>.</p>
+   <p class="small" id="regNote">Sonntag, 13. Dezember 2026, 17:00 Uhr, live und online.</p>
+  </div>
+  <a class="btn" href="#anmelden">Jetzt anmelden</a>
+ </div>
+</section>
+
+<section class="band legal" id="impressum">
+ <div class="wrap">
+  <div>
+   <h2>Impressum</h2>
+   <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+   <p><b>Patrick Schäfer</b><br>Limbacher Weg 12<br>66459 Kirkel</p>
+   <p>E-Mail: soundwhackers@gmail.com</p>
+   <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Patrick Schäfer, Anschrift wie oben.</p>
+  </div>
+  <div id="datenschutz">
+   <h2>Datenschutzerklärung</h2>
+   <h3>1. Verantwortlicher</h3>
+   <p>Patrick Schäfer, Kontaktdaten siehe Impressum.</p>
+   <h3>2. Hosting bei GitHub Pages</h3>
+   <p>Diese Webseite wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit des Abrufs sowie Browser- und Geräteinformationen in Server-Logfiles. Das ist nötig, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+   <p>Dabei können Daten auf Servern in den USA verarbeitet werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten die Standardvertragsklauseln der EU-Kommission. Mehr in der Datenschutzerklärung von GitHub: docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement.</p>
+   <p>Diese Seite selbst verwendet keine Cookies, keine Tracking- oder Analyse-Tools und lädt keine Schriften oder Skripte von fremden Servern.</p>
+   <h3>3. Anmeldung zum Webinar über Google Forms</h3>
+   <p>Für die Anmeldung nutze ich Google Forms (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Erhoben werden Name und E-Mail-Adresse. Zweck: Organisation des Webinars und Zusendung des Zoom-Zugangslinks. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung der von dir gewünschten Teilnahme).</p>
+   <p>Google kann Daten auch in den USA verarbeiten. Google ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten die Standardvertragsklauseln der EU-Kommission. Mehr unter policies.google.com/privacy.</p>
+   <h3>4. Informationen zu neuen Apps (freiwillig)</h3>
+   <p>Nur wenn du im Formular das gesonderte Häkchen setzt, nutze ich deine E-Mail-Adresse, um dich gelegentlich über neue barrierefreie Musik-Apps und Veranstaltungen zu informieren (Art. 6 Abs. 1 lit. a DSGVO). Du kannst diese Einwilligung jederzeit per E-Mail an mich widerrufen; danach lösche ich deine Adresse aus dem Verteiler.</p>
+   <h3>5. Durchführung des Webinars mit Zoom</h3>
+   <p>Das Webinar findet über Zoom (Zoom Communications, Inc., USA) statt. Bei der Teilnahme verarbeitet Zoom u. a. Name, IP-Adresse und Geräteinformationen; Kamera und Mikrofon kannst du selbst aus- oder einschalten. Das Webinar wird nicht aufgezeichnet. Zoom ist nach dem EU-US Data Privacy Framework zertifiziert.</p>
+   <h3>6. Speicherdauer</h3>
+   <p>Anmeldedaten für das Webinar lösche ich spätestens drei Monate nach dem Termin. Adressen für Infos zu neuen Apps speichere ich, bis du deine Einwilligung widerrufst.</p>
+   <h3>7. Deine Rechte</h3>
+   <ul>
+    <li>Auskunft, Berichtigung und Löschung (Art. 15 bis 17 DSGVO)</li>
+    <li>Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 18, 20 DSGVO)</li>
+    <li>Widerspruch (Art. 21 DSGVO) und Widerruf einer Einwilligung</li>
+    <li>Beschwerde bei einer Aufsichtsbehörde, z. B. beim Unabhängigen Datenschutzzentrum Saarland</li>
+   </ul>
+   <p class="small">Stand: Dezember 2026</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap"><span><b>Musikinstrumente für alle</b> · Patrick Schäfer</span><span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span></div>
+</footer>
+
+<script>
+{
+const s=document.getElementById('scene');
+const notes=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];
+let act=2,ac=null;
+function play(i){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=notes[i];g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1)}catch(e){}}
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;
+ const pw=Math.min(W*.86,H*1.05),ph=pw*.72,px=(W-pw)/2,py=H*.12;
+ const kx=px+pw*.07,kw=pw*.86,ky=py+ph*.5,kh=ph*.4,n=8,w=kw/n;
+ let keys='';
+ for(let i=0;i<n;i++){keys+=`<rect class="k" data-i="${i}" x="${kx+i*w}" y="${ky}" width="${w}" height="${kh}" rx="4" fill="${i===act?'var(--coral)':'var(--key)'}" stroke="var(--keyink)" stroke-width="2" style="cursor:pointer"/>`}
+ for(const i of [0,1,3,4,5])keys+=`<rect x="${kx+(i+1)*w-w*.3}" y="${ky}" width="${w*.6}" height="${kh*.58}" rx="3" fill="var(--keyink)" pointer-events="none"/>`;
+ const hx=kx+(act+.5)*w,hy=py+ph*.27,r=ph*.15,turn=(act-3.5)*4;
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">
+ <rect x="${W/2-8}" y="${py+ph}" width="16" height="${H-py-ph-14}" fill="var(--ink)"/>
+ <rect x="${W/2-pw*.2}" y="${H-20}" width="${pw*.4}" height="12" rx="6" fill="var(--ink)"/>
+ <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${pw*.05}" fill="var(--ink)"/>
+ <rect x="${px+pw*.04}" y="${py+pw*.04}" width="${pw*.92}" height="${ph-pw*.08}" rx="${pw*.02}" fill="var(--bg)"/>
+ <circle cx="${px+pw/2}" cy="${py+pw*.02}" r="3" fill="var(--sun)"/>
+ <text x="${px+pw*.08}" y="${py+pw*.1}" font-family="system-ui,sans-serif" font-weight="800" font-size="${Math.max(14,pw*.045)}" fill="var(--ink)">Kopf-Keyboard</text>
+ <g transform="translate(${hx} ${hy}) rotate(${turn})" style="transition:transform .4s">
+  <circle r="${r}" fill="var(--coral)" opacity=".18"/>
+  <circle r="${r*.72}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="6 5"/>
+  <circle cx="${-r*.25}" cy="${-r*.1}" r="${r*.09}" fill="var(--ink)"/><circle cx="${r*.25}" cy="${-r*.1}" r="${r*.09}" fill="var(--ink)"/>
+  <path d="M${-r*.25} ${r*.22}q${r*.25} ${r*.2} ${r*.5} 0" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
+ </g>
+ <path d="M${hx} ${hy+r}V${ky-4}" stroke="var(--teal)" stroke-width="3" stroke-dasharray="4 4"/>
+ ${keys}</svg>`;
+ s.querySelectorAll('.k').forEach(k=>k.addEventListener('click',()=>{act=+k.dataset.i;play(act);draw()}));
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+const seq=[2,2,2,2,2,2,2,4,0,1,2];let t=0,busy=false;
+document.getElementById('song').addEventListener('click',()=>{if(busy)return;busy=true;seq.forEach((n,i)=>setTimeout(()=>{act=n;play(n);draw();if(i===seq.length-1)busy=false},i*420))});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(()=>{if(document.hidden||busy)return;t=(t+1)%seq.length;act=seq[t];draw()},1400);
+}
+</script>
+</body>
+</html>

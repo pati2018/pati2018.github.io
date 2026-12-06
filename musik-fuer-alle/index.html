@@ -93,14 +93,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <b>Wann</b><span id="termin">Sonntag, 13. Dezember 2026, 17:00 Uhr</span>
       <b>Wo</b><span>Online, live</span>
       <b>Kosten</b><span>kostenlos</span>
-      <b>Für</b><span>alle: Kinder, Erwachsene, Familien, Lehrkräfte, Therapeut:innen, Betreuer:innen</span>
+      <b>Für</b><span><b>Alle</b></span>
      </div>
      <a class="btn" id="anmeldeBtn" href="https://forms.gle/bCU2wp31biWX1B2k6" target="_blank" rel="noopener">Jetzt fürs Webinar anmelden</a>
     </div>
    </div>
    <div>
     <div class="fig" id="scene" role="img" aria-label="Ein Kind spielt das Kopf-Keyboard auf einem iPad, indem es den Kopf dreht oder mit den Augen schaut"></div>
-    <p class="hint">Tippe auf eine Taste, oder <button id="song" type="button" style="font:inherit;font-weight:800;background:var(--ink);color:var(--sun);border:0;border-radius:999px;padding:6px 14px;cursor:pointer">♪ Jingle Bells anhören</button></p>
    </div>
   </div>
  </div>
@@ -252,7 +251,6 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(s);
 const seq=[2,2,2,2,2,2,2,4,0,1,2];let t=0,busy=false;
-document.getElementById('song').addEventListener('click',()=>{if(busy)return;busy=true;seq.forEach((n,i)=>setTimeout(()=>{act=n;play(n);draw();if(i===seq.length-1)busy=false},i*420))});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce)setInterval(()=>{if(document.hidden||busy)return;t=(t+1)%seq.length;act=seq[t];draw()},1400);
 }

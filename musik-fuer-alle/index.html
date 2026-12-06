@@ -264,7 +264,7 @@ function draw(){
 const ro=new ResizeObserver(draw);ro.observe(s);
 const seq=[2,2,2,2,2,2,2,4,0,1,2];let t=0,busy=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduce)setInterval(()=>{if(document.hidden||busy)return;t=(t+1)%seq.length;act=seq[t];draw()},1400);
+if(!reduce)setInterval(()=>{if(document.hidden||busy)return;t=(t+1)%seq.length;act=seq[t];draw()},1000);
 }
 </script>
 </body>

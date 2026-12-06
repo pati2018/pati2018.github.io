@@ -1380,7 +1380,9 @@ function kopfVollZeigen(){ const H=document.documentElement, B=document.body, vo
   if(typeof btKnopfZeigen==='function') btKnopfZeigen(); }
 function kopfAufZeigen(){ const a=$('kopfAuf'); if(a) a.hidden=!(KOPF.an&&KOPF.einst.zu&&!$('kopfKnopf').hidden); }
 async function kopfStart(){
-  if(KOPF.an) return; KOPF.an=true; kopfKnopfZeigen(); kopfFeldZeigen(); audio();
+  if(KOPF.an) return; KOPF.an=true;
+  KOPF.einst.gain=34; KOPF.einst.nick=.65; kopfMerke();   /* Wunsch Nutzer 06.12.2026: Kopf und Augen starten immer ganz fein (Regler ganz rechts) */
+  kopfKnopfZeigen(); kopfFeldZeigen(); audio();
   try{
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error(L('Dieser Browser gibt die Kamera nicht frei','This browser does not allow the camera'));
     kopfStatus(L('Kamera wird gestartet …','Starting camera …'));

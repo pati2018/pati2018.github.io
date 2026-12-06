@@ -1,16 +1,16 @@
 // SoundWhacker Band – Offline-Speicher (Service Worker)
 // Beim ersten Öffnen mit Internet werden App, Lieder und alle Klänge gespeichert.
 // Danach läuft die App auch ohne Internet. Bei Änderungen VERSION erhöhen.
-const VERSION='sw-bandkopf-v66';
+const VERSION='sw-bandkopf-v67';
 const DATEIEN=[
 "./",
 "index.html",
-"manifest.webmanifest",
+"manifest.webmanifest?v=2",
 "icons/icon.svg",
-"icons/favicon-32.png",
-"icons/apple-touch-icon.png",
-"icons/icon-192.png",
-"icons/icon-512.png",
+"icons/kk-favicon-32.png",
+"icons/kk-apple-touch-icon.png",
+"icons/kk-icon-192.png",
+"icons/kk-icon-512.png",
 "backing/g-dur-80.mp3",
 "backing/g-dur-95.mp3",
 "backing/g-dur-110.mp3",

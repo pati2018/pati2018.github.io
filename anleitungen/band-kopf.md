@@ -54,5 +54,5 @@ Die Gesichtserkennung läuft nur auf dem Gerät – kein Bild verlässt das iPad
 - **Mit GarageBand (Backing-Track):** Backing-Track in GarageBand starten, zurück ins Kopf-Keyboard und **einmal antippen oder einen SoundWhacker drücken** – dann ist der Ton wieder da. Die Kopfbewegung allein kann den Ton nach dem Wechsel nicht wecken (das erlaubt das iPad nur bei einer Berührung).
 
 - Gespielte Töne verschwinden, weiß umrandet ist der Ton, der gerade gespielt wurde.
-- Am iPad ohne Safari-Leiste: Teilen → „Zum Home-Bildschirm“.
+- Am iPad ohne Safari-Leiste: Teilen → „Zum Home-Bildschirm“. (Altes Symbol ohne Kopf? Das Symbol auf dem Home-Bildschirm entfernen und neu hinzufügen – dann kommt das neue.)
 - Nach dem ersten Öffnen mit Internet geht die App auch offline.

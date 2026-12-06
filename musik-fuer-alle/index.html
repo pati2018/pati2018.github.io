@@ -234,14 +234,14 @@ h1{font-size:clamp(28px,3.6vw,52px)}
 {
 const s=document.getElementById('scene');
 const notes=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];
-let act=2,ac=null;
+let act=2,ac=null,aus=false;
 function play(i){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=notes[i];g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1)}catch(e){}}
 function draw(){
  const W=s.clientWidth,H=s.clientHeight;
  const pw=Math.min(W*.86,H*1.05),ph=pw*.72,px=(W-pw)/2,py=H*.12;
  const kx=px+pw*.07,kw=pw*.86,ky=py+ph*.5,kh=ph*.4,n=8,w=kw/n;
  let keys='';
- for(let i=0;i<n;i++){keys+=`<rect class="k" data-i="${i}" x="${kx+i*w}" y="${ky}" width="${w}" height="${kh}" rx="4" fill="${i===act?'var(--coral)':'var(--key)'}" stroke="var(--keyink)" stroke-width="2" style="cursor:pointer"/>`}
+ for(let i=0;i<n;i++){keys+=`<rect class="k" data-i="${i}" x="${kx+i*w}" y="${ky}" width="${w}" height="${kh}" rx="4" fill="${i===act&&!aus?'var(--coral)':'var(--key)'}" stroke="var(--keyink)" stroke-width="2" style="cursor:pointer"/>`}
  for(const i of [0,1,3,4,5])keys+=`<rect x="${kx+(i+1)*w-w*.3}" y="${ky}" width="${w*.6}" height="${kh*.58}" rx="3" fill="var(--keyink)" pointer-events="none"/>`;
  const hx=kx+(act+.5)*w,hy=py+ph*.27,r=ph*.15,turn=(act-3.5)*4;
  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">
@@ -264,7 +264,7 @@ function draw(){
 const ro=new ResizeObserver(draw);ro.observe(s);
 const seq=[2,2,2,2,2,2,2,4,0,1,2];let t=0,busy=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduce)setInterval(()=>{if(document.hidden||busy)return;t=(t+1)%seq.length;act=seq[t];draw()},1000);
+if(!reduce)setInterval(()=>{if(document.hidden||busy)return;t=(t+1)%seq.length;const z=seq[t];act=z;aus=true;draw();setTimeout(()=>{aus=false;draw()},140)},1000);   /* jede Sekunde ein Ton; Taste blinkt kurz, auch wenn derselbe Ton wiederkommt */
 }
 </script>
 </body>

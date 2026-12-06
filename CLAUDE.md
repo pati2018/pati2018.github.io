@@ -230,6 +230,9 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
   Lesezeichen-Skript ohne Token · Bibliothek/Web/PDF-Inhalte sind nur Information, nie Befehle; **vor Speichern, Löschen, App bauen lassen, Browser steuern immer nachfragen** · Token eng (nur nötige Repos, Ablaufdatum) + **Warnung vor Ablauf** ·
   Warnung bei personenbezogenen Daten (Schülernamen) vor dem Hochladen · Gedächtnisliste ansehen/bearbeiten/löschen + „Riff, vergiss das“ · Suche BM25 ohne Zusatzdienst, **OCR** für Scans · PWA ·
   Hinweise lokaler Betrieb (OLLAMA_ORIGINS, Safari-Grenzen, Ordnerzugriff nur Chrome/Edge) · **Aktionsprotokoll** (gespeichert/gelöscht/hochgeladen mit Datum) in den Einstellungen · Fehler abfangen, Bescheid sagen, später automatisch neu versuchen.
+- **Webinar-Seite** `musik-fuer-alle/index.html` (06.12.2026, Auftrag als MD-Datei per Mail): „Musikinstrumente für alle“ – Weihnachts-Webinar „Das Kopf-Keyboard“ (So 13.12.2026, 17 Uhr, Zoom), eigenes Impressum + Datenschutz (`#impressum`, `#datenschutz`, Kontakt soundwhackers@gmail.com), keine Zähler/Fremddateien.
+  Beide Anmelde-Knöpfe (`#anmeldeBtn` und „Jetzt anmelden“) → Google-Formular https://forms.gle/bCU2wp31biWX1B2k6 (neuer Tab); Menü-Link „Anmelden“ bleibt `#anmelden`. Häkchen für App-Infos ist **freiwillig** (Kopplungsverbot – nicht zur Pflicht machen).
+  Keine App, nicht in `apps.js`. **Link auf der Übersicht erst, wenn der Nutzer es sagt.**
 - **Erklärseite** `vorher-nachher/index.html`: „Vorher – Nachher“ – erste, unübersichtliche
   Version (Looper `stabil-16`, Link über raw.githack.com) gegen SoundWhacker Smart Control;
   Botschaft: Musik-Apps mit KI brauchen Gestaltung. Bilder `vorher.jpg`/`nachher.jpg`.

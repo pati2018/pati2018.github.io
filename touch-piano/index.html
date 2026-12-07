@@ -388,6 +388,12 @@
   #kaffeeLink:hover{background:rgba(242,207,58,.16);border-color:#f2cf3a}
   #kaffeeLink:focus-visible{outline:3px solid #3f8ee8;outline-offset:3px}
   body.vollbild #kaffee, body.einspielen #kaffee{display:none}
+  /* ↩ Zurück in den Einstell-Bereichen statt „Spielen“ (07.12.2026, Wunsch Nutzer) – auch bei „Meine Lieder“ */
+  #einstZurueck{display:none}
+  body.einspielen:not(.vollbild) #spielZeile #vollbild{display:none!important}
+  body.einspielen:not(.vollbild) #einstZurueck{display:inline-flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;min-height:84px;min-width:min(420px,100%);border-radius:18px;padding:10px 34px;background:#3f8ee8;color:#fff;border:0;cursor:pointer}
+  body.einspielen:not(.vollbild) #einstZurueck:focus-visible{outline:3px solid #f2cf3a;outline-offset:3px}
+  body.modus-lieder:not(.vollbild) #spielZeile{display:flex!important}
 </style>
 </head>
 <body>
@@ -439,7 +445,7 @@
   </div>
 </div>
   <p id="kaffee"><a id="kaffeeLink" href="#" target="_blank" rel="noopener" hidden>☕ Einen Kaffee ausgeben</a></p>
-  <div id="spielZeile"><button class="knopf" id="vollbild" title="Zum Spielen">▶ Spielen</button></div>
+  <div id="spielZeile"><button class="knopf" id="vollbild" title="Zum Spielen">▶ Spielen</button><button class="knopf" id="einstZurueck" type="button" title="Zurück zur Startseite">↩ Zurück</button></div>
   <div class="leiste" id="mitLeiste" hidden>
     <div class="modi" id="spielart" role="group" aria-label="Spielart beim Mitspielen">
       <button data-s="reihum" title="Jede Berührung (egal welcher SoundWhacker) spielt den nächsten Ton oder Akkord">🔁 SW spielt Melodie / Akkorde</button>
@@ -1083,7 +1089,7 @@ function modus(m){
   /* Beim Einspielen nur das Nötige zeigen: Klaviatur bzw. Akkordwahl – keine Leisten, keine Spielarten */
   $('hauptLeiste').hidden=m==='lieder';   /* Improvisation: Klang + Hall wie beim Einspielen */
   document.body.classList.toggle('modus-lieder',m==='lieder');
-  { const z=$('spielZeile'), pn={auf:'aufPanel',akk:'akkPanel',imp:'impPanel'}[m]; if(pn) $(pn).after(z); else $('logoMitte').after(z); }   /* beim Einspielen nur der Klang (CSS), bei „Meine Lieder“ gar nichts */ $('mitLeiste').hidden=m!=='mit'; $('info').hidden=ein; $('schlagInfo').hidden=ein||!istSchlag(); spielartZeigen();
+  { const z=$('spielZeile'), pn={auf:'aufPanel',akk:'akkPanel',imp:'impPanel',lieder:'meinePanel'}[m]; if(pn) $(pn).after(z); else $('logoMitte').after(z); }   /* beim Einspielen nur der Klang (CSS), bei „Meine Lieder“ gar nichts */ $('mitLeiste').hidden=m!=='mit'; $('info').hidden=ein; $('schlagInfo').hidden=ein||!istSchlag(); spielartZeigen();
   pos=0; zug=0; spieler=[]; bandBauen(); info(); if(typeof anzeigeKnopfZeigen==='function'){ anzeigeKnopfZeigen(); vorspielKnopfZeigen(); } setTimeout(buehneAnpassen,30); setTimeout(buehneAnpassen,700);
 }
 // Akkordwahl: für jeden SoundWhacker ein großer Farbknopf, Grundton und Art
@@ -1866,6 +1872,8 @@ if(window.RiffSteuerung) RiffSteuerung.registriere({
 <script>
 /* ☕ Kaffee-Knopf: PayPal-Link hier eintragen – leer = Knopf unsichtbar. Normaler Link, kein PayPal-Skript (Datenschutz). */
 const KAFFEE_LINK='https://paypal.me/soundwhackers';
+/* ↩ Zurück = aktiven Modus-Knopf nochmal tippen (dessen Handler schaltet zurück auf die Startseite) */
+document.getElementById('einstZurueck').addEventListener('click',()=>{ const b=document.querySelector('.top .modi button[aria-pressed="true"]'); if(b) b.click(); });
 (function(){ const a=document.getElementById('kaffeeLink'); if(a&&KAFFEE_LINK){ a.href=KAFFEE_LINK; a.hidden=false; } })();
 </script>
 </body>

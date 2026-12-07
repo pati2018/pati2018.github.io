@@ -366,7 +366,9 @@
   #laZiel i{position:absolute;inset:0;border-radius:50%;border:8px solid #f2cf3a;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 30px #f2cf3a;animation:laPuls 1s ease-in-out infinite}
   #laZiel b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 3px #fff}
   #laZiel s{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;color:#0b1020;font:900 44px/64px system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:0 0 0 4px rgba(0,0,0,.5)}
-  #laZiel.zaehlt i{animation:none} #laZiel.zaehlt b{display:none} #laZiel:not(.zaehlt) s{display:none}   /* erst 1 – 2 – 3 zählen, dann messen (Wunsch Nutzer) */
+  #laZiel.zaehlt i{animation:none} #laZiel.zaehlt b,#laZiel.wartet b{display:none} #laZiel:not(.zaehlt) s{display:none}   /* Ansage → warten (nur Kreis) → 1 – 2 – 3 → messen (roter Punkt) */
+  #laHinweis{position:fixed;z-index:9460;left:50%;top:22%;transform:translateX(-50%);width:min(92vw,820px);padding:22px 28px;border-radius:22px;background:rgba(11,16,32,.92);border:3px solid #f2cf3a;color:#fff;font:800 clamp(24px,4.2vw,40px)/1.25 system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  #laHinweis[hidden]{display:none}   /* erst 1 – 2 – 3 zählen, dann messen (Wunsch Nutzer) */
   @keyframes laPuls{50%{transform:scale(.78)}}
   #kopfZeiger{position:fixed;left:0;top:0;z-index:9400;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));transition:opacity .2s}
   #kopfZeiger[hidden]{display:none}
@@ -1606,7 +1608,7 @@ $('btKnopf').onclick=()=>{ $('btKnopf').blur(); btSchalten(!BT.an); };
 })();
 function live(an,art){ if(an&&LIVE.an&&LIVE.art!==(art||'touch')) live(false); if(!an&&LIVE.an) btAusBeimVerlassen();   /* von Touch zu Kopf wechseln */
   LIVE.an=an; if(an) LIVE.art=art||'touch'; if(an&&TP.an) touchpad(false); document.body.classList.toggle('liveAn',an); document.documentElement.classList.toggle('liveAn',an);
-  const kopf=an&&LIVE.art==='kopf'; document.documentElement.classList.toggle('liveKopf',kopf); if(!an){ LA.mess=null; LA.f=null; if($('laZiel')) laZiel(null); } $('kopfZeiger').toggleAttribute('hidden',!kopf); lkLos();
+  const kopf=an&&LIVE.art==='kopf'; document.documentElement.classList.toggle('liveKopf',kopf); if(!an){ LA.mess=null; LA.f=null; if($('laZiel')) laZiel(null); laHinweis(''); } $('kopfZeiger').toggleAttribute('hidden',!kopf); lkLos();
   if(kopf){ if(!KOPF.an){ LIVE.kopfVonLive=true; kopfStart(); } else KOPF.cx=null; }   /* Kopf-Mitte neu = Zeiger startet in der Mitte */
   else if(!an&&LIVE.kopfVonLive){ LIVE.kopfVonLive=false; kopfStop(); kopfKnopfZeigen(); }
   liveKnopfZeigen(); kopfFeldZeigen();
@@ -1654,27 +1656,38 @@ function laRand(){ const box=$('tasten'), t=box?[...box.querySelectorAll('.ta')]
 function laZiel(p){ let z=$('laZiel'); if(!z){ z=document.createElement('div'); z.id='laZiel'; z.innerHTML='<i></i><b></b><s></s>'; document.body.appendChild(z); }
   if(p==null){ z.hidden=true; return; } const box=$('tasten').getBoundingClientRect(); z.hidden=false;
   z.style.left=(box.left+p*box.width)+'px'; z.style.top=(box.top+box.height*.6)+'px'; }
+/* Einmessen in Ruhe mit Ansage (Wunsch Nutzer): erst gerade hinsetzen, dann je Kreis Ansage → kurz warten → 1 – 2 – 3 → messen */
+const LA_T={VOR:4000,ANK:2500,ZAEHL:3000,MESS:1600};
+const LA_ANSAGE=()=>[L('👈 Jetzt nach links schauen – auf den gelben Kreis','👈 Now look to the left – at the yellow circle'),
+  L('👀 Jetzt in die Mitte schauen – auf den gelben Kreis','👀 Now look at the middle – at the yellow circle'),
+  L('👉 Jetzt ganz nach rechts schauen – auf den gelben Kreis','👉 Now look all the way to the right – at the yellow circle')];
+function laHinweis(t){ let e=$('laHinweis'); if(!e){ e=document.createElement('div'); e.id='laHinweis'; e.setAttribute('role','status'); e.setAttribute('aria-live','assertive'); document.body.appendChild(e); }
+  if(!t){ e.hidden=true; return; } if(e.textContent!==t) e.textContent=t; e.hidden=false; }
 function laEinmessen(){ LA.kal=null; LA.f=null; lkLos(); const [p0,p1]=laRand();
-  LA.mess={schritt:0,p:[p0,(p0+p1)/2,p1],t0:performance.now(),werte:[],bs:[],b:[],h:[]}; $('kopfZeiger').classList.add('weg'); laZiel(p0);
-  kopfStatus(L('👀 Schau auf den Kreis links …','👀 Look at the circle on the left …')); }
+  LA.mess={schritt:-1,p:[p0,(p0+p1)/2,p1],t0:performance.now(),werte:[],bs:[],b:[],h:[]}; $('kopfZeiger').classList.add('weg'); laZiel(null);
+  const t=L('🧍 Setz dich gerade vor das iPad und schau nach vorne','🧍 Sit up straight in front of the iPad and look ahead'); laHinweis(t); kopfStatus(t); }
 const laMed=a=>{ const w=a.filter(x=>x!=null).sort((x,y)=>x-y); return w.length?w[w.length>>1]:null; };
 /* Messwert: Pupille im Auge, wenn möglich gemischt mit den Blick-Werten des Modells (ruhiger). Gewicht + Richtung kommen aus dem Einmessen. */
 const laWert=(blick,h)=>{ const K=LA.kal; return K&&K.c&&h!=null?(blick+K.c*h)/2:blick; };
 function laBild(blick,now){ const M=LA.mess, h=KOPF.bsH;
   if(M&&M.warte) return;
-  if(M){ const dt=now-M.t0, ZAEHL=3000, MESS=1600;   /* 1 – 2 – 3 (je 1 s) in Ruhe hinschauen, dann 1,6 s messen (Wunsch Nutzer: mehr Zeit) */
-    const z=$('laZiel'); if(z){ const zaehlt=dt<ZAEHL; z.classList.toggle('zaehlt',zaehlt); if(zaehlt){ const n=String(Math.floor(dt/1000)+1); const q=z.querySelector('s'); if(q.textContent!==n) q.textContent=n; } }
-    if(dt>ZAEHL){ M.werte.push(blick); M.bs.push(h); }
-    if(dt>ZAEHL+MESS&&M.werte.length>=8){ M.b.push(laMed(M.werte)); M.h.push(laMed(M.bs)); M.schritt++; M.werte=[]; M.bs=[]; M.t0=now;
-      if(M.schritt===1){ laZiel(M.p[1]); kopfStatus(L('👀 Jetzt auf den Kreis in der Mitte …','👀 Now look at the circle in the middle …')); }
-      else if(M.schritt===2){ laZiel(M.p[2]); kopfStatus(L('👀 Jetzt auf den Kreis rechts …','👀 Now look at the circle on the right …')); }
+  if(M){ const dt=now-M.t0, {VOR,ANK,ZAEHL,MESS}=LA_T;
+    if(M.schritt<0){ if(dt>VOR){ M.schritt=0; M.t0=now; laZiel(M.p[0]); laHinweis(LA_ANSAGE()[0]); kopfStatus(LA_ANSAGE()[0]); } return; }
+    const z=$('laZiel'); if(z){ const phase=dt<ANK?'warte':dt<ANK+ZAEHL?'zaehlt':'misst';
+      z.classList.toggle('zaehlt',phase==='zaehlt'); z.classList.toggle('wartet',phase==='warte');
+      if(phase==='zaehlt'){ const n=String(Math.min(3,Math.floor((dt-ANK)/1000)+1)); const q=z.querySelector('s'); if(q.textContent!==n) q.textContent=n; }
+      if(phase==='misst') laHinweis(LA_ANSAGE()[M.schritt].replace(/ –.*$/,'')+' – '+L('messen …','measuring …')); }
+    if(dt>ANK+ZAEHL){ M.werte.push(blick); M.bs.push(h); }
+    if(dt>ANK+ZAEHL+MESS&&M.werte.length>=8){ M.b.push(laMed(M.werte)); M.h.push(laMed(M.bs)); M.schritt++; M.werte=[]; M.bs=[]; M.t0=now;
+      if(M.schritt<3){ laZiel(M.p[M.schritt]); laHinweis(LA_ANSAGE()[M.schritt]); kopfStatus(LA_ANSAGE()[M.schritt]); }
       else { laZiel(null); LA.mess=null;
         const db=M.b[2]-M.b[0], dh=(M.h[0]!=null&&M.h[2]!=null)?M.h[2]-M.h[0]:0;
         const c=Math.abs(dh)>.05?db/dh:0;   /* gleiche Größe und Richtung wie die Pupille; zeigt das Modell in die falsche Richtung, wird c negativ und passt trotzdem */
         const K={c,p:M.p}; LA.kal=K; K.s=[0,1,2].map(k=>laWert(M.b[k],M.h[k]));
-        if(Math.abs(K.s[2]-K.s[0])<.03){ LA.kal=null; kopfStatus(L('Einmessen hat nicht geklappt – Augen weiter bewegen und „🎯 Blick einmessen“ tippen.','Calibration failed – move your eyes further and tap “🎯 Calibrate gaze”.')); }
+        if(Math.abs(K.s[2]-K.s[0])<.03){ LA.kal=null; const t=L('Einmessen hat nicht geklappt – Augen weiter bewegen und „🎯 Blick einmessen“ tippen.','Calibration failed – move your eyes further and tap “🎯 Calibrate gaze”.'); kopfStatus(t); laHinweis(t); setTimeout(()=>{ if(!LA.mess) laHinweis(''); },4000); }
         else { if((K.s[1]-K.s[0])*(K.s[2]-K.s[1])<=0) K.s[1]=(K.s[0]+K.s[2])/2;   /* Mitte passt nicht dazwischen → gerade Linie */
-          kopfStatus(L('✓ Eingemessen','✓ Calibrated')); setTimeout(()=>{ if($('kopfStatus').textContent===L('✓ Eingemessen','✓ Calibrated')) kopfStatus(''); },2000); } } }
+          const t=L('✓ Fertig eingemessen – los geht’s!','✓ Calibrated – let’s play!'); laHinweis(t); kopfStatus(L('✓ Eingemessen','✓ Calibrated'));
+          setTimeout(()=>{ if(!LA.mess) laHinweis(''); if($('kopfStatus').textContent===L('✓ Eingemessen','✓ Calibrated')) kopfStatus(''); },2500); } } }
     return; }
   let ziel; const K=LA.kal;
   if(K){ const v=laWert(blick,h), S=K.s, P=K.p, k=(v-S[1])*(S[2]-S[1])>0?1:0;   /* links oder rechts der Mitte: je eine eigene Gerade (genauer in der Mitte) */

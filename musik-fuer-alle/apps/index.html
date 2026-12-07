@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musikinstrumente für alle – Die Apps</title>
+<meta name="description" content="Barrierefreie Musik-Apps zum Mitspielen – kostenlos, ohne Abo, ohne Werbung. Spielen mit Kopf, Augen, Finger oder SoundWhackern.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pati2018.github.io/musik-fuer-alle/apps/">
+<meta property="og:title" content="Musikinstrumente für alle – Die Apps">
+<meta property="og:description" content="Barrierefreie Musik-Apps zum Mitspielen – kostenlos, ohne Abo, ohne Werbung.">
+<meta property="og:locale" content="de_DE">
+<style>
+/* App-Schaufenster der Community (07.12.2026, Wunsch Nutzer). Gestaltung wie die Webinar-Seite ../ */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14163a);--ink:light-dark(#1b1d4a,#f3f3ff);--sun:light-dark(#ffcf3f,#2a2d6e);--coral:#ff5a4e;--teal:light-dark(#11806f,#3fd1b9);--soft:light-dark(#fff6d6,#1d2052);--line:light-dark(#1b1d4a22,#ffffff22)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--sun);padding-top:calc(env(safe-area-inset-top,0px) + 1rem)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(16px,3vw,36px);font-weight:800}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px}
+.logo{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:22px;font-weight:800}
+h1{font-size:clamp(32px,5vw,60px)}
+.lead{font-size:clamp(17px,1.8vw,20px);max-width:40em;margin:14px 0 0}
+.pillen{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pille{background:var(--bg);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+h2.sec{font-size:clamp(28px,4vw,44px);margin-bottom:22px}
+.apps{display:grid;gap:24px}
+@media(min-width:820px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.app{border:2px solid var(--ink);border-radius:22px;padding:22px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start;background:var(--bg);box-shadow:5px 5px 0 var(--ink)}
+.app img,.app svg{width:96px;height:96px;border-radius:22px;display:block}
+.app h3{font-size:clamp(24px,2.6vw,30px)}
+.app p{margin:8px 0 0}
+.wie{font-size:15px;opacity:.85}
+.tag{display:inline-block;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:6px;color:#fff}
+.now{background:var(--teal)}.soon{background:var(--coral)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--coral);color:#fff;font-weight:800;font-size:18px;text-decoration:none;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);min-height:52px}
+.btn.hell{background:var(--bg);color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,#kaffeeLink:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.weich{background:var(--soft)}
+.zwei{display:grid;gap:28px;align-items:center}
+@media(min-width:820px){.zwei{grid-template-columns:minmax(0,1.4fr) auto}}
+.zwei p{margin:10px 0 0;max-width:40em}
+#kaffeeLink{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:12px 28px;border-radius:999px;background:#ffdd00;color:#111;font-weight:800;font-size:19px;text-decoration:none;border:2px solid #111;box-shadow:4px 4px 0 #111}
+#kaffeeLink:hover{transform:translateY(-2px)}
+.legal{border-top:2px solid var(--line)}
+.legal .wrap{display:grid;gap:40px}
+@media(min-width:900px){.legal .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}}
+.legal h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px}
+.legal h3{font-size:20px;margin:22px 0 6px}
+.legal p,.legal li{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
+.legal ul{padding-left:1.2em;margin:0 0 8px}
+footer{font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--ink);margin-left:16px}
+.small{font-size:14px;opacity:.8}
+.nw{white-space:nowrap}
+@media(max-width:520px){.app{grid-template-columns:64px minmax(0,1fr);padding:18px}.app img,.app svg{width:64px;height:64px;border-radius:16px}.knoepfe .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover,#kaffeeLink:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <nav><span class="logo">Musikinstrumente für alle</span><span><a href="#apps">Apps</a><a href="#unterstuetzen" id="navKaffee" hidden>Unterstützen</a><a href="../">Webinar</a></span></nav>
+  <h1>Barrierefrei musizieren mit Apps</h1>
+  <p class="lead">Hier findest du alle meine Musik-Apps zum Mitspielen. Gespielt wird mit Kopf, Augen, Finger oder SoundWhackern, je nachdem, was gut geht. Die Apps laufen direkt im Browser auf iPad, Tablet oder PC. Du musst nichts installieren.</p>
+  <div class="pillen"><span class="pille">✓ kostenlos</span><span class="pille">✓ ohne Abo</span><span class="pille">✓ ohne Werbung</span><span class="pille">✓ ohne Anmeldung</span></div>
+ </div>
+</header>
+
+<section class="band" id="apps">
+ <div class="wrap">
+  <h2 class="sec">Die Apps</h2>
+  <div class="apps">
+   <article class="app">
+    <img src="../../band-kopf/icons/kk-icon-192.png" alt="">
+    <div>
+     <span class="tag now">Schon verfügbar</span>
+     <h3>Kopf-Keyboard</h3>
+     <p>Eine Klaviatur, die man nur mit dem Kopf oder den Augen spielt. Jede Kopfbewegung spielt den nächsten Ton des Liedes. Es gibt Lieder, Akkorde und freies Improvisieren.</p>
+     <p class="wie">Für iPad, Tablet oder PC mit Kamera. Das Kamerabild bleibt auf deinem Gerät.</p>
+     <div class="knoepfe"><a class="btn" href="../../band-kopf/">▶ App öffnen</a><a class="btn hell" href="../../app.html?id=band-kopf">Anleitung</a></div>
+    </div>
+   </article>
+   <article class="app">
+    <img src="../../touch-piano/icons/tp-icon-192.png" alt="">
+    <div>
+     <span class="tag now">Schon verfügbar</span>
+     <h3>Touch-Keyboard</h3>
+     <p>Die gleiche Klaviatur, gespielt mit dem Finger. Bei „Touchpad“ ist der ganze Bildschirm eine einzige Taste, und jedes Tippen spielt den nächsten Ton.</p>
+     <p class="wie">Für iPad, Tablet, Handy oder PC. Auch mit SoundWhackern spielbar.</p>
+     <div class="knoepfe"><a class="btn" href="../../touch-piano/">▶ App öffnen</a><a class="btn hell" href="../../app.html?id=touch-piano">Anleitung</a></div>
+    </div>
+   </article>
+   <article class="app">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="var(--coral)"/><ellipse cx="40" cy="60" rx="20" ry="18" fill="#ffcf3f" stroke="#1b1d4a" stroke-width="2"/><circle cx="40" cy="60" r="6" fill="#1b1d4a"/><rect x="52" y="22" width="8" height="40" rx="2" transform="rotate(35 56 42)" fill="#1b1d4a"/></svg>
+    <div>
+     <span class="tag soon">Kommt bald</span>
+     <h3>Kopfgitarre</h3>
+     <p>Gitarrenakkorde mit dem Kopf spielen.</p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band weich" id="unterstuetzen" hidden>
+ <div class="wrap zwei">
+  <div>
+   <h2 class="sec" style="margin-bottom:0">Unterstütze das Projekt</h2>
+   <p>Die Apps sind und bleiben kostenlos. Trotzdem stecken viel Zeit und laufende Kosten darin. Wenn du magst, kannst du mir einen Kaffee ausgeben. Du entscheidest selbst, wie viel du gibst. Das hilft mir, weitere Apps zu bauen. Und wer das nicht kann oder will, ist genauso herzlich willkommen.</p>
+  </div>
+  <a id="kaffeeLink" href="#" target="_blank" rel="noopener">☕ Gib mir einen Kaffee aus</a>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap zwei">
+  <div>
+   <h2 class="sec" style="margin-bottom:0">Live kennenlernen</h2>
+   <p>In kostenlosen Webinaren zeige ich die Apps live und erkläre Schritt für Schritt, wie man sie einrichtet.</p>
+  </div>
+  <a class="btn" href="../">Zum aktuellen Webinar</a>
+ </div>
+</section>
+
+<section class="band legal" id="impressum">
+ <div class="wrap">
+  <div>
+   <h2>Impressum</h2>
+   <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+   <p><b>Patrick Schäfer</b><br>Limbacher Weg 12<br>66459 Kirkel</p>
+   <p>E-Mail: soundwhackers@gmail.com</p>
+   <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Patrick Schäfer, Anschrift wie oben.</p>
+  </div>
+  <div id="datenschutz">
+   <h2>Datenschutzerklärung</h2>
+   <h3>1. Verantwortlicher</h3>
+   <p>Patrick Schäfer, Kontaktdaten siehe Impressum.</p>
+   <h3>2. Hosting bei GitHub Pages</h3>
+   <p>Diese Webseite wird bei GitHub Pages gehostet, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit des Abrufs sowie Browser- und Geräteinformationen in Server-Logfiles. Das ist nötig, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+   <p>Dabei können Daten auf Servern in den USA verarbeitet werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten die Standardvertragsklauseln der EU-Kommission. Mehr in der Datenschutzerklärung von GitHub: docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement.</p>
+   <p>Diese Seite selbst verwendet keine Cookies, keine Tracking- oder Analyse-Tools und lädt keine Schriften oder Skripte von fremden Servern.</p>
+   <h3>3. Die Apps</h3>
+   <p>Die Apps laufen in deinem Browser. Kamerabilder (Kopf- und Augensteuerung) werden nur auf deinem Gerät ausgewertet und weder gespeichert noch übertragen. Deine Einstellungen und eigenen Lieder speichert der Browser auf deinem Gerät. Für die Apps gilt zusätzlich die <a href="../../datenschutz/" style="color:inherit">Datenschutzerklärung der Musik-Apps</a>, unter anderem zum anonymen Zählen der Aufrufe.</p>
+   <h3>4. Unterstützung über PayPal</h3>
+   <p>Der Knopf „Gib mir einen Kaffee aus“ ist ein einfacher Link zu PayPal. Beim Aufruf dieser Seite oder der Apps werden dabei keine Daten an PayPal übertragen. Erst wenn du auf den Knopf tippst, öffnet sich die Seite von PayPal (PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg). Dort gilt die Datenschutzerklärung von PayPal. Wenn du mir Geld schickst, erhalte ich die von PayPal übermittelten Angaben wie Name, E-Mail-Adresse und Betrag. Ich nutze sie nur für die Abwicklung und meine Buchhaltung (Art. 6 Abs. 1 lit. b und c DSGVO) und bewahre sie so lange auf, wie es das Steuerrecht verlangt.</p>
+   <h3>5. Deine Rechte</h3>
+   <ul>
+    <li>Auskunft, Berichtigung und Löschung (Art. 15 bis 17 DSGVO)</li>
+    <li>Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 18, 20 DSGVO)</li>
+    <li>Widerspruch (Art. 21 DSGVO) und Widerruf einer Einwilligung</li>
+    <li>Beschwerde bei einer Aufsichtsbehörde, z. B. beim Unabhängigen Datenschutzzentrum Saarland</li>
+   </ul>
+   <p class="small">Stand: Dezember 2026</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap"><span><b>Musikinstrumente für alle</b> · Patrick Schäfer</span><span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span></div>
+</footer>
+
+<script>
+/* ☕ PayPal-Link hier eintragen (gleicher Link wie KAFFEE_LINK in band-kopf/ und touch-piano/) – leer = Bereich „Unterstützen“ unsichtbar */
+const KAFFEE_LINK='';
+if(KAFFEE_LINK){ document.getElementById('kaffeeLink').href=KAFFEE_LINK; document.getElementById('unterstuetzen').hidden=false; document.getElementById('navKaffee').hidden=false; }
+</script>
+</body>
+</html>

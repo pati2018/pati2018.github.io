@@ -21,6 +21,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 
 ## Apps
 
+### 🛍️ App-Schaufenster (`id: app-schaufenster`, 07.12.2026)
+- Community-Übersicht „Barrierefrei musizieren mit Apps“ (Kopf-Keyboard, Touch-Keyboard, Kopfgitarre bald, Kaffee-Button, Impressum + Datenschutz mit PayPal). **Bis nach dem Webinar (13.12.2026) nur hier verschlüsselt** (Wunsch Nutzer), danach öffentlich nach `musik-fuer-alle/apps/` (Pfade dort wieder relativ oder absolut lassen) und auf der Webinar-Seite verlinken. Alle Links im `html` sind absolut (`/band-kopf/`, `/app.html?id=…`), weil die Seite unter `privat/app.html` läuft. `KAFFEE_LINK` im Skript ist noch leer.
+
 ### 🤖 Riff (`id: riff`, früher „Luna“, seit 28.11.2026)
 - **Drei Figuren** (29.11.2026, Wunsch Nutzer): ⚙ „🧑 Wer soll dein Assistent sein?“ (`localStorage` `luna-figur`, Wechsel lädt neu): **`riff`** = Roboter (bisher), **`mensch`** = „Riff (Mensch)“, junger Mann
   mit schwarzen Haaren, **`luna`** = blonde Frau „Luna“ (Fotos vom Nutzer, gerade, Mund zu, neutral; 1024² → Ausschnitt 800² → 600², Bauordner `luna-build/bild/mensch.jpg`, `luna-build/bild/luna-mensch.jpg`

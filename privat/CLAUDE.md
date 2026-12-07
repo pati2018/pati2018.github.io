@@ -21,6 +21,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 
 ## Apps
 
+### 🗓️ Webinar-Ablauf (`id: webinar-ablauf`, 07.12.2026)
+- Fahrplan fürs Webinar 13.12.2026, 17:00–18:00 (Wunsch Nutzer): Begrüßung 5 · Idee 10 · Live-Vorführung 20 (Touch-Keyboard, Kopf-Keyboard, Augen, Einrichtung; vorher „Schaufenster freischalten“) · Mitmachen 10 (Link in den Chat) · Fragen 10 · Abschluss 5 (Kopfgitarre, Kaffee-Hinweis). Dazu Tipps Kamera/Hintergrund (Licht von vorne, kein virtueller Hintergrund, „Hintergrund verschwommen“). Abschnitte abhakbar (`localStorage` `webinar-ablauf`); nur am 13.12.2026 leuchtet der aktuelle Abschnitt (`data-von/-bis`).
+
 ### 🎥 Webinar-Checkliste Zoom (`id: webinar-zoom`, 07.12.2026)
 - Abhak-Liste fürs Webinar am 13.12.2026 (Wunsch Nutzer: „als Erinnerung in eine Karte“): Zoom Pro monatlich (im Browser), Originalton für Musiker (Computer + iPad), Teilen nur Host, iPad als 2. Teilnehmer (Mikro/Lautsprecher aus) und Co-Host, Tontest (Handy als 3. Teilnehmer), am Tag „Schaufenster freischalten“ ein paar Minuten vorher, danach Pro kündigen + Anmeldedaten nach 3 Monaten löschen. Häkchen im `localStorage` `webinar-checkliste-zoom`, Fortschrittsbalken. Quelltext nur im verschlüsselten `html`.
 

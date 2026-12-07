@@ -1657,29 +1657,28 @@ function laZiel(p){ let z=$('laZiel'); if(!z){ z=document.createElement('div'); 
   if(p==null){ z.hidden=true; return; } const box=$('tasten').getBoundingClientRect(); z.hidden=false;
   z.style.left=(box.left+p*box.width)+'px'; z.style.top=(box.top+box.height*.6)+'px'; }
 /* Einmessen in Ruhe mit Ansage (Wunsch Nutzer): erst gerade hinsetzen, dann je Kreis Ansage → kurz warten → 1 – 2 – 3 → messen */
-const LA_T={VOR:4000,ANK:2500,ZAEHL:3000,MESS:1600};
+const LA_T={ANK:3000,ZAEHL:3000,MESS:1600};   /* ohne große Ansage (Wunsch Nutzer): Kreis → 3 s Zeit → 1 – 2 – 3 → messen */
 const LA_ANSAGE=()=>[L('👈 Jetzt nach links schauen – auf den gelben Kreis','👈 Now look to the left – at the yellow circle'),
   L('👀 Jetzt in die Mitte schauen – auf den gelben Kreis','👀 Now look at the middle – at the yellow circle'),
   L('👉 Jetzt ganz nach rechts schauen – auf den gelben Kreis','👉 Now look all the way to the right – at the yellow circle')];
-function laHinweis(t){ let e=$('laHinweis'); if(!e){ e=document.createElement('div'); e.id='laHinweis'; e.setAttribute('role','status'); e.setAttribute('aria-live','assertive'); document.body.appendChild(e); }
+function laHinweis(t){ return; let e=$('laHinweis'); if(!e){ e=document.createElement('div'); e.id='laHinweis'; e.setAttribute('role','status'); e.setAttribute('aria-live','assertive'); document.body.appendChild(e); }
   if(!t){ e.hidden=true; return; } if(e.textContent!==t) e.textContent=t; e.hidden=false; }
 function laEinmessen(){ LA.kal=null; LA.f=null; lkLos(); const [p0,p1]=laRand();
-  LA.mess={schritt:-1,p:[p0,(p0+p1)/2,p1],t0:performance.now(),werte:[],bs:[],b:[],h:[]}; $('kopfZeiger').classList.add('weg'); laZiel(null);
-  const t=L('🧍 Setz dich gerade vor das iPad und schau nach vorne','🧍 Sit up straight in front of the iPad and look ahead'); laHinweis(t); kopfStatus(t); }
+  LA.mess={schritt:0,p:[p0,(p0+p1)/2,p1],t0:performance.now(),werte:[],bs:[],b:[],h:[]}; $('kopfZeiger').classList.add('weg'); laZiel(p0);
+  kopfStatus(L('👀 Schau auf den Kreis links …','👀 Look at the circle on the left …')); }
 const laMed=a=>{ const w=a.filter(x=>x!=null).sort((x,y)=>x-y); return w.length?w[w.length>>1]:null; };
 /* Messwert: Pupille im Auge, wenn möglich gemischt mit den Blick-Werten des Modells (ruhiger). Gewicht + Richtung kommen aus dem Einmessen. */
 const laWert=(blick,h)=>{ const K=LA.kal; return K&&K.c&&h!=null?(blick+K.c*h)/2:blick; };
 function laBild(blick,now){ const M=LA.mess, h=KOPF.bsH;
   if(M&&M.warte) return;
-  if(M){ const dt=now-M.t0, {VOR,ANK,ZAEHL,MESS}=LA_T;
-    if(M.schritt<0){ if(dt>VOR){ M.schritt=0; M.t0=now; laZiel(M.p[0]); laHinweis(LA_ANSAGE()[0]); kopfStatus(LA_ANSAGE()[0]); } return; }
+  if(M){ const dt=now-M.t0, {ANK,ZAEHL,MESS}=LA_T;
     const z=$('laZiel'); if(z){ const phase=dt<ANK?'warte':dt<ANK+ZAEHL?'zaehlt':'misst';
       z.classList.toggle('zaehlt',phase==='zaehlt'); z.classList.toggle('wartet',phase==='warte');
       if(phase==='zaehlt'){ const n=String(Math.min(3,Math.floor((dt-ANK)/1000)+1)); const q=z.querySelector('s'); if(q.textContent!==n) q.textContent=n; }
-      if(phase==='misst') laHinweis(LA_ANSAGE()[M.schritt].replace(/ –.*$/,'')+' – '+L('messen …','measuring …')); }
+ }
     if(dt>ANK+ZAEHL){ M.werte.push(blick); M.bs.push(h); }
     if(dt>ANK+ZAEHL+MESS&&M.werte.length>=8){ M.b.push(laMed(M.werte)); M.h.push(laMed(M.bs)); M.schritt++; M.werte=[]; M.bs=[]; M.t0=now;
-      if(M.schritt<3){ laZiel(M.p[M.schritt]); laHinweis(LA_ANSAGE()[M.schritt]); kopfStatus(LA_ANSAGE()[M.schritt]); }
+      if(M.schritt<3){ laZiel(M.p[M.schritt]); kopfStatus(M.schritt===1?L('👀 Jetzt auf den Kreis in der Mitte …','👀 Now look at the circle in the middle …'):L('👀 Jetzt auf den Kreis rechts …','👀 Now look at the circle on the right …')); }
       else { laZiel(null); LA.mess=null;
         const db=M.b[2]-M.b[0], dh=(M.h[0]!=null&&M.h[2]!=null)?M.h[2]-M.h[0]:0;
         const c=Math.abs(dh)>.05?db/dh:0;   /* gleiche Größe und Richtung wie die Pupille; zeigt das Modell in die falsche Richtung, wird c negativ und passt trotzdem */

@@ -21,6 +21,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 
 ## Apps
 
+### 🎥 Webinar-Checkliste Zoom (`id: webinar-zoom`, 07.12.2026)
+- Abhak-Liste fürs Webinar am 13.12.2026 (Wunsch Nutzer: „als Erinnerung in eine Karte“): Zoom Pro monatlich (im Browser), Originalton für Musiker (Computer + iPad), Teilen nur Host, iPad als 2. Teilnehmer (Mikro/Lautsprecher aus) und Co-Host, Tontest (Handy als 3. Teilnehmer), am Tag „Schaufenster freischalten“ ein paar Minuten vorher, danach Pro kündigen + Anmeldedaten nach 3 Monaten löschen. Häkchen im `localStorage` `webinar-checkliste-zoom`, Fortschrittsbalken. Quelltext nur im verschlüsselten `html`.
+
 ### 🛍️ App-Schaufenster (`id: app-schaufenster`, 07.12.2026)
 - Community-Übersicht „Barrierefrei musizieren mit Apps“ (Kopf-Keyboard, Touch-Keyboard, Kopfgitarre bald, Kaffee-Button, Impressum + Datenschutz mit PayPal). **Bis nach dem Webinar (13.12.2026) nur hier verschlüsselt** (Wunsch Nutzer), danach öffentlich nach `musik-fuer-alle/apps/` (Pfade dort wieder relativ oder absolut lassen) und auf der Webinar-Seite verlinken. Alle Links im `html` sind absolut (`/band-kopf/`, `/app.html?id=…`), weil die Seite unter `privat/app.html` läuft. `KAFFEE_LINK` im Skript ist noch leer.
 

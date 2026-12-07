@@ -39,7 +39,7 @@ Speichern, committen – nach ca. einer Minute ist die App auf der Seite.
 |---|---|
 | `whacker-band/` | SoundWhacker Band – fünf animierte Figuren mit SoundWhackern (Vorspielen, Mitspielen, Lieder einspielen); Klänge aus `../tischharfe/klaenge/`, Lieder aus `../tischharfe/lieder.js` |
 | `band-kopf/` | Kopf-Keyboard (früher „SoundWhacker Band Kopfsteuerung“) – schwarz-weiße Klaviatur statt Figuren, Einstell-Hauptseite (Lied/Akkorde/Improvisieren), Spielen per Kopfbewegung; nutzt Klänge/Lieder der Tischharfe |
-| `touch-piano/` | Touch Piano – Kopie des Kopf-Keyboards ohne Kopf- und Augensteuerung: nur Finger (Touchpad, Live Touch), SoundWhacker 1–5; gleiche Lieder, Backing-Tracks aus `band-kopf/backing/` |
+| `touch-piano/` | Touch-Keyboard – Kopie des Kopf-Keyboards ohne Kopf- und Augensteuerung: nur Finger (Touchpad, Live Touch), SoundWhacker 1–5; gleiche Lieder, Backing-Tracks aus `band-kopf/backing/` |
 | `fagott/` | Fagott – Klänge in `klang/` (GeneralUser GS, Bassoon); Lieder kommen aus `../tischharfe/lieder.js` |
 | `singen/` | Singen mit SoundWhackern; `stimme.js` ist die künstliche Singstimme (Formant-Synthese) |
 | `ki-os/` | Erklärseite „Mein KI-Betriebssystem“ (allgemein: Gedächtnis, Skills & Plugins, Connectors, Routinen); verlinkt von `ki-betriebssystem/` |

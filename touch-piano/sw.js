@@ -1,11 +1,11 @@
-// Touch Piano – Offline-Speicher (Service Worker)
+// Touch-Keyboard – Offline-Speicher (Service Worker)
 // Beim ersten Öffnen mit Internet werden App, Lieder und alle Klänge gespeichert.
 // Danach läuft die App auch ohne Internet. Bei Änderungen VERSION erhöhen.
-const VERSION='sw-touchpiano-v1';
+const VERSION='sw-touchpiano-v2';
 const DATEIEN=[
 "./",
 "index.html",
-"manifest.webmanifest?v=1",
+"manifest.webmanifest?v=2",
 "icons/icon.svg",
 "icons/tp-favicon-32.png",
 "icons/tp-apple-touch-icon.png",

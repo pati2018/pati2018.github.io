@@ -1,6 +1,6 @@
 # Kopf-Keyboard
 
-Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit den grünen Knöpfen **„Lied spielen“**, **„Akkorde spielen“** oder **„Improvisieren“** geht es direkt zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch. (Nur mit dem Finger spielen: dafür gibt es das **Touch Piano**.)
+Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit den grünen Knöpfen **„Lied spielen“**, **„Akkorde spielen“** oder **„Improvisieren“** geht es direkt zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch. (Nur mit dem Finger spielen: dafür gibt es das **Touch-Keyboard**.)
 
 ## Die Hauptseite
 

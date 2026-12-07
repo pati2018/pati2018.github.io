@@ -1,6 +1,6 @@
 {
-  "name": "Touch Piano",
-  "short_name": "Touch Piano",
+  "name": "Touch-Keyboard",
+  "short_name": "Touch-Keyboard",
   "description": "Schwarz-weiße Klaviatur – spielen mit dem Finger, SoundWhacker oder Tasten 1–5.",
   "start_url": "./",
   "scope": "./",

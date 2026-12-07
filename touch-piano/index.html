@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Touch Piano</title>
-<meta name="description" content="Touch Piano: eine schwarz-weiße Klaviatur – spielen mit dem Finger, SoundWhacker oder Taste 1–5.">
+<title>Touch-Keyboard</title>
+<meta name="description" content="Touch-Keyboard: eine schwarz-weiße Klaviatur – spielen mit dem Finger, SoundWhacker oder Taste 1–5.">
 <meta name="theme-color" content="#0b1020">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/tp-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/tp-apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest?v=1">
-<meta name="apple-mobile-web-app-title" content="Touch Piano">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<meta name="apple-mobile-web-app-title" content="Touch-Keyboard">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <script data-goatcounter="https://pati2018.goatcounter.com/count" data-goatcounter-settings='{"path":"/touch-piano/"}' async src="//gc.zgo.at/count.js"></script>
@@ -380,14 +380,14 @@
   #recWeiter{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}   /* weiter = grün, „Neu aufnehmen“ bleibt gelb */
   #klavier .gruen{background:#46b37b!important;color:#fff!important}
   #recKugeln .kugel.spielt{background:#46b37b!important;color:#fff!important;transform:scale(1.18);box-shadow:0 0 0 3px #fff}
-  /* Touch Piano (Wunsch Nutzer 07.12.2026): keine Kopf- und Augensteuerung – nur Finger, SoundWhacker, Tasten */
+  /* Touch-Keyboard (Wunsch Nutzer 07.12.2026): keine Kopf- und Augensteuerung – nur Finger, SoundWhacker, Tasten */
   #kopfKnopf,#augenKnopf,#liveKopfKnopf,#kopfBox,#kopfAuf,#kopfZeiger,#kopfAus{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <h1><img src="icons/icon.svg" alt="" width="44" height="44" style="border-radius:11px"> Touch Piano</h1>
+    <h1><img src="icons/icon.svg" alt="" width="44" height="44" style="border-radius:11px"> Touch-Keyboard</h1>
     <button type="button" class="knopf" id="einstKnopf" aria-expanded="false" aria-controls="modiLeiste"><span>⚙ Einstellungen</span> <i aria-hidden="true">▾</i></button>
     <div class="modi" id="modiLeiste" role="group" aria-label="Modus">
       <button data-m="vor" aria-pressed="true">▶ Vorspielen</button>
@@ -417,7 +417,7 @@
   <rect x="136" y="184" width="628" height="174" rx="20" fill="#121a33" stroke="#2c3a66" stroke-width="3"/>
   <rect x="150" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="210" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="270" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="330" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="390" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="450" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="510" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="570" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="630" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="690" y="196" width="56" height="150" rx="8" fill="url(#lgW)" stroke="#8b93a5" stroke-width="2"/><rect x="390" y="196" width="56" height="150" rx="8" fill="#46b37b" class="lgTaste"/><rect x="189" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="249" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="369" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="429" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="489" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="609" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/><rect x="669" y="196" width="34" height="92" rx="5" fill="url(#lgB)"/>
   <g class="lgWelle"><circle cx="418" cy="238" r="22" fill="none" stroke="#9fc4f3" stroke-width="4"/><circle cx="418" cy="238" r="40" fill="none" stroke="#9fc4f3" stroke-width="3" opacity=".6"/></g>
-  <g class="lgFinger">   <!-- Touch Piano: Finger tippt auf die grüne Taste -->
+  <g class="lgFinger">   <!-- Touch-Keyboard: Finger tippt auf die grüne Taste -->
     <rect x="392" y="6" width="96" height="58" rx="14" fill="#3f8ee8" stroke="#fff" stroke-width="6"/>
     <rect x="404" y="128" width="30" height="112" rx="15" fill="#f2d4bd" stroke="#1b2a3a" stroke-width="5"/>
     <rect x="398" y="58" width="86" height="92" rx="26" fill="#f2d4bd" stroke="#1b2a3a" stroke-width="5"/>
@@ -455,7 +455,7 @@
   </div>
   </div></div>
   <p class="hinweis" id="schlagInfo" hidden></p>
-  <div id="kopfBox" hidden><button type="button" id="kopfZu"></button><video id="kopfVideo"></video><div id="kopfFeld"><i id="kopfInnen"></i><i id="kopfMitteZone"></i><span id="kopfPunkt"></span></div><button type="button" id="kopfTeilKopf"></button><button type="button" id="kopfTeilAugen"></button><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button><small id="kopfGrob"></small><input id="kopfEmpf" type="range"><small id="kopfFein"></small><button type="button" id="kopfMitte"></button><div id="kopfStatus"></div></div>   <!-- Touch Piano: nur Platzhalter, keine Kopfsteuerung -->
+  <div id="kopfBox" hidden><button type="button" id="kopfZu"></button><video id="kopfVideo"></video><div id="kopfFeld"><i id="kopfInnen"></i><i id="kopfMitteZone"></i><span id="kopfPunkt"></span></div><button type="button" id="kopfTeilKopf"></button><button type="button" id="kopfTeilAugen"></button><button type="button" id="kopfSeite"></button><button type="button" id="kopfNicken"></button><small id="kopfGrob"></small><input id="kopfEmpf" type="range"><small id="kopfFein"></small><button type="button" id="kopfMitte"></button><div id="kopfStatus"></div></div>   <!-- Touch-Keyboard: nur Platzhalter, keine Kopfsteuerung -->
   <button class="knopf" id="vonVorne" title="Lied von vorne beginnen">↺ Von vorne</button>
   <svg id="kopfZeiger" hidden viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M30 8 L30 44" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M30 8 L30 44" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M30 8 C38 12 48 14 50 26 C46 20 40 19 33 18 Z" fill="#111"/><ellipse cx="22" cy="46" rx="11" ry="8" transform="rotate(-22 22 46)" fill="#111"/></g></svg>
   <button type="button" id="btOben" hidden aria-pressed="false"></button>
@@ -1371,13 +1371,13 @@ function kopfVollZeigen(){ const H=document.documentElement, B=document.body, vo
   if(an!==vor&&typeof buehneAnpassen==='function'){ buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
   if(typeof btKnopfZeigen==='function') btKnopfZeigen(); }
 function kopfAufZeigen(){ const a=$('kopfAuf'); if(a) a.hidden=!(KOPF.an&&KOPF.einst.zu&&!$('kopfKnopf').hidden); }
-async function kopfStart(){ /* Touch Piano: keine Kopf- und Augensteuerung, keine Kamera */ }
+async function kopfStart(){ /* Touch-Keyboard: keine Kopf- und Augensteuerung, keine Kamera */ }
 function kopfLoslassen(){ if(KOPF.halte!=null){ loslassen(KOPF.halte); KOPF.halte=null; } tastenFrei(KOPF); }
 function kopfStop(){ kopfLoslassen(); KOPF.an=false; cancelAnimationFrame(KOPF.loop);
   if(KOPF.stream){ KOPF.stream.getTracks().forEach(t=>t.stop()); KOPF.stream=null; }
   const v=$('kopfVideo'); if(v) v.srcObject=null; KOPF.gefunden=false; KOPF.bereit=true;
   const k=$('kopfKnopf'); if(k){ k.textContent=L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } if($('augenKnopf')) $('augenKnopf').setAttribute('aria-pressed',false); document.body.classList.remove('kopfAn'); kopfAufZeigen(); kopfVollZeigen(); }
-function kopfSchleife(){}   /* Touch Piano: keine Gesichtserkennung */
+function kopfSchleife(){}   /* Touch-Keyboard: keine Gesichtserkennung */
 function kopfNaechsterTon(){
   if(!LIED||!LIED.noten||!LIED.noten.length) return;
   if(st.modus!=='mit'){ modus('mit'); }
@@ -1817,8 +1817,8 @@ if($('testKnopf')) $('testKnopf').onclick=()=>{ $('testKnopf').blur(); testmodus
 if(/[?&]test\b/.test(location.search)) testmodus(true);
 
 if(window.RiffSteuerung) RiffSteuerung.registriere({
-  id:'touch-piano', name:'Touch Piano', kuerzel:'touchpiano',
-  hinweis:'Touch Piano: statt Figuren eine schwarz-weiße Klaviatur. SoundWhacker 1–5 = Tasten 1–5. ⭐-Lieder: jeder SW hat einen festen Ton.',
+  id:'touch-piano', name:'Touch-Keyboard', kuerzel:'touchpiano',
+  hinweis:'Touch-Keyboard: statt Figuren eine schwarz-weiße Klaviatur. SoundWhacker 1–5 = Tasten 1–5. ⭐-Lieder: jeder SW hat einen festen Ton.',
   befehle:[
     {name:'lied_waehlen', beschreibung:'Lied wählen (Teil des Titels, z. B. „Freude“). ⭐ = höchstens 5 Töne, ideal zum Üben.', parameter:{suche:{type:'string'}},
       aus:async(p,H)=>{ const o=liedSuchen(p.suche); if(!o) return {ok:false,text:'Kein Lied gefunden. ⭐-Lieder: '+[...$('lied').options].filter(x=>x.text.startsWith('⭐')).slice(0,12).map(x=>x.text.slice(2)).join(', ')};

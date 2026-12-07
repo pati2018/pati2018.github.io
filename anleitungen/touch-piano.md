@@ -1,4 +1,4 @@
-# Touch Piano
+# Touch-Keyboard
 
 Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Finger**. Auf der Hauptseite wird alles eingestellt, mit den grünen Knöpfen **„Lied spielen“**, **„Akkorde spielen“** oder **„Improvisieren“** geht es direkt zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Antippen, das **Touchpad** (der ganze Bildschirm ist eine Taste) oder **Live Touch** (über die Tasten gleiten) – und SoundWhacker (Tasten 1–5) gehen auch. Es gibt keine Kopf- und keine Augensteuerung, die Kamera wird nie benutzt. Die Liederliste ist dieselbe wie im Kopf-Keyboard.
 
@@ -22,7 +22,7 @@ Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
 **Mitte – das Logo**
 
-In der Mitte steht das große Touch-Piano-Logo (ein Finger tippt auf die grüne Taste) mit grünem Rahmen. Im Rahmen, unter der Grafik, sitzen die drei grünen Knöpfe **🎵 Lied spielen**, **🎸 Akkorde spielen** und **🎲 Improvisieren** – einen antippen, und es geht sofort los. **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
+In der Mitte steht das große Touch-Keyboard-Logo (ein Finger tippt auf die grüne Taste) mit grünem Rahmen. Im Rahmen, unter der Grafik, sitzen die drei grünen Knöpfe **🎵 Lied spielen**, **🎸 Akkorde spielen** und **🎲 Improvisieren** – einen antippen, und es geht sofort los. **Lied, Klang und Hall** wählst du direkt auf der Spielen-Seite – in der Reihe über der Klaviatur (⭐ = höchstens 5 Töne; bei „Akkorde spielen“ stehen dort die Akkordfolgen).
 
 **Unten – was wird gespielt?**
 
@@ -45,7 +45,7 @@ Auf der Hauptseite einfach **„Lied spielen“**, **„Akkorde spielen“** ode
 
 ## Tipps
 
-- **Mit GarageBand (Backing-Track):** Backing-Track in GarageBand starten, zurück ins Touch Piano und **einmal antippen oder einen SoundWhacker drücken** – dann ist der Ton wieder da.
+- **Mit GarageBand (Backing-Track):** Backing-Track in GarageBand starten, zurück ins Touch-Keyboard und **einmal antippen oder einen SoundWhacker drücken** – dann ist der Ton wieder da.
 
 - Gespielte Töne verschwinden, weiß umrandet ist der Ton, der gerade gespielt wurde.
 - Am iPad ohne Safari-Leiste: Teilen → „Zum Home-Bildschirm“.

@@ -86,20 +86,28 @@
       // Feste Link-Einträge (nur versteckt, nicht verschlüsselt – die Seiten sind ohnehin öffentlich); vorn in der Liste
       const EXTRA = [
         { titel:'Musikinstrumente für alle', kurz:'Webseite zum Weihnachts-Webinar „Das Kopf-Keyboard“ (So, 13.12.2026, 17 Uhr, Zoom) mit Anmeldung über Google-Formular.', symbol:'🎄', kategorie:'Musik', update:'2026-12-06', link:'/musik-fuer-alle/' },
-        { titel:'Touch Piano', kurz:'Schwarz-weiße Klaviatur nur mit dem Finger: Lied, Akkorde oder Improvisieren, Touchpad und Live Touch. Gleiche Liederliste wie das Kopf-Keyboard.', symbol:'👆', kategorie:'Musik', update:'2026-12-07', link:'/touch-piano/' },
+        { titel:'Touch-Keyboard', kurz:'Schwarz-weiße Klaviatur nur mit dem Finger: Lied, Akkorde oder Improvisieren, Touchpad und Live Touch. Gleiche Liederliste wie das Kopf-Keyboard.', symbol:'👆', kategorie:'Musik', update:'2026-12-07', link:'/touch-piano/' },
       ].filter(e => !(INHALT.apps || []).some(a => a.link === e.link));
       const apps = [...EXTRA, ...(INHALT.apps || [])].map(a => {
         const o = a.link && (window.APPS || []).find(x => x.link && pfad(x.link) === pfad(a.link));
-        return o ? Object.assign({}, a, { bild: o.bild && '../' + o.bild, version: o.version || a.version, update: o.update || a.update }) : a;
+        return o ? Object.assign({}, a, { bild: o.bild && '../' + o.bild, version: o.version || a.version, update: o.update || a.update, zaehler: o.zaehler || a.zaehler }) : a;
       });
       document.getElementById('liste').innerHTML = apps.length ? apps.map((a, i) => `
         <section class="card">
           <div class="top">${a.bild ? `<div class="icon" aria-hidden="true" style="background:none;overflow:hidden"><img src="${esc(a.bild)}" alt="" style="width:100%;height:100%;border-radius:inherit"></div>` : `<div class="icon" aria-hidden="true">${esc(a.symbol || '🧩')}</div>`}
-            <div><h2>${esc(a.titel)}</h2><div class="meta">${esc(a.kategorie || 'Alltag')}${a.update ? ' · Update ' + esc(new Date(a.update).toLocaleDateString('de-DE')) : ''}${a.version ? ' · Version ' + esc(a.version) : ''}</div></div></div>
+            <div><h2>${esc(a.titel)}</h2><div class="meta">${esc(a.kategorie || 'Alltag')}${a.update ? ' · Update ' + esc(new Date(a.update).toLocaleDateString('de-DE')) : ''}${a.version ? ' · Version ' + esc(a.version) : ''}${a.zaehler ? `<span class="zaehler" data-pfad="${esc(a.zaehler)}" hidden> · 👁 <b></b> Aufrufe</span>` : ''}</div></div></div>
           <p>${esc(a.kurz || '')}</p>
           <div class="actions">${a.html ? `<a class="btn primary" href="${a.id==='riff'?'riff/':'app.html?id='+encodeURIComponent(a.id)}">App öffnen →</a>` : a.link ? `<a class="btn primary" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">App öffnen ↗</a>` : ''}</div>
         </section>`).join('')
         : `<div class="leerkarte"><div style="font-size:42px">🧪</div><p style="margin:8px 0 0"><b>Noch keine privaten Apps.</b><br>Sag Riff, welche Alltags-App du dir wünschst – sie landet dann verschlüsselt hier.</p></div>`;
+      // 👁 Aufrufe wie auf der Übersicht (GoatCounter, öffentliche Zähler; Wunsch Nutzer 07.12.2026). Klappt die Abfrage nicht, bleibt die Anzeige weg.
+      apps.filter(a => a.zaehler).forEach(a => {
+        fetch('https://pati2018.goatcounter.com/counter/' + encodeURIComponent(a.zaehler) + '.json')
+          .then(r => r.ok ? r.json() : (r.status === 404 ? { count: '0' } : null))
+          .then(j => { if (!j) return; const n = parseInt(String(j.count).replace(/[^0-9]/g, ''), 10) || 0;
+            document.querySelectorAll('.zaehler').forEach(el => { if (el.dataset.pfad === a.zaehler){ el.querySelector('b').textContent = n.toLocaleString('de-DE'); el.hidden = false; } }); })
+          .catch(() => {});
+      });
     }
     async function versuch(pw, merken){
       const knopf = document.getElementById('los'), fehler = document.getElementById('fehler');

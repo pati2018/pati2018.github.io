@@ -91,7 +91,7 @@ window.APPS = [
   {
     id: "touch-piano",
     privat: 1,   // Wunsch Nutzer 07.12.2026: wie das Kopf-Keyboard nur im privaten Bereich verlinkt
-    version: 5, update: "2026-12-07", neu: "Einstellungen: „↩ Zurück“ statt „Spielen“ (Lied/Akkorde einspielen, Improvisation einstellen, Meine Lieder)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 6, update: "2026-12-07", neu: "🎸 Begleiten: „Morgen kommt der Weihnachtsmann“ als Akkordfolge – die Melodie läuft mit und wartet auf den nächsten Akkord (Schalter „🎵 Melodie: an/aus“)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/touch-piano/",
     titel: "Touch-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes – gespielt nur mit dem Finger. Lied, Akkorde oder Improvisieren wählen; Touchpad (der ganze Bildschirm ist eine Taste) oder Live Touch (über die Tasten gleiten). Auch mit SoundWhackern 1–5.",
@@ -105,7 +105,7 @@ window.APPS = [
   {
     id: "band-kopf",
     privat: 1,   // Wunsch Nutzer 04.12.2026: nur im privaten Bereich verlinkt, nicht auf der Übersicht (Anleitung bleibt erreichbar)
-    version: 76, update: "2026-12-07", neu: "Einstellungen: „↩ Zurück“ statt „Spielen“ (Lied/Akkorde einspielen, Improvisation einstellen, Meine Lieder)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 77, update: "2026-12-07", neu: "🎸 Begleiten: „Morgen kommt der Weihnachtsmann“ als Akkordfolge – die Melodie läuft mit und wartet auf den nächsten Akkord (Schalter „🎵 Melodie: an/aus“)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes. Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch antippen oder mit SoundWhackern 1–5.",

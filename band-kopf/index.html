@@ -406,6 +406,8 @@
   body.einspielen:not(.vollbild) #einstZurueck{display:inline-flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;min-height:84px;min-width:min(420px,100%);border-radius:18px;padding:10px 34px;background:#3f8ee8;color:#fff;border:0;cursor:pointer}
   body.einspielen:not(.vollbild) #einstZurueck:focus-visible{outline:3px solid #f2cf3a;outline-offset:3px}
   body.modus-lieder:not(.vollbild) #spielZeile{display:flex!important}
+  #kfLied #melKnopf{min-height:44px;padding:6px 14px;font-size:16px;margin-left:10px;white-space:nowrap}
+  #kfLied #melKnopf[aria-pressed="false"]{opacity:.7}
 </style>
 </head>
 <body>
@@ -426,7 +428,7 @@
   </div>
 
   <div class="leiste" id="hauptLeiste">
-    <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label></div>
+    <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button></div>
     <div class="kFeld" id="klangLabel"><label>Klang <select id="klang"></select></label><button type="button" class="knopf" id="klangProbe" aria-label="Klang vorhören">🔊 Vorhören</button>
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label></div>
     <div class="kFeld" id="kfAuf" hidden><label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label></div>
@@ -586,6 +588,7 @@ if(!Array.isArray(st.akkSet)||st.akkSet.length!==5) st.akkSet=[akkId(0,0),akkId(
 // Fertige Akkordfolgen zum Ausprobieren: Folge = [SW-Nummer 1–5, Dauer in Schlägen]
 const AKK_DEMOS=[
   {id:'jingle',titel:'Jingle Bells (C – F – G7 – D7)',tempo:120,set:[akkId(0,0),akkId(5,0),akkId(7,2),akkId(2,2),null],folge:[[1,4],[1,4],[1,4],[1,4],[2,4],[1,4],[4,4],[3,4],[1,4],[1,4],[1,4],[1,4],[2,4],[1,4],[3,4],[1,4]]},
+  {id:'weihnachtsmann',titel:'Morgen kommt der Weihnachtsmann (C – F – G7)',tempo:100,mel:'weihnachtsmann',set:[akkId(0,0),akkId(5,0),akkId(7,2),null,null],folge:[[1,4],[2,2],[1,2],[2,2],[1,2],[3,2],[1,4],[2,2],[1,2],[3,2],[1,2],[2,2],[1,2],[3,2],[1,4],[2,2],[1,2],[2,2],[1,2],[3,2],[1,2]]},
   {id:'pop',titel:'Pop-Akkorde (C – G – Am – F)',tempo:96,set:[akkId(0,0),akkId(7,0),akkId(9,1),akkId(5,0),null],folge:[[1,2],[2,2],[3,2],[4,2],[1,2],[2,2],[3,2],[4,2]]},
   {id:'kadenz',titel:'Kadenz (C – F – G7 – C)',tempo:90,set:[akkId(0,0),akkId(5,0),akkId(7,2),akkId(9,1),null],folge:[[1,2],[2,2],[3,2],[1,2],[4,2],[2,2],[3,2],[1,4]]},
   {id:'blues',titel:'Blues in C (C7 – F7 – G7)',tempo:100,set:[akkId(0,2),akkId(5,2),akkId(7,2),null,null],folge:[[1,2],[1,2],[1,2],[1,2],[2,2],[2,2],[1,2],[1,2],[3,2],[2,2],[1,2],[3,2]]},
@@ -631,7 +634,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
     panfloete:'Pan flute',piccolo:'Piccolo',okarina:'Ocarina',klarinette:'Clarinet',sopransax:'Soprano saxophone',altsax:'Alto saxophone',tenorsax:'Tenor saxophone',
     effekte:'Noises & effects','schlag-standard':'Drums Standard','schlag-rock':'Drums Rock','schlag-elektro':'Drums Electronic','schlag-808':'Drums 808','schlag-jazz':'Drums Jazz','schlag-besen':'Drums Brushes',harfe:'Harp'};
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
-  AKK_DEMOS[1].titel='Pop chords (C – G – Am – F)'; AKK_DEMOS[2].titel='Cadence (C – F – G7 – C)';
+  AKK_DEMOS.find(x=>x.id==='pop').titel='Pop chords (C – G – Am – F)'; AKK_DEMOS.find(x=>x.id==='kadenz').titel='Cadence (C – F – G7 – C)'; AKK_DEMOS.find(x=>x.id==='weihnachtsmann').titel='Twinkle Twinkle / Morgen kommt der Weihnachtsmann (C – F – G7)';
 }
 const LIED_EN={frohmunter:'Let Us Be Merry and Cheerful',allejahre:'Every Year Again (Alle Jahre wieder)',tannenbaum:'O Christmas Tree',ihrkinderlein:'O Come, Little Children',odufroehliche:'O How Joyfully',leiserieselt:'Softly Falls the Snow',schneefloeckchen:'Little Snowflake',tochterzion:'Daughter of Zion, Rejoice',rosentsprungen:'Lo, How a Rose E\'er Blooming',vomhimmelhoch:'From Heaven Above to Earth I Come',herbei:'O Come, All Ye Faithful',engel:'Angels We Have Heard on High',freuedich:'Joy to the World',emmanuel:'O Come, O Come, Emmanuel',leiter:'Exercise: scale up and down',entchen:'All My Little Ducklings',haenschen:'Little Hans',jakob:'Are You Sleeping, Brother John?',
   weihnachtsmann:'Twinkle, Twinkle, Little Star',stillenacht:'Silent Night',geburtstag:'Happy Birthday',freude:'Ode to Joy',elise:'Für Elise (theme)'};
@@ -737,7 +740,13 @@ function liedDaten(id){
     const ms=n.map(x=>x.m); let s=0; while(Math.min(...ms)+s<55) s+=12; while(Math.max(...ms)+s>84) s-=12; n.forEach(x=>x.m+=s);
     return {titel:liedTitel(l),tempo:l.tempo||100,noten:n}; }
   if(id.startsWith('akk:')){ const d=AKK_DEMOS.find(x=>x.id===id.slice(4)); if(!d) return null;
-    return {titel:d.titel,tempo:d.tempo,akk:true,set:d.set.slice(),noten:d.folge.map(([f,du])=>({m:d.set[f-1],dur:du}))}; }
+    const r={titel:d.titel,tempo:d.tempo,akk:true,set:d.set.slice(),noten:d.folge.map(([f,du])=>({m:d.set[f-1],dur:du}))};
+    /* Begleiten (07.12.2026, Wunsch Nutzer): Akkordfolge mit Melodie – die Melodie läuft mit und wartet auf den nächsten Akkord */
+    if(d.mel&&window.HARFE){ const l=HARFE.LIEDER.find(x=>x.id===d.mel); if(l){ const p=HARFE.parse(l); let t=0; const mel=[];
+      p.noten.forEach(x=>{ if(x.midi!==null) mel.push({m:x.midi,at:t,dur:x.dur}); t+=x.dur; });
+      let s=0; while(Math.min(...mel.map(x=>x.m))+s<72) s+=12; mel.forEach(x=>x.m+=s);
+      let b=0; r.akkAb=r.noten.map(n=>{ const a=b; b+=n.dur; return a; }); r.mel=mel; } }
+    return r; }
   if(id.startsWith('eigen:')){ const l=eigene().find(x=>x.name===id.slice(6)); if(!l) return null; return {titel:l.name,tempo:60,schlag:!!l.schlag,akk:!!l.akk,set:l.akk?(l.set||[]).slice(0,5):null,noten:l.noten.map(x=>({m:x.m,dur:x.d,l:x.l}))}; }
   return null;
 }
@@ -768,7 +777,7 @@ function setzeToene(){
   if(typeof nummernZeigen==='function') nummernZeigen(); if(typeof tastenBauen==='function') tastenBauen(); }
 function liedSetzen(){
   stopp(); LIED=liedDaten(st.lied)||liedDaten('lied:freude');
-  setzeToene();
+  setzeToene(); melKnopfZeigen();
   pos=0; zug=0; spieler=[]; if(typeof spielartZeigen==='function') spielartZeigen(); bandBauen(); info();
 }
 const figVon=m=>TOENE.indexOf(m);
@@ -915,9 +924,21 @@ function start(){
   plan.forEach(p=>{ const i=figFuer(p.k);
     p.to=setTimeout(()=>{ ton(i,p.n.m,t0+p.at,Math.min(p.n.dur*.92,p.n.l||99)*sp); F[i].hit=p0+p.at*1000; F[i].live=false; },Math.max(0,(VOR+p.at)*1000-250));
     p.to2=setTimeout(()=>{ pos=p.k; bandZeigen(); },(VOR+p.at)*1000); });
+  melStopp(); melSpielen(0,1e9,t0);
   timer=setTimeout(()=>{ laeuft=false; $('start').textContent='▶ Start'; pos=LIED.noten.length; bandZeigen(); if(typeof nachVorspielen==='function') nachVorspielen(); },(VOR+t)*1000+600);
 }
-function stopp(){ impStop(); plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); plan=[]; if(ctx) stimmen.forEach((v,i)=>{ if(v){ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,.05); v.s.stop(ctx.currentTime+.3); }catch(e){} stimmen[i]=null; } }); clearTimeout(timer); laeuft=false; $('start').textContent=st.modus==='mit'?'↺ Von vorne':'▶ Start'; }
+function stopp(){ impStop(); melStopp(); plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); plan=[]; if(ctx) stimmen.forEach((v,i)=>{ if(v){ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,.05); v.s.stop(ctx.currentTime+.3); }catch(e){} stimmen[i]=null; } }); clearTimeout(timer); laeuft=false; $('start').textContent=st.modus==='mit'?'↺ Von vorne':'▶ Start'; }
+// ---------- Begleiten: Melodie läuft leise mit und wartet auf den nächsten Akkord ----------
+const MEL_KLANG='floete'; let melTo=[];
+function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
+function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
+function melSpielen(von,bis,t0){ if(!melAn()) return; if(!puffer[MEL_KLANG]) ladeKlang(MEL_KLANG); const sp=sekProSchlag();
+  LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
+    melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); tonOhneBlitz('mel',n.m,w,d,true,MEL_KLANG); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
+function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
+  const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
+function melKnopfZeigen(){ const b=$('melKnopf'); if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an'; b.setAttribute('aria-pressed',st.melodieAn!==false); }
+$('melKnopf').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()) melStopp(); $('melKnopf').blur(); });
 
 // ---------- Mitspielen / Spieler ----------
 function liedRundeFertig(){ pos=0; zug=0; spieler=[]; bandBauen(); }
@@ -943,7 +964,7 @@ function spielerTon(i){
       ton(i,m); schlag(i,performance.now(),true); return; } }   // „Alle jederzeit“: klingt, aber das Lied geht erst mit dem Richtigen weiter
   if(st.modus==='auf' && rec.an){ recIdx[i]=recTon(istSchlag()?setVon().sw[i]:m); }
   ton(i,m); schlag(i,performance.now(),true);
-  if(st.modus==='mit'){ pos++; if(pos>=LIED.noten.length) return liedRundeFertig(); bandZeigen(); }
+  if(st.modus==='mit'){ melAbschnitt(pos); pos++; if(pos>=LIED.noten.length) return liedRundeFertig(); bandZeigen(); }
 }
 // SoundWhacker = Tasten 1–5 (auch Ziffernblock). Gehaltene Taste (Wiederholung) zählt nicht doppelt.
 const tasteNr=e=>{ const m=/^(Digit|Numpad)([1-5])$/.exec(e.code||''); if(m) return +m[2]; return (e.key>='1'&&e.key<='5'&&e.key.length===1)? +e.key : 0; };
@@ -1269,7 +1290,7 @@ document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textare
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
 const UE={'👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
-  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
+  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','🎵 Melodie: an':'🎵 Melody: on','🎵 Melodie: aus':'🎵 Melody: off','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
   'Mitspieler:':'Players:','Wer darf spielen?':'Who may play?','🎯 Nur wer dran ist':'🎯 Only whose turn it is','🎶 Alle jederzeit':'🎶 Everyone, any time','✕ Vollbild aus':'✕ Exit full screen',

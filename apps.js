@@ -91,7 +91,7 @@ window.APPS = [
   {
     id: "touch-piano",
     privat: 1,   // Wunsch Nutzer 07.12.2026: wie das Kopf-Keyboard nur im privaten Bereich verlinkt
-    version: 7, update: "2026-12-07", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 8, update: "2026-12-07", neu: "🎻 Neue Klänge: Streichinstrumente – Violine, Bratsche, Cello, Kontrabass, Streichorchester, sanfte Streicher, Pizzicato, Synth-Streicher", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/touch-piano/",
     titel: "Touch-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes – gespielt nur mit dem Finger. Lied, Akkorde oder Improvisieren wählen; Touchpad (der ganze Bildschirm ist eine Taste) oder Live Touch (über die Tasten gleiten). Auch mit SoundWhackern 1–5.",
@@ -105,7 +105,7 @@ window.APPS = [
   {
     id: "band-kopf",
     privat: 1,   // Wunsch Nutzer 04.12.2026: nur im privaten Bereich verlinkt, nicht auf der Übersicht (Anleitung bleibt erreichbar)
-    version: 78, update: "2026-12-07", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 79, update: "2026-12-07", neu: "🎻 Neue Klänge: Streichinstrumente – Violine, Bratsche, Cello, Kontrabass, Streichorchester, sanfte Streicher, Pizzicato, Synth-Streicher", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes. Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch antippen oder mit SoundWhackern 1–5.",
@@ -118,7 +118,7 @@ window.APPS = [
   },
   {
     id: "whacker-band",
-    version: 89, update: "2026-12-07", neu: "Liederliste aufgeräumt: 23 Lieder entfernt (u. a. englische Weihnachtslieder, Tonleiter-Übung)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 90, update: "2026-12-07", neu: "🎻 Neue Klänge: Streichinstrumente – Violine, Bratsche, Cello, Kontrabass, Streichorchester, sanfte Streicher, Pizzicato, Synth-Streicher", neu: "Liederliste aufgeräumt: 23 Lieder entfernt (u. a. englische Weihnachtslieder, Tonleiter-Übung)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md
     zaehler: "/whacker-band/",
     titel: "SoundWhacker Band",

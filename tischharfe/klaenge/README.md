@@ -25,3 +25,7 @@ Dateien `55.mp3` … `84.mp3` = Klaviertasten g bis c‴, jede Taste ein Schlagi
 
 **Geräusche (SoundWhacker Band):** `effekte/55.mp3` … `84.mp3` – GM/GS-Effekte (Programme 122–127 mit Varianten) aus
 **GeneralUser GS v2.0**, dazu **Hupe** (60) und **Fahrradklingel** (74) selbst synthetisiert. Namen: `FX_NAME` in `whacker-band/index.html`.
+
+**Streichinstrumente (SoundWhacker Band, Kopf- und Touch-Keyboard, 07.12.2026):** `violine/` (Violin, 0:40), `viola/` (0:41), `cello/` (0:42),
+`kontrabass/` (Contrabass, 0:43), `streicher/` (String Ensemble, 0:48), `streicherlangsam/` (Slow Strings, 0:49), `pizzicato/` (0:45, nur 2,5 s lang),
+`synthstreicher/` (Synth Strings, 0:50) – aus **GeneralUser GS v2.0**, gleiche Töne (54–81) und Aufbereitung wie oben, je ca. 6 s lang.

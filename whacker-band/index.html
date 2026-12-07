@@ -327,6 +327,8 @@ const KLAENGE={
   feedback:{n:'Verzerrte Gitarre (Feedback)',pegel:.45}, wah:{n:'Wah-Wah-Gitarre',pegel:.52},
   floete:{n:'Querflöte',pegel:.37}, blockfloete:{n:'Blockflöte',pegel:.2}, panfloete:{n:'Panflöte',pegel:.26}, piccolo:{n:'Piccoloflöte',pegel:.18}, okarina:{n:'Okarina',pegel:.19},
   klarinette:{n:'Klarinette',pegel:.24}, sopransax:{n:'Sopransaxophon',pegel:.31}, altsax:{n:'Altsaxophon',pegel:.48}, tenorsax:{n:'Tenorsaxophon',pegel:.5},
+  violine:{n:'Violine (Geige)',pegel:.44}, viola:{n:'Bratsche (Viola)',pegel:.58}, cello:{n:'Cello',pegel:.44}, kontrabass:{n:'Kontrabass',pegel:.39},
+  streicher:{n:'Streichorchester',pegel:.64}, streicherlangsam:{n:'Streicher sanft (langsamer Einsatz)',pegel:.66}, pizzicato:{n:'Streicher gezupft (Pizzicato)',pegel:1.6}, synthstreicher:{n:'Synth-Streicher',pegel:.53},
   effekte:{n:'Geräusche & Effekte',schlag:'fx',pegel:.55},
   'schlag-standard':{n:'Schlagzeug Standard',schlag:'schlag',pegel:.75}, 'schlag-rock':{n:'Schlagzeug Rock',schlag:'schlag',pegel:.75}, 'schlag-elektro':{n:'Schlagzeug Elektro',schlag:'schlag',pegel:.75},
   'schlag-808':{n:'Schlagzeug 808',schlag:'schlag',pegel:.75}, 'schlag-jazz':{n:'Schlagzeug Jazz',schlag:'schlag',pegel:.75}, 'schlag-besen':{n:'Schlagzeug Besen',schlag:'schlag',pegel:.8},
@@ -340,6 +342,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
   const KN={klavier:'Piano',vibraphon:'Vibraphone',xylophon:'Xylophone',spieluhr:'Music box',steeldrums:'Steel drums',epiano:'Electric piano',gitarre:'Guitar',
     overdrive:'Distorted guitar (Overdrive)',distortion:'Distorted guitar (Distortion)',feedback:'Distorted guitar (Feedback)',wah:'Wah-wah guitar',floete:'Flute',blockfloete:'Recorder',
     panfloete:'Pan flute',piccolo:'Piccolo',okarina:'Ocarina',klarinette:'Clarinet',sopransax:'Soprano saxophone',altsax:'Alto saxophone',tenorsax:'Tenor saxophone',
+    violine:'Violin',viola:'Viola',cello:'Cello',kontrabass:'Double bass',streicher:'String orchestra',streicherlangsam:'Soft strings (slow attack)',pizzicato:'Plucked strings (pizzicato)',synthstreicher:'Synth strings',
     effekte:'Noises & effects','schlag-standard':'Drums Standard','schlag-rock':'Drums Rock','schlag-elektro':'Drums Electronic','schlag-808':'Drums 808','schlag-jazz':'Drums Jazz','schlag-besen':'Drums Brushes',harfe:'Harp'};
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
   AKK_DEMOS[0].titel='Pop chords (C – G – Am – F)'; AKK_DEMOS[1].titel='Cadence (C – F – G7 – C)';
@@ -854,9 +857,10 @@ const RUBRIKEN=[['🎹 Tasteninstrumente',['klavier','epiano']],
   ['🎶 Schlaginstrumente (Xylophon & Co.)',['marimba','xylophon','vibraphon','spieluhr','kalimba','steeldrums']],
   ['🎸 Gitarren & Zupfinstrumente',['gitarre','harfe','koto','overdrive','distortion','feedback','wah']],
   ['🎺 Blasinstrumente',['floete','blockfloete','panfloete','piccolo','okarina','klarinette','sopransax','altsax','tenorsax']],
+  ['🎻 Streichinstrumente',['violine','viola','cello','kontrabass','streicher','streicherlangsam','pizzicato','synthstreicher']],
   ['🥁 Schlagzeug',Object.keys(KLAENGE).filter(id=>KLAENGE[id].schlag==='schlag')],
   ['✨ Geräusche & Effekte',['effekte']]];
-if(EN) ['🎹 Keyboards','🎶 Mallets (xylophone & co.)','🎸 Guitars & plucked strings','🎺 Wind instruments','🥁 Drums','✨ Noises & effects'].forEach((t,i)=>RUBRIKEN[i][0]=t);
+if(EN) ['🎹 Keyboards','🎶 Mallets (xylophone & co.)','🎸 Guitars & plucked strings','🎺 Wind instruments','🎻 String instruments','🥁 Drums','✨ Noises & effects'].forEach((t,i)=>RUBRIKEN[i][0]=t);
 const ks=$('klang'), schonDrin=new Set();
 for(const [titel,ids] of RUBRIKEN){ const og=document.createElement('optgroup'); og.label=titel; ids.forEach(id=>{ if(KLAENGE[id]){ og.appendChild(new Option(KLAENGE[id].n,id)); schonDrin.add(id); } }); ks.appendChild(og); }
 for(const id in KLAENGE) if(!schonDrin.has(id)) ks.appendChild(new Option(KLAENGE[id].n,id));   /* falls ein neuer Klang noch keine Rubrik hat */

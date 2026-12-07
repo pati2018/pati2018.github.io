@@ -269,7 +269,7 @@
   </div>
 </div>
 
-<script src="../tischharfe/lieder.js?v=38"></script>
+<script src="../tischharfe/lieder.js?v=39"></script>
 <script src="../riff-steuerung.js?v=3"></script>
 <script>
 (function(){
@@ -344,7 +344,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
   AKK_DEMOS[0].titel='Pop chords (C – G – Am – F)'; AKK_DEMOS[1].titel='Cadence (C – F – G7 – C)';
 }
-const LIED_EN={allejahre:'Every Year Again (Alle Jahre wieder)',tannenbaum:'O Christmas Tree',ihrkinderlein:'O Come, Little Children',odufroehliche:'O How Joyfully',leiserieselt:'Softly Falls the Snow',schneefloeckchen:'Little Snowflake',tochterzion:'Daughter of Zion, Rejoice',rosentsprungen:'Lo, How a Rose E\'er Blooming',vomhimmelhoch:'From Heaven Above to Earth I Come',herbei:'O Come, All Ye Faithful',engel:'Angels We Have Heard on High',freuedich:'Joy to the World',emmanuel:'O Come, O Come, Emmanuel',leiter:'Exercise: scale up and down',entchen:'All My Little Ducklings',haenschen:'Little Hans',jakob:'Are You Sleeping, Brother John?',
+const LIED_EN={frohmunter:'Let Us Be Merry and Cheerful',allejahre:'Every Year Again (Alle Jahre wieder)',tannenbaum:'O Christmas Tree',ihrkinderlein:'O Come, Little Children',odufroehliche:'O How Joyfully',leiserieselt:'Softly Falls the Snow',schneefloeckchen:'Little Snowflake',tochterzion:'Daughter of Zion, Rejoice',rosentsprungen:'Lo, How a Rose E\'er Blooming',vomhimmelhoch:'From Heaven Above to Earth I Come',herbei:'O Come, All Ye Faithful',engel:'Angels We Have Heard on High',freuedich:'Joy to the World',emmanuel:'O Come, O Come, Emmanuel',leiter:'Exercise: scale up and down',entchen:'All My Little Ducklings',haenschen:'Little Hans',jakob:'Are You Sleeping, Brother John?',
   weihnachtsmann:'Twinkle, Twinkle, Little Star',stillenacht:'Silent Night',geburtstag:'Happy Birthday',freude:'Ode to Joy',elise:'Für Elise (theme)'};
 const liedTitel=l=>EN&&LIED_EN[l.id]||l.titel;
 for(const id in KLAENGE){ const K=KLAENGE[id]; if(!K.pfad){ K.pfad='../tischharfe/klaenge/'+id+'/'; K.toene=Object.fromEntries((K.schlag?SCHLAG_NAME.map((x,i)=>55+i):ST_TOENE).map(m=>[m,m])); } }

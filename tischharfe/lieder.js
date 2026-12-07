@@ -60,6 +60,8 @@ window.HARFE = (function () {
     { id: "elise", gruppe: "Klassik", titel: "Für Elise (Thema)", takt: 3, auftakt: 1, tempo: 110,
       noten: "E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1 r:.5 C4:.5 E4:.5 A4:.5 B4:1 r:.5 E4:.5 G#4:.5 B4:.5 C5:1 r:.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1 r:.5 C4:.5 E4:.5 A4:.5 B4:1 r:.5 E4:.5 C5:.5 B4:.5 A4:3" },
     /* Weihnachtslieder (Dezember 2026): Melodien gemeinfrei (traditionell bzw. vor 1950), aus ABC-Noten umgewandelt */
+    { id: "frohmunter", gruppe: "Weihnachten", titel: "Lasst uns froh und munter sein", takt: 4, tempo: 140,
+      noten: "G4:1 G4:1 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 E4:1 E4:2 F4:1 F4:1 F4:.5 G4:.5 F4:.5 E4:.5 D4:1 D4:1 D4:2 C4:1 D4:1 E4:1 F4:1 G4:.5 A4:.5 G4:.5 A4:.5 G4:2 C5:1 G4:1 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 D4:1 G4:2 C5:1 G4:1 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 D4:1 C4:2" },
     { id: "allejahre", gruppe: "Weihnachten", titel: "Alle Jahre wieder", takt: 4, tempo: 92,
       noten: "G4:1.5 A4:0.5 G4:1 F4:1 E4:2 D4:2 C4:1 D4:0.5 E4:0.5 F4:1 E4:1 D4:3 r:1 E4:1 G4:1 A4:1 G4:1 C5:2 B4:1 A4:1 G4:1 F4:0.5 E4:0.5 F4:1 G4:1 E4:3" },
     { id: "tannenbaum", gruppe: "Weihnachten", titel: "O Tannenbaum", takt: 3, tempo: 100, auftakt: 0.5,

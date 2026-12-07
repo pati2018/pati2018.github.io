@@ -1251,7 +1251,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
@@ -1456,6 +1456,7 @@ function kopfSchleife(){
     const g=[auge(33,133,468),auge(362,263,473)].filter(x=>x!=null);
     if(!g.length){ kopfStatus(L('Augen nicht erkannt','Eyes not detected')); return; }
     blick=g.reduce((a,x)=>a+x,0)/g.length;
+    KOPF.bsH=sh?(((b.eyeLookOutLeft||0)+(b.eyeLookInRight||0))-((b.eyeLookInLeft||0)+(b.eyeLookOutRight||0)))/2:null;   /* Blick-Werte des Modells, für Live Augen (Richtung wird beim Einmessen geprüft) */
     if(sh) blickY=((b.eyeLookDownLeft||0)+(b.eyeLookDownRight||0)-(b.eyeLookUpLeft||0)-(b.eyeLookUpRight||0))/2; }   /* + = nach unten schauen */
   if(KOPF.cx==null){ KOPF.cx=nx; KOPF.cy=ny; KOPF.n0=neig; KOPF.g0=blick; KOPF.gy0=blickY; KOPF.px=.5; KOPF.py=.5; KOPF.bereit=true; KOPF.verlauf=[]; }
   if(blick!=null&&KOPF.g0==null) KOPF.g0=blick; if(blickY!=null&&KOPF.gy0==null) KOPF.gy0=blickY;
@@ -1652,30 +1653,40 @@ function laZiel(p){ let z=$('laZiel'); if(!z){ z=document.createElement('div'); 
   if(p==null){ z.hidden=true; return; } const box=$('tasten').getBoundingClientRect(); z.hidden=false;
   z.style.left=(box.left+p*box.width)+'px'; z.style.top=(box.top+box.height*.6)+'px'; }
 function laEinmessen(){ LA.kal=null; LA.f=null; lkLos(); const [p0,p1]=laRand();
-  LA.mess={schritt:0,p:[p0,p1],t0:performance.now(),werte:[],b:[]}; $('kopfZeiger').classList.add('weg'); laZiel(p0);
+  LA.mess={schritt:0,p:[p0,(p0+p1)/2,p1],t0:performance.now(),werte:[],bs:[],b:[],h:[]}; $('kopfZeiger').classList.add('weg'); laZiel(p0);
   kopfStatus(L('👀 Schau auf den Kreis links …','👀 Look at the circle on the left …')); }
-function laBild(blick,now){ const M=LA.mess;
+const laMed=a=>{ const w=a.filter(x=>x!=null).sort((x,y)=>x-y); return w.length?w[w.length>>1]:null; };
+/* Messwert: Pupille im Auge, wenn möglich gemischt mit den Blick-Werten des Modells (ruhiger). Gewicht + Richtung kommen aus dem Einmessen. */
+const laWert=(blick,h)=>{ const K=LA.kal; return K&&K.c&&h!=null?(blick+K.c*h)/2:blick; };
+function laBild(blick,now){ const M=LA.mess, h=KOPF.bsH;
   if(M&&M.warte) return;
-  if(M){ const dt=now-M.t0; if(dt>700) M.werte.push(blick);   /* erst 0,7 s hinschauen lassen, dann 1,3 s sammeln */
-    if(dt>2000&&M.werte.length>=8){ const w=M.werte.slice().sort((a,b)=>a-b); M.b.push(w[w.length>>1]); M.schritt++; M.werte=[]; M.t0=now;
-      if(M.schritt===1){ laZiel(M.p[1]); kopfStatus(L('👀 Jetzt auf den Kreis rechts …','👀 Now look at the circle on the right …')); }
+  if(M){ const dt=now-M.t0; if(dt>800){ M.werte.push(blick); M.bs.push(h); }   /* erst 0,8 s hinschauen lassen, dann 1,4 s sammeln */
+    if(dt>2200&&M.werte.length>=8){ M.b.push(laMed(M.werte)); M.h.push(laMed(M.bs)); M.schritt++; M.werte=[]; M.bs=[]; M.t0=now;
+      if(M.schritt===1){ laZiel(M.p[1]); kopfStatus(L('👀 Jetzt auf den Kreis in der Mitte …','👀 Now look at the circle in the middle …')); }
+      else if(M.schritt===2){ laZiel(M.p[2]); kopfStatus(L('👀 Jetzt auf den Kreis rechts …','👀 Now look at the circle on the right …')); }
       else { laZiel(null); LA.mess=null;
-        if(Math.abs(M.b[1]-M.b[0])<.03){ LA.kal=null; kopfStatus(L('Einmessen hat nicht geklappt – Augen weiter bewegen und „🎯 Blick einmessen“ tippen.','Calibration failed – move your eyes further and tap “🎯 Calibrate gaze”.')); }
-        else { LA.kal={b0:M.b[0],b1:M.b[1],p0:M.p[0],p1:M.p[1]}; kopfStatus(L('✓ Eingemessen','✓ Calibrated')); setTimeout(()=>{ if($('kopfStatus').textContent===L('✓ Eingemessen','✓ Calibrated')) kopfStatus(''); },2000); } } }
+        const db=M.b[2]-M.b[0], dh=(M.h[0]!=null&&M.h[2]!=null)?M.h[2]-M.h[0]:0;
+        const c=Math.abs(dh)>.05?db/dh:0;   /* gleiche Größe und Richtung wie die Pupille; zeigt das Modell in die falsche Richtung, wird c negativ und passt trotzdem */
+        const K={c,p:M.p}; LA.kal=K; K.s=[0,1,2].map(k=>laWert(M.b[k],M.h[k]));
+        if(Math.abs(K.s[2]-K.s[0])<.03){ LA.kal=null; kopfStatus(L('Einmessen hat nicht geklappt – Augen weiter bewegen und „🎯 Blick einmessen“ tippen.','Calibration failed – move your eyes further and tap “🎯 Calibrate gaze”.')); }
+        else { if((K.s[1]-K.s[0])*(K.s[2]-K.s[1])<=0) K.s[1]=(K.s[0]+K.s[2])/2;   /* Mitte passt nicht dazwischen → gerade Linie */
+          kopfStatus(L('✓ Eingemessen','✓ Calibrated')); setTimeout(()=>{ if($('kopfStatus').textContent===L('✓ Eingemessen','✓ Calibrated')) kopfStatus(''); },2000); } } }
     return; }
   let ziel; const K=LA.kal;
-  if(K) ziel=K.p0+(blick-K.b0)/(K.b1-K.b0)*(K.p1-K.p0);
+  if(K){ const v=laWert(blick,h), S=K.s, P=K.p, k=(v-S[1])*(S[2]-S[1])>0?1:0;   /* links oder rechts der Mitte: je eine eigene Gerade (genauer in der Mitte) */
+    ziel=P[k]+(v-S[k])/(S[k+1]-S[k])*(P[k+1]-P[k]); }
   else { if(KOPF.g0==null) KOPF.g0=blick; ziel=.5-(blick-KOPF.g0)*KOPF.einst.gain*KOPF_AUGEN; }
   ziel=Math.min(1,Math.max(0,ziel));
-  /* One-Euro-Filter */
-  const F=LA.f; if(!F){ LA.f={x:ziel,dx:0,t:now}; KOPF.px=ziel; lkZeiger(ziel,true); return; }
-  const dt=Math.max(.008,(now-F.t)/1000), a=c=>{ const r=2*Math.PI*c*dt; return r/(r+1); };
-  const dx=(ziel-F.x)/dt; F.dx+=a(1)*(dx-F.dx); const cut=.9+1.6*Math.abs(F.dx); F.x+=a(cut)*(ziel-F.x); F.t=now;
+  /* sanft wandern statt springen (Wunsch Nutzer): 1. Messwert glätten (0,2 s), 2. Note gleitet hinterher, höchstens 1,1 Klaviaturbreiten pro Sekunde */
+  const F=LA.f; if(!F){ LA.f={z:ziel,x:ziel,t:now}; KOPF.px=ziel; lkZeiger(ziel,true); return; }
+  const dt=Math.min(.1,Math.max(.008,(now-F.t)/1000)); F.t=now;
+  F.z+=(ziel-F.z)*(1-Math.exp(-dt/.2));
+  const d=(F.z-F.x)*(1-Math.exp(-dt/.12)), max=1.1*dt; F.x+=Math.max(-max,Math.min(max,d));
   KOPF.px=F.x; lkZeiger(F.x,true); }
 function lkZeiger(px,da){ const z=$('kopfZeiger'), box=$('tasten'); if(!box) return; const r=box.getBoundingClientRect(); if(!r.width) return;
   const x=r.left+Math.min(.999,Math.max(.001,px))*r.width, y=r.top+r.height*.6; z.style.transform='translate('+x+'px,'+y+'px)'; z.classList.toggle('weg',!da);
   if(!da){ lkLos(); return; }
-  if(laAn()&&LKH.k!=null){ const alt=box.querySelector('.ta[data-k="'+LKH.k+'"]'); if(alt){ const q=alt.getBoundingClientRect(), rand=q.width*.3; if(x>q.left-rand&&x<q.right+rand) return; } }   /* Live Augen: kleines Zittern wechselt die Taste nicht */
+  if(laAn()&&LKH.k!=null){ const alt=box.querySelector('.ta[data-k="'+LKH.k+'"]'); if(alt){ const q=alt.getBoundingClientRect(), rand=q.width*.22; if(x>q.left-rand&&x<q.right+rand) return; } }   /* Live Augen: kleines Zittern wechselt die Taste nicht */
   const d=(document.elementsFromPoint(x,y)||[]).map(e=>e.closest&&e.closest('#tasten .ta')).find(Boolean);   /* auch wenn das Kopf-Kästchen darüber liegt */ if(!d){ return; } const j=+d.dataset.k; if(j===LKH.k) return; const k=TK[j]; if(!k||k.m==null) return;
   lkLos(); audio(); LKH.k=j; LKH.v=ton(0,k.m,0,0,true); tastenHalten(LKH,k.m); }
 function touchpad(an){ if(an&&LIVE.an) live(false); if(!an&&TP.an) btAusBeimVerlassen(); TP.an=an; $('touchPad').hidden=!an; document.documentElement.classList.toggle('tpAn',an); touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);

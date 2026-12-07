@@ -561,7 +561,7 @@ st.lied_lied='lied:jinglebells'; st.lied_akk='akk:jingle'; if(st.wahl!=='imp') s
 const EN=st.sprache==='en', L=(de,en)=>EN?en:de;   /* Sprache: Deutsch / English (Schalter oben, Seite lädt neu) */
 // ---------- Akkorde ----------
 // Akkord-Nummer: 1000 + Grundton·3 + Art (0 = Dur, 1 = Moll, 2 = Septim)
-const WURZEL=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'], ART=['','m','7'], ARTNAME=['Dur','Moll','Septim (7)'];
+const WURZEL=['C','Des','D','Es','E','F','Fis','G','As','A','B','H'], ART=['','m','7'], ARTNAME=['Dur','Moll','Septim (7)'];
 const akkId=(w,a)=>1000+w*3+a, istAkk=m=>m>=1000, akkW=id=>Math.floor((id-1000)/3), akkA=id=>(id-1000)%3;
 const akkName=id=>id==null?'–':WURZEL[akkW(id)]+ART[akkA(id)];
 function akkToene(id){ const w=akkW(id), a=akkA(id), b=55+((w-7+12)%12);   // Grundton zwischen g und fis′
@@ -569,8 +569,26 @@ function akkToene(id){ const w=akkW(id), a=akkA(id), b=55+((w-7+12)%12);   // Gr
 if(!Array.isArray(st.akkSet)||st.akkSet.length!==5) st.akkSet=[akkId(0,0),akkId(5,0),akkId(7,0),akkId(9,1),akkId(7,2)];   // C F G Am G7
 // Fertige Akkordfolgen zum Ausprobieren: Folge = [SW-Nummer 1–5, Dauer in Schlägen]
 const AKK_DEMOS=[
-  {id:'jingle',titel:'Jingle Bells (C – F – G7 – D7)',tempo:120,set:[akkId(0,0),akkId(5,0),akkId(7,2),akkId(2,2),null],folge:[[1,4],[1,4],[1,4],[1,4],[2,4],[1,4],[4,4],[3,4],[1,4],[1,4],[1,4],[1,4],[2,4],[1,4],[3,4],[1,4]]},
-  {id:'weihnachtsmann',titel:'Morgen kommt der Weihnachtsmann (C – F – G7)',tempo:100,mel:'weihnachtsmann',set:[akkId(0,0),akkId(5,0),akkId(7,2),null,null],folge:[[1,4],[2,2],[1,2],[2,2],[1,2],[3,2],[1,4],[2,2],[1,2],[3,2],[1,2],[2,2],[1,2],[3,2],[1,4],[2,2],[1,2],[2,2],[1,2],[3,2],[1,2]]},
+  /* Begleiten mit Melodie (mel = Lied-ID): Titel wird unten aus Liedname + Akkorden gebaut. Folge muss genau so lang sein wie die Melodie (Auftakt im ersten Akkord). */
+  {id:'jingle',tempo:120,mel:'jinglebells',set:[akkId(0,0),akkId(5,0),akkId(2,2),akkId(7,2),null],folge:[[1,4],[1,4],[1,4],[1,4],[2,4],[1,4],[3,4],[4,4],[1,4],[1,4],[1,4],[1,4],[2,4],[1,4],[4,4],[1,4]]},
+  {id:'weihnachtsmann',tempo:100,mel:'weihnachtsmann',set:[akkId(0,0),akkId(5,0),akkId(7,2),null,null],folge:[[1,4],[2,2],[1,2],[2,2],[1,2],[3,2],[1,4],[2,2],[1,2],[3,2],[1,2],[2,2],[1,2],[3,2],[1,4],[2,2],[1,2],[2,2],[1,2],[3,2],[1,2]]},
+  {id:'stillenacht',tempo:76,mel:'stillenacht',set:[akkId(0,0),akkId(7,2),akkId(5,0),null,null],folge:[[1,3],[1,3],[1,3],[1,3],[2,3],[2,3],[1,3],[1,3],[3,3],[3,3],[1,3],[1,3],[3,3],[3,3],[1,3],[1,3],[2,3],[2,3],[1,3],[1,3],[1,3],[2,3],[1,3],[1,3]]},
+  {id:'allejahre',tempo:92,mel:'allejahre',set:[akkId(0,0),akkId(7,2),akkId(5,0),null,null],folge:[[1,4],[1,2],[2,2],[1,4],[2,4],[1,4],[3,4],[2,4],[1,3]]},
+  {id:'tannenbaum',tempo:100,mel:'tannenbaum',set:[akkId(0,0),akkId(7,2),akkId(5,0),null,null],folge:[[1,3.5],[1,3],[2,3],[1,3],[1,1],[3,2],[2,3],[2,3],[1,3],[1,3],[1,3],[2,3],[1,3]]},
+  {id:'ihrkinderlein',tempo:84,mel:'ihrkinderlein',set:[akkId(8,0),akkId(3,2),akkId(1,0),null,null],folge:[[1,2.5],[1,2],[2,2],[1,2],[1,2],[1,2],[2,2],[1,2],[2,2],[2,2],[1,2],[3,2],[1,2],[1,2],[2,2],[1,1.5]]},
+  {id:'odufroehliche',tempo:120,mel:'odufroehliche',set:[akkId(5,0),akkId(10,0),akkId(0,2),akkId(0,0),akkId(7,2)],folge:[[1,2],[2,2],[1,4],[1,2],[2,2],[1,4],[1,4],[2,2],[3,2],[4,2],[5,2],[4,4],[3,4],[3,4],[1,4],[1,4],[1,2],[2,2],[2,2],[3,2],[1,2],[3,2],[1,3]]},
+  {id:'leiserieselt',tempo:120,mel:'leiserieselt',set:[akkId(7,0),akkId(4,1),akkId(2,2),akkId(9,1),null],folge:[[1,6],[1,6],[2,6],[3,6],[3,6],[1,6],[4,3],[3,3],[1,5]]},
+  {id:'schneefloeckchen',tempo:104,mel:'schneefloeckchen',set:[akkId(0,0),akkId(7,2),null,null,null],folge:[[1,4],[2,3],[2,3],[1,3],[1,3],[2,3],[2,3],[1,3]]},
+  {id:'vomhimmelhoch',tempo:90,mel:'vomhimmelhoch',set:[akkId(9,2),akkId(7,0),akkId(2,0),null,null],folge:[[1,4.5],[2,2],[3,2],[3,4],[1,2],[3,2],[2,2],[1,2],[2,2],[3,2],[1,2],[3,2],[1,2],[3,1]]},
+  {id:'frohmunter',tempo:120,mel:'frohmunter',set:[akkId(0,0),akkId(7,2),null,null,null],folge:[[1,4],[1,4],[2,4],[2,4],[1,4],[1,4],[1,4],[2,4],[1,4],[2,2],[1,2]]},
+  {id:'wewish',tempo:120,mel:'wewish',set:[akkId(0,0),akkId(5,0),akkId(2,2),akkId(7,2),akkId(9,1)],folge:[[1,4],[2,3],[3,3],[4,3],[1,3],[5,3],[2,1],[4,2],[1,3],[1,3],[4,3],[5,3],[4,3],[1,3],[1,3],[2,1],[4,2],[1,3]]},
+  {id:'entchen',tempo:100,mel:'entchen',set:[akkId(0,0),akkId(5,0),akkId(7,2),null,null],folge:[[1,4],[1,4],[2,4],[1,4],[2,4],[1,4],[3,4],[1,4],[3,4],[1,4]]},
+  {id:'haenschen',tempo:108,mel:'haenschen',set:[akkId(0,0),akkId(7,2),null,null,null],folge:[[1,4],[2,4],[1,4],[1,4],[1,4],[2,4],[1,4],[1,4],[2,4],[2,4],[1,4],[1,4],[1,4],[2,4],[1,4],[1,4]]},
+  {id:'jakob',tempo:100,mel:'jakob',set:[akkId(0,0),akkId(7,2),null,null,null],folge:[[1,4],[1,4],[1,4],[1,4],[2,2],[1,2],[2,2],[1,2],[1,4],[1,4]]},
+  {id:'macdonald',tempo:110,mel:'macdonald',set:[akkId(0,0),akkId(5,0),akkId(7,2),null,null],folge:[[1,4],[2,2],[1,2],[1,2],[3,2],[1,4],[1,4],[2,2],[1,2],[1,2],[3,2],[1,4]]},
+  {id:'geburtstag',tempo:90,mel:'geburtstag',set:[akkId(0,0),akkId(7,2),akkId(5,0),null,null],folge:[[1,4],[2,3],[2,3],[1,3],[1,3],[3,3],[1,2],[2,1],[1,3]]},
+  {id:'freude',tempo:96,mel:'freude',set:[akkId(0,0),akkId(7,2),null,null,null],folge:[[1,4],[2,4],[1,4],[1,2],[2,2],[1,4],[2,4],[1,4],[2,2],[1,2],[2,2],[1,2],[2,2],[1,2],[2,2],[1,2],[1,2],[2,2],[1,4],[2,4],[1,4],[2,2],[1,2]]},
+  {id:'elise',tempo:110,mel:'elise',set:[akkId(4,2),akkId(9,1),null,null,null],folge:[[1,4],[2,3],[1,3],[2,3],[1,3],[2,3],[1,3],[2,3]]},
   {id:'pop',titel:'Pop-Akkorde (C – G – Am – F)',tempo:96,set:[akkId(0,0),akkId(7,0),akkId(9,1),akkId(5,0),null],folge:[[1,2],[2,2],[3,2],[4,2],[1,2],[2,2],[3,2],[4,2]]},
   {id:'kadenz',titel:'Kadenz (C – F – G7 – C)',tempo:90,set:[akkId(0,0),akkId(5,0),akkId(7,2),akkId(9,1),null],folge:[[1,2],[2,2],[3,2],[1,2],[4,2],[2,2],[3,2],[1,4]]},
   {id:'blues',titel:'Blues in C (C7 – F7 – G7)',tempo:100,set:[akkId(0,2),akkId(5,2),akkId(7,2),null,null],folge:[[1,2],[1,2],[1,2],[1,2],[2,2],[2,2],[1,2],[1,2],[3,2],[2,2],[1,2],[3,2]]},
@@ -619,11 +637,14 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
     violine:'Violin',viola:'Viola',cello:'Cello',kontrabass:'Double bass',streicher:'String orchestra',streicherlangsam:'Soft strings (slow attack)',pizzicato:'Plucked strings (pizzicato)',synthstreicher:'Synth strings',
     effekte:'Noises & effects','schlag-standard':'Drums Standard','schlag-rock':'Drums Rock','schlag-elektro':'Drums Electronic','schlag-808':'Drums 808','schlag-jazz':'Drums Jazz','schlag-besen':'Drums Brushes',harfe:'Harp'};
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
-  AKK_DEMOS.find(x=>x.id==='pop').titel='Pop chords (C – G – Am – F)'; AKK_DEMOS.find(x=>x.id==='kadenz').titel='Cadence (C – F – G7 – C)'; AKK_DEMOS.find(x=>x.id==='weihnachtsmann').titel='Twinkle Twinkle / Morgen kommt der Weihnachtsmann (C – F – G7)';
+  AKK_DEMOS.find(x=>x.id==='pop').titel='Pop chords (C – G – Am – F)'; AKK_DEMOS.find(x=>x.id==='kadenz').titel='Cadence (C – F – G7 – C)';
 }
 const LIED_EN={frohmunter:'Let Us Be Merry and Cheerful',allejahre:'Every Year Again (Alle Jahre wieder)',tannenbaum:'O Christmas Tree',ihrkinderlein:'O Come, Little Children',odufroehliche:'O How Joyfully',leiserieselt:'Softly Falls the Snow',schneefloeckchen:'Little Snowflake',tochterzion:'Daughter of Zion, Rejoice',rosentsprungen:'Lo, How a Rose E\'er Blooming',vomhimmelhoch:'From Heaven Above to Earth I Come',herbei:'O Come, All Ye Faithful',engel:'Angels We Have Heard on High',freuedich:'Joy to the World',emmanuel:'O Come, O Come, Emmanuel',leiter:'Exercise: scale up and down',entchen:'All My Little Ducklings',haenschen:'Little Hans',jakob:'Are You Sleeping, Brother John?',
   weihnachtsmann:'Twinkle, Twinkle, Little Star',stillenacht:'Silent Night',geburtstag:'Happy Birthday',freude:'Ode to Joy',elise:'Für Elise (theme)'};
 const liedTitel=l=>EN&&LIED_EN[l.id]||l.titel;
+/* Titel der Begleitungen: Liedname (Akkorde in der Reihenfolge des ersten Auftretens) */
+AKK_DEMOS.forEach(d=>{ if(!d.mel||!window.HARFE) return; const l=HARFE.LIEDER.find(x=>x.id===d.mel); if(!l) return;
+  const ns=[...new Set(d.folge.map(([f])=>d.set[f-1]))]; d.titel=liedTitel(l)+' ('+ns.map(akkName).join(' – ')+')'; });
 for(const id in KLAENGE){ const K=KLAENGE[id]; if(!K.pfad){ K.pfad='../tischharfe/klaenge/'+id+'/'; K.toene=Object.fromEntries((K.schlag?SCHLAG_NAME.map((x,i)=>55+i):ST_TOENE).map(m=>[m,m])); } }
 let ctx=null, master, dry, wet; const hallWert=()=>Math.pow(st.hall/100,1.3)*1.1; const puffer={}, lade={};
 /* iPad/iPhone: 'playback' = die App klingt allein (auch bei Stummschalter), 'ambient' = mischt sich mit anderen Apps,

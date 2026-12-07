@@ -365,6 +365,8 @@
   #laZiel{position:fixed;z-index:9450;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none}
   #laZiel i{position:absolute;inset:0;border-radius:50%;border:8px solid #f2cf3a;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 30px #f2cf3a;animation:laPuls 1s ease-in-out infinite}
   #laZiel b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 3px #fff}
+  #laZiel s{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;color:#0b1020;font:900 44px/64px system-ui,sans-serif;text-align:center;text-decoration:none;box-shadow:0 0 0 4px rgba(0,0,0,.5)}
+  #laZiel.zaehlt i{animation:none} #laZiel.zaehlt b{display:none} #laZiel:not(.zaehlt) s{display:none}   /* erst 1 – 2 – 3 zählen, dann messen (Wunsch Nutzer) */
   @keyframes laPuls{50%{transform:scale(.78)}}
   #kopfZeiger{position:fixed;left:0;top:0;z-index:9400;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));transition:opacity .2s}
   #kopfZeiger[hidden]{display:none}
@@ -1649,7 +1651,7 @@ const laAn=()=>typeof LIVE!=='undefined'&&LIVE&&LIVE.an&&LIVE.art==='kopf'&&kopf
 function laRand(){ const box=$('tasten'), t=box?[...box.querySelectorAll('.ta')].filter(e=>e.getClientRects().length):[]; const r=box&&box.getBoundingClientRect();
   if(!t.length||!r||!r.width) return [.06,.94]; const m=e=>{ const q=e.getBoundingClientRect(); return (q.left+q.width/2-r.left)/r.width; };
   const xs=t.map(m).sort((a,b)=>a-b); return [xs[0],xs[xs.length-1]]; }
-function laZiel(p){ let z=$('laZiel'); if(!z){ z=document.createElement('div'); z.id='laZiel'; z.innerHTML='<i></i><b></b>'; document.body.appendChild(z); }
+function laZiel(p){ let z=$('laZiel'); if(!z){ z=document.createElement('div'); z.id='laZiel'; z.innerHTML='<i></i><b></b><s></s>'; document.body.appendChild(z); }
   if(p==null){ z.hidden=true; return; } const box=$('tasten').getBoundingClientRect(); z.hidden=false;
   z.style.left=(box.left+p*box.width)+'px'; z.style.top=(box.top+box.height*.6)+'px'; }
 function laEinmessen(){ LA.kal=null; LA.f=null; lkLos(); const [p0,p1]=laRand();
@@ -1660,8 +1662,10 @@ const laMed=a=>{ const w=a.filter(x=>x!=null).sort((x,y)=>x-y); return w.length?
 const laWert=(blick,h)=>{ const K=LA.kal; return K&&K.c&&h!=null?(blick+K.c*h)/2:blick; };
 function laBild(blick,now){ const M=LA.mess, h=KOPF.bsH;
   if(M&&M.warte) return;
-  if(M){ const dt=now-M.t0; if(dt>800){ M.werte.push(blick); M.bs.push(h); }   /* erst 0,8 s hinschauen lassen, dann 1,4 s sammeln */
-    if(dt>2200&&M.werte.length>=8){ M.b.push(laMed(M.werte)); M.h.push(laMed(M.bs)); M.schritt++; M.werte=[]; M.bs=[]; M.t0=now;
+  if(M){ const dt=now-M.t0, ZAEHL=3000, MESS=1600;   /* 1 – 2 – 3 (je 1 s) in Ruhe hinschauen, dann 1,6 s messen (Wunsch Nutzer: mehr Zeit) */
+    const z=$('laZiel'); if(z){ const zaehlt=dt<ZAEHL; z.classList.toggle('zaehlt',zaehlt); if(zaehlt){ const n=String(Math.floor(dt/1000)+1); const q=z.querySelector('s'); if(q.textContent!==n) q.textContent=n; } }
+    if(dt>ZAEHL){ M.werte.push(blick); M.bs.push(h); }
+    if(dt>ZAEHL+MESS&&M.werte.length>=8){ M.b.push(laMed(M.werte)); M.h.push(laMed(M.bs)); M.schritt++; M.werte=[]; M.bs=[]; M.t0=now;
       if(M.schritt===1){ laZiel(M.p[1]); kopfStatus(L('👀 Jetzt auf den Kreis in der Mitte …','👀 Now look at the circle in the middle …')); }
       else if(M.schritt===2){ laZiel(M.p[2]); kopfStatus(L('👀 Jetzt auf den Kreis rechts …','👀 Now look at the circle on the right …')); }
       else { laZiel(null); LA.mess=null;

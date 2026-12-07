@@ -394,6 +394,12 @@
   #klangProbe[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
   body.einspielen #klangProbe{align-self:flex-start}
   @media (max-width:600px){ #spielOben #klangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} #spielOben #klangProbe{min-height:40px;font-size:15px;padding:4px 12px} }
+  /* ☕ Kaffee-Knopf (07.12.2026, Wunsch Nutzer): nur auf der Startseite, Link in KAFFEE_LINK */
+  #kaffee{text-align:center;margin:26px 0 14px}
+  #kaffeeLink{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:12px 26px;border-radius:999px;background:#ffdd00;color:#111;font-weight:700;font-size:1.15rem;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  #kaffeeLink:hover{filter:brightness(1.06)}
+  #kaffeeLink:focus-visible{outline:3px solid #3f8ee8;outline-offset:3px}
+  body.vollbild #kaffee, body.einspielen #kaffee{display:none}
 </style>
 </head>
 <body>
@@ -446,6 +452,7 @@
     <button type="button" class="kw" data-w="imp" aria-pressed="false">🎲 Improvisieren</button>
   </div>
 </div>
+  <p id="kaffee"><a id="kaffeeLink" href="#" target="_blank" rel="noopener" hidden>☕ Gib mir einen Kaffee aus</a></p>
   <div id="spielZeile"><button class="knopf" id="vollbild" title="Zum Spielen">▶ Spielen</button></div>
   <div class="leiste" id="mitLeiste" hidden>
     <div class="modi" id="spielart" role="group" aria-label="Spielart beim Mitspielen">
@@ -1256,7 +1263,7 @@ document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textare
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
 const UE={'👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
-  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide',
+  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','☕ Gib mir einen Kaffee aus':'☕ Buy me a coffee',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
   'Mitspieler:':'Players:','Wer darf spielen?':'Who may play?','🎯 Nur wer dran ist':'🎯 Only whose turn it is','🎶 Alle jederzeit':'🎶 Everyone, any time','✕ Vollbild aus':'✕ Exit full screen',
@@ -2025,6 +2032,11 @@ if(window.RiffSteuerung) RiffSteuerung.registriere({
   zustand:()=>({lied:LIED&&LIED.titel, stern:fuenf(), modus:st.modus, tempo:st.tempo, aufnahme:OHR.an, gehoert:OHR.ev.length, test:OHR.test, probe:OHR.probe})
 });
 })();
+</script>
+<script>
+/* ☕ Kaffee-Knopf: PayPal-Link hier eintragen – leer = Knopf unsichtbar. Normaler Link, kein PayPal-Skript (Datenschutz). */
+const KAFFEE_LINK='';
+(function(){ const a=document.getElementById('kaffeeLink'); if(a&&KAFFEE_LINK){ a.href=KAFFEE_LINK; a.hidden=false; } })();
 </script>
 </body>
 </html>

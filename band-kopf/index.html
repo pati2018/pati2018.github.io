@@ -289,6 +289,10 @@
   /* 🥁 Backing-Track-Knopf oben links neben dem roten Knopf – bei Touchpad und Live spielen (Wunsch Nutzer) */
   #btOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #46b37b;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer}
   #btOben[hidden]{display:none}
+  /* 🎵 Melodie an/aus auch dort, wo gespielt wird: Kopf, Augen, Touchpad (Wunsch Nutzer 07.12.2026) */
+  #melOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #f2cf3a;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
+  #melOben[hidden]{display:none}
+  #melOben[aria-pressed="false"]{opacity:.75;border-style:dashed}
   #btOben[aria-pressed="true"]{background:#46b37b;color:#fff}
   /* Hauptseite (Wunsch Nutzer 04.12.2026): statt Lied/Klang/Hall ein großes Logo – Lied, Klang und Hall gibt es jetzt auf der Spielen-Seite */
   body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel{display:none!important}
@@ -497,6 +501,7 @@
   <button class="knopf" id="vonVorne" title="Lied von vorne beginnen">↺ Von vorne</button>
   <svg id="kopfZeiger" hidden viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M30 8 L30 44" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M30 8 L30 44" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M30 8 C38 12 48 14 50 26 C46 20 40 19 33 18 Z" fill="#111"/><ellipse cx="22" cy="46" rx="11" ry="8" transform="rotate(-22 22 46)" fill="#111"/></g></svg>
   <button type="button" id="btOben" hidden aria-pressed="false"></button>
+  <button type="button" id="melOben" hidden aria-pressed="true">🎵 Melodie: an</button>
   <button type="button" id="liveAus" hidden><i></i><span></span></button>
   <button type="button" id="kopfAus" hidden><i></i><span></span></button>
   <div id="touchPad" hidden role="button" aria-label="Touchpad: tippen spielt den nächsten Ton"><button type="button" id="touchAus"><i></i><span></span></button></div>
@@ -924,7 +929,7 @@ function start(){
   plan.forEach(p=>{ const i=figFuer(p.k);
     p.to=setTimeout(()=>{ ton(i,p.n.m,t0+p.at,Math.min(p.n.dur*.92,p.n.l||99)*sp); F[i].hit=p0+p.at*1000; F[i].live=false; },Math.max(0,(VOR+p.at)*1000-250));
     p.to2=setTimeout(()=>{ pos=p.k; bandZeigen(); },(VOR+p.at)*1000); });
-  melStopp(); melSpielen(0,1e9,t0);
+  melStopp(); melSpielen(0,1e9,t0,true);
   timer=setTimeout(()=>{ laeuft=false; $('start').textContent='▶ Start'; pos=LIED.noten.length; bandZeigen(); if(typeof nachVorspielen==='function') nachVorspielen(); },(VOR+t)*1000+600);
 }
 function stopp(){ impStop(); melStopp(); plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); plan=[]; if(ctx) stimmen.forEach((v,i)=>{ if(v){ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,.05); v.s.stop(ctx.currentTime+.3); }catch(e){} stimmen[i]=null; } }); clearTimeout(timer); laeuft=false; $('start').textContent=st.modus==='mit'?'↺ Von vorne':'▶ Start'; }
@@ -932,13 +937,15 @@ function stopp(){ impStop(); melStopp(); plan.forEach(p=>{ clearTimeout(p.to); c
 const MEL_KLANG='floete'; let melTo=[];
 function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
 function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
-function melSpielen(von,bis,t0){ if(!melAn()) return; if(!puffer[MEL_KLANG]) ladeKlang(MEL_KLANG); const sp=sekProSchlag();
+function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[MEL_KLANG]) ladeKlang(MEL_KLANG); const sp=sekProSchlag();
   LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
     melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); tonOhneBlitz('mel',n.m,w,d,true,MEL_KLANG); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
 function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
   const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
-function melKnopfZeigen(){ const b=$('melKnopf'); if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an'; b.setAttribute('aria-pressed',st.melodieAn!==false); }
+function melKnopfZeigen(){ const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
 $('melKnopf').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()) melStopp(); $('melKnopf').blur(); });
+$('melOben').addEventListener('pointerdown',e=>e.stopPropagation());
+$('melOben').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()) melStopp(); $('melOben').blur(); });
 
 // ---------- Mitspielen / Spieler ----------
 function liedRundeFertig(){ pos=0; zug=0; spieler=[]; bandBauen(); }
@@ -1620,11 +1627,15 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
       if(x<links) x=links; o.style.right='auto';
       if(x+w>frei){ o.style.top=Math.round(r.bottom+10)+'px'; o.style.left=Math.round(r.right-w)+'px'; }   /* kein Platz (iPhone): unter den roten Knopf */
       else { o.style.top=''; o.style.left=x+'px'; } }); }
+  { const mo=$('melOben'); if(mo){ const zm=vv&&!!rot&&!!(LIED&&LIED.mel); mo.hidden=!zm; melKnopfZeigen();
+    if(zm) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const a=o.getBoundingClientRect(), r=rot.getBoundingClientRect(), w=mo.offsetWidth;
+      let x=a.right+12, y=a.top; if(x+w>r.left-12){ x=Math.max(12,Math.min(a.right-w,innerWidth-w-12)); y=Math.max(a.bottom,r.bottom)+10; }   /* kein Platz: unter „Von vorne“ */
+      mo.style.left=Math.round(x)+'px'; mo.style.top=Math.round(y)+'px'; kopfBoxPlatz(); })); } }
   requestAnimationFrame(kopfBoxPlatz); }
 /* Schmaler Bildschirm (iPhone hochkant): Kopf-Kästchen rutscht unter den roten Knopf und den Backing-Track-Knopf, statt darunter zu liegen */
 function kopfBoxPlatz(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return; const vor=kb.style.top; kb.style.top='';
   if(H.classList.contains('kopfVoll')||H.classList.contains('liveKopf')){ const q=kb.getBoundingClientRect(); let unten=0;
-    if(q.width>20) ['liveAus','kopfAus','btOben'].forEach(id=>{ const e=$(id); if(!e||e.hidden||!e.getClientRects().length) return; const r=e.getBoundingClientRect();
+    if(q.width>20) ['liveAus','kopfAus','btOben','melOben'].forEach(id=>{ const e=$(id); if(!e||e.hidden||!e.getClientRects().length) return; const r=e.getBoundingClientRect();
       if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top-1) unten=Math.max(unten,r.bottom); });
     if(unten) kb.style.top=Math.round(unten+10)+'px'; }
   if(kb.style.top!==vor) buehneAnpassen(); }

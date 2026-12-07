@@ -85,7 +85,8 @@
       const pfad = l => { try{ return new URL(l, location.href).pathname; }catch(e){ return ''; } };
       // Feste Link-Einträge (nur versteckt, nicht verschlüsselt – die Seiten sind ohnehin öffentlich); vorn in der Liste
       const EXTRA = [
-        { titel:'Musikinstrumente für alle', kurz:'Webseite zum Weihnachts-Webinar „Das Kopf-Keyboard“ (So, 13.12.2026, 17 Uhr, Zoom) mit Anmeldung über Google-Formular.', symbol:'🎄', kategorie:'Musik', update:'2026-12-06', link:'/musik-fuer-alle/' }
+        { titel:'Musikinstrumente für alle', kurz:'Webseite zum Weihnachts-Webinar „Das Kopf-Keyboard“ (So, 13.12.2026, 17 Uhr, Zoom) mit Anmeldung über Google-Formular.', symbol:'🎄', kategorie:'Musik', update:'2026-12-06', link:'/musik-fuer-alle/' },
+        { titel:'Touch Piano', kurz:'Schwarz-weiße Klaviatur nur mit dem Finger: Lied, Akkorde oder Improvisieren, Touchpad und Live Touch. Gleiche Liederliste wie das Kopf-Keyboard.', symbol:'👆', kategorie:'Musik', update:'2026-12-07', link:'/touch-piano/' },
       ].filter(e => !(INHALT.apps || []).some(a => a.link === e.link));
       const apps = [...EXTRA, ...(INHALT.apps || [])].map(a => {
         const o = a.link && (window.APPS || []).find(x => x.link && pfad(x.link) === pfad(a.link));

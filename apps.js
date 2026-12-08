@@ -91,7 +91,7 @@ window.APPS = [
   {
     id: "touch-piano",
     privat: 1,   // Wunsch Nutzer 07.12.2026: wie das Kopf-Keyboard nur im privaten Bereich verlinkt
-    version: 9, update: "2026-12-07", neu: "🎸 Akkorde spielen: alle Lieder der Liste mit Begleitung – die Melodie läuft mit und wartet auf den nächsten Akkord", neu: "🎻 Neue Klänge: Streichinstrumente – Violine, Bratsche, Cello, Kontrabass, Streichorchester, sanfte Streicher, Pizzicato, Synth-Streicher", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 10, update: "2026-12-08", neu: "Schneeflöckchen: Akkorde nach Noten korrigiert (C – G7 – F). 🎸 Akkorde spielen: alle Lieder der Liste mit Begleitung – die Melodie läuft mit und wartet auf den nächsten Akkord", neu: "🎻 Neue Klänge: Streichinstrumente – Violine, Bratsche, Cello, Kontrabass, Streichorchester, sanfte Streicher, Pizzicato, Synth-Streicher", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/touch-piano/",
     titel: "Touch-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes – gespielt nur mit dem Finger. Lied, Akkorde oder Improvisieren wählen; Touchpad (der ganze Bildschirm ist eine Taste) oder Live Touch (über die Tasten gleiten). Auch mit SoundWhackern 1–5.",
@@ -105,7 +105,7 @@ window.APPS = [
   {
     id: "band-kopf",
     privat: 1,   // Wunsch Nutzer 04.12.2026: nur im privaten Bereich verlinkt, nicht auf der Übersicht (Anleitung bleibt erreichbar)
-    version: 80, update: "2026-12-07", neu: "🎸 Akkorde spielen: alle Lieder der Liste mit Begleitung – die Melodie läuft mit und wartet auf den nächsten Akkord", neu: "🎻 Neue Klänge: Streichinstrumente – Violine, Bratsche, Cello, Kontrabass, Streichorchester, sanfte Streicher, Pizzicato, Synth-Streicher", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 81, update: "2026-12-08", neu: "Schneeflöckchen: Akkorde nach Noten korrigiert (C – G7 – F). 🎸 Akkorde spielen: alle Lieder der Liste mit Begleitung – die Melodie läuft mit und wartet auf den nächsten Akkord", neu: "🎻 Neue Klänge: Streichinstrumente – Violine, Bratsche, Cello, Kontrabass, Streichorchester, sanfte Streicher, Pizzicato, Synth-Streicher", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes. Lied, Akkorde oder Improvisieren wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch antippen oder mit SoundWhackern 1–5.",

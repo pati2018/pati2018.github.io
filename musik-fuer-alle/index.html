@@ -33,8 +33,11 @@ h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(24px,4vw,48px);font-weight:800}
-nav a{color:var(--ink);text-decoration:none;margin-left:18px}
-nav a:first-child{margin-left:0}
+nav > span:last-child{display:flex;flex-wrap:wrap;gap:10px}
+nav a{color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;min-height:44px;display:inline-flex;align-items:center;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+nav a:hover{background:var(--bg)}
+@media(max-width:480px){nav > span:last-child{gap:6px}nav a{font-size:14px;padding:4px 9px;min-height:40px}}
+nav a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .logo{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:22px;font-weight:800}
 .legal{border-top:2px solid var(--line)}
 .legal .wrap{display:grid;gap:40px}

@@ -1656,7 +1656,22 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
     if(zm) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const a=o.getBoundingClientRect(), r=rot.getBoundingClientRect(), w=mo.offsetWidth;
       let x=a.right+12, y=a.top; if(x+w>r.left-12){ x=Math.max(12,Math.min(a.right-w,innerWidth-w-12)); y=Math.max(a.bottom,r.bottom)+10; }   /* kein Platz: unter „Von vorne“ */
       mo.style.left=Math.round(x)+'px'; mo.style.top=Math.round(y)+'px'; kopfBoxPlatz(); })); } }
-  requestAnimationFrame(kopfBoxPlatz); }
+  requestAnimationFrame(kopfBoxPlatz); requestAnimationFrame(()=>requestAnimationFrame(kopfMitteAnordnen)); }
+/* Kopf/Augen-Vollbild (Wunsch Nutzer 08.12.2026): Kopf-Kästchen genau oben in der Mitte über der Klaviatur,
+   links daneben „↺ Von vorne“ (bzw. Backing-Track), rechts daneben „🎵 Melodie“. Passt es nicht neben den roten Knopf → alte Anordnung. */
+function kopfMitteAnordnen(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return;
+  if(!H.classList.contains('kopfVoll')||(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)){ if(kb.style.left){ kb.style.left=''; kopfBoxPlatz(); } return; }
+  const sicht=e=>e&&!e.hidden&&e.getClientRects().length?e:null, o=sicht($('btOben')), mo=sicht($('melOben')), rot=sicht($('kopfAus'));
+  if(!rot) return; kb.style.left=''; kb.style.top='';
+  const wb=kb.offsetWidth, wo=o?o.offsetWidth+12:0, wm=mo?mo.offsetWidth+12:0, maxX=rot.getBoundingClientRect().left-12;
+  let x=Math.round((innerWidth-wb)/2); if(x+wb+wm>maxX) x=Math.floor(maxX-wm-wb);
+  if(x-wo<12){ const rt=Math.round(rot.getBoundingClientRect().top);
+    if(innerHeight>600&&12+wo+wm-12<=maxX){ if(o){ o.style.right='auto'; o.style.left='12px'; o.style.top=rt+'px'; } if(mo){ mo.style.left=(12+wo)+'px'; mo.style.top=rt+'px'; } }   /* iPad hoch: Von vorne + Melodie links in einer Reihe */
+    kopfBoxPlatz(); if(kb.style.top){ kb.style.left=Math.round((innerWidth-wb)/2)+"px"; } return; }   /* schmal: Kästchen rutscht unter die Knöpfe, dort mittig */   /* zu schmal (iPhone, iPad hoch): wie bisher */
+  kb.style.left=x+'px'; const top=Math.round(kb.getBoundingClientRect().top);
+  if(o){ o.style.right='auto'; o.style.left=(x-wo)+'px'; o.style.top=top+'px'; }
+  if(mo){ mo.style.left=(x+wb+12)+'px'; mo.style.top=top+'px'; }
+  buehneAnpassen(); }
 /* Schmaler Bildschirm (iPhone hochkant): Kopf-Kästchen rutscht unter den roten Knopf und den Backing-Track-Knopf, statt darunter zu liegen */
 function kopfBoxPlatz(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return; const vor=kb.style.top; kb.style.top='';
   if(H.classList.contains('kopfVoll')||H.classList.contains('liveKopf')){ const q=kb.getBoundingClientRect(); let unten=0;

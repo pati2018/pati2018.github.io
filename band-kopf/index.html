@@ -292,7 +292,7 @@
   /* 🎵 Melodie an/aus auch dort, wo gespielt wird: Kopf, Augen, Touchpad (Wunsch Nutzer 07.12.2026) */
   /* ■ Stopp unter „Von vorne“ (08.12.2026, Wunsch Nutzer): Kopfbewegungen spielen nichts, bis „▶ Weiter“ */
   #stoppOben{position:fixed;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #e5484d;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
-  #stoppOben[aria-pressed=true]{background:#e5484d;border-color:#fff;animation:stoppBlink 1.6s ease-in-out infinite} @keyframes stoppBlink{50%{opacity:.75}}
+  #stoppOben, #stoppOben[aria-pressed=true]{background:#16203a;border-color:#f2cf3a}   /* wie „Von vorne“: dunkel mit gelbem Rand (Wunsch Nutzer) */
   html:not(.kopfVoll) #stoppOben{display:none!important}
   #melOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #f2cf3a;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
   #melOben[hidden]{display:none}

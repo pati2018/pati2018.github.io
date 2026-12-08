@@ -244,7 +244,7 @@
   #hall::-moz-range-track,#melHall::-moz-range-track,#akkLaut::-moz-range-track,#melLaut::-moz-range-track{height:14px;border-radius:7px;background:#2a3658}
   #hall::-moz-range-thumb,#melHall::-moz-range-thumb,#akkLaut::-moz-range-thumb,#melLaut::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:var(--gold);border:3px solid #fff}
   #hall,#melHall,#akkLaut,#melLaut{-webkit-appearance:none;appearance:none;background:transparent}
-  #kWahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+  #kWahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
   #kWahl .kw{min-height:84px;border-radius:18px;font-size:22px;font-weight:800;font-family:inherit;color:#fff;background:#1a2442;border:2px solid var(--gold);cursor:pointer;touch-action:manipulation}
   #kWahl .kw[aria-pressed="true"]{background:var(--gold);color:#111}
   body.einspielen #kWahl, body.vollbild #kWahl{display:none!important}
@@ -501,7 +501,6 @@
       <button data-m="mit" aria-pressed="false">🙌 Mitspielen</button>
       <button data-m="auf" aria-pressed="false">● Lied einspielen</button>
       <button data-m="akk" aria-pressed="false">🎸 Akkorde einspielen</button>
-      <button data-m="imp" aria-pressed="false">🎲 Improvisation einstellen</button>
       <button data-m="lieder" aria-pressed="false">💾 Meine Lieder</button>
     </div>
     <button class="knopf" id="sprache" lang="en" title="Switch the app to English">🌐 English</button>
@@ -540,7 +539,6 @@
   <div class="leiste" id="kWahl" role="group" aria-label="Was wird gespielt?">
     <button type="button" class="kw" data-w="lied" aria-pressed="false">🎵 Lied spielen</button>
     <button type="button" class="kw" data-w="akk" aria-pressed="false">🎸 Akkorde spielen</button>
-    <button type="button" class="kw" data-w="imp" aria-pressed="false">🎲 Improvisieren</button>
   </div>
 </div>
   <p id="kaffee"><a id="kaffeeLink" href="#" target="_blank" rel="noopener" hidden>☕ Einen Kaffee ausgeben</a></p>
@@ -685,7 +683,7 @@ const KEY='band-kopf', LKEY='whacker-band-lieder';   // eigene Lieder teilt sie 
 let st={lied:'lied:freude',tempo:100,aufstellung:'halbkreis',klang:'marimba',modus:'vor',spielart:'fest',reiheN:5,hall:20,bpm:{},melKlang:'floete',melHall:20,akkSet:null,festFrei:false,imp:null,mischen:false,sprache:'de'};
 try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
 /* Beim Öffnen immer: Mitspielen → Feste SW-Töne / Akkorde → Alle jederzeit (Wunsch Nutzer). Lied, Klang usw. bleiben wie zuletzt. */
-if(!['lied','akk','imp'].includes(st.wahl)) st.wahl='lied';
+if(!['lied','akk'].includes(st.wahl)) st.wahl='lied';   /* Improvisieren gibt es hier nicht mehr (Wunsch Nutzer 08.12.2026) – dafür die App „Kopf-Keyboard mit Improvisation“ (kopf-impro/) */
 st.bpm={}; st.tempo=100; st.akkLaut=100; st.melLaut=100;   /* beim Öffnen: Standard-Tempo jedes Liedes */
 Object.assign(st,{modus:'mit',spielart:st.wahl==='imp'?'imp':'fest',festFrei:true,figurenAus:false});
 /* Beim Öffnen immer Jingle Bells – als Lied und als Akkordfolge (Wunsch Nutzer 05.12.2026) */

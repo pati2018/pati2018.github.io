@@ -355,7 +355,7 @@
   #kopfKlapp{display:none} html.kopfVoll #kopfBox #kopfKlapp{display:block;width:100%;min-height:36px;margin:8px 0 0;font-size:15px;border-radius:12px;border:1.5px solid #f2cf3a;background:#16203a;color:#fff;font-family:inherit;font-weight:700;cursor:pointer}
   html.kopfVoll #kopfBox.klein > .zeile{display:none!important}
   /* alle Knöpfe oben gleich breit, zugeklapptes Kästchen genauso breit und hoch (08.12.2026, Wunsch Nutzer) */
-  html.kopfVoll{--kw:clamp(140px,calc((100vw - 84px) / 5),236px)}
+  html.kopfVoll{--kw:clamp(140px,calc((100vw - 72px) / 4),236px)}
   html.kopfVoll #kopfAus{white-space:normal!important;line-height:1.1;text-overflow:clip!important}
   html.kopfVoll #btOben, html.kopfVoll #kopfBox{border-color:#f2cf3a!important}   /* „Von vorne“ und Kopf-Kästchen gelb umrandet (Wunsch Nutzer) */
   html.kopfVoll #btOben, html.kopfVoll #stoppOben, html.kopfVoll #melOben, html.kopfVoll #kopfAus{width:var(--kw)!important;min-width:0!important;box-sizing:border-box;padding-left:8px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,1.6vw,19px)}
@@ -364,7 +364,7 @@
   html.kopfVoll #kopfBox.klein #kopfKlapp{width:44px;flex:none;min-height:40px;margin:0;padding:0;font-size:20px}
   html.kopfVoll #kopfBox.klein #kopfStatus{position:absolute;top:100%;left:-20px;right:-20px;margin-top:6px;font-size:13px;color:#fff;text-shadow:0 1px 3px #000}
   /* roter Knopf „Kopf/Augen aus (halten)“ rund (08.12.2026, Wunsch Nutzer) */
-  html.kopfVoll #kopfAus:not([hidden]){width:96px!important;height:96px;min-height:0;border-radius:50%;padding:8px!important;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px!important;line-height:1.15;white-space:normal!important;top:10px}
+  html.kopfVoll #kopfAus:not([hidden]){width:96px!important;height:96px;min-height:0;border-radius:50%;padding:8px!important;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px!important;line-height:1.15;white-space:normal!important;top:auto;bottom:14px;right:18px}   /* unten rechts (Wunsch Nutzer) */
   @media (max-width:600px){ html.kopfVoll #kopfAus:not([hidden]){width:84px!important;height:84px;font-size:13px!important} html.kopfVoll #kopfBox.klein #kopfStatus{left:0;right:auto;width:var(--kw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
   html.kopfVoll #kopfBox.zu > :not(video):not(#kopfZu){display:block} html.kopfVoll #kopfBox.zu > .zeile{display:flex}
   html.kopfVoll #kopfFeld{height:34px;margin:0}
@@ -1291,12 +1291,12 @@ $('tempo').value=st.tempo; tempoZeigen(); $('tempo').oninput=()=>{ st.tempo=+$('
 function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, das Klavier steht senkrecht in der Mitte */
   const sv=$('tasten'), bu=$('buehne'); if(!sv||document.body.classList.contains('einspielen')) return;
   const voll=document.body.classList.contains('vollbild'), r=bu.getBoundingClientRect(), oben=r.top+window.scrollY, vh=window.visualViewport?visualViewport.height:innerHeight;
-  const liveAn=document.body.classList.contains('liveAn')||document.documentElement.classList.contains('kopfVoll'), frei=Math.max(170,vh-oben-(liveAn?14:voll?Math.max(76,(($('vollLeiste')||{}).offsetHeight||0)+28):14));
+  const rotU=document.documentElement.classList.contains('kopfVoll')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&innerWidth<700?100:0; const liveAn=document.body.classList.contains('liveAn')||document.documentElement.classList.contains('kopfVoll'), frei=Math.max(170,vh-oben-rotU-(liveAn?14:voll?Math.max(76,(($('vollLeiste')||{}).offsetHeight||0)+28):14));
   bu.style.height=frei+'px';
   sv.style.marginTop=''; const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
-  const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2);   /* Live spielen: Klaviatur so groß wie möglich */
-  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','kopfAus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
+  const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2); if(document.documentElement.classList.contains('kopfVoll')&&!rotU) kw=Math.min(kw,(r.width-260)/weisse);   /* runder roter Knopf unten rechts: Klaviatur bleibt frei davon */   /* Live spielen: Klaviatur so groß wie möglich */
+  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','kopfStatus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
   let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=140; if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
@@ -1698,35 +1698,22 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
 /* Kopf/Augen-Vollbild (Wunsch Nutzer 08.12.2026): Kopf-Kästchen genau oben in der Mitte über der Klaviatur,
    links daneben „↺ Von vorne“ (bzw. Backing-Track), rechts daneben „🎵 Melodie“. Passt es nicht neben den roten Knopf → alte Anordnung. */
 function kopfMitteAnordnen(){ const b=$('stoppOben'); if(b) b.hidden=!(document.documentElement.classList.contains('kopfVoll')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)); kopfMitteAnordnen0(); stoppPlatz(); }
-function stoppPlatz(){ const b=$('stoppOben'), o=$('btOben'), H=document.documentElement; if(!b) return;
-  const an=H.classList.contains('kopfVoll')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an); b.hidden=!an; if(!an){ if(KOPF.pause) kopfPause(false); return; }
-  const sicht=e=>e&&!e.hidden&&e.getClientRects().length?e.getBoundingClientRect():null, qo=sicht(o), rot=sicht($('kopfAus'));
-  const andere=['kopfBox','kopfStatus','melOben','btOben','kopfAus'].map(i=>sicht($(i))).filter(Boolean), frei=()=>{ const q=b.getBoundingClientRect(); return !andere.some(a=>q.left<a.right+4&&a.left<q.right+4&&q.top<a.bottom+4&&a.top<q.bottom+4); };
-  b.style.minWidth=qo?Math.round(qo.width)+'px':''; b.style.right='';
-  if(qo){ b.style.left=Math.round(qo.left-b.offsetWidth-12)+'px'; b.style.top=Math.round(qo.top)+'px'; }   /* links neben „Von vorne“ (Wunsch Nutzer) */
-  if(qo&&(!frei()||b.getBoundingClientRect().left<8)){ b.style.left=Math.round(qo.left)+'px'; b.style.top=Math.round(qo.bottom+10)+'px'; }   /* sonst unter „Von vorne“ */
-  if((!qo||!frei())&&rot){ b.style.minWidth=''; b.style.left=Math.round(rot.right-b.offsetWidth)+'px'; b.style.top=Math.round(rot.bottom+10)+'px'; }   /* kein Platz (iPhone quer): unter den roten Knopf */
-  const qm=sicht($('melOben')); if(qm&&!frei()){ b.style.left=Math.round(qm.left-b.offsetWidth-10)+'px'; b.style.top=Math.round(qm.top)+'px'; }   /* iPhone hoch: links neben „Melodie“ */
-  buehneAnpassen(); }
+function stoppPlatz(){ const b=$('stoppOben'), H=document.documentElement; if(!b) return;   /* Lage macht kopfMitteAnordnen0 (Reihe oben) */
+  const an=H.classList.contains('kopfVoll')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an); b.hidden=!an; if(!an&&KOPF.pause) kopfPause(false); }
 function kopfPause(an){ KOPF.pause=an; const b=$('stoppOben'); if(b){ b.setAttribute('aria-pressed',an); b.textContent=an?'▶ Weiter':'■ Stopp'; }
   if(an){ try{ kopfLoslassen(); }catch(e){} try{ melStopp(); }catch(e){} if(laeuft){ stopp(); nachVorspielen(); } } }
 $('stoppOben').addEventListener('pointerdown',e=>e.stopPropagation());
 $('stoppOben').addEventListener('click',()=>{ kopfPause(!KOPF.pause); $('stoppOben').blur(); });
-function kopfMitteAnordnen0(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return;
-  if(!H.classList.contains('kopfVoll')||(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)){ if(kb.style.left){ kb.style.left=''; kopfBoxPlatz(); } return; }
-  const sicht=e=>e&&!e.hidden&&e.getClientRects().length?e:null, o=sicht($('btOben')), mo=sicht($('melOben')), rot=sicht($('kopfAus'));
-  if(!rot) return; kb.style.left=''; kb.style.top='';
-  const sp=sicht($('stoppOben')), wb=kb.offsetWidth, wo=(o?o.offsetWidth+12:0)+(o&&sp?sp.offsetWidth+12:0), wm=mo?mo.offsetWidth+12:0, maxX=rot.getBoundingClientRect().left-12;
-  let x=Math.round((innerWidth-wb)/2); if(x+wb+wm>maxX) x=Math.floor(maxX-wm-wb);
-  if(x-wo<12){ const rt=Math.round(rot.getBoundingClientRect().top);
-    if(innerHeight>600&&12+wo+wm-12<=maxX){ if(o){ o.style.right='auto'; o.style.left='12px'; o.style.top=rt+'px'; } if(mo){ mo.style.left=(12+wo)+'px'; mo.style.top=rt+'px'; } }   /* iPad hoch: Von vorne + Melodie links in einer Reihe */
-    kopfBoxPlatz(); if(kb.style.top){ kb.style.left=Math.round((innerWidth-wb)/2)+"px"; } return; }   /* schmal: Kästchen rutscht unter die Knöpfe, dort mittig */   /* zu schmal (iPhone, iPad hoch): wie bisher */
-  kb.style.left=x+'px'; const top=Math.round(kb.getBoundingClientRect().top);
-  if(o){ o.style.right='auto'; o.style.left=(x-o.offsetWidth-12)+'px'; o.style.top=top+'px'; }
-  if(mo){ mo.style.left=(x+wb+12)+'px'; mo.style.top=top+'px'; }
+function kopfMitteAnordnen0(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return;   /* Kopf-Vollbild: Stopp · Von vorne · Kästchen · Melodie zusammen mittig oben, bei wenig Platz in Zeilen (Wunsch Nutzer 08.12.2026) */
+  if(!H.classList.contains('kopfVoll')||(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)){ if(kb.style.left){ kb.style.left=''; kb.style.top=''; kopfBoxPlatz(); } return; }
+  const sicht=e=>e&&!e.hidden&&e.getClientRects().length, teile=[$('stoppOben'),$('btOben'),kb,$('melOben')].filter(sicht), G=12, maxB=innerWidth-24, zeilen=[[]]; let b=0;
+  teile.forEach(e=>{ const w=e.offsetWidth, z=zeilen[zeilen.length-1]; if(z.length&&b+G+w>maxB){ zeilen.push([e]); b=w; } else { b+=(z.length?G:0)+w; z.push(e); } });
+  let y=10; zeilen.forEach(z=>{ const breite=z.reduce((s2,e)=>s2+e.offsetWidth,0)+G*(z.length-1); let x=Math.max(12,Math.round((innerWidth-breite)/2)), h=0;
+    z.forEach(e=>{ e.style.right='auto'; e.style.bottom='auto'; e.style.left=x+'px'; e.style.top=y+'px'; x+=e.offsetWidth+G; h=Math.max(h,e.offsetHeight); });
+    const st2=$('kopfStatus'); y+=h+(z.includes(kb)&&kb.classList.contains('klein')&&st2&&st2.textContent?24:10); });
   buehneAnpassen(); }
 /* Schmaler Bildschirm (iPhone hochkant): Kopf-Kästchen rutscht unter den roten Knopf und den Backing-Track-Knopf, statt darunter zu liegen */
-function kopfBoxPlatz(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return; const vor=kb.style.top; kb.style.top='';
+function kopfBoxPlatz(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return; if(H.classList.contains('kopfVoll')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)) return; const vor=kb.style.top; kb.style.top='';
   if(H.classList.contains('kopfVoll')||H.classList.contains('liveKopf')){ const q=kb.getBoundingClientRect(); let unten=0;
     if(q.width>20) ['liveAus','kopfAus','btOben','melOben'].forEach(id=>{ const e=$(id); if(!e||e.hidden||!e.getClientRects().length) return; const r=e.getBoundingClientRect();
       if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top-1) unten=Math.max(unten,r.bottom); });

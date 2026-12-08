@@ -480,6 +480,15 @@
   #akkWahl .swk.bgGew{outline:5px solid #fff;outline-offset:3px}
   #bgKein[aria-pressed="true"]{background:#e5484d;border-color:#e5484d;color:#fff}
   #bgAuf.an{background:#e5484d;border-color:#e5484d;color:#fff}
+  /* Kugel-Blatt für eigene Begleitungen – Größe --kg passt sich dem Platz an */
+  #kugInnen{--kg:54px;display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--kg)*.28) calc(var(--kg)*.16);padding:calc(var(--kg)*.25) 8px}
+  #kugInnen .kgK{display:flex;flex-direction:column;align-items:center;gap:calc(var(--kg)*.08)}
+  #kugInnen .kgA{min-width:var(--kg);height:calc(var(--kg)*.56);padding:0 8px;border-radius:9px;font-weight:800;font-size:calc(var(--kg)*.36);line-height:calc(var(--kg)*.56);text-align:center;color:#111;box-sizing:border-box}
+  #kugInnen .kgA:empty{visibility:hidden}
+  #kugInnen .kgT{min-width:var(--kg);height:var(--kg);padding:0 4px;border-radius:calc(var(--kg)/2);border:3px solid #9aa3b2;background:#fff;font-weight:800;font-size:calc(var(--kg)*.38);line-height:calc(var(--kg) - 6px);text-align:center;color:#111;box-sizing:border-box}
+  #kugInnen .kgK.kgAn .kgT{border-color:#13894a;background:#c9f2d6}
+  #kugInnen .kgK.kgAn .kgA:not(:empty){box-shadow:0 0 0 3px #13894a}
+  #kugInnen .kgK.kgJetzt .kgT{background:#c0262d;border-color:#c0262d;color:#fff;box-shadow:0 0 0 4px #ffc56b}
 </style>
 </head>
 <body>
@@ -1496,7 +1505,7 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
   const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2); if(document.documentElement.classList.contains('kopfVoll')&&!rotU) kw=Math.min(kw,(r.width-260)/weisse);   /* runder roter Knopf unten rechts: Klaviatur bleibt frei davon */   /* Live spielen: Klaviatur so groß wie möglich */
   let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','kopfStatus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
-  let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=140; if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
+  let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&!LIED.blatt&&LIED.mel?90:140); if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
@@ -2131,9 +2140,16 @@ function blattAbc(B,akkAb,namen,proZeile){
   zeilen.forEach(z=>{ abc+=z.musik.replace(/^\s*\|?\s*/,'')+'\n'; if(hatText){ let w=''; z.text.forEach(tk=>{ w+=(w===''||w.endsWith('-')?'':' ')+tk; }); abc+='w: '+w+'\n'; } });
   return {abc,st};
 }
-function blattSoll(){ const H=document.documentElement, B=document.body; return !B.classList.contains('einspielen')&&!H.classList.contains('tpAn')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&LIED.blatt&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
+function blattSoll(){ const H=document.documentElement, B=document.body; return !B.classList.contains('einspielen')&&!H.classList.contains('tpAn')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&(LIED.blatt||LIED.mel)&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
 const BLATT={sch:'',el:[],k:-2};
-function blattZeigen(){ const bl=$('blatt'); if(!bl||bl.hidden||!window.ABCJS||!LIED||!LIED.blatt) return;
+/* Eigene Begleitung (08.12.2026, Wunsch Nutzer): statt Noten die Melodie als Kugeln, darüber die Akkordwechsel (in SW-Farbe) */
+function kugelBlatt(bl){ const w=bl.clientWidth, h=bl.clientHeight, sch='kug|'+LIED.titel+'|'+w+'|'+h+'|'+LIED.mel.length; if(BLATT.sch===sch) return; BLATT.sch=sch;
+  const ab=LIED.akkAb||[], ak=n=>{ let k=0; ab.forEach((a,i)=>{ if(a<=n.at+1e-6) k=i; }); return k; };
+  bl.innerHTML='<div id="kugInnen">'+LIED.mel.map((n,i)=>{ const k=ak(n), neu=i===0||ak(LIED.mel[i-1])!==k, m=LIED.noten[k]?LIED.noten[k].m:null, f=LIED.set?LIED.set.indexOf(m):-1;
+    return '<span class="kgK" data-i="'+i+'" data-a="'+k+'"><span class="kgA"'+(neu&&f>=0?' style="background:'+FARBE[f]+'"':'')+'>'+(neu&&m!=null?akkName(m):'')+'</span><span class="kgT">'+tonName(n.m)+'</span></span>'; }).join('')+'</div>';
+  { const n=LIED.mel.length; let g=30; for(let k=96;k>=30;k-=2){ const pro=Math.max(1,Math.floor((w-16+k*.16)/(k*1.16))), zl=Math.ceil(n/pro), hoch=zl*(k*1.64+k*.28)+k*.5; if(hoch<=h-8){ g=k; break; } } bl.firstChild.style.setProperty('--kg',g+'px'); }   /* so groß wie möglich, alles ohne Rollen sichtbar */
+  BLATT.el=[...bl.querySelectorAll('.kgK')].map(e=>({kug:true,akk:+e.dataset.a,at:LIED.mel[+e.dataset.i].at,g:[e]})); BLATT.k=-2; blattMarkieren(); }
+function blattZeigen(){ const bl=$('blatt'); if(bl&&!bl.hidden&&LIED&&!LIED.blatt&&LIED.mel) return kugelBlatt(bl); if(!bl||bl.hidden||!window.ABCJS||!LIED||!LIED.blatt) return;
   const w=bl.clientWidth-12, sc=w>=1000?1.45:w>=700?1.25:w>=480?1:.82, sw=Math.floor(w/sc)-12, pz=sw>=1100?4:sw>=430?3:2, sch=LIED.blatt.id+'|'+w+'|'+pz+'|'+(EN?1:0);
   if(BLATT.sch===sch) return; BLATT.sch=sch;
   const R=blattAbc(LIED.blatt,LIED.akkAb,LIED.noten.map(n=>akkName(n.m)),pz);
@@ -2144,6 +2160,8 @@ function blattZeigen(){ const bl=$('blatt'); if(!bl||bl.hidden||!window.ABCJS||!
   BLATT.el=R.st.map((p,i)=>({akk:p.akk,zeile:p.zeile,at:p.at,g:els[i]&&els[i].abselem?els[i].abselem.elemset||[]:[]})); BLATT.k=-2; blattMarkieren(); }
 function blattMarkieren(){ const bl=$('blatt'); if(!bl||bl.hidden||!BLATT.el.length) return;
   const k=st.spielart!=='imp'&&LIED&&LIED.akk?(laeuft?pos:pos-1):-1; if(k===BLATT.k) return; BLATT.k=k;
+  if(BLATT.el[0].kug){ let erst=null; BLATT.el.forEach(p=>{ const an=p.akk===k; p.g[0].classList.toggle('kgAn',an); if(an&&!erst) erst=p.g[0]; }); if(k<0||!(laeuft||melAn())) bl.querySelectorAll('.kgJetzt').forEach(e=>e.classList.remove('kgJetzt'));
+    if(!erst){ if(k<0) bl.scrollTo({top:0}); return; } const a=erst.getBoundingClientRect(), c=bl.getBoundingClientRect(); if(a.top<c.top+4||a.bottom>c.bottom-4) bl.scrollTo({top:Math.max(0,bl.scrollTop+a.top-c.top-12),behavior:'smooth'}); return; }
   bl.querySelectorAll('.blattAn').forEach(e=>e.classList.remove('blattAn')); if(k<0||!(laeuft||melAn())){ bl.querySelectorAll('.blattJetzt').forEach(e=>e.classList.remove('blattJetzt')); bl.querySelectorAll('.blattPunkt').forEach(e=>e.remove()); } bl.querySelectorAll('.blattFeld').forEach(e=>e.remove());
   const svg=bl.querySelector('svg'); if(!svg||k<0) { if(k<0) bl.scrollTo({top:0}); return; }
   const zeilen={}; BLATT.el.forEach(p=>{ if(p.akk!==k) return; p.g.forEach(g=>{ g.classList.add('blattAn'); try{ const b=g.getBBox(); const z=zeilen[p.zeile]||(zeilen[p.zeile]={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9}); z.x0=Math.min(z.x0,b.x); z.y0=Math.min(z.y0,b.y); z.x1=Math.max(z.x1,b.x+b.width); z.y1=Math.max(z.y1,b.y+b.height); }catch(e){} }); });
@@ -2151,6 +2169,7 @@ function blattMarkieren(){ const bl=$('blatt'); if(!bl||bl.hidden||!BLATT.el.len
   if(erst){ const a=erst.getBoundingClientRect(), c=bl.getBoundingClientRect(); if(a.top<c.top+4||a.bottom>c.bottom-4) bl.scrollTo({top:Math.max(0,bl.scrollTop+a.top-c.top-12),behavior:'smooth'}); } }
 /* gerade klingende Melodienote zusätzlich markieren (08.12.2026, Wunsch Nutzer): rot mit orangem Feld */
 function blattNote(at){ const bl=$('blatt'); if(!bl||bl.hidden||!BLATT.el.length) return; const a=Math.round(at*48);
+  if(BLATT.el[0].kug){ bl.querySelectorAll('.kgJetzt').forEach(e=>e.classList.remove('kgJetzt')); const p=BLATT.el.find(p=>Math.abs(p.at-at)<1e-3); if(p){ p.g[0].classList.add('kgJetzt'); if(typeof anschlag==='function') anschlag(p.g[0].lastChild); } return; }
   bl.querySelectorAll('.blattJetzt').forEach(e=>e.classList.remove('blattJetzt')); bl.querySelectorAll('.blattPunkt').forEach(e=>e.remove());
   const svg=bl.querySelector('svg'); if(!svg) return; let box=null;
   BLATT.el.forEach(p=>{ if(p.at!==a) return; p.g.forEach(g=>{ g.classList.add('blattJetzt'); try{ const b=g.getBBox(); box=box?{x0:Math.min(box.x0,b.x),y0:Math.min(box.y0,b.y),x1:Math.max(box.x1,b.x+b.width),y1:Math.max(box.y1,b.y+b.height)}:{x0:b.x,y0:b.y,x1:b.x+b.width,y1:b.y+b.height}; }catch(e){} }); });

@@ -1,7 +1,7 @@
 // Touch-Keyboard – Offline-Speicher (Service Worker)
 // Beim ersten Öffnen mit Internet werden App, Lieder und alle Klänge gespeichert.
 // Danach läuft die App auch ohne Internet. Bei Änderungen VERSION erhöhen.
-const VERSION='sw-touchpiano-v28';
+const VERSION='sw-touchpiano-v29';
 const DATEIEN=[
 "./",
 "index.html",
@@ -15,6 +15,7 @@ const DATEIEN=[
 "../band-kopf/backing/g-dur-95.mp3",
 "../band-kopf/backing/g-dur-110.mp3",
 "../tischharfe/lieder.js?v=41",
+"../lib/abcjs-basic-6.4.4.min.js",
 "../riff-steuerung.js?v=3",
 "../tischharfe/klaenge/marimba/54.mp3",
 "../tischharfe/klaenge/marimba/57.mp3",

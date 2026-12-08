@@ -27,7 +27,7 @@ In der Mitte steht das große Touch-Keyboard-Logo (ein Finger tippt auf die grü
 **Unten – was wird gespielt?**
 
 - **🎵 Lied spielen** – ⭐-Lieder (höchstens 5 Töne): jede Taste = ein SoundWhacker (SW1 = tiefster Ton, SW5 = höchster; auf den Tasten stehen nur die Tonnamen). Lieder mit mehr Tönen: jede Taste klingt, der richtige Ton bringt das Lied weiter.
-- **🎸 Akkorde spielen** – eine Taste des nächsten Akkords antippen = der Akkord spielt. Der aktuelle Akkord ist grün – alle seine Tasten.
+- **🎸 Akkorde spielen** – eine Taste des nächsten Akkords antippen = der Akkord spielt. Der aktuelle Akkord ist grün – alle seine Tasten. **🎼 Noten:** Bei Liedern mit Melodie stehen über der Klaviatur die **Noten** mit **Akkordnamen** darüber und, wo vorhanden, dem **Liedtext**. Der Akkord, bei dem ihr gerade seid, ist **grün markiert**, die gerade klingende Melodienote **rot mit orangem Feld**; die Noten rollen von selbst weiter. Bei **eigenen Begleitungen** (siehe „Akkorde zu meinem Lied“) erscheint die Melodie als **Kugeln mit Tonnamen**, darüber in SW-Farbe der Akkord, wo er wechselt – so seht ihr genau, wann der nächste Akkord kommt. Die Klaviatur steht etwas kleiner darunter und lässt sich weiter antippen. Auf sehr kleinen Bildschirmen (iPhone) bleiben die Noten weg.
 - **🎲 Improvisieren** – die Klaviatur zeigt nur die Tasten der eingestellten Tonart und Skala. Eine Taste antippen = genau dieser Ton. SoundWhacker oder Touchpad = ein Zufallston aus der Skala, seine Taste wird grün.
 
 ## Spielen
@@ -63,4 +63,4 @@ Unter **„🎸 Akkorde einspielen“** gibt es oben zwei Knöpfe: **„🎸 Ohn
    - **Antippen:** Akkord-Knopf wählen (oder SW drücken), dann einen Ton in der Kugelreihe antippen – ab diesem Ton gilt der Akkord. **„– Kein Wechsel“** und dann einen Ton antippen entfernt einen Akkord wieder.
    Der erste Ton hat immer einen Akkord.
 4. **„▶ Anhören“** spielt Melodie und Akkorde zusammen, die klingende Kugel leuchtet grün.
-5. Namen eingeben und **„💾 Speichern“**. Die Begleitung steht danach unter **„🎸 Akkorde spielen“** bei „Meine Akkordfolgen“ – mit Klang und Lautstärke für die Melodie, Melodie an/aus, Tempo und Vorspielen. Die Melodie wird mitgespeichert, auch beim Herunterladen.
+5. Namen eingeben und **„💾 Speichern“**. Die Begleitung steht danach unter **„🎸 Akkorde spielen“** bei „Meine Akkordfolgen“ – mit Kugel-Notenreihe, Klang und Lautstärke für die Melodie, Melodie an/aus, Tempo und Vorspielen. Die Melodie wird mitgespeichert, auch beim Herunterladen.

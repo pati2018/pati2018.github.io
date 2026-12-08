@@ -231,19 +231,19 @@
   body:not(.vollbild):not(.einspielen) #buehnenBox{display:none}
   #hauptLeiste, #kWahl{background:none;border:0;padding:0}
   .kFeld label{width:100%} .leiste .kFeld select{max-width:none}
-  #hall{width:100%!important}
+  #hall,#melHall{width:100%!important}
   #hauptLeiste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:34px}
   #hauptLeiste > #ansichtKnoepfe{grid-column:1/-1}
   .kFeld{display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.04);border:1.5px solid var(--linie);border-radius:16px;padding:14px}
   .kFeld label{display:flex;flex-direction:column;gap:6px;font-size:18px;font-weight:700}
   .kFeld select{width:100%;min-height:52px;font-size:18px}
   .hallKopf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%} .hallKopf #hallWert{font-weight:400;font-size:16px}
-  #hall{width:100%;height:48px;margin:0;accent-color:var(--gold);touch-action:none}
-  #hall::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:#2a3658}
-  #hall::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:40px;height:40px;border-radius:50%;background:var(--gold);border:3px solid #fff;margin-top:-13px}
-  #hall::-moz-range-track{height:14px;border-radius:7px;background:#2a3658}
-  #hall::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:var(--gold);border:3px solid #fff}
-  #hall{-webkit-appearance:none;appearance:none;background:transparent}
+  #hall,#melHall{width:100%;height:48px;margin:0;accent-color:var(--gold);touch-action:none}
+  #hall::-webkit-slider-runnable-track,#melHall::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:#2a3658}
+  #hall::-webkit-slider-thumb,#melHall::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:40px;height:40px;border-radius:50%;background:var(--gold);border:3px solid #fff;margin-top:-13px}
+  #hall::-moz-range-track,#melHall::-moz-range-track{height:14px;border-radius:7px;background:#2a3658}
+  #hall::-moz-range-thumb,#melHall::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:var(--gold);border:3px solid #fff}
+  #hall,#melHall{-webkit-appearance:none;appearance:none;background:transparent}
   #kWahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
   #kWahl .kw{min-height:84px;border-radius:18px;font-size:22px;font-weight:800;font-family:inherit;color:#fff;background:#1a2442;border:2px solid var(--gold);cursor:pointer;touch-action:manipulation}
   #kWahl .kw[aria-pressed="true"]{background:var(--gold);color:#111}
@@ -299,7 +299,7 @@
   #melOben[aria-pressed="false"]{opacity:.75;border-style:dashed}
   #btOben[aria-pressed="true"]{background:#46b37b;color:#fff}
   /* Hauptseite (Wunsch Nutzer 04.12.2026): statt Lied/Klang/Hall ein großes Logo – Lied, Klang und Hall gibt es jetzt auf der Spielen-Seite */
-  body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel{display:none!important}
+  body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel, body:not(.vollbild):not(.einspielen) #melKlangLabel{display:none!important}
   #logoMitte{display:none}
   body:not(.vollbild):not(.einspielen) #logoMitte{display:block;width:min(900px,100%);margin:20px auto 0}
   body:not(.vollbild):not(.einspielen) #hauptLeiste{margin-top:0}   /* Abstand über dem Logo = Abstand unter dem Logo (Wunsch Nutzer) */
@@ -328,14 +328,14 @@
   #spielOben{display:none}
   body.vollbild:not(.einspielen) #spielOben{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;margin:6px auto 0;padding:0 12px;max-width:1100px}
   html.tpAn #spielOben, html.liveAn #spielOben, html.kopfVoll #spielOben{display:none!important}
-  #spielOben .kFeld, #spielOben #klangLabel{flex-direction:row;align-items:center;gap:12px;padding:8px 14px;border-radius:14px;max-width:none;width:auto;margin:0}
+  #spielOben .kFeld, #spielOben #klangLabel,#spielOben #melKlangLabel{flex-direction:row;align-items:center;gap:12px;padding:8px 14px;border-radius:14px;max-width:none;width:auto;margin:0}
   #spielOben .kFeld label{flex-direction:row;align-items:center;gap:8px;width:auto;font-size:16px;white-space:nowrap}
   #spielOben .kFeld select{width:auto;min-width:150px;max-width:280px;min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--gold);background:#0f1730;color:var(--text)}
-  #spielOben #hallWert{display:none}   /* nur der Regler, keine Erklärung */
-  #spielOben .hallL{flex-direction:row!important;align-items:center;gap:10px} #spielOben .hallKopf{width:auto;gap:6px} #spielOben #hall{width:min(200px,26vw)}
-  @media (max-width:1000px){ #spielOben .kFeld select{min-width:0;max-width:200px} #spielOben #hall{width:140px} }
-  @media (max-width:800px){ #spielOben .kFeld select{max-width:165px;font-size:15px} #spielOben #hall{width:105px} #spielOben .kFeld, #spielOben #klangLabel{padding:6px 10px;gap:8px} }
-  @media (max-width:700px){ #spielOben{gap:8px} #spielOben .kFeld, #spielOben #klangLabel{padding:6px 10px;gap:8px} #spielOben .kFeld select{min-width:0;max-width:150px;font-size:15px} #spielOben #hall{width:90px} #spielOben .kFeld label{font-size:14px;gap:6px} }
+  #spielOben #hallWert,#spielOben #melHallWert{display:none}   /* nur der Regler, keine Erklärung */
+  #spielOben .hallL{flex-direction:row!important;align-items:center;gap:10px} #spielOben .hallKopf{width:auto;gap:6px} #spielOben #hall,#melHall{width:min(200px,26vw)}
+  @media (max-width:1000px){ #spielOben .kFeld select{min-width:0;max-width:200px} #spielOben #hall,#melHall{width:140px} }
+  @media (max-width:800px){ #spielOben .kFeld select{max-width:165px;font-size:15px} #spielOben #hall,#melHall{width:105px} #spielOben .kFeld, #spielOben #klangLabel,#spielOben #melKlangLabel{padding:6px 10px;gap:8px} }
+  @media (max-width:700px){ #spielOben{gap:8px} #spielOben .kFeld, #spielOben #klangLabel,#spielOben #melKlangLabel{padding:6px 10px;gap:8px} #spielOben .kFeld select{min-width:0;max-width:150px;font-size:15px} #spielOben #hall,#melHall{width:90px} #spielOben .kFeld label{font-size:14px;gap:6px} }
   #liveAus, #kopfAus{position:fixed;right:18px;top:14px;z-index:9500;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #fff;background:#e5484d;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;overflow:hidden;touch-action:none}
   #liveAus[hidden], #kopfAus[hidden]{display:none}
   #liveAus i, #kopfAus i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35);pointer-events:none}
@@ -418,10 +418,10 @@
   /* Kopf-Keyboard ohne Touch (Wunsch Nutzer 07.12.2026): Touchpad und Live Touch entfernt – nur Kopf und Augen */
   #touchKnopf,#liveKnopf,#touchPad{display:none!important}
   /* 🔊 Vorhören neben Klang (Wunsch Nutzer 07.12.2026) */
-  #klangProbe{min-height:44px;padding:6px 14px;font-size:16px;white-space:nowrap;border-radius:12px}
-  #klangProbe[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
-  body.einspielen #klangProbe{align-self:flex-start}
-  @media (max-width:600px){ #spielOben #klangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} #spielOben #klangProbe{min-height:40px;font-size:15px;padding:4px 12px} }
+  #klangProbe,#melProbe{min-height:44px;padding:6px 14px;font-size:16px;white-space:nowrap;border-radius:12px}
+  #klangProbe[aria-pressed="true"],#melProbe[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
+  body.einspielen #klangProbe,#melProbe{align-self:flex-start}
+  @media (max-width:600px){ #spielOben #klangLabel,#spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} #spielOben #klangProbe,#melProbe{min-height:40px;font-size:15px;padding:4px 12px} }
   /* ☕ Kaffee-Knopf (07.12.2026, Wunsch Nutzer): nur auf der Startseite, Link in KAFFEE_LINK */
   #kaffee{text-align:center;margin:20px 0 12px}
   #kaffeeLink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:999px;background:rgba(242,207,58,.08);color:#f2cf3a;border:1.5px solid rgba(242,207,58,.55);font-weight:600;font-size:.95rem;text-decoration:none}   /* dezent (Wunsch Nutzer 07.12.2026): nicht grellgelb, kleiner */
@@ -436,6 +436,12 @@
   body.modus-lieder:not(.vollbild) #spielZeile{display:flex!important}
   #kfLied #melKnopf{min-height:44px;padding:6px 14px;font-size:16px;margin-left:10px;white-space:nowrap}
   #kfLied #melKnopf[aria-pressed="false"]{opacity:.7}
+  /* Klang – Akkorde / Klang – Melodie untereinander, gleich breit (Wunsch Nutzer 08.12.2026) */
+  #melKlangLabel[hidden]{display:none!important} body.einspielen #melKlangLabel{display:none!important}
+  body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{width:min(640px,calc(100vw - 24px));min-width:0;max-width:100%;box-sizing:border-box;justify-content:space-between}
+  body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 auto;justify-content:space-between}
+  body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:200px;max-width:200px;min-width:0}
+  @media (max-width:600px){ #spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;min-width:0} body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:auto;flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px)} }
 </style>
 </head>
 <body>
@@ -457,8 +463,10 @@
 
   <div class="leiste" id="hauptLeiste">
     <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button></div>
-    <div class="kFeld" id="klangLabel"><label>Klang <select id="klang"></select></label><button type="button" class="knopf" id="klangProbe" aria-label="Klang vorhören">🔊 Vorhören</button>
+    <div class="kFeld" id="klangLabel"><label><span id="klangName">Klang</span> <select id="klang"></select></label><button type="button" class="knopf" id="klangProbe" aria-label="Klang vorhören">🔊 Vorhören</button>
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label></div>
+    <div class="kFeld" id="melKlangLabel" hidden><label>Klang – Melodie <select id="melKlang"></select></label><button type="button" class="knopf" id="melProbe" aria-label="Melodie-Klang vorhören">🔊 Vorhören</button>
+      <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="melHallWert"></span></span><input type="range" id="melHall" min="0" max="100" step="5" value="20" aria-describedby="melHallWert"></label></div>
     <div class="kFeld" id="kfAuf" hidden><label>Aufstellung <select id="aufstellung"><option value="reihe">Reihe</option><option value="halbkreis">Halbkreis</option><option value="kreis">Kreis</option><option value="u">offenes U</option><option value="frei">✋ Frei (selbst schieben)</option></select></label></div>
     <div hidden><button class="gross" id="start">▶ Start</button><label id="tempoLabel">Tempo <input type="range" id="tempo" min="40" max="130" step="5" value="100" aria-describedby="tempoWert"> <span id="tempoWert"></span></label></div>
     <span id="ansichtKnoepfe"><button type="button" class="knopf" id="vorspielKnopf"></button><button type="button" class="knopf" id="figurKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="schiebKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="kopfKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="augenKnopf" aria-pressed="false"></button><button type="button" class="knopf" id="kopfAuf" hidden></button><button type="button" class="knopf" id="touchKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveKopfKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="liveAugenKnopf" aria-pressed="false" hidden></button><button type="button" class="knopf" id="btKnopf" aria-pressed="false" hidden></button></span>
@@ -602,7 +610,7 @@ function el(t,a,p){ const e=document.createElementNS(NS,t); for(const k in a) e.
 
 // ---------- Einstellungen ----------
 const KEY='band-kopf', LKEY='whacker-band-lieder';   // eigene Lieder teilt sie sich mit der SoundWhacker Band
-let st={lied:'lied:freude',tempo:100,aufstellung:'halbkreis',klang:'marimba',modus:'vor',spielart:'fest',reiheN:5,hall:20,akkSet:null,festFrei:false,imp:null,mischen:false,sprache:'de'};
+let st={lied:'lied:freude',tempo:100,aufstellung:'halbkreis',klang:'marimba',modus:'vor',spielart:'fest',reiheN:5,hall:20,melKlang:'floete',melHall:20,akkSet:null,festFrei:false,imp:null,mischen:false,sprache:'de'};
 try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
 /* Beim Öffnen immer: Mitspielen → Feste SW-Töne / Akkorde → Alle jederzeit (Wunsch Nutzer). Lied, Klang usw. bleiben wie zuletzt. */
 if(!['lied','akk','imp'].includes(st.wahl)) st.wahl='lied';
@@ -697,7 +705,7 @@ const liedTitel=l=>EN&&LIED_EN[l.id]||l.titel;
 AKK_DEMOS.forEach(d=>{ if(!d.mel||!window.HARFE) return; const l=HARFE.LIEDER.find(x=>x.id===d.mel); if(!l) return;
   const ns=[...new Set(d.folge.map(([f])=>d.set[f-1]))]; d.titel=liedTitel(l)+' ('+ns.map(akkName).join(' – ')+')'; });
 for(const id in KLAENGE){ const K=KLAENGE[id]; if(!K.pfad){ K.pfad='../tischharfe/klaenge/'+id+'/'; K.toene=Object.fromEntries((K.schlag?SCHLAG_NAME.map((x,i)=>55+i):ST_TOENE).map(m=>[m,m])); } }
-let ctx=null, master, dry, wet; const hallWert=()=>Math.pow(st.hall/100,1.3)*1.1; const puffer={}, lade={};
+let ctx=null, master, dry, wet, mdry, mwet; const melHallWert=()=>Math.pow((st.melHall==null?20:st.melHall)/100,1.3)*1.1; const hallWert=()=>Math.pow(st.hall/100,1.3)*1.1; const puffer={}, lade={};
 /* iPad/iPhone: 'playback' = die App klingt allein (auch bei Stummschalter), 'ambient' = mischt sich mit anderen Apps,
    z. B. einem Backing-Track aus GarageBand, der im Hintergrund läuft (Schalter „Mit GarageBand“) */
 /* Immer „mit anderer Musik mischen“ (Wunsch Nutzer): GarageBand, Spotify … laufen weiter, die Band spielt mit.
@@ -725,6 +733,7 @@ function audio(){
   const conv=ctx.createConvolver(), sr=ctx.sampleRate, n=Math.floor(sr*2.2), b=ctx.createBuffer(2,n,sr);
   for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2); }
   conv.buffer=b; conv.connect(wet); wet._in=conv;
+  mdry=ctx.createGain(); mwet=ctx.createGain(); mdry.gain.value=.9; mwet.gain.value=melHallWert(); mdry.connect(master); mwet.connect(master); const conv2=ctx.createConvolver(); conv2.buffer=b; conv2.connect(mwet); mwet._in=conv2;   /* eigener Hall für die Melodie */
   ladeKlang(st.klang); if(st.modus==='imp'||st.spielart==='imp') st.imp.klang.forEach(k=>ladeKlang(k));
 }
 function tonNeu(){ const alt=ctx; ctx=null; try{ alt.close(); }catch(e){} /* geladene Klänge (AudioBuffer) gelten auch im neuen Context – nichts neu laden */
@@ -744,20 +753,20 @@ function ton(fig, midi, wann, dauer, frei, kid){   // kid = eigenes Instrument (
   const dr=!!(KLAENGE[kl]&&KLAENGE[kl].schlag)&&puffer[kl]===B;
   if(dr){ if(!frei&&!(LIED&&LIED.schlag)) midi=setVon().sw[fig]||55; while(midi<55) midi+=12; while(midi>84) midi-=12; }
   const naechster=m=>{ let best=null; for(const k in B){ const v=+k; if(best===null||Math.abs(v-m)<Math.abs(best-m)) best=v; } return best; };
-  const t=Math.max(ctx.currentTime+.005, wann||0), g=ctx.createGain();
+  const t=Math.max(ctx.currentTime+.005, wann||0), g=ctx.createGain(); const istMel=(fig==='mel'||fig==='melprobe')&&mdry, DRY=istMel?mdry:dry, WET=istMel?mwet._in:wet._in;
   const p=(KLAENGE[kl]||KLAENGE.marimba).pegel*.8;
   let src;
   if(!dr&&istAkk(midi)){   // Akkord: alle Töne leicht gestaffelt (wie angeschlagen), Bass etwas leiser
     const quellen=akkToene(midi).map((m,j)=>{ const b=naechster(m), q=ctx.createBufferSource(), gj=ctx.createGain();
       q.buffer=B[b]; q.playbackRate.value=Math.pow(2,(m-b)/12); gj.gain.value=j===0?.7:1; q.connect(gj); gj.connect(g); q.start(t+j*.012);
       try{ q.stop(t+.06+q.buffer.duration/q.playbackRate.value); }catch(e){} return q; });
-    g.gain.setValueAtTime(p*.5,t); g.connect(dry); g.connect(wet._in);
+    g.gain.setValueAtTime(p*.5,t); g.connect(DRY); g.connect(WET);
     src={stop:x=>quellen.forEach(q=>{ try{ q.stop(x); }catch(e){} }), akk:true};
   } else {
     const best=naechster(midi); src=ctx.createBufferSource();
     src.buffer=B[best]; src.playbackRate.value=Math.pow(2,(midi-best)/12);
     g.gain.setValueAtTime(p,t);
-    src.connect(g); g.connect(dry); g.connect(wet._in); src.start(t);
+    src.connect(g); g.connect(DRY); g.connect(WET); src.start(t);
   }
   if(dr){ const v={s:src,g,t0:t,los:true};   // Schlagzeug/Geräusche klingen immer aus (wie ein echtes Becken)
     if(setVon()===SETS.fx){ const fx=frei?'k':fig, alt=fxStimme[fx]; if(alt){ try{ alt.g.gain.setTargetAtTime(0,t,.05); alt.s.stop(t+.4); }catch(e){} } fxStimme[fx]=v; }   // lange Geräusche nicht übereinander stapeln
@@ -987,15 +996,15 @@ function start(){
 }
 function stopp(){ impStop(); melStopp(); plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); plan=[]; if(ctx) stimmen.forEach((v,i)=>{ if(v){ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,.05); v.s.stop(ctx.currentTime+.3); }catch(e){} stimmen[i]=null; } }); clearTimeout(timer); laeuft=false; $('start').textContent=st.modus==='mit'?'↺ Von vorne':'▶ Start'; }
 // ---------- Begleiten: Melodie läuft leise mit und wartet auf den nächsten Akkord ----------
-const MEL_KLANG='floete'; let melTo=[];
+const melKlangId=()=>(KLAENGE[st.melKlang]&&!KLAENGE[st.melKlang].schlag)?st.melKlang:'floete'; let melTo=[];   /* Klang – Melodie, Standard Flöte (Wunsch Nutzer 08.12.2026) */
 function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
 function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
-function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[MEL_KLANG]) ladeKlang(MEL_KLANG); const sp=sekProSchlag();
+function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[melKlangId()]) ladeKlang(melKlangId()); const sp=sekProSchlag();
   LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
-    melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); if(melAn()) tonOhneBlitz('mel',n.m,w,d,true,MEL_KLANG); blattNote(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
+    melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); if(melAn()) tonOhneBlitz('mel',n.m,w,d,true,melKlangId()); blattNote(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
 function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
   const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
-function melKnopfZeigen(){ const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
+function melKnopfZeigen(){ melKlangZeigen(); const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
 $('melKnopf').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()&&!laeuft) melStopp(); $('melKnopf').blur(); });
 $('melOben').addEventListener('pointerdown',e=>e.stopPropagation());
 $('melOben').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()&&!laeuft) melStopp(); $('melOben').blur(); });
@@ -1285,6 +1294,31 @@ function hallZeigen(){ const v=st.hall; $('hallWert').textContent=v+' % '+(v===0
 /* Nach einer Unterbrechung (Anruf, andere App, GarageBand) Ton wieder einschalten */
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); });
 $('hall').value=st.hall; hallZeigen(); $('hall').oninput=()=>{ st.hall=+$('hall').value; merke(); hallZeigen(); };
+/* Klang – Melodie (Wunsch Nutzer 08.12.2026): eigener Klang + Vorhören + Hall für die Melodie bei Akkordfolgen mit Melodie */
+function melKlangZeigen(){ const mit=!!(LIED&&LIED.mel&&LIED.akk); const m=$('melKlangLabel'); if(m) m.hidden=!mit; document.body.classList.toggle('mitMel',mit);
+  const kn=$('klangName'); if(kn) kn.textContent=mit?L('Klang – Akkorde','Sound – chords'):L('Klang','Sound'); }
+{ const mk=$('melKlang'); [...$('klang').children].forEach(n=>{ const c=n.cloneNode(true); if(c.tagName==='OPTGROUP'&&[...c.children].every(o=>KLAENGE[o.value]&&KLAENGE[o.value].schlag)) return; if(c.tagName==='OPTGROUP') [...c.children].forEach(o=>{ if(KLAENGE[o.value]&&KLAENGE[o.value].schlag) o.remove(); }); else if(KLAENGE[c.value]&&KLAENGE[c.value].schlag) return; mk.appendChild(c); });
+  mk.value=melKlangId(); mk.onchange=()=>{ st.melKlang=mk.value; merke(); audio(); ladeKlang(st.melKlang); mk.blur(); }; }
+function melHallZeigen(){ const v=st.melHall==null?20:st.melHall; $('melHallWert').textContent=v+' %'; if(mwet) mwet.gain.setTargetAtTime(melHallWert(),ctx.currentTime,.05); }
+$('melHall').value=st.melHall==null?20:st.melHall; melHallZeigen(); $('melHall').oninput=()=>{ st.melHall=+$('melHall').value; merke(); melHallZeigen(); };
+$('melHall').addEventListener('change',()=>$('melHall').blur());
+(function(){ const h=$('melHall'); let id=null;   /* selbst ziehen wie beim Hall der Akkorde (Seite ist im Vollbild festgestellt) */
+  const setze=e=>{ const r=h.getBoundingClientRect(), d=18, f=Math.min(1,Math.max(0,(e.clientX-r.left-d)/Math.max(1,r.width-2*d)));
+    const v=Math.round(f*100/5)*5; if(+h.value!==v){ h.value=v; h.dispatchEvent(new Event('input',{bubbles:true})); } };
+  h.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); id=e.pointerId; try{ h.setPointerCapture(id); }catch(_){ } setze(e); });
+  h.addEventListener('pointermove',e=>{ if(e.pointerId===id) setze(e); });
+  const los=e=>{ if(e.pointerId!==id) return; id=null; h.dispatchEvent(new Event('change',{bubbles:true})); };
+  h.addEventListener('pointerup',los); h.addEventListener('pointercancel',los); })();
+const MPROBE={t:[]};
+async function melProbe(){ const k=$('melProbe'); k.blur(); MPROBE.t.forEach(clearTimeout); MPROBE.t=[];
+  audio(); const kl=melKlangId(); if(!puffer[kl]){ k.textContent=L('⏳ Lädt …','⏳ Loading …'); try{ await ladeKlang(kl); }catch(e){} }
+  if(!puffer[kl]){ k.textContent=L('🔊 Vorhören','🔊 Preview'); return; }
+  const sp=Math.min(.45,sekProSchlag()), noten=(LIED&&LIED.mel?LIED.mel:[]).filter(n=>n.at<8), t0=ctx.currentTime+.05;   /* die ersten Takte der Liedmelodie */
+  const folge=noten.length?noten:[{m:72,at:0,dur:1},{m:76,at:1,dur:1},{m:79,at:2,dur:1},{m:84,at:3,dur:2}], ende=Math.max(...folge.map(n=>n.at+n.dur));
+  k.setAttribute('aria-pressed','true'); k.textContent=L('🔊 Hört …','🔊 Playing …');
+  folge.forEach(n=>{ try{ tonOhneBlitz('melprobe',n.m,t0+n.at*sp,Math.max(.15,n.dur*sp*.9),true,kl); }catch(e){} });
+  MPROBE.t.push(setTimeout(()=>{ k.setAttribute('aria-pressed','false'); k.textContent=L('🔊 Vorhören','🔊 Preview'); },(ende*sp+.9)*1000)); }
+$('melProbe').onclick=melProbe;
 function tempoZeigen(){ const v=st.tempo; $('tempoWert').textContent=v+' % '+(v<=60?'(langsam zum Üben)':v<=85?'(gemütlich)':v<=105?'(normal)':'(schnell)'); }
 $('tempo').value=st.tempo; tempoZeigen(); $('tempo').oninput=()=>{ st.tempo=+$('tempo').value; merke(); tempoZeigen(); };
 // Bühne passt sich dem freien Platz an: alle Figuren sind ohne Scrollen zu sehen (iPad, iPhone, PC)
@@ -1317,9 +1351,9 @@ function vollbild(an){ setTimeout(()=>{ try{ bandGroesse(); }catch(e){} },80);
     else { $('start').after(g); vv._heim.insertBefore(vv,vv._nach&&vv._nach.parentNode===vv._heim?vv._nach:null); vv.after(va); } }
   /* Spielen-Seite (Wunsch Nutzer 04.12.2026): Lied, Klang und Hall in einer Reihe über der Klaviatur – die echten Felder werden hierher umgehängt */
   { let R=$('spielOben'); if(!R){ R=document.createElement('div'); R.id='spielOben'; $('buehne').before(R); }
-    const kl=$('kfLied'), kk=$('klangLabel'), heim=$('hauptLeiste');
-    if(an&&!document.body.classList.contains('einspielen')) R.append(kl,kk);
-    else if(kl.parentNode===R){ heim.prepend(kl,kk); } }
+    const kl=$('kfLied'), kk=$('klangLabel'), mk=$('melKlangLabel'), heim=$('hauptLeiste');
+    if(an&&!document.body.classList.contains('einspielen')) R.append(kl,kk,mk);
+    else if(kl.parentNode===R){ heim.prepend(kl,kk); kk.after(mk); } }
   setTimeout(()=>{ try{ figurenZeigen(); }catch(e){} },0);
   const d=document, de=d.documentElement; document.body.classList.toggle('vollbild',an); zoomSperre(an); document.querySelector('.wrap').scrollTop=0;
   const touch=navigator.maxTouchPoints>0||/iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -1354,7 +1388,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus':'✕ Play live off','✕ Kopf aus':'✕ Head off','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'Klang – Melodie':'Sound – melody','Klang – Akkorde':'Sound – chords','👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus':'✕ Play live off','✕ Kopf aus':'✕ Head off','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','🎵 Melodie: an':'🎵 Melody: on','🎵 Melodie: aus':'🎵 Melody: off','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',

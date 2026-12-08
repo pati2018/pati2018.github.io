@@ -400,6 +400,8 @@
   body.modus-lieder:not(.vollbild) #spielZeile{display:flex!important}
   #kfLied #melKnopf{min-height:44px;padding:6px 14px;font-size:16px;margin-left:10px;white-space:nowrap}
   #kfLied #melKnopf[aria-pressed="false"]{opacity:.7}
+  #kfLied #melKnopf, #kfLied #melKnopf[aria-pressed]{border:1.5px solid var(--gold)!important}
+  #kfLied #melKnopf[aria-pressed="false"]{border-style:dashed!important;opacity:.75}   /* aus = gestrichelt wie oben im Kopf-Vollbild (Wunsch Nutzer) */   /* immer gelb umrahmt (Wunsch Nutzer 08.12.2026) */
   /* Klang – Akkorde / Klang – Melodie untereinander, gleich breit (Wunsch Nutzer 08.12.2026) */
   #melKlangLabel[hidden]{display:none!important} body.einspielen #melKlangLabel{display:none!important}
   body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{width:min(640px,calc(100vw - 24px));min-width:0;max-width:100%;box-sizing:border-box;justify-content:space-between}
@@ -953,15 +955,25 @@ function start(){
   audio(); if(laeuft){ stopp(); return; }
   if(!puffer[st.klang]){ ladeKlang(st.klang); const warte=()=>{ if(puffer[st.klang]||!lade[st.klang]) start(); else setTimeout(warte,150); }; return setTimeout(warte,150); }
   laeuft=true; $('start').textContent='■ Stopp'; pos=0; bandZeigen(); if(typeof vorspielKnopfZeigen==='function') vorspielKnopfZeigen();
-  const VOR=.35, t0=ctx.currentTime+VOR, p0=performance.now()+VOR*1000; let t=0; const sp=sekProSchlag();
-  plan=LIED.noten.map((n,k)=>{ const at=t; t+=n.dur*sp; return {k,n,at}; });
+  vorspielenAb(0,.35); }
+/* Vorspielen ab Schlag „ab“ planen – auch zum Umplanen, wenn das Tempo während des Spielens geändert wird (Wunsch Nutzer 08.12.2026) */
+let VS=null; const VSG={b:-1,m:-1};   /* zuletzt schon angestoßener Akkord-/Melodie-Schlag (nicht doppelt spielen) */
+function vorspielenAb(ab,VOR,melAb){
+  const t0=ctx.currentTime+VOR, p0=performance.now()+VOR*1000; let t=0, b=0; const sp=sekProSchlag(); VS={t0,sp,ab};
+  plan=[]; LIED.noten.forEach((n,k)=>{ const nb=b; b+=n.dur; if(nb<ab-1e-6) return; const at=(nb-ab)*sp; t=at+n.dur*sp; plan.push({k,n,at,nb}); }); if(ab===0&&melAb==null){ VSG.b=-1; VSG.m=-1; }
   // Jeder Ton wird kurz vorher genau geplant (so kann „Stopp“ alles sofort beenden)
   plan.forEach(p=>{ const i=figFuer(p.k);
-    p.to=setTimeout(()=>{ ton(i,p.n.m,t0+p.at,Math.min(p.n.dur*.92,p.n.l||99)*sp); F[i].hit=p0+p.at*1000; F[i].live=false; },Math.max(0,(VOR+p.at)*1000-250));
+    p.to=setTimeout(()=>{ VSG.b=Math.max(VSG.b,p.nb); ton(i,p.n.m,t0+p.at,Math.min(p.n.dur*.92,p.n.l||99)*sp); F[i].hit=p0+p.at*1000; F[i].live=false; },Math.max(0,(VOR+p.at)*1000-250));
     p.to2=setTimeout(()=>{ pos=p.k; bandZeigen(); },(VOR+p.at)*1000); });
-  melStopp(); melSpielen(0,1e9,t0,true);
+  melStopp(); { const mv=melAb==null?ab:Math.min(melAb,ab); melSpielen(mv,1e9,t0-(ab-mv)*sp,true); }
   timer=setTimeout(()=>{ laeuft=false; $('start').textContent='▶ Start'; pos=LIED.noten.length; bandZeigen(); if(typeof nachVorspielen==='function') nachVorspielen(); },(VOR+t)*1000+600);
 }
+function tempoLive(){ if(!laeuft||!VS||!ctx||!plan.length) return;   /* läuft das Vorspielen: ab der aktuellen Stelle im neuen Tempo weiter */
+  const jetzt=VS.ab+(ctx.currentTime-VS.t0)/VS.sp;   /* ohne Begrenzung: liegt der nächste Akkord noch in der Zukunft, ist „jetzt“ kleiner */ let b=0, ab=null;
+  for(const n of LIED.noten){ if(b>=jetzt-1e-6&&b>VSG.b+1e-6){ ab=b; break; } b+=n.dur; }
+  plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); clearTimeout(timer); melStopp();
+  if(ab==null){ timer=setTimeout(()=>{ laeuft=false; $('start').textContent='▶ Start'; pos=LIED.noten.length; bandZeigen(); if(typeof nachVorspielen==='function') nachVorspielen(); },600); return; }
+  const warte=Math.max(0,ab-jetzt)*VS.sp; vorspielenAb(ab,Math.max(.05,warte*sekProSchlag()/VS.sp),Math.max(jetzt+.05,VSG.m+1e-3)); }
 function stopp(){ impStop(); melStopp(); plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); plan=[]; if(ctx) stimmen.forEach((v,i)=>{ if(v){ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,.05); v.s.stop(ctx.currentTime+.3); }catch(e){} stimmen[i]=null; } }); clearTimeout(timer); laeuft=false; $('start').textContent=st.modus==='mit'?'↺ Von vorne':'▶ Start'; }
 // ---------- Begleiten: Melodie läuft leise mit und wartet auf den nächsten Akkord ----------
 const melKlangId=()=>(KLAENGE[st.melKlang]&&!KLAENGE[st.melKlang].schlag)?st.melKlang:'floete'; let melTo=[];   /* Klang – Melodie, Standard Flöte (Wunsch Nutzer 08.12.2026) */
@@ -969,7 +981,7 @@ function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
 function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
 function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[melKlangId()]) ladeKlang(melKlangId()); const sp=sekProSchlag();
   LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
-    melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); tonOhneBlitz('mel',n.m,w,d,true,melKlangId()); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
+    melTo.push(setTimeout(()=>{ try{ VSG.m=Math.max(VSG.m,n.at); if(window.__melLog) window.__melLog.push(n.m); tonOhneBlitz('mel',n.m,w,d,true,melKlangId()); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
 function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
   const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
 function melKnopfZeigen(){ melKlangZeigen(); const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
@@ -1289,7 +1301,7 @@ async function melProbe(){ const k=$('melProbe'); k.blur(); MPROBE.t.forEach(cle
 $('melProbe').onclick=melProbe;
 function bpmZeigen(){ const t=$('tempoBpm'); if(!t||!LIED) return; t.textContent=Math.round(liedBpm()*st.tempo/100); $('tempoBox').classList.toggle('geaendert',!!(st.bpm&&st.bpm[st.lied])); }
 function bpmAendern(d){ if(!LIED) return; if(!st.bpm) st.bpm={}; const neu=Math.max(40,Math.min(200,Math.round(liedBpm()+d)));
-  if(neu===(LIED.tempo||100)) delete st.bpm[st.lied]; else st.bpm[st.lied]=neu; merke(); bpmZeigen(); }
+  if(neu===(LIED.tempo||100)) delete st.bpm[st.lied]; else st.bpm[st.lied]=neu; merke(); bpmZeigen(); tempoLive(); }
 $('tempoMinus').onclick=()=>{ bpmAendern(-4); $('tempoMinus').blur(); }; $('tempoPlus').onclick=()=>{ bpmAendern(4); $('tempoPlus').blur(); };
 function tempoZeigen(){ const v=st.tempo; $('tempoWert').textContent=v+' % '+(v<=60?'(langsam zum Üben)':v<=85?'(gemütlich)':v<=105?'(normal)':'(schnell)'); }
 $('tempo').value=st.tempo; tempoZeigen(); $('tempo').oninput=()=>{ st.tempo=+$('tempo').value; merke(); tempoZeigen(); };

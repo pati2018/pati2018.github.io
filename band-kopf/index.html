@@ -363,7 +363,9 @@
   html.kopfVoll #kopfBox.klein #kopfFeld{display:block!important;flex:1;min-width:0;height:40px;margin:0}
   html.kopfVoll #kopfBox.klein #kopfKlapp{width:44px;flex:none;min-height:40px;margin:0;padding:0;font-size:20px}
   html.kopfVoll #kopfBox.klein #kopfStatus{position:absolute;top:100%;left:-20px;right:-20px;margin-top:6px;font-size:13px;color:#fff;text-shadow:0 1px 3px #000}
-  @media (max-width:600px){ html.kopfVoll #kopfAus{width:auto!important;font-size:16px} html.kopfVoll #kopfBox.klein #kopfStatus{left:0;right:auto;width:var(--kw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
+  /* roter Knopf „Kopf/Augen aus (halten)“ rund (08.12.2026, Wunsch Nutzer) */
+  html.kopfVoll #kopfAus:not([hidden]){width:96px!important;height:96px;min-height:0;border-radius:50%;padding:8px!important;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px!important;line-height:1.15;white-space:normal!important;top:10px}
+  @media (max-width:600px){ html.kopfVoll #kopfAus:not([hidden]){width:84px!important;height:84px;font-size:13px!important} html.kopfVoll #kopfBox.klein #kopfStatus{left:0;right:auto;width:var(--kw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
   html.kopfVoll #kopfBox.zu > :not(video):not(#kopfZu){display:block} html.kopfVoll #kopfBox.zu > .zeile{display:flex}
   html.kopfVoll #kopfFeld{height:34px;margin:0}
   html.kopfVoll #kopfBox .zeile{margin-top:4px} html.kopfVoll #kopfBox button{min-height:36px;font-size:14px}
@@ -1294,7 +1296,7 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   sv.style.marginTop=''; const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
   const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2);   /* Live spielen: Klaviatur so groß wie möglich */
-  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
+  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','kopfAus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
   let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=140; if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }

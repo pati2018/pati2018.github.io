@@ -343,6 +343,8 @@
   /* 😶 Kopf im Vollbild (Wunsch Nutzer 04.12.2026): wie Touchpad/Live – Seite fest, große Klaviatur, oben nur Kopf-Einstellungen, Backing-Track und roter Halte-Knopf */
   /* 🎼 Notenblatt im Kopf-Spielbereich (08.12.2026, Wunsch Nutzer) */
   #blatt{display:none} body.vollbild:not(.einspielen) #blatt:not([hidden]){display:block;position:fixed;z-index:50;background:#fffdf6;color:#111;border-radius:14px;overflow-y:auto;overflow-x:hidden;padding:4px 6px;box-shadow:0 4px 14px rgba(0,0,0,.45);-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  #tasten.weg > *{visibility:hidden} #tasten.weg{outline:2px dashed #f2cf3a;outline-offset:4px;border-radius:10px;cursor:pointer}
+  #tasten.weg::after{content:'🎹';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.8;pointer-events:none}
   #blatt svg{display:block;margin:0 auto} #blatt .blattAn{fill:#13894a!important;stroke:#13894a} #blatt .blattFeld{fill:#c9f2d6} #blatt .blattJetzt{fill:#c0262d!important;stroke:#c0262d} #blatt .blattPunkt{fill:#ffc56b}
   html.kopfVoll, html.kopfVoll body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}
   html.kopfVoll #vollLeiste, html.kopfVoll #vonVorne, html.kopfVoll #vollAus, html.kopfVoll #ansichtKnoepfe{display:none!important}
@@ -1298,6 +1300,7 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
   sv.style.marginTop=(liveAn||blattTH)?platz+'px':'';
+  if(typeof tastenWegZeigen==='function') tastenWegZeigen();
 }
 var anpT=0; function spaeterAnpassen(){ clearTimeout(anpT); anpT=setTimeout(buehneAnpassen,60); }
 window.addEventListener('resize',spaeterAnpassen); window.addEventListener('orientationchange',()=>setTimeout(buehneAnpassen,350));
@@ -1995,6 +1998,11 @@ var btHinweisT=0; function btHinweis(){ const n=performance.now(); if(n-btHinwei
   ['btKnopf','btOben'].forEach(id=>{ const k=$(id); if(!k||k.hidden||!k.offsetParent||!k.animate) return;
     k.animate([{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'},{transform:'scale(1.12)',boxShadow:'0 0 0 10px rgba(70,179,123,.7)'},{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'}],{duration:600,easing:'ease-out'}); }); }
 var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ if(impWartet()){ letzterTon=null; btHinweis(); return null; } letzterTon=midi; if(HOER.an&&laeuft) try{ hoerZeige(midi,wann,dauer); }catch(e){} const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
+/* Klaviatur unter den Noten antippen = aus-/einblenden (08.12.2026, Wunsch Nutzer) – der Platz bleibt, gestrichelter Rahmen zum Wiederholen */
+var tastenWeg=false; try{ tastenWeg=localStorage.getItem('band-kopf-tasten')==='weg'; }catch(e){}
+function tastenWegZeigen(){ const b=$('tasten'), bl=$('blatt'); if(!b) return; const an=tastenWeg&&!!bl&&!bl.hidden; b.classList.toggle('weg',an); b.setAttribute('aria-label',an?L('Klaviatur ausgeblendet – antippen zum Zeigen','Keyboard hidden – tap to show'):L('Tasten des Liedes','Song keys')); }
+$('tasten').addEventListener('pointerdown',e=>{ const bl=$('blatt'); if(!bl||bl.hidden) return; e.preventDefault(); e.stopImmediatePropagation();
+  tastenWeg=!tastenWeg; try{ localStorage.setItem('band-kopf-tasten',tastenWeg?'weg':'da'); }catch(e2){} tastenWegZeigen(); },true);
 (function(){ const box=$('tasten'), gedrueckt=new Map();
   box.addEventListener('pointerdown',e=>{ const d=e.target.closest('.ta'); if(!d) return; e.preventDefault(); audio();
     try{ d.releasePointerCapture&&d.releasePointerCapture(e.pointerId); }catch(x){}

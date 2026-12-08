@@ -339,7 +339,7 @@
   /* 😶 Kopf im Vollbild (Wunsch Nutzer 04.12.2026): wie Touchpad/Live – Seite fest, große Klaviatur, oben nur Kopf-Einstellungen, Backing-Track und roter Halte-Knopf */
   /* 🎼 Notenblatt im Kopf-Spielbereich (08.12.2026, Wunsch Nutzer) */
   #blatt{display:none} html.kopfVoll #blatt:not([hidden]){display:block;position:fixed;z-index:50;background:#fffdf6;color:#111;border-radius:14px;overflow-y:auto;overflow-x:hidden;padding:4px 6px;box-shadow:0 4px 14px rgba(0,0,0,.45);-webkit-overflow-scrolling:touch;touch-action:pan-y}
-  #blatt svg{display:block;margin:0 auto} #blatt .blattAn{fill:#13894a!important;stroke:#13894a} #blatt .blattFeld{fill:#c9f2d6}
+  #blatt svg{display:block;margin:0 auto} #blatt .blattAn{fill:#13894a!important;stroke:#13894a} #blatt .blattFeld{fill:#c9f2d6} #blatt .blattJetzt{fill:#c0262d!important;stroke:#c0262d} #blatt .blattPunkt{fill:#ffc56b}
   html.kopfVoll, html.kopfVoll body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}
   html.kopfVoll #vollLeiste, html.kopfVoll #vonVorne, html.kopfVoll #vollAus, html.kopfVoll #ansichtKnoepfe{display:none!important}
   html.kopfVoll #kopfBox{display:block!important;top:10px;bottom:auto;left:12px;width:270px;height:auto;padding:6px;font-size:13px;border:2px solid #3f8ee8;background:rgba(15,20,40,.94);box-shadow:0 4px 14px rgba(0,0,0,.45);overflow:visible}
@@ -969,7 +969,7 @@ function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
 function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
 function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[MEL_KLANG]) ladeKlang(MEL_KLANG); const sp=sekProSchlag();
   LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
-    melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); tonOhneBlitz('mel',n.m,w,d,true,MEL_KLANG); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
+    melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); tonOhneBlitz('mel',n.m,w,d,true,MEL_KLANG); blattNote(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
 function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
   const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
 function melKnopfZeigen(){ const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
@@ -1892,7 +1892,7 @@ function blattAbc(B,akkAb,namen,proZeile){
           const cur=key in barAcc?barAcc[key]:keyAcc[L]; if(acc!==cur){ tok+=acc>0?'^':acc<0?'_':'='; barAcc[key]=acc; }
           tok+=o>=5?L.toLowerCase()+"'".repeat(o-5):L+','.repeat(Math.max(0,4-o)); }
         if(l!==1) tok+=l; const weiter=n.midi!=null&&!(i===cuts.length-2&&j===teile.length-1); if(weiter) tok+='-';
-        musik+=' '+tok; st.push({akk:akkBei(s/48),zeile:zeilen.length});
+        musik+=' '+tok; st.push({akk:akkBei(s/48),zeile:zeilen.length,at:n.midi!=null?Math.round(n.beat*48):null});
         if(n.midi!=null){ if(i===0&&j===0){ const sb=n.silbe||''; if(sb) hatText=true; text.push(sb?sb.replace(/[|*~\\]/g,''):'_'); } else text.push('*'); }
       }); }
   });
@@ -1910,14 +1910,21 @@ function blattZeigen(){ const bl=$('blatt'); if(!bl||bl.hidden||!window.ABCJS||!
   const abc=R.abc.replace('K:','%%gchordfont Helvetica 17 bold\n%%vocalfont Helvetica 15\nK:');
   let v; try{ v=ABCJS.renderAbc(bl,abc,{staffwidth:sw,scale:sc,paddingtop:6,paddingbottom:10,paddingleft:4,paddingright:4,add_classes:true})[0]; }catch(e){ BLATT.sch=''; return; }
   const els=[]; v.lines.forEach(L=>L.staff&&L.staff[0].voices[0].forEach(e=>{ if(e.el_type==='note') els.push(e); }));
-  BLATT.el=R.st.map((p,i)=>({akk:p.akk,zeile:p.zeile,g:els[i]&&els[i].abselem?els[i].abselem.elemset||[]:[]})); BLATT.k=-2; blattMarkieren(); }
+  BLATT.el=R.st.map((p,i)=>({akk:p.akk,zeile:p.zeile,at:p.at,g:els[i]&&els[i].abselem?els[i].abselem.elemset||[]:[]})); BLATT.k=-2; blattMarkieren(); }
 function blattMarkieren(){ const bl=$('blatt'); if(!bl||bl.hidden||!BLATT.el.length) return;
   const k=st.spielart!=='imp'&&LIED&&LIED.akk?(laeuft?pos:pos-1):-1; if(k===BLATT.k) return; BLATT.k=k;
-  bl.querySelectorAll('.blattAn').forEach(e=>e.classList.remove('blattAn')); bl.querySelectorAll('.blattFeld').forEach(e=>e.remove());
+  bl.querySelectorAll('.blattAn').forEach(e=>e.classList.remove('blattAn')); if(k<0||!(laeuft||melAn())){ bl.querySelectorAll('.blattJetzt').forEach(e=>e.classList.remove('blattJetzt')); bl.querySelectorAll('.blattPunkt').forEach(e=>e.remove()); } bl.querySelectorAll('.blattFeld').forEach(e=>e.remove());
   const svg=bl.querySelector('svg'); if(!svg||k<0) { if(k<0) bl.scrollTo({top:0}); return; }
   const zeilen={}; BLATT.el.forEach(p=>{ if(p.akk!==k) return; p.g.forEach(g=>{ g.classList.add('blattAn'); try{ const b=g.getBBox(); const z=zeilen[p.zeile]||(zeilen[p.zeile]={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9}); z.x0=Math.min(z.x0,b.x); z.y0=Math.min(z.y0,b.y); z.x1=Math.max(z.x1,b.x+b.width); z.y1=Math.max(z.y1,b.y+b.height); }catch(e){} }); });
   let erst=null; Object.values(zeilen).forEach(z=>{ if(z.x1<z.x0) return; const r=document.createElementNS('http://www.w3.org/2000/svg','rect'); r.setAttribute('class','blattFeld'); r.setAttribute('x',z.x0-6); r.setAttribute('y',z.y0-4); r.setAttribute('width',z.x1-z.x0+12); r.setAttribute('height',z.y1-z.y0+8); r.setAttribute('rx',8); svg.insertBefore(r,svg.firstChild); if(!erst) erst=r; });
   if(erst){ const a=erst.getBoundingClientRect(), c=bl.getBoundingClientRect(); if(a.top<c.top+4||a.bottom>c.bottom-4) bl.scrollTo({top:Math.max(0,bl.scrollTop+a.top-c.top-12),behavior:'smooth'}); } }
+/* gerade klingende Melodienote zusätzlich markieren (08.12.2026, Wunsch Nutzer): rot mit orangem Feld */
+function blattNote(at){ const bl=$('blatt'); if(!bl||bl.hidden||!BLATT.el.length) return; const a=Math.round(at*48);
+  bl.querySelectorAll('.blattJetzt').forEach(e=>e.classList.remove('blattJetzt')); bl.querySelectorAll('.blattPunkt').forEach(e=>e.remove());
+  const svg=bl.querySelector('svg'); if(!svg) return; let box=null;
+  BLATT.el.forEach(p=>{ if(p.at!==a) return; p.g.forEach(g=>{ g.classList.add('blattJetzt'); try{ const b=g.getBBox(); box=box?{x0:Math.min(box.x0,b.x),y0:Math.min(box.y0,b.y),x1:Math.max(box.x1,b.x+b.width),y1:Math.max(box.y1,b.y+b.height)}:{x0:b.x,y0:b.y,x1:b.x+b.width,y1:b.y+b.height}; }catch(e){} }); });
+  if(!box) return; const r=document.createElementNS('http://www.w3.org/2000/svg','rect'); r.setAttribute('class','blattPunkt'); r.setAttribute('x',box.x0-5); r.setAttribute('y',box.y0-3); r.setAttribute('width',box.x1-box.x0+10); r.setAttribute('height',box.y1-box.y0+6); r.setAttribute('rx',7);
+  const feld=svg.querySelector('.blattFeld:last-of-type'); svg.insertBefore(r,feld?feld.nextSibling:svg.firstChild); }
 window.addEventListener('load',()=>{ BLATT.sch=''; if(typeof buehneAnpassen==='function') buehneAnpassen(); });
 function tastenNaechst(){ blattMarkieren(); const box=$('tasten'); if(!box) return;   /* markiert ist immer der AKTUELLE Ton/Akkord (der zuletzt gespielte), nicht der nächste – Wunsch Nutzer */
   const k0=laeuft?pos:pos-1, n=st.spielart!=='imp'&&LIED&&k0>=0&&LIED.noten[k0];

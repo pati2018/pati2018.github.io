@@ -50,3 +50,17 @@ Auf der Hauptseite einfach **„Lied spielen“**, **„Akkorde spielen“** ode
 - Gespielte Töne verschwinden, weiß umrandet ist der Ton, der gerade gespielt wurde.
 - Am iPad ohne Safari-Leiste: Teilen → „Zum Home-Bildschirm“.
 - Nach dem ersten Öffnen mit Internet geht die App auch offline.
+
+
+## Akkorde zu meinem Lied
+
+Unter **„🎸 Akkorde einspielen“** gibt es oben zwei Knöpfe: **„🎸 Ohne Melodie“** (wie bisher) und **„🎵 Zu meinem Lied“**. Damit gibst du einem selbst eingespielten Lied eine Begleitung.
+
+1. **„🎵 Zu meinem Lied“** antippen und bei **„Mein Lied“** eine Melodie wählen (eingespielt unter „Lied einspielen“).
+2. **„🪄 Akkorde vorschlagen“**: Die App erkennt die Tonart deiner Melodie und legt fünf passende Akkorde auf SW1–SW5 (z. B. C, F, G7, Am, Dm). Du kannst jeden Akkord wie gewohnt ändern.
+3. **Akkorde setzen** – zwei Wege, die du mischen kannst:
+   - **Aufnehmen:** **„● Akkorde zur Melodie aufnehmen“** – die Melodie läuft (auf Wunsch langsamer). Drücke den SoundWhacker bzw. Akkord-Knopf immer dann, wenn der Akkord wechseln soll. Der Akkord rastet beim Ton ein, der gerade klingt.
+   - **Antippen:** Akkord-Knopf wählen (oder SW drücken), dann einen Ton in der Kugelreihe antippen – ab diesem Ton gilt der Akkord. **„– Kein Wechsel“** und dann einen Ton antippen entfernt einen Akkord wieder.
+   Der erste Ton hat immer einen Akkord.
+4. **„▶ Anhören“** spielt Melodie und Akkorde zusammen, die klingende Kugel leuchtet grün.
+5. Namen eingeben und **„💾 Speichern“**. Die Begleitung steht danach unter **„🎸 Akkorde spielen“** bei „Meine Akkordfolgen“ – mit Klang und Lautstärke für die Melodie, Melodie an/aus, Tempo und Vorspielen. Die Melodie wird mitgespeichert, auch beim Herunterladen.

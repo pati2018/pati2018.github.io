@@ -463,9 +463,23 @@
   .lautL{display:none} body.vollbild:not(.einspielen) #spielOben .lautL{display:flex;flex-direction:row;align-items:center;gap:10px}
   #spielOben .hallL, #spielOben .lautL{flex:1 1 0;min-width:0} #spielOben #hall, #spielOben #melHall, #spielOben #akkLaut, #spielOben #melLaut{flex:1 1 0;width:auto!important;min-width:70px;max-width:150px}
   body.mitMel #spielOben #hall, body.mitMel #spielOben #melHall{max-width:150px}
-  @media (min-width:1001px){ body:not(._) #spielOben #klangLabel .hallL, body:not(._) #spielOben #melKlangLabel .hallL, body:not(._) #spielOben .lautL{flex:0 0 auto} body:not(._) #spielOben #hall, body:not(._) #spielOben #melHall, body:not(._) #spielOben #akkLaut, body:not(._) #spielOben #melLaut{flex:0 0 110px;width:110px!important;min-width:110px;max-width:110px} }
+  @media (min-width:1001px){ body:not(._) #spielOben #klangLabel .hallL, body:not(._) #spielOben #melKlangLabel .hallL, body:not(._) #spielOben .lautL{flex:0 0 auto} body:not(._) #spielOben #hall, body:not(._) #spielOben #melHall, body:not(._) #spielOben #akkLaut, body:not(._) #spielOben #melLaut{flex:0 0 90px;width:90px!important;min-width:90px;max-width:90px} }
   @media (max-width:1000px){ #spielOben #klangLabel, #spielOben #melKlangLabel{flex-wrap:wrap;row-gap:10px} body:not(._) #spielOben #klangLabel .hallL, body:not(._) #spielOben #melKlangLabel .hallL, body:not(._) #spielOben .lautL{flex:1 1 calc(50% - 8px);width:auto} body:not(._) #spielOben #hall, body:not(._) #spielOben #melHall, body:not(._) #spielOben #akkLaut, body:not(._) #spielOben #melLaut{flex:1 1 0;width:auto!important;max-width:none} }
   @media (max-width:600px){ body.mitMel #spielOben #klangProbe, body.mitMel #spielOben #melProbe{flex:1 1 100%;width:auto!important} }
+  /* Akkorde zu meinem Lied (08.12.2026, Wunsch Nutzer) */
+  #bgLied,#bgTempo{font-size:18px;min-height:52px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--gold);background:#0f1730;color:var(--text);max-width:100%}
+  #bgArt button[aria-pressed="true"]{background:#46b37b;border-color:#46b37b;color:#fff}
+  #akkPanel.bgAn #recZeile, #akkPanel.bgAn #recKugeln, #akkPanel.bgAn #recDanach{display:none!important}
+  #bgReihe{display:flex;flex-wrap:wrap;gap:6px 4px;margin:12px 0}
+  #bgReihe .bgK{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;padding:0;cursor:pointer;touch-action:manipulation;color:var(--text)}
+  #bgReihe .bgA{min-width:44px;height:26px;padding:0 6px;border-radius:8px;font:800 15px/26px inherit;color:#111;text-align:center}
+  #bgReihe .bgA:empty{background:transparent!important;border:1.5px dashed rgba(255,255,255,.18)}
+  #bgReihe .bgT{min-width:40px;height:40px;padding:0 6px;border-radius:20px;border:2px solid #46b37b;background:#eef3f1;color:#111;font:800 15px/36px inherit;text-align:center}
+  #bgReihe .bgK.spielt .bgT{background:#46b37b;color:#fff;transform:scale(1.15)}
+  #bgReihe .bgK:focus-visible .bgT{outline:3px solid var(--gold)}
+  #akkWahl .swk.bgGew{outline:5px solid #fff;outline-offset:3px}
+  #bgKein[aria-pressed="true"]{background:#e5484d;border-color:#e5484d;color:#fff}
+  #bgAuf.an{background:#e5484d;border-color:#e5484d;color:#fff}
 </style>
 </head>
 <body>
@@ -589,7 +603,32 @@
   <!-- Akkorde einspielen -->
   <div class="panel" id="akkPanel" hidden>
     <h2>🎸 Akkorde einspielen</h2>
+    <div class="zeile" id="bgArt" role="group" aria-label="Akkorde einspielen – Art">
+      <button type="button" class="knopf" id="bgOhne" aria-pressed="true">🎸 Ohne Melodie</button>
+      <button type="button" class="knopf" id="bgMit" aria-pressed="false">🎵 Zu meinem Lied</button>
+    </div>
+    <div class="zeile" id="bgWahlZeile" hidden>
+      <label>Mein Lied <select id="bgLied"></select></label>
+      <button type="button" class="knopf" id="bgVorschlag">🪄 Akkorde vorschlagen</button>
+    </div>
+    <p class="hinweis" id="bgLeer" hidden>Noch kein eigenes Lied da. Spiele zuerst unter „Lied einspielen“ eine Melodie ein und speichere sie.</p>
     <div id="akkWahl"></div>
+    <div id="bgBox" hidden>
+      <div class="zeile">
+        <button type="button" class="gross" id="bgAuf">● Akkorde zur Melodie aufnehmen</button>
+        <label>Tempo beim Aufnehmen <select id="bgTempo"><option value="1">normal</option><option value="0.75">etwas langsamer</option><option value="0.5">halb so schnell</option></select></label>
+      </div>
+      <div id="bgReihe" aria-label="Melodie mit Akkorden"></div>
+      <div class="zeile">
+        <button type="button" class="knopf" id="bgKein">– Kein Wechsel</button>
+        <span class="hinweis" id="bgTipp">Akkord-Knopf wählen, dann einen Ton antippen – ab dort gilt der Akkord.</span>
+      </div>
+      <div class="zeile">
+        <button type="button" class="knopf" id="bgHoeren">▶ Anhören</button>
+        <input id="bgName" placeholder="Name der Begleitung" style="min-height:46px;border-radius:10px;border:1.5px solid var(--gold);background:#0f1730;color:var(--text);padding:6px 10px;font-size:17px;min-width:220px">
+        <button type="button" class="gross" id="bgSpeichern">💾 Speichern</button>
+      </div>
+    </div>
   </div>
 
   <!-- Improvisation einstellen -->
@@ -837,7 +876,9 @@ function liedDaten(id){
       let b=0; r.akkAb=r.noten.map(n=>{ const a=b; b+=n.dur; return a; }); r.mel=mel;
       try{ r.blatt={id:d.id,takt:l.takt||4,auftakt:l.auftakt||0,noten:HARFE.parse(d.text?Object.assign({},l,{text:d.text}):l).noten}; }catch(e){} } }
     return r; }
-  if(id.startsWith('eigen:')){ const l=eigene().find(x=>x.name===id.slice(6)); if(!l) return null; return {titel:l.name,tempo:60,schlag:!!l.schlag,akk:!!l.akk,set:l.akk?(l.set||[]).slice(0,5):null,noten:l.noten.map(x=>({m:x.m,dur:x.d,l:x.l}))}; }
+  if(id.startsWith('eigen:')){ const l=eigene().find(x=>x.name===id.slice(6)); if(!l) return null; const r={titel:l.name,tempo:60,schlag:!!l.schlag,akk:!!l.akk,set:l.akk?(l.set||[]).slice(0,5):null,noten:l.noten.map(x=>({m:x.m,dur:x.d,l:x.l}))};
+    if(l.akk&&Array.isArray(l.mel)&&l.mel.length){ r.mel=l.mel.map(x=>({m:x.m,at:x.at,dur:x.l||x.d})); let b=0; r.akkAb=r.noten.map(n=>{ const a=b; b+=n.dur; return a; }); }   /* eigene Begleitung mit Melodie */
+    return r; }
   return null;
 }
 function toeneVon(noten){ return [...new Set(noten.map(x=>x.m))].sort((a,b)=>a-b); }
@@ -1037,7 +1078,7 @@ function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
 function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
 function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[melKlangId()]) ladeKlang(melKlangId()); const sp=sekProSchlag();
   LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
-    melTo.push(setTimeout(()=>{ try{ VSG.m=Math.max(VSG.m,n.at); if(window.__melLog) window.__melLog.push(n.m); if(melAn()) tonOhneBlitz('mel',n.m,w,d,true,melKlangId()); blattNote(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
+    melTo.push(setTimeout(()=>{ try{ VSG.m=Math.max(VSG.m,n.at); if(window.__melLog) window.__melLog.push(n.m); if(melAn()) tonOhneBlitz('mel',n.m,w,d,true,melKlangId()); blattNote(n.at); if(BG.hoer) bgMarke(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
 function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
   const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
 function melKnopfZeigen(){ melKlangZeigen(); const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
@@ -1050,7 +1091,7 @@ function liedRundeFertig(){ pos=0; zug=0; spieler=[]; bandBauen(); }
 function spielerTon(i){
   audio();
   if(st.modus==='imp'||(st.modus==='mit'&&st.spielart==='imp')){ impStart(i); impKnopf(i,true); return; }
-  if(st.modus==='akk'){ const m=st.akkSet[i]; if(m==null) return;
+  if(st.modus==='akk'){ const m=st.akkSet[i]; if(m==null) return; if(BG.an) bgDruck(i);
     if(rec.an) recIdx[i]=recTon(m); ton(i,m); schlag(i,performance.now(),true); akkKnopf(i,true); return; }
   const a=spielart();
   if(a!=='fest'){   // SW spielt Melodie / Feste SW-Reihenfolge: die Figur spielt den nächsten Ton des Liedes
@@ -1201,7 +1242,7 @@ $('datei').onchange=async()=>{
   if(!neu||!neu.length) return toast('Keine Lieder in der Datei gefunden');
   const LS=eigene(); let n=0;
   neu.forEach(x=>{ const i=LS.findIndex(y=>y.name===x.name);
-    const sx=Object.assign({},x.schlag?{schlag:true}:{},x.akk&&Array.isArray(x.set)?{akk:true,set:x.set.slice(0,5).map(v=>typeof v==='number'?v:null)}:{}); if(i<0){ LS.push({name:x.name,noten:x.noten,...sx}); n++; return; }
+    const sx=Object.assign({},x.schlag?{schlag:true}:{},x.akk&&Array.isArray(x.set)?{akk:true,set:x.set.slice(0,5).map(v=>typeof v==='number'?v:null)}:{}, x.akk&&Array.isArray(x.mel)&&x.mel.every(n=>typeof n.m==='number'&&typeof n.at==='number'&&typeof n.d==='number')?{mel:x.mel}:{}); if(i<0){ LS.push({name:x.name,noten:x.noten,...sx}); n++; return; }
     if(confirm(L('„'+x.name+'“ gibt es schon.\nOK = überschreiben, Abbrechen = als Kopie behalten','“'+x.name+'” already exists.\nOK = overwrite, Cancel = keep as a copy'))){ LS[i]={name:x.name,noten:x.noten,...sx}; n++; }
     else { let k=2; while(LS.some(y=>y.name===x.name+' ('+k+')')) k++; LS.push({name:x.name+' ('+k+')',noten:x.noten,...sx}); n++; } });
   eigeneSpeichern(LS); liedListe(); meineZeigen(); toast(n+' Lied'+(n===1?'':'er')+' hochgeladen');
@@ -1232,7 +1273,7 @@ function modus(m){
   // eine fertige Aufnahme gehört zu ihrem Modus: beim Wechsel Melodie ↔ Akkorde nicht mitnehmen
   if(rec.noten&&(m==='auf'||m==='akk')&&(m==='akk')!==!!rec.akk) $('recWeg').click();
   if(m==='auf'){ $('klavier').before($('recZeile'),$('recKugeln')); $('klavier').after($('recDanach')); }
-  if(m==='akk'){ $('akkPanel').append($('recZeile'),$('recKugeln'),$('recDanach')); }
+  if(m==='akk'){ $('akkPanel').append($('recZeile'),$('recKugeln'),$('recDanach')); bgArt(BG.an); } else if(typeof bgStopp==='function') bgStopp();
   nummernZeigen();
   $('tempoLabel').hidden=m!=='vor';   /* Tempo nur beim Vorspielen; der Start-Knopf heißt beim Mitspielen „Von vorne“ */ $('start').textContent=m==='mit'?'↺ Von vorne':'▶ Start';
   /* Beim Einspielen nur das Nötige zeigen: Klaviatur bzw. Akkordwahl – keine Leisten, keine Spielarten */
@@ -1249,7 +1290,7 @@ function akkWahlBauen(){
     const w=document.createElement('select'); w.setAttribute('aria-label','Grundton für SW'+(i+1)); WURZEL.forEach((n,j)=>w.appendChild(new Option(n,j)));
     const ar=document.createElement('select'); ar.setAttribute('aria-label','Akkordart für SW'+(i+1)); ARTNAME.forEach((n,j)=>ar.appendChild(new Option(n,j)));
     w.value=akkW(a); ar.value=akkA(a);
-    const neu=()=>{ st.akkSet[i]=akkId(+w.value,+ar.value); merke(); k.textContent=akkName(st.akkSet[i]); nummernZeigen(); info(); w.blur(); ar.blur(); };
+    const neu=()=>{ st.akkSet[i]=akkId(+w.value,+ar.value); merke(); k.textContent=akkName(st.akkSet[i]); nummernZeigen(); info(); w.blur(); ar.blur(); if(BG.an) bgZeigen(); };
     w.onchange=neu; ar.onchange=neu; k.textContent=akkName(a);   /* nur der Akkordname, kein „SW1“ – Wunsch Nutzer */
     k.addEventListener('pointerdown',e=>{ e.preventDefault(); spielerTon(i); });
     ['pointerup','pointercancel','pointerleave'].forEach(ev=>k.addEventListener(ev,()=>{ loslassen(i); akkKnopf(i,false); }));
@@ -1268,6 +1309,79 @@ function impWahlBauen(){
 function impKnopf(i,an){ document.querySelectorAll('#impWahl .swk').forEach((k,j)=>k.classList.toggle('an',an&&j===i)); }
 function akkKnopf(i,an){ const k=document.querySelector('#akkWahl .swk[data-i="'+i+'"]'); if(k) k.classList.toggle('an',an); }
 function akkWahlSperren(j){ document.querySelectorAll('#akkWahl select').forEach(x=>x.disabled=j); }
+/* ===== Akkorde zu meinem Lied (08.12.2026, Wunsch Nutzer) =====
+   Die Akkorde hängen an den Tönen der eigenen Melodie (frei gespielter Rhythmus, keine Takte).
+   BG.ak[k] = SW-Nummer 0–4 (Akkord beginnt bei Ton k) oder null. Weg A: Melodie läuft, SW drücken = Akkord rastet beim klingenden Ton ein.
+   Weg B: Akkord-Knopf wählen, Ton antippen. Gespeichert als eigene Akkordfolge mit kopierter Melodie (mel). */
+var BG={an:false,lied:'',mel:[],ak:[],wahl:null,auf:false,hoer:false,to:[],t0:0,sp:1};
+function bgMelodien(){ return eigene().filter(l=>!l.akk&&!l.schlag&&l.noten&&l.noten.length); }
+function bgArt(mit){ BG.an=!!mit; $('bgOhne').setAttribute('aria-pressed',!BG.an); $('bgMit').setAttribute('aria-pressed',BG.an);
+  $('akkPanel').classList.toggle('bgAn',BG.an); const ml=bgMelodien(); $('bgWahlZeile').hidden=!BG.an||!ml.length; $('bgLeer').hidden=!BG.an||!!ml.length;
+  $('bgBox').hidden=!BG.an||!ml.length; if(!BG.an){ bgStopp(); BG.wahl=null; bgWahlZeigen(); return; }
+  const s=$('bgLied'), alt=s.value||BG.lied; s.innerHTML=''; ml.forEach(l=>s.appendChild(new Option(l.name,l.name)));
+  if(ml.some(l=>l.name===alt)) s.value=alt; if(s.value!==BG.lied||!BG.mel.length) bgLaden(s.value); else bgZeigen(); }
+function bgLaden(name){ bgStopp(); const l=bgMelodien().find(x=>x.name===name); BG.lied=name; BG.mel=[]; let t=0;
+  if(l) l.noten.forEach(n=>{ BG.mel.push({m:n.m,at:+t.toFixed(3),d:n.d,l:n.l}); t+=n.d; });
+  BG.ak=BG.mel.map(()=>null); BG.wahl=null; $('bgName').value=name?name+' – Begleitung':''; bgWahlZeigen(); bgZeigen(); }
+function bgNorm(){ if(!BG.ak.length||BG.ak[0]!=null) return; const k=BG.ak.findIndex(x=>x!=null); if(k>0){ BG.ak[0]=BG.ak[k]; BG.ak[k]=null; } }   /* der erste Ton hat immer einen Akkord */
+function bgZeigen(){ const r=$('bgReihe'); if(!r) return;
+  r.innerHTML=BG.mel.map((n,k)=>{ const a=BG.ak[k]; return '<button type="button" class="bgK" data-k="'+k+'" aria-label="'+tonName(n.m)+(a!=null?', Akkord '+akkName(st.akkSet[a]):'')+'"><span class="bgA"'+(a!=null?' style="background:'+FARBE[a]+'"':'')+'>'+(a!=null?akkName(st.akkSet[a]):'')+'</span><span class="bgT">'+tonName(n.m)+'</span></button>'; }).join('');
+  $('bgSpeichern').disabled=!BG.ak.some(x=>x!=null); }
+function bgWahlZeigen(){ document.querySelectorAll('#akkWahl .swk').forEach(b=>b.classList.toggle('bgGew',BG.an&&!BG.auf&&BG.wahl===+b.dataset.i)); $('bgKein').setAttribute('aria-pressed',BG.wahl==='x'); }
+function bgDruck(i){ if(BG.auf){ const p=(ctx.currentTime-BG.t0)/BG.sp+.18/BG.sp; let k=0; BG.mel.forEach((n,j)=>{ if(n.at<=p) k=j; }); BG.ak[k]=i; bgNorm(); bgZeigen(); return; }
+  BG.wahl=i; bgWahlZeigen(); }
+$('bgOhne').onclick=()=>{ $('bgOhne').blur(); bgArt(false); };
+$('bgMit').onclick=()=>{ $('bgMit').blur(); bgArt(true); };
+$('bgLied').onchange=()=>{ $('bgLied').blur(); bgLaden($('bgLied').value); };
+$('bgKein').onclick=()=>{ $('bgKein').blur(); BG.wahl=BG.wahl==='x'?null:'x'; bgWahlZeigen(); };
+$('bgReihe').addEventListener('click',e=>{ const b=e.target.closest('.bgK'); if(!b||BG.auf) return; audio(); const k=+b.dataset.k, n=BG.mel[k];
+  if(BG.wahl==='x'){ if(k>0) BG.ak[k]=null; else toast('Der erste Ton braucht einen Akkord'); }
+  else if(BG.wahl!=null){ BG.ak[k]=BG.wahl; if(BG.ak[0]==null) BG.ak[0]=0; }   /* Antippen: vor dem ersten gesetzten Akkord klingt SW1 (Grundakkord) */
+  else toast('Erst oben einen Akkord-Knopf wählen');
+  bgZeigen(); const nb=document.querySelector('#bgReihe .bgK[data-k="'+k+'"]'); if(nb) nb.focus({preventScroll:true});
+  try{ tonOhneBlitz('melprobe',n.m,ctx.currentTime+.02,.6,true,melKlangId()); }catch(_){ }
+  let a=null; for(let j=k;j>=0;j--) if(BG.ak[j]!=null){ a=BG.ak[j]; break; } if(a!=null) try{ tonOhneBlitz('probe',st.akkSet[a],ctx.currentTime+.02,.9,true,st.klang); }catch(_){ } });
+/* Kennt die Melodie: Tonart raten (Tonhöhen nach Dauer gewichtet, Dur/Moll-Profile) und 5 passende Akkorde vorschlagen */
+function bgVorschlag(){ if(!BG.mel.length) return; const h=Array(12).fill(0); BG.mel.forEach((n,k)=>{ h[n.m%12]+=Math.min(2,n.d)+(k===BG.mel.length-1?1.5:0); });
+  const DUR=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88], MOLL=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+  const kor=(p,r)=>{ const mx=h.reduce((a,b)=>a+b)/12, mp=p.reduce((a,b)=>a+b)/12; let z=0,a=0,b=0; for(let i=0;i<12;i++){ const x=h[(i+r)%12]-mx, y=p[i]-mp; z+=x*y; a+=x*x; b+=y*y; } return z/Math.sqrt(a*b||1); };
+  let best={v:-9,r:0,moll:false}; for(let r=0;r<12;r++){ const d=kor(DUR,r), m=kor(MOLL,r); if(d>best.v) best={v:d,r,moll:false}; if(m>best.v) best={v:m,r,moll:true}; }
+  const r=best.r, A=(w,a)=>akkId((w+120)%12,a);
+  st.akkSet=best.moll?[A(r,1),A(r+5,1),A(r+7,2),A(r+8,0),A(r+3,0)]:[A(r,0),A(r+5,0),A(r+7,2),A(r+9,1),A(r+2,1)];
+  merke(); akkWahlBauen(); nummernZeigen(); info(); bgWahlZeigen(); bgZeigen();
+  toast('🪄 '+(best.moll?WURZEL[r]+'-Moll':WURZEL[r]+'-Dur')+': '+st.akkSet.map(akkName).join(' · ')); }
+$('bgVorschlag').onclick=()=>{ $('bgVorschlag').blur(); bgVorschlag(); };
+function bgMarke(at){ const k=BG.mel.findIndex(n=>Math.abs(n.at-at)<1e-3); document.querySelectorAll('#bgReihe .bgK.spielt').forEach(b=>b.classList.remove('spielt'));
+  const b=document.querySelector('#bgReihe .bgK[data-k="'+k+'"]'); if(b){ b.classList.add('spielt'); if(typeof anschlag==='function') anschlag(b.querySelector('.bgT')); } }
+function bgStopp(){ BG.to.forEach(clearTimeout); BG.to=[]; const warAuf=BG.auf; BG.auf=false; const a=$('bgAuf'); if(a){ a.classList.remove('an'); a.textContent='● Akkorde zur Melodie aufnehmen'; }
+  if(BG.hoer){ BG.hoer=false; if(laeuft) stopp(); if(BG.alt){ LIED=BG.alt.L; TOENE=BG.alt.T; FIGTON=BG.alt.F; st.bpm=BG.alt.bpm; st.melodieAn=BG.alt.mAn; BG.alt=null; nummernZeigen(); bandBauen(); } $('bgHoeren').textContent='▶ Anhören'; }
+  document.querySelectorAll('#bgReihe .bgK.spielt').forEach(b=>b.classList.remove('spielt')); if(warAuf){ bgNorm(); bgZeigen(); } bgWahlZeigen(); }
+/* Weg A: Melodie läuft, jeder SW-Druck setzt den Akkord auf den Ton, der gerade klingt (knapp davor = nächster Ton) */
+$('bgAuf').onclick=()=>{ $('bgAuf').blur(); audio(); if(BG.auf||BG.hoer){ bgStopp(); return; } if(!BG.mel.length) return;
+  const kl=melKlangId(); if(!puffer[kl]) ladeKlang(kl); if(!puffer[st.klang]) ladeKlang(st.klang);
+  BG.ak=BG.mel.map(()=>null); BG.wahl=null; BG.auf=true; BG.sp=1/(+$('bgTempo').value||1); BG.t0=ctx.currentTime+1.2; bgZeigen(); bgWahlZeigen();
+  const a=$('bgAuf'); a.classList.add('an'); a.textContent='■ Aufnahme beenden';
+  BG.mel.forEach((n,k)=>{ const w=BG.t0+n.at*BG.sp, d=Math.max(.15,(n.l||n.d)*BG.sp*.9);
+    BG.to.push(setTimeout(()=>{ try{ tonOhneBlitz('mel',n.m,w,d,true,kl); }catch(_){ } },Math.max(0,(w-ctx.currentTime)*1000-150)));
+    BG.to.push(setTimeout(()=>bgMarke(n.at),Math.max(0,(w-ctx.currentTime)*1000))); });
+  const z=BG.mel[BG.mel.length-1], ende=(BG.t0+(z.at+z.d)*BG.sp-ctx.currentTime)*1000+800; BG.to.push(setTimeout(bgStopp,ende)); };
+/* Begleitung als Lied bauen (Akkorde mit Dauer bis zum nächsten Wechsel) */
+function bgDaten(){ bgNorm(); const ks=BG.ak.map((a,k)=>a!=null?k:-1).filter(k=>k>=0); if(!ks.length) return null;
+  const z=BG.mel[BG.mel.length-1], ges=z.at+z.d;
+  const noten=ks.map((k,j)=>({m:st.akkSet[BG.ak[k]],d:+((j+1<ks.length?BG.mel[ks[j+1]].at:ges)-BG.mel[k].at).toFixed(3)}));
+  return {noten,mel:BG.mel.map(n=>Object.assign({m:n.m,at:n.at,d:n.d},n.l!=null?{l:n.l}:{}))}; }
+$('bgHoeren').onclick=()=>{ $('bgHoeren').blur(); audio(); if(BG.hoer||BG.auf){ bgStopp(); return; } const D=bgDaten(); if(!D) return toast('Erst Akkorde setzen');
+  BG.alt={L:LIED,T:TOENE,F:FIGTON,bpm:st.bpm,mAn:st.melodieAn}; st.bpm={}; st.melodieAn=true;
+  LIED={titel:'Begleitung',tempo:60,akk:true,set:st.akkSet.slice(),noten:D.noten.map(x=>({m:x.m,dur:x.d})),mel:D.mel.map(x=>({m:x.m,at:x.at,dur:x.l||x.d}))};
+  { let b=0; LIED.akkAb=LIED.noten.map(n=>{ const a=b; b+=n.dur; return a; }); } setzeToene(); bandBauen();
+  BG.hoer=true; $('bgHoeren').textContent='■ Stopp'; const mt=st.tempo; st.tempo=100; start(); st.tempo=mt;
+  const ende=LIED.noten.reduce((a,x)=>a+x.dur,0)*1000+1500; BG.to.push(setTimeout(bgStopp,ende+(puffer[st.klang]?0:3000))); };
+$('bgSpeichern').onclick=()=>{ const D=bgDaten(); if(!D) return toast('Erst Akkorde setzen');
+  const name=$('bgName').value.trim(); if(!name){ $('bgName').focus(); return toast('Bitte einen Namen eingeben'); }
+  const l=eigene(); const i=l.findIndex(x=>x.name===name);
+  if(i>=0&&!confirm(L('„'+name+'“ gibt es schon. Überschreiben?','“'+name+'” already exists. Overwrite?'))) return;
+  const neu={name,akk:true,set:st.akkSet.slice(),noten:D.noten,mel:D.mel,von:BG.lied}; if(i>=0) l[i]=neu; else l.push(neu); eigeneSpeichern(l);
+  bgStopp(); liedListe(); meineZeigen(); toast('💾 „'+name+'“ gespeichert – zum Spielen „🎸 Akkorde spielen“ wählen'); };
 function spielartZeigen(){
   vonVorneZeigen();
   const eff=st.modus==='mit'?spielart():st.spielart;
@@ -1439,7 +1553,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'Lautstärke':'Volume','Lautstärke Akkorde':'Volume chords','Lautstärke Melodie':'Volume melody','langsamer':'slower','schneller':'faster','Klang – Melodie':'Sound – melody','Klang – Akkorde':'Sound – chords','👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus':'✕ Play live off','✕ Kopf aus':'✕ Head off','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={"🎸 Ohne Melodie":"🎸 Without melody","🎵 Zu meinem Lied":"🎵 For my song","Mein Lied":"My song","🪄 Akkorde vorschlagen":"🪄 Suggest chords","● Akkorde zur Melodie aufnehmen":"● Record chords to the melody","Tempo beim Aufnehmen":"Tempo while recording","normal":"normal","etwas langsamer":"a bit slower","halb so schnell":"half speed","– Kein Wechsel":"– No change","Akkord-Knopf wählen, dann einen Ton antippen – ab dort gilt der Akkord.":"Pick a chord button, then tap a note – the chord starts there.","Name der Begleitung":"Name of the accompaniment","Erst Akkorde setzen":"Set some chords first","Der erste Ton braucht einen Akkord":"The first note needs a chord","Erst oben einen Akkord-Knopf wählen":"First pick a chord button above","Noch kein eigenes Lied da. Spiele zuerst unter „Lied einspielen“ eine Melodie ein und speichere sie.":"No song of your own yet. First record a melody under “Record a song” and save it.",'Lautstärke':'Volume','Lautstärke Akkorde':'Volume chords','Lautstärke Melodie':'Volume melody','langsamer':'slower','schneller':'faster','Klang – Melodie':'Sound – melody','Klang – Akkorde':'Sound – chords','👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus':'✕ Play live off','✕ Kopf aus':'✕ Head off','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','🎵 Melodie: an':'🎵 Melody: on','🎵 Melodie: aus':'🎵 Melody: off','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',

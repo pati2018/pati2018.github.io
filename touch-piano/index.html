@@ -1365,7 +1365,7 @@ $('festZeile').onclick=e=>{ const b=e.target.closest('[data-f]'); if(!b) return;
 $('reiheZeile').onclick=e=>{ const b=e.target.closest('[data-n]'); if(!b) return; b.blur(); st.reiheN=+b.dataset.n; merke(); spielartZeigen(); pos=0; zug=0; bandBauen(); };
 document.querySelector('.modi').onclick=e=>{ const b=e.target.closest('button'); if(b) modus(b.dataset.m); };
 /* Von vorne: Mitspielen = Lied wieder beim ersten Ton/Akkord; Vorspielen = Band von vorne vorspielen lassen */
-function vonVorne(){ audio(); if(st.modus==='mit'){ stimmen.forEach((v,i)=>loslassen(i)); pos=0; zug=0; spieler=[]; bandBauen(); toast(L('↺ Von vorne','↺ From the start')); }
+function vonVorne(){ audio(); document.querySelectorAll('#blatt .kgJetzt').forEach(e=>e.classList.remove('kgJetzt'));   /* rote Kugel weg – es geht von vorne los */ if(st.modus==='mit'){ stimmen.forEach((v,i)=>loslassen(i)); pos=0; zug=0; spieler=[]; bandBauen(); toast(L('↺ Von vorne','↺ From the start')); }
   else if(st.modus==='vor'){ stopp(); start(); } }
 $('start').onclick=()=>{ if(st.modus==='mit') vonVorne(); else start(); };
 $('vonVorne').onclick=()=>{ $('vonVorne').blur(); vonVorne(); };
@@ -1464,7 +1464,8 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
   const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2);   /* Live spielen: Klaviatur so groß wie möglich */
   let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
-  let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(280,Math.max(130,av*.42))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&!LIED.blatt&&LIED.mel?90:140); if(an){   /* Noten oben, darunter die Klaviatur – im Touch-Keyboard größer als im Kopf-Keyboard, weil mit dem Finger gespielt wird */
+  let blattTH=0; { let tpOben=10; if(document.documentElement.classList.contains('tpAn')) ['btOben','melOben','touchAus'].forEach(i=>{ const e=$(i); if(e&&!e.hidden&&e.getClientRects().length){ const q=e.getBoundingClientRect(); if(q.height>10) tpOben=Math.max(tpOben,Math.round(q.bottom-r.top+10)); } });   /* Touchpad: Noten unter den oberen Knöpfen (Wunsch Nutzer 08.12.2026) */
+  const p0=liveAn?platz:tpOben, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(280,Math.max(130,av*.42))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&!LIED.blatt&&LIED.mel?90:140); if(an){   /* Noten oben, darunter die Klaviatur – im Touch-Keyboard größer als im Kopf-Keyboard, weil mit dem Finger gespielt wird */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
@@ -1838,7 +1839,7 @@ function lkZeiger(px,da){ const z=$('kopfZeiger'), box=$('tasten'); if(!box) ret
   if(!da){ lkLos(); return; }
   const d=(document.elementsFromPoint(x,y)||[]).map(e=>e.closest&&e.closest('#tasten .ta')).find(Boolean);   /* auch wenn das Kopf-Kästchen darüber liegt */ if(!d){ return; } const j=+d.dataset.k; if(j===LKH.k) return; const k=TK[j]; if(!k||k.m==null) return;
   lkLos(); audio(); LKH.k=j; LKH.v=ton(0,k.m,0,0,true); tastenHalten(LKH,k.m); }
-function touchpad(an){ if(an&&LIVE.an) live(false); if(!an&&TP.an) btAusBeimVerlassen(); TP.an=an; $('touchPad').hidden=!an; document.documentElement.classList.toggle('tpAn',an); touchLos(); touchFrei(); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
+function touchpad(an){ if(an&&LIVE.an) live(false); if(!an&&TP.an) btAusBeimVerlassen(); TP.an=an; $('touchPad').hidden=!an; document.documentElement.classList.toggle('tpAn',an); touchLos(); touchFrei(); setTimeout(buehneAnpassen,0); setTimeout(buehneAnpassen,300); const k=$('touchKnopf'); if(k) k.setAttribute('aria-pressed',an);
   $('touchAus').querySelector('span').textContent=L('✕ Touchpad aus (halten)','✕ Touchpad off (hold)'); if(an) audio(); btKnopfZeigen(); }
 function touchFrei(){ const g=TP.halt; if(g){ tastenFrei(g); loslassen(g.fig); } TP.halt=null; TP.finger.clear(); }
 $('touchKnopf').onclick=()=>{ $('touchKnopf').blur(); touchpad(!TP.an); };
@@ -1940,7 +1941,7 @@ function blattAbc(B,akkAb,namen,proZeile){
   zeilen.forEach(z=>{ abc+=z.musik.replace(/^\s*\|?\s*/,'')+'\n'; if(hatText){ let w=''; z.text.forEach(tk=>{ w+=(w===''||w.endsWith('-')?'':' ')+tk; }); abc+='w: '+w+'\n'; } });
   return {abc,st};
 }
-function blattSoll(){ const H=document.documentElement, B=document.body; return !B.classList.contains('einspielen')&&!H.classList.contains('tpAn')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&(LIED.blatt||LIED.mel)&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
+function blattSoll(){ const H=document.documentElement, B=document.body; return !B.classList.contains('einspielen')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&(LIED.blatt||LIED.mel)&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
 const BLATT={sch:'',el:[],k:-2};
 /* Eigene Begleitung (08.12.2026, Wunsch Nutzer): statt Noten die Melodie als Kugeln, darüber die Akkordwechsel (in SW-Farbe) */
 function kugelBlatt(bl){ const w=bl.clientWidth, h=bl.clientHeight, sch='kug|'+LIED.titel+'|'+w+'|'+h+'|'+LIED.mel.length; if(BLATT.sch===sch) return; BLATT.sch=sch;

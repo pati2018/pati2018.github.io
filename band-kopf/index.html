@@ -1404,7 +1404,7 @@ $('festZeile').onclick=e=>{ const b=e.target.closest('[data-f]'); if(!b) return;
 $('reiheZeile').onclick=e=>{ const b=e.target.closest('[data-n]'); if(!b) return; b.blur(); st.reiheN=+b.dataset.n; merke(); spielartZeigen(); pos=0; zug=0; bandBauen(); };
 document.querySelector('.modi').onclick=e=>{ const b=e.target.closest('button'); if(b) modus(b.dataset.m); };
 /* Von vorne: Mitspielen = Lied wieder beim ersten Ton/Akkord; Vorspielen = Band von vorne vorspielen lassen */
-function vonVorne(){ audio(); if(st.modus==='mit'){ stimmen.forEach((v,i)=>loslassen(i)); pos=0; zug=0; spieler=[]; bandBauen(); toast(L('↺ Von vorne','↺ From the start')); }
+function vonVorne(){ audio(); document.querySelectorAll('#blatt .kgJetzt').forEach(e=>e.classList.remove('kgJetzt'));   /* rote Kugel weg – es geht von vorne los */ if(st.modus==='mit'){ stimmen.forEach((v,i)=>loslassen(i)); pos=0; zug=0; spieler=[]; bandBauen(); toast(L('↺ Von vorne','↺ From the start')); }
   else if(st.modus==='vor'){ stopp(); start(); } }
 $('start').onclick=()=>{ if(st.modus==='mit') vonVorne(); else start(); };
 $('vonVorne').onclick=()=>{ $('vonVorne').blur(); vonVorne(); };

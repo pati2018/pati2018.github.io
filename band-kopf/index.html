@@ -629,6 +629,7 @@ let st={lied:'lied:freude',tempo:100,aufstellung:'halbkreis',klang:'marimba',mod
 try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
 /* Beim Öffnen immer: Mitspielen → Feste SW-Töne / Akkorde → Alle jederzeit (Wunsch Nutzer). Lied, Klang usw. bleiben wie zuletzt. */
 if(!['lied','akk','imp'].includes(st.wahl)) st.wahl='lied';
+st.bpm={}; st.tempo=100;   /* beim Öffnen: Standard-Tempo jedes Liedes */
 Object.assign(st,{modus:'mit',spielart:st.wahl==='imp'?'imp':'fest',festFrei:true,figurenAus:false});
 /* Beim Öffnen immer Jingle Bells – als Lied und als Akkordfolge (Wunsch Nutzer 05.12.2026) */
 st.lied_lied='lied:jinglebells'; st.lied_akk='akk:jingle'; if(st.wahl!=='imp') st.lied=st['lied_'+st.wahl];   // Kopfsteuerungs-App: immer Mitspielen, Art nach der Wahl auf der Hauptseite
@@ -855,6 +856,7 @@ function setzeToene(){
   else { TOENE=toeneVon(LIED.noten); FIGTON=[0,1,2,3,4].map(i=>TOENE[i]!==undefined?TOENE[i]:null); }
   if(typeof nummernZeigen==='function') nummernZeigen(); if(typeof tastenBauen==='function') tastenBauen(); }
 function liedSetzen(){
+  st.bpm={};   /* Tempo immer wieder auf den Standard des Liedes (Wunsch Nutzer 08.12.2026) */
   stopp(); LIED=liedDaten(st.lied)||liedDaten('lied:freude');
   setzeToene(); melKnopfZeigen();
   pos=0; zug=0; spieler=[]; if(typeof spielartZeigen==='function') spielartZeigen(); bandBauen(); info();

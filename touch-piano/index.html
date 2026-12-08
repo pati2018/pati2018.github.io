@@ -411,13 +411,21 @@
   body.einspielen #klangProbe{align-self:flex-start}
   @media (max-width:600px){ #spielOben #klangLabel,#spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} #spielOben #klangProbe,#melProbe{min-height:40px;font-size:15px;padding:4px 12px} }
   /* exakt gleich groß (Wunsch Nutzer 08.12.2026): beide Zeilen haben feste Spalten – Name, Auswahl, Vorhören, Hall */
-  body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{width:min(680px,calc(100vw - 24px));justify-content:flex-start}
+  body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{width:min(860px,calc(100vw - 24px));justify-content:flex-start}
   body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:0 0 330px;width:330px;justify-content:space-between}
   body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{flex:0 0 190px;width:190px;min-width:0;max-width:190px}
   body.mitMel #spielOben #klangProbe, body.mitMel #spielOben #melProbe{flex:0 0 140px;width:140px;justify-content:center;text-align:center;overflow:hidden}
   body.mitMel #spielOben #klangLabel .hallL, body.mitMel #spielOben #melKlangLabel .hallL{flex:1 1 0;min-width:0;width:auto}
   body.mitMel #spielOben #hall, body.mitMel #spielOben #melHall{flex:1 1 0;width:auto!important;min-width:60px}
   @media (max-width:600px){ #spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;min-width:0} body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:auto;flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px)} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;width:100%} body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{justify-content:space-between} }
+  /* Tempo neben „Melodie: an“ (Wunsch Nutzer 08.12.2026) */
+  #tempoBox{display:inline-flex;align-items:center;gap:8px;margin-left:10px;white-space:nowrap;font-weight:700}
+  #tempoBox .knopf{min-width:44px;min-height:44px;padding:0;font-size:24px;font-weight:800;line-height:1;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
+  #tempoBpm{min-width:46px;text-align:center;font-size:20px;font-weight:800;color:var(--gold)}
+  #tempoBox.geaendert #tempoBpm{color:#46b37b}
+  body:not(.vollbild) #tempoBox{display:none}
+  body.mitMel #spielOben #kfLied{width:min(860px,calc(100vw - 24px));min-width:0;max-width:100%;box-sizing:border-box;justify-content:space-between}
+  @media (max-width:600px){ #spielOben #kfLied{flex-wrap:wrap;justify-content:space-between;row-gap:8px} #spielOben #kfLied > label:first-child{flex:1 1 100%;min-width:0} #spielOben #lied{flex:1 1 auto;min-width:0;max-width:none} #kfLied #melKnopf{margin-left:0} #tempoBox{margin-left:0;gap:6px} #tempoBox .tbName{display:none} }
 </style>
 </head>
 <body>
@@ -438,7 +446,7 @@
   </div>
 
   <div class="leiste" id="hauptLeiste">
-    <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button></div>
+    <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button><span id="tempoBox" role="group" aria-label="Tempo"><span class="tbName">Tempo</span><button type="button" class="knopf" id="tempoMinus" aria-label="langsamer">−</button><span id="tempoBpm" aria-live="polite">100</span><button type="button" class="knopf" id="tempoPlus" aria-label="schneller">+</button></span></div>
     <div class="kFeld" id="klangLabel"><label><span id="klangName">Klang</span> <select id="klang"></select></label><button type="button" class="knopf" id="klangProbe" aria-label="Klang vorhören">🔊 Vorhören</button>
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label></div>
     <div class="kFeld" id="melKlangLabel" hidden><label>Klang – Melodie <select id="melKlang"></select></label><button type="button" class="knopf" id="melProbe" aria-label="Melodie-Klang vorhören">🔊 Vorhören</button>
@@ -571,7 +579,7 @@ function el(t,a,p){ const e=document.createElementNS(NS,t); for(const k in a) e.
 
 // ---------- Einstellungen ----------
 const KEY='touch-piano', LKEY='whacker-band-lieder';   // eigene Lieder teilt sie sich mit der SoundWhacker Band
-let st={lied:'lied:freude',tempo:100,aufstellung:'halbkreis',klang:'marimba',modus:'vor',spielart:'fest',reiheN:5,hall:20,melKlang:'floete',melHall:20,akkSet:null,festFrei:false,imp:null,mischen:false,sprache:'de'};
+let st={lied:'lied:freude',tempo:100,aufstellung:'halbkreis',klang:'marimba',modus:'vor',spielart:'fest',reiheN:5,hall:20,bpm:{},melKlang:'floete',melHall:20,akkSet:null,festFrei:false,imp:null,mischen:false,sprache:'de'};
 try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
 /* Beim Öffnen immer: Mitspielen → Feste SW-Töne / Akkorde → Alle jederzeit (Wunsch Nutzer). Lied, Klang usw. bleiben wie zuletzt. */
 if(!['lied','akk','imp'].includes(st.wahl)) st.wahl='lied';
@@ -937,7 +945,8 @@ function bandZeigen(){ const sp=$('band').children, a0=anzeigeArt();
 
 // ---------- Vorspielen ----------
 let laeuft=false, timer=0, plan=[];
-function sekProSchlag(){ return 60/(LIED.tempo*st.tempo/100); }
+function liedBpm(){ const b=st.bpm&&st.bpm[st.lied]; return b||LIED.tempo||100; }   /* Tempo je Lied, mit − / + anpassbar (Wunsch Nutzer 08.12.2026) */
+function sekProSchlag(){ return 60/(liedBpm()*st.tempo/100); }
 function start(){
   audio(); if(laeuft){ stopp(); return; }
   if(!puffer[st.klang]){ ladeKlang(st.klang); const warte=()=>{ if(puffer[st.klang]||!lade[st.klang]) start(); else setTimeout(warte,150); }; return setTimeout(warte,150); }
@@ -1252,7 +1261,7 @@ function hallZeigen(){ const v=st.hall; $('hallWert').textContent=v+' % '+(v===0
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); });
 $('hall').value=st.hall; hallZeigen(); $('hall').oninput=()=>{ st.hall=+$('hall').value; merke(); hallZeigen(); };
 /* Klang – Melodie (Wunsch Nutzer 08.12.2026): eigener Klang + Vorhören + Hall für die Melodie bei Akkordfolgen mit Melodie */
-function melKlangZeigen(){ const mit=!!(LIED&&LIED.mel&&LIED.akk); const m=$('melKlangLabel'); if(m) m.hidden=!mit; document.body.classList.toggle('mitMel',mit);
+function melKlangZeigen(){ bpmZeigen(); const mit=!!(LIED&&LIED.mel&&LIED.akk); const m=$('melKlangLabel'); if(m) m.hidden=!mit; document.body.classList.toggle('mitMel',mit);
   const kn=$('klangName'); if(kn) kn.textContent=mit?L('Klang – Akkorde','Sound – chords'):L('Klang','Sound'); }
 { const mk=$('melKlang'); [...$('klang').children].forEach(n=>{ const c=n.cloneNode(true); if(c.tagName==='OPTGROUP'&&[...c.children].every(o=>KLAENGE[o.value]&&KLAENGE[o.value].schlag)) return; if(c.tagName==='OPTGROUP') [...c.children].forEach(o=>{ if(KLAENGE[o.value]&&KLAENGE[o.value].schlag) o.remove(); }); else if(KLAENGE[c.value]&&KLAENGE[c.value].schlag) return; mk.appendChild(c); });
   mk.value=melKlangId(); mk.onchange=()=>{ st.melKlang=mk.value; merke(); audio(); ladeKlang(st.melKlang); mk.blur(); }; }
@@ -1276,6 +1285,10 @@ async function melProbe(){ const k=$('melProbe'); k.blur(); MPROBE.t.forEach(cle
   folge.forEach(n=>{ try{ tonOhneBlitz('melprobe',n.m,t0+n.at*sp,Math.max(.15,n.dur*sp*.9),true,kl); }catch(e){} });
   MPROBE.t.push(setTimeout(()=>{ k.setAttribute('aria-pressed','false'); k.textContent=L('🔊 Vorhören','🔊 Preview'); },(ende*sp+.9)*1000)); }
 $('melProbe').onclick=melProbe;
+function bpmZeigen(){ const t=$('tempoBpm'); if(!t||!LIED) return; t.textContent=Math.round(liedBpm()*st.tempo/100); $('tempoBox').classList.toggle('geaendert',!!(st.bpm&&st.bpm[st.lied])); }
+function bpmAendern(d){ if(!LIED) return; if(!st.bpm) st.bpm={}; const neu=Math.max(40,Math.min(200,Math.round(liedBpm()+d)));
+  if(neu===(LIED.tempo||100)) delete st.bpm[st.lied]; else st.bpm[st.lied]=neu; merke(); bpmZeigen(); }
+$('tempoMinus').onclick=()=>{ bpmAendern(-4); $('tempoMinus').blur(); }; $('tempoPlus').onclick=()=>{ bpmAendern(4); $('tempoPlus').blur(); };
 function tempoZeigen(){ const v=st.tempo; $('tempoWert').textContent=v+' % '+(v<=60?'(langsam zum Üben)':v<=85?'(gemütlich)':v<=105?'(normal)':'(schnell)'); }
 $('tempo').value=st.tempo; tempoZeigen(); $('tempo').oninput=()=>{ st.tempo=+$('tempo').value; merke(); tempoZeigen(); };
 // Bühne passt sich dem freien Platz an: alle Figuren sind ohne Scrollen zu sehen (iPad, iPhone, PC)
@@ -1341,7 +1354,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'Klang – Melodie':'Sound – melody','Klang – Akkorde':'Sound – chords','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'langsamer':'slower','schneller':'faster','Klang – Melodie':'Sound – melody','Klang – Akkorde':'Sound – chords','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','🎵 Melodie: an':'🎵 Melody: on','🎵 Melodie: aus':'🎵 Melody: off','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',

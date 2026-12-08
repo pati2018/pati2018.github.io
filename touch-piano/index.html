@@ -617,9 +617,6 @@ const AKK_DEMOS=[
   {id:'macdonald',tempo:110,mel:'macdonald',set:[akkId(0,0),akkId(5,0),akkId(7,2),null,null],folge:[[1,4],[2,2],[1,2],[1,2],[3,2],[1,4],[1,4],[2,2],[1,2],[1,2],[3,2],[1,4]]},
   {id:'geburtstag',tempo:90,mel:'geburtstag',set:[akkId(0,0),akkId(7,2),akkId(5,0),null,null],folge:[[1,4],[2,3],[2,3],[1,3],[1,3],[3,3],[1,2],[2,1],[1,3]]},
   {id:'freude',tempo:96,mel:'freude',set:[akkId(7,0),akkId(2,2),akkId(2,0),akkId(9,2),null],folge:[[1,4],[2,4],[1,4],[2,4],[1,4],[2,4],[1,4],[2,2],[1,2],[3,2],[1,2],[3,2],[1,2],[3,2],[1,2],[4,2],[3,2],[1,4],[2,4],[1,4],[2,2],[1,2]]},
-  {id:'pop',titel:'Pop-Akkorde (C – G – Am – F)',tempo:96,set:[akkId(0,0),akkId(7,0),akkId(9,1),akkId(5,0),null],folge:[[1,2],[2,2],[3,2],[4,2],[1,2],[2,2],[3,2],[4,2]]},
-  {id:'kadenz',titel:'Kadenz (C – F – G7 – C)',tempo:90,set:[akkId(0,0),akkId(5,0),akkId(7,2),akkId(9,1),null],folge:[[1,2],[2,2],[3,2],[1,2],[4,2],[2,2],[3,2],[1,4]]},
-  {id:'blues',titel:'Blues in C (C7 – F7 – G7)',tempo:100,set:[akkId(0,2),akkId(5,2),akkId(7,2),null,null],folge:[[1,2],[1,2],[1,2],[1,2],[2,2],[2,2],[1,2],[1,2],[3,2],[2,2],[1,2],[3,2]]},
 ];
 // ---------- Improvisieren ----------
 const SKALEN={dur:{n:'Dur',iv:[0,2,4,5,7,9,11]},moll:{n:'Moll',iv:[0,2,3,5,7,8,10]},durpenta:{n:'Dur-Pentatonik',iv:[0,2,4,7,9]},
@@ -665,7 +662,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
     violine:'Violin',viola:'Viola',cello:'Cello',kontrabass:'Double bass',streicher:'String orchestra',streicherlangsam:'Soft strings (slow attack)',pizzicato:'Plucked strings (pizzicato)',synthstreicher:'Synth strings',
     effekte:'Noises & effects','schlag-standard':'Drums Standard','schlag-rock':'Drums Rock','schlag-elektro':'Drums Electronic','schlag-808':'Drums 808','schlag-jazz':'Drums Jazz','schlag-besen':'Drums Brushes',harfe:'Harp'};
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
-  AKK_DEMOS.find(x=>x.id==='pop').titel='Pop chords (C – G – Am – F)'; AKK_DEMOS.find(x=>x.id==='kadenz').titel='Cadence (C – F – G7 – C)';
+  /* Pop, Kadenz, Blues entfernt (Wunsch Nutzer 08.12.2026) */
 }
 const LIED_EN={frohmunter:'Let Us Be Merry and Cheerful',allejahre:'Every Year Again (Alle Jahre wieder)',tannenbaum:'O Christmas Tree',ihrkinderlein:'O Come, Little Children',odufroehliche:'O How Joyfully',leiserieselt:'Softly Falls the Snow',schneefloeckchen:'Little Snowflake',tochterzion:'Daughter of Zion, Rejoice',rosentsprungen:'Lo, How a Rose E\'er Blooming',vomhimmelhoch:'From Heaven Above to Earth I Come',herbei:'O Come, All Ye Faithful',engel:'Angels We Have Heard on High',freuedich:'Joy to the World',emmanuel:'O Come, O Come, Emmanuel',leiter:'Exercise: scale up and down',entchen:'All My Little Ducklings',haenschen:'Little Hans',jakob:'Are You Sleeping, Brother John?',
   weihnachtsmann:'Twinkle, Twinkle, Little Star',stillenacht:'Silent Night',geburtstag:'Happy Birthday',freude:'Ode to Joy',elise:'Für Elise (theme)'};

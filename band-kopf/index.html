@@ -1354,7 +1354,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={'👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus (halten)':'✕ Play live off (hold)','✕ Kopf aus (halten)':'✕ Head off (hold)','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={'👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus':'✕ Play live off','✕ Kopf aus':'✕ Head off','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','🎵 Melodie: an':'🎵 Melody: on','🎵 Melodie: aus':'🎵 Melody: off','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
@@ -1500,7 +1500,7 @@ function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=docum
 function kopfVollZeigen(){ const H=document.documentElement, B=document.body, vor=H.classList.contains('kopfVoll');
   const an=KOPF.an&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an);
   if(vor&&!an&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&typeof btAusBeimVerlassen==='function') btAusBeimVerlassen();
-  H.classList.toggle('kopfVoll',an); const a=$('kopfAus'); if(a){ a.hidden=!an; a.querySelector('span').textContent=kopfAugen()?L('✕ Augen aus (halten)','✕ Eyes off (hold)'):L('✕ Kopf aus (halten)','✕ Head off (hold)'); }
+  H.classList.toggle('kopfVoll',an); const a=$('kopfAus'); if(a){ a.hidden=!an; a.querySelector('span').textContent=kopfAugen()?L('✕ Augen aus','✕ Eyes off'):L('✕ Kopf aus','✕ Head off'); }
   if(an!==vor&&typeof buehneAnpassen==='function'){ buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
   if(typeof btKnopfZeigen==='function') btKnopfZeigen(); }
 function kopfAufZeigen(){ const a=$('kopfAuf'); if(a) a.hidden=!(KOPF.an&&KOPF.einst.zu&&!$('kopfKnopf').hidden); }
@@ -1737,11 +1737,11 @@ function live(an,art){ if(an&&LIVE.an&&LIVE.art!==(art||'touch')) live(false); i
   if(kopf){ if(!KOPF.an){ LIVE.kopfVonLive=true; kopfStart(); } else KOPF.cx=null; }   /* Kopf-Mitte neu = Zeiger startet in der Mitte */
   else if(!an&&LIVE.kopfVonLive){ LIVE.kopfVonLive=false; kopfStop(); kopfKnopfZeigen(); }
   liveKnopfZeigen(); kopfFeldZeigen();
-  const a=$('liveAus'); a.hidden=!an; a.querySelector('span').textContent=L('✕ Live spielen aus (halten)','✕ Play live off (hold)'); if(an) audio(); buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
+  const a=$('liveAus'); a.hidden=!an; a.querySelector('span').textContent=L('✕ Live spielen aus','✕ Play live off'); if(an) audio(); buehneAnpassen(); requestAnimationFrame(buehneAnpassen); setTimeout(buehneAnpassen,150); }
 (function(){ const aus=$('liveAus'), balken=aus.querySelector('i'); let t0=0, raf=0; const HALT=1500;   /* Beenden nur durch Halten – wie beim Touchpad */
   const stop=()=>{ cancelAnimationFrame(raf); t0=0; balken.style.width='0'; };
-  aus.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); t0=performance.now();
-    const lauf=()=>{ if(!t0) return; const f=Math.min(1,(performance.now()-t0)/HALT); balken.style.width=(f*100)+'%'; if(f>=1){ stop(); live(false); return; } raf=requestAnimationFrame(lauf); }; lauf(); });
+  aus.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); });   /* einmal tippen = aus (08.12.2026, Wunsch Nutzer – kein Halten mehr) */
+  aus.addEventListener('click',e=>{ e.stopPropagation(); stop(); live(false); });
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>aus.addEventListener(ev,stop));
   aus.addEventListener('contextmenu',e=>e.preventDefault());
   window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&LIVE.an){ e.stopImmediatePropagation(); live(false); } },true);
@@ -1750,8 +1750,8 @@ function live(an,art){ if(an&&LIVE.an&&LIVE.art!==(art||'touch')) live(false); i
 (function(){ const aus=$('kopfAus'), balken=aus.querySelector('i'); let t0=0, raf=0; const HALT=1500;   /* Kopf-Vollbild beenden nur durch Halten */
   const ende=()=>{ kopfStop(); kopfKnopfZeigen(); };
   const stop=()=>{ cancelAnimationFrame(raf); t0=0; balken.style.width='0'; };
-  aus.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); t0=performance.now();
-    const lauf=()=>{ if(!t0) return; const f=Math.min(1,(performance.now()-t0)/HALT); balken.style.width=(f*100)+'%'; if(f>=1){ stop(); ende(); return; } raf=requestAnimationFrame(lauf); }; lauf(); });
+  aus.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); });   /* einmal tippen = aus (08.12.2026, Wunsch Nutzer – kein Halten mehr) */
+  aus.addEventListener('click',e=>{ e.stopPropagation(); stop(); ende(); });
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>aus.addEventListener(ev,stop));
   aus.addEventListener('contextmenu',e=>e.preventDefault());
   window.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.documentElement.classList.contains('kopfVoll')){ e.stopImmediatePropagation(); ende(); } },true);

@@ -290,6 +290,10 @@
   #btOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #46b37b;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer}
   #btOben[hidden]{display:none}
   /* 🎵 Melodie an/aus auch dort, wo gespielt wird: Kopf, Augen, Touchpad (Wunsch Nutzer 07.12.2026) */
+  /* ■ Stopp unter „Von vorne“ (08.12.2026, Wunsch Nutzer): Kopfbewegungen spielen nichts, bis „▶ Weiter“ */
+  #stoppOben{position:fixed;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #e5484d;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
+  #stoppOben[aria-pressed=true]{background:#e5484d;border-color:#fff;animation:stoppBlink 1.6s ease-in-out infinite} @keyframes stoppBlink{50%{opacity:.75}}
+  html:not(.kopfVoll) #stoppOben{display:none!important}
   #melOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #f2cf3a;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
   #melOben[hidden]{display:none}
   #melOben[aria-pressed="false"]{opacity:.75;border-style:dashed}
@@ -505,6 +509,7 @@
   <button class="knopf" id="vonVorne" title="Lied von vorne beginnen">↺ Von vorne</button>
   <svg id="kopfZeiger" hidden viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M30 8 L30 44" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M30 8 L30 44" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M30 8 C38 12 48 14 50 26 C46 20 40 19 33 18 Z" fill="#111"/><ellipse cx="22" cy="46" rx="11" ry="8" transform="rotate(-22 22 46)" fill="#111"/></g></svg>
   <button type="button" id="btOben" hidden aria-pressed="false"></button>
+  <button type="button" id="stoppOben" hidden aria-pressed="false">■ Stopp</button>
   <button type="button" id="melOben" hidden aria-pressed="true">🎵 Melodie: an</button>
   <button type="button" id="liveAus" hidden><i></i><span></span></button>
   <button type="button" id="kopfAus" hidden><i></i><span></span></button>
@@ -1273,11 +1278,11 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   sv.style.marginTop=''; const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
   const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2);   /* Live spielen: Klaviatur so groß wie möglich */
-  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
-  { const bl=$('blatt'), av=frei-platz-14, bh=Math.round(Math.min(480,Math.max(140,av*.5),av-150)), an=blattSoll()&&bh>=120; if(an){   /* Noten über der Klaviatur – Klaviatur wird kleiner */
+  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } { const so=$('stoppOben'); if(liveAn&&so&&!so.hidden){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } } const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
+  let blattTH=0; { const bl=$('blatt'), av=frei-platz-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=140; if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+platz)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
-      platz+=bh+10; kw=Math.min(kw,(frei-platz-14)/2.6); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
-  sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
+      platz+=bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
+  sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
   sv.style.marginTop=liveAn?platz+'px':'';
 }
 var anpT=0; function spaeterAnpassen(){ clearTimeout(anpT); anpT=setTimeout(buehneAnpassen,60); }
@@ -1560,6 +1565,7 @@ function kopfSchleife(){
 }
 // nächster Ton der Notenreihe – wie wenn der SoundWhacker spielt, der gerade dran ist
 function kopfNaechsterTon(){
+  if(KOPF.pause) return;   /* ■ Stopp: Kopf spielt nichts */
   if(!LIED||!LIED.noten||!LIED.noten.length) return;
   if(st.modus!=='mit'){ modus('mit'); }
   if(laeuft){ stopp(); }
@@ -1668,7 +1674,21 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
   requestAnimationFrame(kopfBoxPlatz); requestAnimationFrame(()=>requestAnimationFrame(kopfMitteAnordnen)); }
 /* Kopf/Augen-Vollbild (Wunsch Nutzer 08.12.2026): Kopf-Kästchen genau oben in der Mitte über der Klaviatur,
    links daneben „↺ Von vorne“ (bzw. Backing-Track), rechts daneben „🎵 Melodie“. Passt es nicht neben den roten Knopf → alte Anordnung. */
-function kopfMitteAnordnen(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return;
+function kopfMitteAnordnen(){ kopfMitteAnordnen0(); stoppPlatz(); }
+function stoppPlatz(){ const b=$('stoppOben'), o=$('btOben'), H=document.documentElement; if(!b) return;
+  const an=H.classList.contains('kopfVoll')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an); b.hidden=!an; if(!an){ if(KOPF.pause) kopfPause(false); return; }
+  const sicht=e=>e&&!e.hidden&&e.getClientRects().length?e.getBoundingClientRect():null, qo=sicht(o), rot=sicht($('kopfAus'));
+  const andere=['kopfBox','melOben','btOben','kopfAus'].map(i=>sicht($(i))).filter(Boolean), frei=()=>{ const q=b.getBoundingClientRect(); return !andere.some(a=>q.left<a.right+4&&a.left<q.right+4&&q.top<a.bottom+4&&a.top<q.bottom+4); };
+  b.style.minWidth=qo?Math.round(qo.width)+'px':''; b.style.right='';
+  if(qo){ b.style.left=Math.round(qo.left)+'px'; b.style.top=Math.round(qo.bottom+10)+'px'; }   /* unter „Von vorne“ */
+  if((!qo||!frei())&&rot){ b.style.minWidth=''; b.style.left=Math.round(rot.right-b.offsetWidth)+'px'; b.style.top=Math.round(rot.bottom+10)+'px'; }   /* kein Platz (iPhone quer): unter den roten Knopf */
+  if(qo&&!frei()){ b.style.minWidth=''; b.style.left=Math.round(qo.left-b.offsetWidth-10)+'px'; b.style.top=Math.round(qo.top)+'px'; }   /* iPhone hoch: links neben „Von vorne“ */
+  buehneAnpassen(); }
+function kopfPause(an){ KOPF.pause=an; const b=$('stoppOben'); if(b){ b.setAttribute('aria-pressed',an); b.textContent=an?'▶ Weiter':'■ Stopp'; }
+  if(an){ try{ kopfLoslassen(); }catch(e){} try{ melStopp(); }catch(e){} if(laeuft){ stopp(); nachVorspielen(); } } }
+$('stoppOben').addEventListener('pointerdown',e=>e.stopPropagation());
+$('stoppOben').addEventListener('click',()=>{ kopfPause(!KOPF.pause); $('stoppOben').blur(); });
+function kopfMitteAnordnen0(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return;
   if(!H.classList.contains('kopfVoll')||(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)){ if(kb.style.left){ kb.style.left=''; kopfBoxPlatz(); } return; }
   const sicht=e=>e&&!e.hidden&&e.getClientRects().length?e:null, o=sicht($('btOben')), mo=sicht($('melOben')), rot=sicht($('kopfAus'));
   if(!rot) return; kb.style.left=''; kb.style.top='';
@@ -1904,11 +1924,12 @@ function blattAbc(B,akkAb,namen,proZeile){
 function blattSoll(){ const H=document.documentElement; return H.classList.contains('kopfVoll')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&LIED.blatt&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
 const BLATT={sch:'',el:[],k:-2};
 function blattZeigen(){ const bl=$('blatt'); if(!bl||bl.hidden||!window.ABCJS||!LIED||!LIED.blatt) return;
-  const w=bl.clientWidth-12, sc=w>=1000?1.3:w>=700?1.12:w>=480?.95:.8, sw=Math.floor(w/sc)-12, pz=sw>=1100?4:sw>=430?3:2, sch=LIED.blatt.id+'|'+w+'|'+pz+'|'+(EN?1:0);
+  const w=bl.clientWidth-12, sc=w>=1000?1.45:w>=700?1.25:w>=480?1:.82, sw=Math.floor(w/sc)-12, pz=sw>=1100?4:sw>=430?3:2, sch=LIED.blatt.id+'|'+w+'|'+pz+'|'+(EN?1:0);
   if(BLATT.sch===sch) return; BLATT.sch=sch;
   const R=blattAbc(LIED.blatt,LIED.akkAb,LIED.noten.map(n=>akkName(n.m)),pz);
   const abc=R.abc.replace('K:','%%gchordfont Helvetica 17 bold\n%%vocalfont Helvetica 15\nK:');
-  let v; try{ v=ABCJS.renderAbc(bl,abc,{staffwidth:sw,scale:sc,paddingtop:6,paddingbottom:10,paddingleft:4,paddingright:4,add_classes:true})[0]; }catch(e){ BLATT.sch=''; return; }
+  let v; try{ let inn=bl.firstElementChild; if(!inn||inn.id!=='blattInnen'){ bl.innerHTML=''; inn=document.createElement('div'); inn.id='blattInnen'; bl.appendChild(inn); }   /* abcjs (responsive) setzt Stile auf das Ziel – darum eigener innerer Kasten */
+  v=ABCJS.renderAbc(inn,abc,{staffwidth:sw,responsive:'resize',paddingtop:6,paddingbottom:10,paddingleft:4,paddingright:4,add_classes:true})[0]; }catch(e){ BLATT.sch=''; return; }
   const els=[]; v.lines.forEach(L=>L.staff&&L.staff[0].voices[0].forEach(e=>{ if(e.el_type==='note') els.push(e); }));
   BLATT.el=R.st.map((p,i)=>({akk:p.akk,zeile:p.zeile,at:p.at,g:els[i]&&els[i].abselem?els[i].abselem.elemset||[]:[]})); BLATT.k=-2; blattMarkieren(); }
 function blattMarkieren(){ const bl=$('blatt'); if(!bl||bl.hidden||!BLATT.el.length) return;

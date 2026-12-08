@@ -641,6 +641,9 @@ const EN=st.sprache==='en', L=(de,en)=>EN?en:de;   /* Sprache: Deutsch / English
 const WURZEL=['C','Des','D','Es','E','F','Fis','G','As','A','B','H'], ART=['','m','7'], ARTNAME=['Dur','Moll','Septim (7)'];
 const akkId=(w,a)=>1000+w*3+a, istAkk=m=>m>=1000, akkW=id=>Math.floor((id-1000)/3), akkA=id=>(id-1000)%3;
 const akkName=id=>id==null?'–':WURZEL[akkW(id)]+ART[akkA(id)];
+/* Gitarren-Griff: 6 Töne von tief nach hoch wie die Saiten einer Gitarre (Bass, Quinte, Oktave, Terz, Quinte, Oktave) */
+function gitarrenGriff(id){ const A=akkToene(id), b=A[1], terz=A[2], sept=A[4];
+  return [b-12, b-5, b, terz, b+7, sept!=null?sept:b+12]; }
 function akkToene(id){ const w=akkW(id), a=akkA(id), b=55+((w-7+12)%12);   // Grundton zwischen g und fis′
   return [b-12,b,b+(a===1?3:4),b+7].concat(a===2?[b+10]:[]); }
 if(!Array.isArray(st.akkSet)||st.akkSet.length!==5) st.akkSet=[akkId(0,0),akkId(5,0),akkId(7,0),akkId(9,1),akkId(7,2)];   // C F G Am G7
@@ -769,8 +772,9 @@ function ton(fig, midi, wann, dauer, frei, kid){   // kid = eigenes Instrument (
   const p=(KLAENGE[kl]||KLAENGE.marimba).pegel*.8;
   let src;
   if(!dr&&istAkk(midi)){   // Akkord: alle Töne leicht gestaffelt (wie angeschlagen), Bass etwas leiser
-    const quellen=akkToene(midi).map((m,j)=>{ const b=naechster(m), q=ctx.createBufferSource(), gj=ctx.createGain();
-      q.buffer=B[b]; q.playbackRate.value=Math.pow(2,(m-b)/12); gj.gain.value=j===0?.7:1; q.connect(gj); gj.connect(g); q.start(t+j*.012);
+    const gt=kl==='gitarre', T=gt?gitarrenGriff(midi):akkToene(midi), abst=gt?.032:.012;   /* Gitarre: 6 Saiten nacheinander angeschlagen (Wunsch Nutzer 08.12.2026) */
+    const quellen=T.map((m,j)=>{ const b=naechster(m), q=ctx.createBufferSource(), gj=ctx.createGain();
+      q.buffer=B[b]; q.playbackRate.value=Math.pow(2,(m-b)/12); gj.gain.value=gt?(j===0?.75:.62+.06*Math.sin(j)):(j===0?.7:1); q.connect(gj); gj.connect(g); q.start(t+j*abst);
       try{ q.stop(t+.06+q.buffer.duration/q.playbackRate.value); }catch(e){} return q; });
     g.gain.setValueAtTime(p*.5,t); g.connect(DRY); g.connect(WET);
     src={stop:x=>quellen.forEach(q=>{ try{ q.stop(x); }catch(e){} }), akk:true};

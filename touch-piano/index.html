@@ -405,7 +405,19 @@
   body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{width:min(640px,calc(100vw - 24px));min-width:0;max-width:100%;box-sizing:border-box;justify-content:space-between}
   body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 auto;justify-content:space-between}
   body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:200px;max-width:200px;min-width:0}
-  @media (max-width:600px){ #spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;min-width:0} body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:auto;flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px)} }
+  /* 🔊 Vorhören neben Klang (Wunsch Nutzer 07.12.2026) */
+  #klangProbe,#melProbe{min-height:44px;padding:6px 14px;font-size:16px;white-space:nowrap;border-radius:12px}
+  #klangProbe[aria-pressed="true"],#melProbe[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
+  body.einspielen #klangProbe{align-self:flex-start}
+  @media (max-width:600px){ #spielOben #klangLabel,#spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} #spielOben #klangProbe,#melProbe{min-height:40px;font-size:15px;padding:4px 12px} }
+  /* exakt gleich groß (Wunsch Nutzer 08.12.2026): beide Zeilen haben feste Spalten – Name, Auswahl, Vorhören, Hall */
+  body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{width:min(680px,calc(100vw - 24px));justify-content:flex-start}
+  body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:0 0 330px;width:330px;justify-content:space-between}
+  body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{flex:0 0 190px;width:190px;min-width:0;max-width:190px}
+  body.mitMel #spielOben #klangProbe, body.mitMel #spielOben #melProbe{flex:0 0 140px;width:140px;justify-content:center;text-align:center;overflow:hidden}
+  body.mitMel #spielOben #klangLabel .hallL, body.mitMel #spielOben #melKlangLabel .hallL{flex:1 1 0;min-width:0;width:auto}
+  body.mitMel #spielOben #hall, body.mitMel #spielOben #melHall{flex:1 1 0;width:auto!important;min-width:60px}
+  @media (max-width:600px){ #spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;min-width:0} body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:auto;flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px)} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;width:100%} body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{justify-content:space-between} }
 </style>
 </head>
 <body>
@@ -427,7 +439,7 @@
 
   <div class="leiste" id="hauptLeiste">
     <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button></div>
-    <div class="kFeld" id="klangLabel"><label><span id="klangName">Klang</span> <select id="klang"></select></label>
+    <div class="kFeld" id="klangLabel"><label><span id="klangName">Klang</span> <select id="klang"></select></label><button type="button" class="knopf" id="klangProbe" aria-label="Klang vorhören">🔊 Vorhören</button>
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label></div>
     <div class="kFeld" id="melKlangLabel" hidden><label>Klang – Melodie <select id="melKlang"></select></label><button type="button" class="knopf" id="melProbe" aria-label="Melodie-Klang vorhören">🔊 Vorhören</button>
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="melHallWert"></span></span><input type="range" id="melHall" min="0" max="100" step="5" value="20" aria-describedby="melHallWert"></label></div>
@@ -1214,6 +1226,17 @@ for(const [titel,ids] of RUBRIKEN){ const og=document.createElement('optgroup');
 for(const id in KLAENGE) if(!schonDrin.has(id)) ks.appendChild(new Option(KLAENGE[id].n,id));   /* falls ein neuer Klang noch keine Rubrik hat */
 ks.value=st.klang;
 ks.onchange=()=>{ st.klang=ks.value; merke(); audio(); ladeKlang(st.klang); klavierBeschriften(); info(); ks.blur(); };
+/* 🔊 Vorhören (Wunsch Nutzer 07.12.2026): kurze Tonfolge mit dem eingestellten Klang – beim Improvisieren aus der eingestellten Skala */
+const PROBE={t:[]};
+async function klangProbe(){ const k=$('klangProbe'); k.blur(); PROBE.t.forEach(clearTimeout); PROBE.t=[];
+  audio(); const kl=st.klang; if(!puffer[kl]){ k.textContent=L('⏳ Lädt …','⏳ Loading …'); try{ await ladeKlang(kl); }catch(e){} }
+  if(!puffer[kl]){ k.textContent=L('🔊 Vorhören','🔊 Preview'); return; }
+  let T; if(st.spielart==='imp'||st.modus==='imp'){ T=impToene(); T=T.slice(0,Math.min(T.length,6)); } else T=[60,64,67,72];
+  const folge=[...T, ...T.slice(0,-1).reverse()].slice(0,9), d=.32, t0=ctx.currentTime+.05;
+  k.setAttribute('aria-pressed','true'); k.textContent=L('🔊 Hört …','🔊 Playing …');
+  folge.forEach((m,i)=>{ try{ tonOhneBlitz('probe',m,t0+i*d,i===folge.length-1?.9:d*.9,true,kl); }catch(e){} });
+  PROBE.t.push(setTimeout(()=>{ k.setAttribute('aria-pressed','false'); k.textContent=L('🔊 Vorhören','🔊 Preview'); },(folge.length*d+.9)*1000)); }
+$('klangProbe').onclick=klangProbe;
 $('hall').addEventListener('change',()=>$('hall').blur());
 /* Hallregler selbst ziehen (Fehler 04.12.2026: auf der Spielen-Seite ließ er sich am iPad nicht bedienen – die Seite ist dort festgestellt) */
 (function(){ const h=$('hall'); let id=null;

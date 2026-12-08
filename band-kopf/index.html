@@ -420,7 +420,7 @@
   /* 🔊 Vorhören neben Klang (Wunsch Nutzer 07.12.2026) */
   #klangProbe,#melProbe{min-height:44px;padding:6px 14px;font-size:16px;white-space:nowrap;border-radius:12px}
   #klangProbe[aria-pressed="true"],#melProbe[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
-  body.einspielen #klangProbe,#melProbe{align-self:flex-start}
+  body.einspielen #klangProbe{align-self:flex-start}
   @media (max-width:600px){ #spielOben #klangLabel,#spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} #spielOben #klangProbe,#melProbe{min-height:40px;font-size:15px;padding:4px 12px} }
   /* ☕ Kaffee-Knopf (07.12.2026, Wunsch Nutzer): nur auf der Startseite, Link in KAFFEE_LINK */
   #kaffee{text-align:center;margin:20px 0 12px}
@@ -441,7 +441,14 @@
   body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{width:min(640px,calc(100vw - 24px));min-width:0;max-width:100%;box-sizing:border-box;justify-content:space-between}
   body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 auto;justify-content:space-between}
   body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:200px;max-width:200px;min-width:0}
-  @media (max-width:600px){ #spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;min-width:0} body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:auto;flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px)} }
+  /* exakt gleich groß (Wunsch Nutzer 08.12.2026): beide Zeilen haben feste Spalten – Name, Auswahl, Vorhören, Hall */
+  body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{width:min(680px,calc(100vw - 24px));justify-content:flex-start}
+  body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:0 0 330px;width:330px;justify-content:space-between}
+  body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{flex:0 0 190px;width:190px;min-width:0;max-width:190px}
+  body.mitMel #spielOben #klangProbe, body.mitMel #spielOben #melProbe{flex:0 0 140px;width:140px;justify-content:center;text-align:center;overflow:hidden}
+  body.mitMel #spielOben #klangLabel .hallL, body.mitMel #spielOben #melKlangLabel .hallL{flex:1 1 0;min-width:0;width:auto}
+  body.mitMel #spielOben #hall, body.mitMel #spielOben #melHall{flex:1 1 0;width:auto!important;min-width:60px}
+  @media (max-width:600px){ #spielOben #melKlangLabel{flex-wrap:wrap;justify-content:center;row-gap:8px} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;min-width:0} body.mitMel #spielOben #klang, body.mitMel #spielOben #melKlang{width:auto;flex:1 1 auto;min-width:0;max-width:calc(100vw - 190px)} body.mitMel #spielOben #klangLabel > label:first-child, body.mitMel #spielOben #melKlangLabel > label:first-child{flex:1 1 100%;width:100%} body.mitMel #spielOben #klangLabel, body.mitMel #spielOben #melKlangLabel{justify-content:space-between} }
 </style>
 </head>
 <body>

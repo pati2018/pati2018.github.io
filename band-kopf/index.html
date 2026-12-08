@@ -990,13 +990,13 @@ function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
 function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
 function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[MEL_KLANG]) ladeKlang(MEL_KLANG); const sp=sekProSchlag();
   LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
-    melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); tonOhneBlitz('mel',n.m,w,d,true,MEL_KLANG); blattNote(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
+    melTo.push(setTimeout(()=>{ try{ if(window.__melLog) window.__melLog.push(n.m); if(melAn()) tonOhneBlitz('mel',n.m,w,d,true,MEL_KLANG); blattNote(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
 function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
   const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
 function melKnopfZeigen(){ const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
-$('melKnopf').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()) melStopp(); $('melKnopf').blur(); });
+$('melKnopf').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()&&!laeuft) melStopp(); $('melKnopf').blur(); });
 $('melOben').addEventListener('pointerdown',e=>e.stopPropagation());
-$('melOben').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()) melStopp(); $('melOben').blur(); });
+$('melOben').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()&&!laeuft) melStopp(); $('melOben').blur(); });
 
 // ---------- Mitspielen / Spieler ----------
 function liedRundeFertig(){ pos=0; zug=0; spieler=[]; bandBauen(); }

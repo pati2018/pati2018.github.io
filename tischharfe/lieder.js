@@ -57,15 +57,10 @@ window.HARFE = (function () {
     { id: "jinglebells", gruppe: "Weihnachten", titel: "Jingle Bells", takt: 4, tempo: 120,
       noten: "E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4",
       text: "Jin- gle bells, jin- gle bells, jin- gle all the way. Oh what fun it is to ride in a one- horse o- pen sleigh, hey! Jin- gle bells, jin- gle bells, jin- gle all the way. Oh what fun it is to ride in a one- horse o- pen sleigh." },
-    { id: "elise", gruppe: "Klassik", titel: "Für Elise (Thema)", takt: 3, auftakt: 1, tempo: 110,
-      noten: "E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1 r:.5 C4:.5 E4:.5 A4:.5 B4:1 r:.5 E4:.5 G#4:.5 B4:.5 C5:1 r:.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1 r:.5 C4:.5 E4:.5 A4:.5 B4:1 r:.5 E4:.5 C5:.5 B4:.5 A4:3" },
-    /* Weihnachtslieder (Dezember 2026): Melodien gemeinfrei (traditionell bzw. vor 1950), aus ABC-Noten umgewandelt */
     { id: "frohmunter", gruppe: "Weihnachten", titel: "Lasst uns froh und munter sein", takt: 4, tempo: 140,
       noten: "G4:1 G4:1 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 E4:1 E4:2 F4:1 F4:1 F4:.5 G4:.5 F4:.5 E4:.5 D4:1 D4:1 D4:2 C4:1 D4:1 E4:1 F4:1 G4:.5 A4:.5 G4:.5 A4:.5 G4:2 C5:1 G4:1 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 D4:1 G4:2 C5:1 G4:1 G4:.5 A4:.5 G4:.5 F4:.5 E4:1 D4:1 C4:2" },
     { id: "allejahre", gruppe: "Weihnachten", titel: "Alle Jahre wieder", takt: 4, tempo: 92,
       noten: "G4:1.5 A4:0.5 G4:1 F4:1 E4:2 D4:2 C4:1 D4:0.5 E4:0.5 F4:1 E4:1 D4:3 r:1 E4:1 G4:1 A4:1 G4:1 C5:2 B4:1 A4:1 G4:1 F4:0.5 E4:0.5 F4:1 G4:1 E4:3" },
-    { id: "tannenbaum", gruppe: "Weihnachten", titel: "O Tannenbaum", takt: 3, tempo: 100, auftakt: 0.5,
-      noten: "G4:0.5 C5:0.75 C5:0.25 C5:1 D5:1 E5:0.75 E5:0.25 E5:1.5 E5:0.5 D5:0.5 E5:0.5 F5:1 B4:1 D5:1 C5:1 r:0.5 G5:0.5 G5:0.5 E5:0.5 A5:1.5 G5:0.5 G5:0.5 F5:0.5 F5:1.5 F5:0.5 F5:0.5 D5:0.5 G5:1.5 F5:0.5 F5:0.5 E5:0.5 E5:1 r:0.5 G4:0.5 C5:0.75 C5:0.25 C5:1 D5:1 E5:0.75 E5:0.25 E5:1.5 E5:0.5 D5:0.5 E5:0.5 F5:1 B4:1 D5:1 C5:2" },
     { id: "ihrkinderlein", gruppe: "Weihnachten", titel: "Ihr Kinderlein, kommet", takt: 2, tempo: 84, auftakt: 0.5,
       noten: "Eb5:0.5 Eb5:1 C5:0.5 Eb5:0.5 Eb5:1 C5:0.5 Eb5:0.5 C#5:1 Bb4:0.5 C#5:0.5 C5:1.5 Eb5:0.5 Eb5:1 C5:0.5 Eb5:0.5 Eb5:1 C5:0.5 Eb5:0.5 C#5:1 Bb4:0.5 C#5:0.5 C5:1.5 C5:0.5 Bb4:1 Bb4:0.5 Bb4:0.5 C#5:1 C#5:0.5 C#5:0.5 C5:1 C5:0.5 C5:0.5 F5:1.5 F5:0.5 Eb5:1 Eb5:0.5 Eb5:0.5 Ab5:1 Eb5:0.5 C5:0.5 C#5:1 Bb4:0.5 Bb4:0.5 Ab4:1.5" },
     { id: "odufroehliche", gruppe: "Weihnachten", titel: "O du fröhliche", takt: 4, tempo: 132,
@@ -74,8 +69,6 @@ window.HARFE = (function () {
       noten: "B4:2 B4:1 A4:1 B4:1 A4:1 G4:5 r:1 G4:2 E4:1 G4:1 F#4:1 E4:1 D4:5 r:1 A4:1 Ab4:1 A4:1 C5:1 B4:1 A4:1 G4:5 r:1 A4:1.5 E4:0.5 E4:1 F#4:1 E4:1 F#4:1 G4:5" },
     { id: "schneefloeckchen", gruppe: "Weihnachten", titel: "Schneeflöckchen, Weißröckchen", takt: 3, tempo: 104, auftakt: 1,
       noten: "E4:0.5 F4:0.5 G4:1 G4:1 A4:1 D4:1 D4:1 D4:0.5 E4:0.5 F4:1 F4:1 G4:1 E4:2 E4:0.5 F4:0.5 G4:1 G4:1 C5:1 B4:1 A4:1 G4:0.5 F4:0.5 E4:1 F4:1 D4:1 C4:3" },
-    { id: "vomhimmelhoch", gruppe: "Weihnachten", titel: "Vom Himmel hoch, da komm ich her", takt: 4, tempo: 90, auftakt: 0.5,
-      noten: "D5:0.5 C#5:1 B4:1 C#5:1 A4:1 B4:1 C#5:1 D5:1 r:0.5 D5:0.5 D5:1 A4:1 A4:1 F#4:1 A4:1 G4:1 F#4:1 r:0.5 F#4:0.5 B4:1 B4:1 A4:1 C#5:1 D5:1 B4:1 A4:1 r:0.5 D5:0.5 C#5:1 B4:1 A4:1 A4:1 G4:0.5 F#4:0.5 E4:1 D4:1" },
     { id: "wewish", gruppe: "Weihnachten", titel: "We Wish You a Merry Christmas", takt: 3, tempo: 120, auftakt: 1,
       noten: "G4:1 C5:1 C5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:1 F4:1 A4:1 D5:1 D5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:1 G4:1 G4:1 E5:1 E5:0.5 F5:0.5 E5:0.5 D5:0.5 C5:1 A4:1 G4:0.5 G4:0.5 A4:1 D5:1 B4:1 C5:2 G4:1 C5:1 C5:1 C5:1 B4:2 B4:1 C5:1 B4:1 A4:1 G4:2 D5:1 E5:1 D5:0.5 D5:0.5 C5:0.5 C5:0.5 G5:1 G4:1 G4:0.5 G4:0.5 A4:1 D5:1 B4:1 C5:3" }
   ];

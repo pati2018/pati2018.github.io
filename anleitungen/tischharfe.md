@@ -16,7 +16,7 @@ Die **Tischharfe** funktioniert wie die bekannten Tischharfen zum Unterlegen von
 | **Übungen** | Tonleiter auf und ab |
 | **Kinderlieder** | Alle meine Entchen · Hänschen klein · Bruder Jakob · Old MacDonald Had a Farm · Mary Had a Little Lamb · Row, Row, Row Your Boat · London Bridge Is Falling Down · Yankee Doodle |
 | **Feste** | Zum Geburtstag viel Glück · Morgen kommt der Weihnachtsmann · Jingle Bells · Stille Nacht |
-| **Klassik** | Ode an die Freude · Für Elise (Thema) |
+| **Klassik** | Ode an die Freude |
 
 ## Die Menüs
 

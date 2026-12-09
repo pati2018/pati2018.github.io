@@ -1506,6 +1506,8 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&(!LIED.blatt||blattKug)&&LIED.mel?90:140); if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
+  if(!blattTH&&blattAus&&blattSoll(true)){ const th=Math.round(Math.min(200,Math.max(100,(frei-platz)*.32))); kw=Math.min(kw,th/3.4,r.width*(innerWidth<700?.8:.9)/weisse); blattTH=th;   /* „nur Klaviatur“ (Noten weggetippt): nicht riesig, mittelgroß – Wunsch Nutzer 09.12.2026 */
+    platz=Math.round(liveAn?platz+Math.max(0,(frei-platz-th-20)/3):Math.max(10,(frei-th)/2)); }
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
   sv.style.marginTop=(liveAn||blattTH)?platz+'px':'';
   if(typeof tastenWegZeigen==='function') tastenWegZeigen();

@@ -2140,9 +2140,10 @@ function blattAbc(B,akkAb,namen,proZeile){
   zeilen.forEach(z=>{ abc+=z.musik.replace(/^\s*\|?\s*/,'')+'\n'; if(hatText){ let w=''; z.text.forEach(tk=>{ w+=(w===''||w.endsWith('-')?'':' ')+tk; }); abc+='w: '+w+'\n'; } });
   return {abc,st};
 }
-function blattSoll(){ const H=document.documentElement, B=document.body; return !B.classList.contains('einspielen')&&!H.classList.contains('tpAn')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&(LIED.blatt||LIED.mel)&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
+function blattSoll(ohneAus){ const H=document.documentElement, B=document.body; return (ohneAus||!blattAus)&&!B.classList.contains('einspielen')&&!H.classList.contains('tpAn')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&(LIED.blatt||LIED.mel)&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
 const BLATT={sch:'',el:[],k:-2};
 var blattKug=false; try{ blattKug=localStorage.getItem('kopf-impro-blattart')==='kug'; }catch(e){}   /* Lieder mit Noten: true = Kugel-Ansicht */
+var blattAus=false;   /* true = Noten/Kugeln ausgeblendet, nur Klaviatur (wird nicht gespeichert – beim Öffnen sind die Noten wieder da) */
 /* Eigene Begleitung (08.12.2026, Wunsch Nutzer): statt Noten die Melodie als Kugeln, darüber die Akkordwechsel (in SW-Farbe) */
 function kugelBlatt(bl){ const w=bl.clientWidth, h=bl.clientHeight, sch='kug|'+LIED.titel+'|'+w+'|'+h+'|'+LIED.mel.length; if(BLATT.sch===sch) return; BLATT.sch=sch;
   const ab=LIED.akkAb||[], ak=n=>{ let k=0; ab.forEach((a,i)=>{ if(a<=n.at+1e-6) k=i; }); return k; };
@@ -2180,8 +2181,10 @@ window.addEventListener('load',()=>{ BLATT.sch=''; if(typeof buehneAnpassen==='f
 /* Noten antippen = Umschalten Noten ⇄ Kugeln (Wunsch Nutzer 09.12.2026) – nur bei Liedern mit echten Noten; Rollen zählt nicht als Tippen */
 { const bl=$('blatt'); let t0=null;
   bl.addEventListener('pointerdown',e=>{ t0={x:e.clientX,y:e.clientY,t:Date.now()}; });
-  bl.addEventListener('pointerup',e=>{ const a=t0; t0=null; if(!a||!LIED||!LIED.blatt||!LIED.mel) return; if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>12||Date.now()-a.t>700) return;
-    blattKug=!blattKug; try{ localStorage.setItem('kopf-impro-blattart',blattKug?'kug':'noten'); }catch(e2){} BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); });
+  /* Reihenfolge (Wunsch Nutzer 09.12.2026): Noten → Kugeln → nur Klaviatur → (Klaviatur antippen) → Noten; eigene Begleitungen: Kugeln → nur Klaviatur → Kugeln */
+  bl.addEventListener('pointerup',e=>{ const a=t0; t0=null; if(!a||!LIED||!LIED.mel) return; if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>12||Date.now()-a.t>700) return;
+    if(LIED.blatt&&!blattKug){ blattKug=true; try{ localStorage.setItem('kopf-impro-blattart','kug'); }catch(e2){} } else blattAus=true;
+    BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); });
   bl.addEventListener('pointercancel',()=>{ t0=null; }); }
 function tastenNaechst(){ blattMarkieren(); const box=$('tasten'); if(!box) return;   /* markiert ist immer der AKTUELLE Ton/Akkord (der zuletzt gespielte), nicht der nächste – Wunsch Nutzer */
   const k0=laeuft?pos:pos-1, n=st.spielart!=='imp'&&LIED&&k0>=0&&LIED.noten[k0];
@@ -2215,7 +2218,9 @@ var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ if(impWartet()){ letzte
 /* Klaviatur unter den Noten antippen = aus-/einblenden (08.12.2026, Wunsch Nutzer) – der Platz bleibt, gestrichelter Rahmen zum Wiederholen */
 var tastenWeg=false; try{ tastenWeg=localStorage.getItem('kopf-impro-tasten')==='weg'; }catch(e){}
 function tastenWegZeigen(){ const b=$('tasten'), bl=$('blatt'); if(!b) return; const an=tastenWeg&&!!bl&&!bl.hidden; b.classList.toggle('weg',an); b.setAttribute('aria-label',an?L('Klaviatur ausgeblendet – antippen zum Zeigen','Keyboard hidden – tap to show'):L('Tasten des Liedes','Song keys')); }
-$('tasten').addEventListener('pointerdown',e=>{ const bl=$('blatt'); if(!bl||bl.hidden) return; e.preventDefault(); e.stopImmediatePropagation();
+$('tasten').addEventListener('pointerdown',e=>{ if(blattAus&&blattSoll(true)){ e.preventDefault(); e.stopImmediatePropagation();   /* nur Klaviatur: antippen holt die Noten zurück (zuerst die echten Noten) */
+    blattAus=false; if(LIED&&LIED.blatt){ blattKug=false; try{ localStorage.setItem('kopf-impro-blattart','noten'); }catch(e2){} } BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); return; }
+  const bl=$('blatt'); if(!bl||bl.hidden) return; e.preventDefault(); e.stopImmediatePropagation();
   tastenWeg=!tastenWeg; try{ localStorage.setItem('kopf-impro-tasten',tastenWeg?'weg':'da'); }catch(e2){} tastenWegZeigen(); },true);
 (function(){ const box=$('tasten'), gedrueckt=new Map();
   box.addEventListener('pointerdown',e=>{ const d=e.target.closest('.ta'); if(!d) return; e.preventDefault(); audio();

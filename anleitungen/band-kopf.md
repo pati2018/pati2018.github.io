@@ -2,6 +2,15 @@
 
 Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit den grünen Knöpfen **„Lied spielen“** oder **„Akkorde spielen“** geht es direkt zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch. (Nur mit dem Finger spielen: dafür gibt es das **Touch-Keyboard**.) Das Kopf-Keyboard ist **nur zum Lieder-Spielen** da – mit und ohne Akkordbegleitung. **Improvisieren** (mit Backing-Track, Live Kopf und Live Augen) gibt es in der eigenen App **„Kopf-Keyboard mit Improvisation“**.
 
+## Freischalten (einmalig)
+
+Beim ersten Öffnen fragt das Kopf-Keyboard nach einer Freischaltung. Die App bleibt **kostenlos, ohne Abo und ohne Werbung**. Es gibt zwei Wege:
+
+- **🎟 Ich war im Webinar:** den **Freischaltcode** aus dem Webinar eingeben und auf „🔓 Freischalten“ tippen. Groß- und Kleinschreibung ist egal.
+- **✉ Mit E-Mail registrieren:** E-Mail-Adresse eingeben und auf „✓ Registrieren und loslegen“ tippen. Das Häkchen für Infos zu neuen Apps und Webinaren ist freiwillig.
+
+Danach merkt sich der Browser die Freischaltung, und die App startet immer direkt – auch ohne Internet. Nur wenn du die Website-Daten im Browser löschst oder einen anderen Browser bzw. ein anderes Gerät benutzt, musst du noch einmal freischalten.
+
 ## Die Hauptseite
 
 **Oben – „⚙ Einstellungen“: vier Knöpfe zum Einspielen und Einstellen**

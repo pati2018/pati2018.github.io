@@ -6,7 +6,6 @@
 <title>Kopf-Keyboard</title>
 <meta name="description" content="Kopf-Keyboard: eine schwarz-weiße Klaviatur – spielen per Antippen, SoundWhacker, Taste 1–5 oder Kopfbewegung.">
 <meta name="theme-color" content="#0b1020">
-<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/kk-favicon-32.png">
 <link rel="apple-touch-icon" href="icons/kk-apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -507,6 +506,95 @@
 </style>
 </head>
 <body>
+<!-- 🔒 Freischaltung (09.12.2026, Wunsch Nutzer): Code aus dem Webinar ODER Registrierung mit E-Mail (Google-Formular). Nur ein „Gartenzaun“ im Browser, kein echter Schutz. -->
+<style>
+  #frei{position:fixed;inset:0;z-index:2147483000;background:#0d1426;color:#fff;overflow:auto;-webkit-overflow-scrolling:touch;font-family:inherit;user-select:text;-webkit-user-select:text}
+  html.freiOk #frei{display:none}
+  html:not(.freiOk) body{overflow:hidden}
+  #frei .fw{max-width:980px;margin:0 auto;padding:28px 18px 40px;box-sizing:border-box}
+  #frei .fKopf{display:flex;align-items:center;gap:16px;justify-content:center;text-align:center;flex-wrap:wrap}
+  #frei .fKopf img{width:84px;height:84px;border-radius:20px}
+  #frei h1{font-size:clamp(26px,4vw,38px);margin:0}
+  #frei .fLead{text-align:center;font-size:clamp(17px,2.2vw,21px);line-height:1.45;color:#d8e0f0;margin:14px auto 22px;max-width:720px}
+  #frei .fWege{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){#frei .fWege{grid-template-columns:1fr}}
+  #frei .fKarte{background:#16203a;border:2px solid #f2cf3a;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+  #frei .fKarte.mail{border-color:#46b37b}
+  #frei h2{font-size:23px;margin:0}
+  #frei p{margin:0;line-height:1.45;font-size:17px;color:#d8e0f0}
+  #frei label.fFeld{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:17px}
+  #frei input[type=text],#frei input[type=email]{font:inherit;font-size:22px;padding:12px 14px;border-radius:12px;border:2px solid #5a6a90;background:#0d1426;color:#fff;min-height:56px;box-sizing:border-box;width:100%}
+  #frei input:focus-visible,#frei button:focus-visible,#frei a:focus-visible{outline:3px solid #3f8ee8;outline-offset:3px}
+  #frei #freiCode{text-transform:uppercase;letter-spacing:.12em}
+  #frei .fHaken{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4;color:#d8e0f0;cursor:pointer}
+  #frei .fHaken input{width:28px;height:28px;flex:0 0 28px;margin:0;accent-color:#46b37b}
+  #frei button.fKnopf{font:inherit;font-weight:800;font-size:21px;min-height:64px;border-radius:16px;border:0;cursor:pointer;touch-action:manipulation;padding:10px 18px}
+  #frei #freiCodeKnopf{background:#f2cf3a;color:#14182a}
+  #frei #freiMailKnopf{background:#46b37b;color:#0d1426}
+  #frei .fMeld{min-height:1.4em;font-weight:700;font-size:17px}
+  #frei .fMeld.fehler{color:#ff8a8d}
+  #frei .fKlein{font-size:14px;color:#aab6cf}
+  #frei a{color:#8fc1ff}
+</style>
+<div id="frei" role="dialog" aria-modal="true" aria-labelledby="freiTitel">
+ <div class="fw">
+  <div class="fKopf"><img src="icons/kk-icon-192.png" alt=""><h1 id="freiTitel">Kopf-Keyboard freischalten</h1></div>
+  <p class="fLead" id="freiLead">Kostenlos, ohne Abo, ohne Werbung. Einmal freischalten – danach merkt sich dein Browser das und die App startet immer direkt.</p>
+  <div class="fWege">
+   <form class="fKarte" id="freiCodeForm" autocomplete="off">
+    <h2 id="freiCodeT">🎟 Ich war im Webinar</h2>
+    <p id="freiCodeP">Gib den Freischaltcode aus dem Webinar ein.</p>
+    <label class="fFeld"><span id="freiCodeL">Freischaltcode</span><input type="text" id="freiCode" autocapitalize="characters" spellcheck="false" autocomplete="off"></label>
+    <button class="fKnopf" id="freiCodeKnopf" type="submit">🔓 Freischalten</button>
+    <div class="fMeld" id="freiCodeMeld" role="status" aria-live="polite"></div>
+   </form>
+   <form class="fKarte mail" id="freiMailForm" novalidate>
+    <h2 id="freiMailT">✉ Mit E-Mail registrieren</h2>
+    <p id="freiMailP">Kein Code? Kein Problem – registriere dich einfach mit deiner E-Mail-Adresse.</p>
+    <label class="fFeld"><span id="freiMailL">E-Mail-Adresse</span><input type="email" id="freiMail" autocomplete="email" inputmode="email" spellcheck="false"></label>
+    <label class="fHaken"><input type="checkbox" id="freiInfo"><span id="freiInfoL">Ja, ich möchte ab und zu per E-Mail von neuen Apps und Webinaren hören (freiwillig, jederzeit abbestellbar).</span></label>
+    <button class="fKnopf" id="freiMailKnopf" type="submit">✓ Registrieren und loslegen</button>
+    <div class="fMeld" id="freiMailMeld" role="status" aria-live="polite"></div>
+    <p class="fKlein" id="freiMailDs">Deine E-Mail-Adresse wird in einem Google-Formular gespeichert, das nur ich sehe. Ich gebe sie nicht weiter. Mehr dazu in der <a href="../datenschutz/#anmeldung" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+   </form>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+  /* Google-Formular für die Registrierung: Adresse …/formResponse und die entry-Nummern der Felder (aus dem „vorausgefüllten Link“). Leer = E-Mails warten im Browser und werden geschickt, sobald es eingetragen ist. */
+  const ANMELD={form:'', email:'', info:''};
+  const CODE_HASH='41e2774e9363825ad5aae98834969c502444b833a3d56e98e4393e614d8e5196';   /* SHA-256 des Webinar-Codes (Klartext nicht im Quelltext) */
+  const FK='band-kopf-frei', WK='band-kopf-frei-warte', H=document.documentElement, $=i=>document.getElementById(i);
+  const lies=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }, schreib=(k,v)=>{ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+  if(lies(FK)) H.classList.add('freiOk');
+  let EN=false; try{ EN=(JSON.parse(localStorage.getItem('band-kopf')||'{}').sprache==='en'); }catch(e){}
+  if(EN){ const t={freiTitel:'Unlock the Head Keyboard',freiLead:'Free, no subscription, no ads. Unlock once – your browser remembers it and the app always starts right away.',freiCodeT:'🎟 I attended the webinar',freiCodeP:'Enter the unlock code from the webinar.',freiCodeL:'Unlock code',freiCodeKnopf:'🔓 Unlock',freiMailT:'✉ Register with e-mail',freiMailP:'No code? No problem – just register with your e-mail address.',freiMailL:'E-mail address',freiInfoL:'Yes, I would like to hear about new apps and webinars by e-mail now and then (optional, unsubscribe any time).',freiMailKnopf:'✓ Register and start'};
+    for(const k in t) $(k).textContent=t[k]; $('freiMailDs').innerHTML='Your e-mail address is stored in a Google form that only I can see. I do not pass it on. More in the <a href="../datenschutz/#anmeldung" target="_blank" rel="noopener">privacy policy</a> (German).'; }
+  const T=(de,en)=>EN?en:de;
+  /* Solange gesperrt: Tasten (SoundWhacker 1–5, Leertaste …) erreichen die App nicht; Tippen in die Felder geht normal */
+  ['keydown','keyup'].forEach(ev=>window.addEventListener(ev,e=>{ if(!H.classList.contains('freiOk')) e.stopImmediatePropagation(); },true));
+  function frei(art){ schreib(FK,{art,datum:new Date().toISOString().slice(0,10)}); H.classList.add('freiOk'); const a=document.activeElement; if(a&&a.blur) a.blur(); }
+  async function hash(s){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+  $('freiCodeForm').addEventListener('submit',async e=>{ e.preventDefault(); const m=$('freiCodeMeld'), c=$('freiCode').value.trim().toUpperCase().replace(/\s+/g,'');
+    if(!c){ m.className='fMeld fehler'; m.textContent=T('Bitte den Code eingeben.','Please enter the code.'); $('freiCode').focus(); return; }
+    let ok=false; try{ ok=(await hash(c))===CODE_HASH; }catch(err){}
+    if(ok){ m.className='fMeld'; m.textContent=T('✓ Freigeschaltet – viel Spaß!','✓ Unlocked – have fun!'); setTimeout(()=>frei('code'),500); }
+    else { m.className='fMeld fehler'; m.textContent=T('Dieser Code stimmt leider nicht. Bitte noch einmal versuchen.','Sorry, this code is not correct. Please try again.'); $('freiCode').select(); } });
+  /* E-Mail ans Google-Formular schicken; klappt es nicht (offline, Formular noch nicht eingetragen), bleibt sie im Browser und geht beim nächsten Öffnen raus */
+  async function senden(d){ if(!ANMELD.form||!ANMELD.email) return false;
+    const p=new URLSearchParams(); p.append(ANMELD.email,d.mail); if(ANMELD.info) p.append(ANMELD.info,d.info?'Ja':'Nein');
+    try{ await fetch(ANMELD.form,{method:'POST',mode:'no-cors',body:p}); return true; }catch(e){ return false; } }
+  async function warteSchicken(){ const w=lies(WK); if(w&&await senden(w)) schreib(WK,null); }
+  $('freiMailForm').addEventListener('submit',async e=>{ e.preventDefault(); const m=$('freiMailMeld'), mail=$('freiMail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ m.className='fMeld fehler'; m.textContent=T('Bitte eine gültige E-Mail-Adresse eingeben.','Please enter a valid e-mail address.'); $('freiMail').focus(); return; }
+    const d={mail,info:$('freiInfo').checked,datum:new Date().toISOString()}; schreib(WK,d); $('freiMailKnopf').disabled=true;
+    if(await senden(d)) schreib(WK,null);
+    m.className='fMeld'; m.textContent=T('✓ Danke! Du bist registriert – viel Spaß!','✓ Thank you! You are registered – have fun!'); setTimeout(()=>frei('mail'),700); });
+  warteSchicken(); window.addEventListener('online',warteSchicken);
+})();
+</script>
+
 <div class="wrap">
   <div class="top">
     <h1><img src="icons/icon.svg" alt="" width="44" height="44" style="border-radius:11px"> Kopf-Keyboard</h1>

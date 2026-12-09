@@ -1,6 +1,21 @@
 # Kopf-Keyboard – mit Kopfsteuerung
 
-> **Hinweis:** Diese App ist eine Kopie des Kopf-Keyboards. Hier soll die App künftig **ganz ohne Hände** bedienbar werden – auch die Menüs, mit einem Zeiger, der dem Kopf folgt. Bis dahin funktioniert sie genau wie das Kopf-Keyboard.
+> **Ganz ohne Hände:** Diese App ist eine Kopie des Kopf-Keyboards. Hier wird sie Schritt für Schritt so umgebaut, dass man auch die Menüs **nur mit dem Kopf** bedienen kann.
+
+## 🖱 Kopf-Maus (neu)
+
+Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kamera startet, und ein **runder Zeiger** folgt dem Kopf: Kopf nach links/rechts = Zeiger nach links/rechts, Kopf heben/senken = Zeiger nach oben/unten.
+
+- **Klicken ohne Hände:** Den Zeiger auf einem Knopf **ruhig halten**. Ein grüner Ring füllt sich, nach gut einer Sekunde wird geklickt. Der Knopf, der gleich geklickt wird, hat einen **grünen Rahmen**.
+- **Magnet:** Man muss nicht genau zielen – ein Knopf in der Nähe zählt schon als getroffen, und er bleibt es, auch wenn der Kopf etwas zittert.
+- **Am Rand:** Kommt der Zeiger an den Bildschirmrand, rutscht die Mitte einfach mit. Ganz oben oder unten rollt die Seite.
+- **Kopf spielt:** Wird mit der Kopf-Maus **„😶 Kopf“** oder **„👀 Augen“** gewählt, pausiert die Kopf-Maus – jetzt spielt jede Kopfbewegung Töne. Nach „✕ Kopf aus“ ist der Zeiger wieder da.
+- Die App merkt sich, dass die Kopf-Maus an ist. Beim nächsten Öffnen startet sie von selbst. Fragt das iPad nach der Kamera oder steht dort „einmal tippen“, muss **eine Begleitperson einmal tippen**.
+- Taste **M** setzt die Mitte neu.
+
+**Noch nicht mit dem Kopf bedienbar** (kommt in den nächsten Schritten): die Auswahllisten (Lied, Klang), die Schieberegler und das Verlassen des Kopf-Spielens.
+
+**Tipp:** iPad und Mac haben auch eine eingebaute Kopfsteuerung für das ganze Gerät (Einstellungen → Bedienungshilfen → Zeigersteuerung bzw. „Kopfzeiger“). Die Kopf-Maus dieser App braucht keine Einrichtung, funktioniert aber nur innerhalb der App.
 
 Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit den grünen Knöpfen **„Lied spielen“** oder **„Akkorde spielen“** geht es direkt zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Jede Kopfbewegung spielt den nächsten Ton. Antippen und SoundWhacker (Tasten 1–5) gehen auch. (Nur mit dem Finger spielen: dafür gibt es das **Touch-Keyboard**.) Das Kopf-Keyboard ist **nur zum Lieder-Spielen** da – mit und ohne Akkordbegleitung. **Improvisieren** (mit Backing-Track, Live Kopf und Live Augen) gibt es in der eigenen App **„Kopf-Keyboard mit Improvisation“**.
 

@@ -105,7 +105,7 @@ window.APPS = [
   {
     id: "kopf-steuerung",
     privat: 1,   // Wunsch Nutzer 09.12.2026: Kopie des Kopf-Keyboards, hier soll die Bedienung ganz ohne Hände (Kopf-Maus) entstehen; nur im privaten Bereich
-    version: 1, update: "2026-12-09", neu: "Erste Version – Kopie des Kopf-Keyboards. Hier entsteht die Bedienung ganz ohne Hände (Menüs per Kopfsteuerung).",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 2, update: "2026-12-09", neu: "🖱 Kopf-Maus: ein runder Zeiger folgt dem Kopf, auf einem Knopf ruhig bleiben = klicken (grüner Ring füllt sich). Davor: Erste Version – Kopie des Kopf-Keyboards.",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/kopf-steuerung/",
     titel: "Kopf-Keyboard – mit Kopfsteuerung",
     kurz: "Kopie des Kopf-Keyboards: schwarz-weiße Klaviatur, jede Kopfbewegung spielt den nächsten Ton. Hier soll die ganze App ohne Hände bedienbar werden – auch die Menüs per Kopfsteuerung.",

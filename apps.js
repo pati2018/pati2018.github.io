@@ -103,6 +103,20 @@ window.APPS = [
     datum: "2026-12-07"
   },
   {
+    id: "kopf-steuerung",
+    privat: 1,   // Wunsch Nutzer 09.12.2026: Kopie des Kopf-Keyboards, hier soll die Bedienung ganz ohne Hände (Kopf-Maus) entstehen; nur im privaten Bereich
+    version: 1, update: "2026-12-09", neu: "Erste Version – Kopie des Kopf-Keyboards. Hier entsteht die Bedienung ganz ohne Hände (Menüs per Kopfsteuerung).",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    zaehler: "/kopf-steuerung/",
+    titel: "Kopf-Keyboard – mit Kopfsteuerung",
+    kurz: "Kopie des Kopf-Keyboards: schwarz-weiße Klaviatur, jede Kopfbewegung spielt den nächsten Ton. Hier soll die ganze App ohne Hände bedienbar werden – auch die Menüs per Kopfsteuerung.",
+    link: "https://pati2018.github.io/kopf-steuerung/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/kopf-steuerung",
+    kategorie: "Musik",
+    symbol: "🎹",
+    bild: "kopf-steuerung/icons/kk-icon-192.png",
+    datum: "2026-12-09"
+  },
+  {
     id: "kopf-impro",
     privat: 1,   // Wunsch Nutzer 08.12.2026: Kopie des Kopf-Keyboards mit Improvisation, nur im privaten Bereich
     version: 9, update: "2026-12-09", neu: "Kugel-Ansicht: weiße Punkte mit schwarzem Rand, eine schwarze Kugel wandert mit dem klingenden Ton. Davor: Kugel-Ansicht: nur noch gelbe Kreise ohne Tonnamen – übersichtlicher. Davor: Nur Klaviatur: die kleine Klaviatur gleitet jetzt sanft nach oben in die Mitte – dorthin, wo sonst Noten und Kugeln stehen. Davor: Lied einspielen und Akkorde einspielen: Klang, Vorhören, Hall und Lautstärke stehen jetzt in einer Zeile. Davor: Nur Klaviatur (Noten weggetippt): Klaviatur jetzt kleiner und mittig – nicht mehr riesig, vor allem am Handy. Davor: Noten antippen geht jetzt im Kreis: Noten → Kugeln → nur Klaviatur → Klaviatur antippen → wieder Noten. Bei eigenen Begleitungen: Kugeln → nur Klaviatur → Kugeln. Davor: Noten antippen schaltet um: Bei „Akkorde spielen“ wechselt ein kurzes Tippen auf die Noten zur einfachen Kugel-Ansicht (Töne als Kugeln, Akkorde darüber) und wieder zurück – das Gerät merkt sich die Wahl. Davor: „↺ Von vorne“ löscht jetzt auch die rote Markierung in der Kugel-Notenreihe. Davor: Erste Version – Kopie des Kopf-Keyboards mit allen Improvisations-Funktionen (🎲 Improvisieren, Backing-Track, Live Kopf, Live Augen).", neu: "🎻 Neue Klänge: Streichinstrumente – Violine, Bratsche, Cello, Kontrabass, Streichorchester, sanfte Streicher, Pizzicato, Synth-Streicher", neu: "🎵 Melodie an/aus jetzt auch oben beim Spielen (Kopf, Augen, Touchpad) · Vorspielen immer mit Melodie und Akkorden",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist

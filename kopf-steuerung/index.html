@@ -525,6 +525,19 @@
   html.mausAn body.mitMel #spielOben #klangLabel, html.mausAn body.mitMel #spielOben #melKlangLabel, html.mausAn body.mitMel #spielOben #kfLied{width:min(1060px,calc(100vw - 48px))}
   html.mausAn .hallL, html.mausAn .lautL{gap:6px}
   @media (max-width:900px){ html.mausAn .mausPM{width:32px;height:32px;font-size:20px;border-width:1.5px} html.mausAn body.einspielen #klangLabel #klang{max-width:150px} html.mausAn body.einspielen #klangLabel{gap:8px!important} html.mausAn .hallL, html.mausAn .lautL{gap:3px!important} html.mausAn #klangLabel .hallKopf, html.mausAn #melKlangLabel .hallKopf{font-size:13px} html.mausAn #hall, html.mausAn #akkLaut, html.mausAn #melHall, html.mausAn #melLaut{min-width:26px!important} }
+  /* 🖱 Auswahl-Tafel statt System-Menü (Kopf-Maus, 09.12.2026) */
+  #mausTafel{position:fixed;inset:0;z-index:2147482000;background:rgba(8,12,26,.97);display:flex;flex-direction:column;padding:14px 16px;box-sizing:border-box;gap:12px}
+  #mausTafel[hidden]{display:none}
+  #mausTafel .mtKopf{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+  #mausTafel h2{margin:0;font-size:clamp(20px,3vw,30px);color:#fff;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mausTafel .mtGitter{flex:1 1 auto;display:grid;gap:12px;min-height:0}
+  #mausTafel button{font-family:inherit;font-weight:800;border-radius:18px;cursor:pointer;color:#fff;background:#16203f;border:3px solid var(--gold,#f2cf3a);font-size:clamp(16px,2.2vw,24px);padding:6px 10px;min-height:0;overflow:hidden;line-height:1.15}
+  #mausTafel button.mtAn{background:#46b37b;border-color:#46b37b}
+  #mausTafel button.mtGruppe{border-color:#3f8ee8}
+  #mausTafel .mtZurueck{background:#3f8ee8;border-color:#3f8ee8;min-width:170px;height:64px;flex:0 0 auto}
+  #mausTafel .mtFuss{display:flex;gap:12px;flex:0 0 auto;justify-content:center}
+  #mausTafel .mtFuss button{height:64px;min-width:200px}
+  #mausTafel .mtFuss button[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -2080,7 +2093,7 @@ function anhalten(){ M.laeuft=false; cancelAnimationFrame(M.loop); if(M.stream){
 function zielSetzen(el){ if(M.ziel===el) return; if(M.ziel) M.ziel.classList.remove('mausZiel'); M.ziel=el; M.fort=0; if(el) el.classList.add('mausZiel'); }
 /* anklickbare Dinge: Knöpfe, Links, role=button – sichtbar und nicht verdeckt (Auswahllisten kommen in Schritt 2) */
 function kandidaten(){ const out=[];
-  document.querySelectorAll('button, a[href], [role="button"], summary').forEach(el=>{
+  document.querySelectorAll(tafel.hidden?'button, a[href], [role="button"], summary, select':'#mausTafel button').forEach(el=>{
     if(el.disabled||el.id==='kaffeeLink'||el.closest('[hidden],#tasten,#blatt')) return;
     const r=el.getBoundingClientRect(); if(r.width<8||r.height<8||r.bottom<0||r.right<0||r.top>innerHeight||r.left>innerWidth) return;
     const cs=getComputedStyle(el); if(cs.visibility==='hidden'||+cs.opacity<.2||cs.pointerEvents==='none') return;
@@ -2097,6 +2110,7 @@ function treffer(x,y){ const now=performance.now(); if(now-M.kandT>300){ M.kand=
   return best; }
 function klick(el){ z.classList.remove('klick'); void z.offsetWidth; z.classList.add('klick');
   M.gesperrt=el; M.kandT=0;
+  if(el.tagName==='SELECT'){ tafelAuf(el); return; }
   try{ el.click(); }catch(e){} if(document.activeElement===el&&el.blur) el.blur(); }
 function schleife(){
   if(!M.laeuft) return; M.loop=requestAnimationFrame(schleife);
@@ -2136,6 +2150,33 @@ document.addEventListener('pointerdown',()=>{ if(M.an&&M.wartetTipp){ M.wartetTi
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&M.laeuft) anhalten(); });
 addEventListener('keydown',e=>{ if(M.laeuft&&(e.key==='m'||e.key==='M')&&!e.target.closest('input,select,textarea')){ M.cx=null; } });   /* M = Mitte neu */
 try{ M.an=localStorage.getItem(SPEICHER)==='an'; }catch(e){}
+/* 🖱 Auswahl-Tafel (Wunsch Nutzer 09.12.2026): Auswahlliste verweilen → große Knöpfe; mit Gruppen erst die Gruppe, dann der Eintrag; Seiten mit ▲/▼ */
+const tafel=document.createElement('div'); tafel.id='mausTafel'; tafel.hidden=true; tafel.setAttribute('role','dialog'); tafel.setAttribute('aria-modal','true');
+tafel.innerHTML='<div class="mtKopf"><button type="button" class="mtZurueck">↩ '+L('Zurück','Back')+'</button><h2></h2></div><div class="mtGitter"></div><div class="mtFuss"><button type="button" class="mtHoch">▲ '+L('vorherige','previous')+'</button><button type="button" class="mtRunter">▼ '+L('weitere','more')+'</button></div>';
+document.body.appendChild(tafel);
+const T={sel:null,gruppe:null,seite:0};
+const tafelName=sel=>{ const lb=sel.closest('label'); let n=''; if(lb) n=[...lb.childNodes].filter(x=>x!==sel).map(x=>x.textContent).join(' ').replace(/\s+/g,' ').trim(); return n||sel.getAttribute('aria-label')||L('Auswahl','Choice'); };
+function tafelGruppen(sel){ const g=[]; let lose=[]; [...sel.children].forEach(c=>{ if(c.tagName==='OPTGROUP'){ const o=[...c.children].filter(x=>!x.disabled&&!x.hidden); if(o.length) g.push({name:c.label,o}); } else if(c.tagName==='OPTION'&&!c.disabled&&!c.hidden) lose.push(c); });
+  if(lose.length) g.unshift({name:L('Weitere','More'),o:lose}); return g; }
+function tafelZeigen(){ const sel=T.sel, gr=tafelGruppen(sel), stufe1=T.gruppe==null&&gr.length>1;
+  const posten=stufe1?gr.map((g,i)=>({text:g.name,gruppe:i,an:g.o.some(o=>o.selected)})):(gr.length>1?gr[T.gruppe].o:gr.flatMap(g=>g.o)).map(o=>({text:o.textContent,wert:o.value,an:o.value===sel.value}));
+  tafel.querySelector('h2').textContent=tafelName(sel)+(stufe1||gr.length<2?'':' – '+gr[T.gruppe].name);
+  const git=tafel.querySelector('.mtGitter'), W=git.clientWidth||innerWidth-32, H=git.clientHeight||innerHeight-200;
+  const sp=Math.max(1,Math.min(4,Math.floor((W+12)/(innerWidth<600?160:230)))), zr=Math.max(1,Math.min(6,Math.floor((H+12)/(innerHeight<600?70:96)))), pro=sp*zr, seiten=Math.max(1,Math.ceil(posten.length/pro));
+  T.seite=Math.min(T.seite,seiten-1); git.style.gridTemplateColumns='repeat('+sp+',1fr)'; git.style.gridTemplateRows='repeat('+zr+',1fr)';
+  git.innerHTML=''; posten.slice(T.seite*pro,(T.seite+1)*pro).forEach(q=>{ const b=document.createElement('button'); b.type='button'; b.textContent=q.text+(q.gruppe!=null?' ›':''); if(q.an) b.classList.add('mtAn'); if(q.gruppe!=null) b.classList.add('mtGruppe');
+    b.onclick=()=>{ if(q.gruppe!=null){ T.gruppe=q.gruppe; T.seite=0; tafelZeigen(); return; } tafelZu(); if(sel.value!==q.wert){ sel.value=q.wert; sel.dispatchEvent(new Event('input',{bubbles:true})); sel.dispatchEvent(new Event('change',{bubbles:true})); } sel.blur(); };
+    git.appendChild(b); });
+  tafel.querySelector('.mtHoch').hidden=T.seite<=0; tafel.querySelector('.mtRunter').hidden=T.seite>=seiten-1; M.kandT=0; }
+function tafelAuf(sel){ T.sel=sel; T.seite=0; const gr=tafelGruppen(sel); T.gruppe=null; tafel.hidden=false; zielSetzen(null); M.gesperrt=null;
+  /* gleich die Seite zeigen, auf der der aktuelle Eintrag steht, wäre schön – erst die Gruppe wählen ist einfacher */
+  requestAnimationFrame(tafelZeigen); }
+function tafelZu(){ tafel.hidden=true; T.sel=null; M.kandT=0; zielSetzen(null); }
+tafel.querySelector('.mtZurueck').onclick=()=>{ const gr=T.sel?tafelGruppen(T.sel):[]; if(T.gruppe!=null&&gr.length>1){ T.gruppe=null; T.seite=0; tafelZeigen(); } else tafelZu(); };
+tafel.querySelector('.mtHoch').onclick=()=>{ T.seite=Math.max(0,T.seite-1); tafelZeigen(); };
+tafel.querySelector('.mtRunter').onclick=()=>{ T.seite++; tafelZeigen(); };
+addEventListener('resize',()=>{ if(!tafel.hidden) tafelZeigen(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!tafel.hidden){ e.stopImmediatePropagation(); tafelZu(); } },true);
 /* − / + Knöpfe an Hall- und Lautstärke-Reglern: ein Schritt = ein Zehntel; Zeiger bleibt drauf = jede Sekunde ein weiterer Schritt */
 ['hall','akkLaut','melHall','melLaut'].forEach(id=>{ const h=$(id); if(!h) return;
   const mk=(z,s)=>{ const b=document.createElement('button'); b.type='button'; b.className='mausPM'; b.textContent=z; b.setAttribute('aria-label',(s<0?L('weniger ','less '):L('mehr ','more '))+(h.getAttribute('aria-label')||id));

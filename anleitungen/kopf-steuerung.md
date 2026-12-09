@@ -17,7 +17,7 @@ Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kam
 - **Hall und Lautstärke:** Ist die Kopf-Maus an, stehen neben jedem Regler runde Knöpfe **„−“** und **„+“**. Zeiger 2 Sekunden darauf = ein Schritt; bleibt der Zeiger dort, geht es jede Sekunde einen Schritt weiter.
 - **😮 Ansicht wechseln:** den **Mund kurz öffnen und wieder schließen** (etwa eine halbe Sekunde) = wie Antippen der Noten: Noten → Kugeln → nur Klaviatur → wieder Noten. Das geht mit der Kopf-Maus **und auch mitten beim Kopf-Spielen**. Mund **lange** offen halten (2 Sekunden) beendet dagegen das Kopf-Spielen.
 
-**Noch nicht mit dem Kopf bedienbar** (kommt im nächsten Schritt): die Auswahllisten (Lied, Klang).
+- **Lied und Klang wählen:** Zeiger 2 Sekunden auf eine Auswahlliste (z. B. „Lied“ oder „Klang“) – statt des kleinen Menüs öffnet sich eine **große Tafel**. Erst die Gruppe wählen (z. B. 🎻 Streichinstrumente oder 🎄 Weihnachtslieder), dann den Eintrag. Der aktuelle Eintrag ist grün. Passen nicht alle auf den Bildschirm: **„▼ weitere“** / **„▲ vorherige“**. **„↩ Zurück“** oben links geht eine Stufe zurück bzw. schließt die Tafel, ohne etwas zu ändern.
 
 **Tipp:** iPad und Mac haben auch eine eingebaute Kopfsteuerung für das ganze Gerät (Einstellungen → Bedienungshilfen → Zeigersteuerung bzw. „Kopfzeiger“). Die Kopf-Maus dieser App braucht keine Einrichtung, funktioniert aber nur innerhalb der App.
 

@@ -2099,8 +2099,8 @@ function schleife(){
   const GX=6.5, GY=10;   /* kleine Kopfbewegung = ganzer Bildschirm */
   let tx=.5+(M.cx-nx)*GX, ty=.5+(ny-M.cy)*GY;
   /* Rand: Mitte wandert mit – so findet der Zeiger nie „ins Leere“ */
-  if(tx<0){ M.cx-=(-tx)/GX; tx=0; } if(tx>1){ M.cx+=(tx-1)/GX; tx=1; }
-  if(ty<0){ M.cy+=(-ty)/GY; ty=0; } if(ty>1){ M.cy-=(ty-1)/GY; ty=1; }
+  /* Rand: Zeiger bleibt einfach stehen; Kopf in Ruhehaltung = immer Bildschirmmitte (Fehler 09.12.2026: die mitwandernde Mitte lief davon, Zeiger klebte am Rand) */
+  tx=Math.min(1,Math.max(0,tx)); ty=Math.min(1,Math.max(0,ty));
   const X=tx*innerWidth, Y=ty*innerHeight, d=Math.hypot(X-M.x,Y-M.y);
   if(d>1.5){ const a=Math.min(1,.12+d/500); M.x+=(X-M.x)*a; M.y+=(Y-M.y)*a; }   /* ruhig bei kleinen, schnell bei großen Bewegungen */
   zeichnen(dt); }

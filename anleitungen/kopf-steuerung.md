@@ -15,7 +15,7 @@ Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kam
 - Taste **M** setzt die Mitte neu.
 
 - **Hall und Lautstärke:** Ist die Kopf-Maus an, stehen neben jedem Regler runde Knöpfe **„−“** und **„+“**. Zeiger 2 Sekunden darauf = ein Schritt; bleibt der Zeiger dort, geht es jede Sekunde einen Schritt weiter.
-- **Ansicht wechseln:** Zeiger 2 Sekunden auf die **Noten** halten = wie Antippen (Noten → Kugeln → nur Klaviatur). Bei „nur Klaviatur“ den Zeiger 2 Sekunden auf die **Klaviatur** halten = wieder Noten. Am besten vor dem Kopf-Spielen einstellen – beim Kopf-Spielen gibt es keinen Zeiger.
+- **😮 Ansicht wechseln:** den **Mund kurz öffnen und wieder schließen** (etwa eine halbe Sekunde) = wie Antippen der Noten: Noten → Kugeln → nur Klaviatur → wieder Noten. Das geht mit der Kopf-Maus **und auch mitten beim Kopf-Spielen**. Mund **lange** offen halten (2 Sekunden) beendet dagegen das Kopf-Spielen.
 
 **Noch nicht mit dem Kopf bedienbar** (kommt im nächsten Schritt): die Auswahllisten (Lied, Klang).
 

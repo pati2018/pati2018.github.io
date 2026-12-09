@@ -1831,7 +1831,13 @@ function kopfSchleife(){
 }
 /* 😮 Mund öffnen und halten (09.12.2026, Wunsch Nutzer: Kopf-Spielen ohne Hände verlassen): jawOpen > MUND_AUF für MUND_ZEIT ms
    = wie der rote Knopf; der Balken im roten Knopf füllt sich. Solange der Mund offen ist, spielt der Kopf keine Töne. */
-const MUND_AUF=.45, MUND_ZU=.25, MUND_ZEIT=2000;
+const MUND_AUF=.45, MUND_ZU=.25, MUND_ZEIT=2000, MUND_KURZ=[300,1200];   /* kurz auf und zu (0,3–1,2 s) = Ansicht wechseln (Wunsch Nutzer 09.12.2026) */
+/* 😮 Ansicht wechseln wie Antippen: Noten → Kugeln → nur Klaviatur → Noten (eigene Begleitungen: Kugeln → nur Klaviatur → Kugeln) */
+function ansichtWeiter(){ if(!LIED||!LIED.mel||!blattSoll(true)) return false;
+  if(blattAus){ blattAus=false; if(LIED.blatt){ blattKug=false; try{ localStorage.setItem(KEY+'-blattart','noten'); }catch(e){} } }
+  else if(LIED.blatt&&!blattKug){ blattKug=true; try{ localStorage.setItem(KEY+'-blattart','kug'); }catch(e){} }
+  else blattAus=true;
+  BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); return true; }
 function mundAus(r,now){
   const sh=r&&r.faceBlendshapes&&r.faceBlendshapes[0]; let jaw=0;
   if(sh) for(const c of sh.categories) if(c.categoryName==='jawOpen'){ jaw=c.score; break; }
@@ -1842,7 +1848,7 @@ function mundAus(r,now){
     if(f>=1){ KOPF.mund0=0; if(balken) balken.style.width='0';
       if(LIVE.an) live(false); else { kopfStop(); kopfKnopfZeigen(); } }
     return true; }
-  if(KOPF.mund0){ KOPF.mund0=0; if(balken) balken.style.width='0'; KOPF.bereit=false; }   /* nach dem Mundschließen erst zur Mitte zurück, dann zählt die nächste Bewegung */
+  if(KOPF.mund0){ const dauer=now-KOPF.mund0; KOPF.mund0=0; if(balken) balken.style.width='0'; KOPF.bereit=false; if(dauer>=MUND_KURZ[0]&&dauer<MUND_KURZ[1]) ansichtWeiter(); }   /* nach dem Mundschließen erst zur Mitte zurück, dann zählt die nächste Bewegung */
   return false; }
 // nächster Ton der Notenreihe – wie wenn der SoundWhacker spielt, der gerade dran ist
 function kopfNaechsterTon(){
@@ -2081,10 +2087,6 @@ function kandidaten(){ const out=[];
     const px=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)), py=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));
     const oben=document.elementFromPoint(px,py); if(oben&&oben!==el&&!el.contains(oben)&&!oben.contains(el)) return;
     out.push({el,r}); });
-  /* Ansicht wechseln (Wunsch Nutzer 09.12.2026): Noten/Kugeln verweilen = wie Antippen; bei „nur Klaviatur“ die Klaviatur verweilen = Noten zurück */
-  const bl=$('blatt'), ta=$('tasten'), sichtbar=e=>{ if(!e||e.hidden||e.closest('[hidden]')) return null; const r=e.getBoundingClientRect(); return r.width>20&&r.height>20&&getComputedStyle(e).visibility!=='hidden'?r:null; };
-  { const r=sichtbar(bl); if(r&&LIED&&LIED.mel) out.push({el:bl,r}); }
-  if(blattAus&&blattSoll(true)){ const r=sichtbar(ta); if(r) out.push({el:ta,r}); }
   return out; }
 function treffer(x,y){ const now=performance.now(); if(now-M.kandT>300){ M.kand=kandidaten(); M.kandT=now; }
   const rand=Math.max(18,Math.min(44,innerWidth*.035)); let best=null, bd=1e9;
@@ -2095,19 +2097,19 @@ function treffer(x,y){ const now=performance.now(); if(now-M.kandT>300){ M.kand=
   return best; }
 function klick(el){ z.classList.remove('klick'); void z.offsetWidth; z.classList.add('klick');
   M.gesperrt=el; M.kandT=0;
-  if(el.id==='blatt'||el.id==='tasten'){   /* kein click – diese Flächen reagieren auf Antippen (pointerdown/-up) */
-    const r=el.getBoundingClientRect(), o={bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+Math.min(r.height/2,40),pointerId:77,pointerType:'mouse',isPrimary:true};
-    el.dispatchEvent(new PointerEvent('pointerdown',o)); if(el.id==='blatt') el.dispatchEvent(new PointerEvent('pointerup',o)); return; }
   try{ el.click(); }catch(e){} if(document.activeElement===el&&el.blur) el.blur(); }
 function schleife(){
   if(!M.laeuft) return; M.loop=requestAnimationFrame(schleife);
   const now=performance.now(), dt=Math.min(100,now-M.tAlt); M.tAlt=now;
-  let lm=null;
+  let lm=null, r0=null;
   if(M.fake) lm=M.fake;
   else { if(v.readyState<2||v.currentTime===M.lastT) { zeichnen(dt); return; } M.lastT=v.currentTime;
-    let r; try{ r=KOPF.face.detectForVideo(v,now); }catch(e){ return; } lm=r&&r.faceLandmarks&&r.faceLandmarks[0]; }
+    try{ r0=KOPF.face.detectForVideo(v,now); }catch(e){ return; } lm=r0&&r0.faceLandmarks&&r0.faceLandmarks[0]; }
   if(!lm){ if(!M.verloren) M.verloren=now; if(now-M.verloren>600){ zeigeInfo(L('Kein Gesicht erkannt','No face detected')); zielSetzen(null); } zeichnen(dt); return; }
   if(M.verloren){ M.verloren=0; zeigeInfo(''); }
+  { let jaw=M.fakeJaw||0; const sh=!M.fake&&r0&&r0.faceBlendshapes&&r0.faceBlendshapes[0]; if(sh) for(const c of sh.categories) if(c.categoryName==='jawOpen'){ jaw=c.score; break; }
+    if(jaw>MUND_AUF||(M.mund0&&jaw>MUND_ZU)){ if(!M.mund0) M.mund0=now; }
+    else if(M.mund0){ const d=now-M.mund0; M.mund0=0; if(d>=MUND_KURZ[0]&&d<MUND_KURZ[1]) ansichtWeiter(); } }   /* 😮 Mund kurz auf und zu = Ansicht wechseln */
   const nx=lm[1].x, ny=lm[1].y;
   if(M.cx==null){ M.cx=nx; M.cy=ny; M.x=innerWidth/2; M.y=innerHeight/2; zeigeInfo(''); }
   const GX=6.5, GY=10;   /* kleine Kopfbewegung = ganzer Bildschirm */

@@ -500,6 +500,7 @@
   @media (max-width:1000px){ body.einspielen #hauptLeiste #klangLabel{gap:10px;padding:8px 12px} body.einspielen #klangLabel #klang{min-width:0;max-width:170px} body.einspielen #klangLabel .hallL, body.einspielen #klangLabel .lautL{gap:6px} }
   @media (max-width:700px){ body.einspielen #hauptLeiste #klangLabel{flex-wrap:wrap;row-gap:6px;gap:10px} body.einspielen #klangLabel > label:first-child{flex:1 1 0} body.einspielen #klangLabel #klang{flex:1 1 auto;max-width:none} body.einspielen #klangLabel .hallL, body.einspielen #klangLabel .lautL{flex:1 1 calc(50% - 10px)} }
   @media (max-width:520px){ body.einspielen #klangLabel .hallL, body.einspielen #klangLabel .lautL{flex:1 1 100%} }
+  #tasten.gleit{transition:margin-top .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1)}
 </style>
 </head>
 <body>
@@ -1520,7 +1521,8 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
   if(!blattTH&&blattAus&&blattSoll(true)){ const th=Math.round(Math.min(200,Math.max(100,(frei-platz)*.32))); kw=Math.min(kw,th/3.4,r.width*(innerWidth<700?.8:.9)/weisse); blattTH=th;   /* „nur Klaviatur“ (Noten weggetippt): nicht riesig, mittelgroß – Wunsch Nutzer 09.12.2026 */
-    platz=Math.round(liveAn?platz+Math.max(0,(frei-platz-th-20)/3):Math.max(10,(frei-th)/2)); }
+    { const p0=liveAn?platz:10, av=frei-p0-14, thN=Math.min(190,Math.max(100,av*.26)), bh=av-thN-24, T=Math.max(p0,p0+bh/2-th/2); platz=Math.round(2*T-frei+th); } }   /* Mitte des Noten-Bereichs (Bühne zentriert per Flex: Rand = 2·Ziel − Höhe + Klaviatur) */   /* genau in die Mitte, wo sonst Noten/Kugeln stehen (Wunsch Nutzer 09.12.2026) */
+  if(sv._aus0!==blattAus){ if(sv._aus0!==undefined){ sv.classList.add('gleit'); clearTimeout(sv._gT); sv._gT=setTimeout(()=>sv.classList.remove('gleit'),800); } sv._aus0=blattAus; }   /* Klaviatur gleitet sanft hoch bzw. zurück */
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
   sv.style.marginTop=(liveAn||blattTH)?platz+'px':'';
   if(typeof tastenWegZeigen==='function') tastenWegZeigen();

@@ -67,7 +67,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
 
 - **Veröffentlichung:** GitHub Pages direkt aus `main`. Nach dem Push ist die
   Änderung nach 1–2 Minuten online.
-- **Sicherungen:** Stabile Stände liegen als eigene Branches (`stabil-v1` bis `stabil-v16`,
+- **Sicherungen:** Stabile Stände liegen als eigene Branches (`stabil-v1` bis `stabil-v26` – v26 = 09.12.2026: Kopf-Keyboard mit Freischaltcode, Kopf-Steuerung mit Kopf-Maus,
   `stabil/tischharfe-v1.0`, `stabil/trommelball-v1.0`, `stabil/motion-watch-v1.0`).
   Vor größeren Umbauen einen neuen Stand sichern.
 - **Apps:** Die Liste aller Apps steht in `apps.js` (`window.APPS`).

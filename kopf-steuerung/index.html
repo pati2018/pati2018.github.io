@@ -2074,6 +2074,10 @@ function kandidaten(){ const out=[];
     const px=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)), py=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));
     const oben=document.elementFromPoint(px,py); if(oben&&oben!==el&&!el.contains(oben)&&!oben.contains(el)) return;
     out.push({el,r}); });
+  /* Ansicht wechseln (Wunsch Nutzer 09.12.2026): Noten/Kugeln verweilen = wie Antippen; bei „nur Klaviatur“ die Klaviatur verweilen = Noten zurück */
+  const bl=$('blatt'), ta=$('tasten'), sichtbar=e=>{ if(!e||e.hidden||e.closest('[hidden]')) return null; const r=e.getBoundingClientRect(); return r.width>20&&r.height>20&&getComputedStyle(e).visibility!=='hidden'?r:null; };
+  { const r=sichtbar(bl); if(r&&LIED&&LIED.mel) out.push({el:bl,r}); }
+  if(blattAus&&blattSoll(true)){ const r=sichtbar(ta); if(r) out.push({el:ta,r}); }
   return out; }
 function treffer(x,y){ const now=performance.now(); if(now-M.kandT>300){ M.kand=kandidaten(); M.kandT=now; }
   const rand=Math.max(18,Math.min(44,innerWidth*.035)); let best=null, bd=1e9;
@@ -2084,6 +2088,9 @@ function treffer(x,y){ const now=performance.now(); if(now-M.kandT>300){ M.kand=
   return best; }
 function klick(el){ z.classList.remove('klick'); void z.offsetWidth; z.classList.add('klick');
   M.gesperrt=el; M.kandT=0;
+  if(el.id==='blatt'||el.id==='tasten'){   /* kein click – diese Flächen reagieren auf Antippen (pointerdown/-up) */
+    const r=el.getBoundingClientRect(), o={bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+Math.min(r.height/2,40),pointerId:77,pointerType:'mouse',isPrimary:true};
+    el.dispatchEvent(new PointerEvent('pointerdown',o)); if(el.id==='blatt') el.dispatchEvent(new PointerEvent('pointerup',o)); return; }
   try{ el.click(); }catch(e){} if(document.activeElement===el&&el.blur) el.blur(); }
 function schleife(){
   if(!M.laeuft) return; M.loop=requestAnimationFrame(schleife);

@@ -297,11 +297,6 @@
   #melOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #f2cf3a;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
   #melOben[hidden]{display:none}
   #melOben[aria-pressed="false"]{opacity:.75;border-style:dashed}
-  /* 🔔 Schellenkranz (09.12.2026, Wunsch Nutzer) – gleiche Art wie „Melodie“ */
-  #schellOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #f2cf3a;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
-  #schellOben[hidden]{display:none}
-  #schellOben[aria-pressed="false"], #schellKnopf[aria-pressed="false"]{opacity:.75;border-style:dashed}
-  html.kopfVoll.mitSchell{--kw:clamp(120px,calc((100vw - 84px) / 5),236px)}
   #btOben[aria-pressed="true"]{background:#46b37b;color:#fff}
   /* Hauptseite (Wunsch Nutzer 04.12.2026): statt Lied/Klang/Hall ein großes Logo – Lied, Klang und Hall gibt es jetzt auf der Spielen-Seite */
   body:not(.vollbild):not(.einspielen) #kfLied, body:not(.vollbild):not(.einspielen) #klangLabel, body:not(.vollbild):not(.einspielen) #melKlangLabel{display:none!important}
@@ -363,7 +358,7 @@
   html.kopfVoll{--kw:clamp(140px,calc((100vw - 72px) / 4),236px)}
   html.kopfVoll #kopfAus{white-space:normal!important;line-height:1.1;text-overflow:clip!important}
   html.kopfVoll #btOben, html.kopfVoll #kopfBox{border-color:#f2cf3a!important}   /* „Von vorne“ und Kopf-Kästchen gelb umrandet (Wunsch Nutzer) */
-  html.kopfVoll #btOben, html.kopfVoll #stoppOben, html.kopfVoll #melOben, html.kopfVoll #schellOben, html.kopfVoll #kopfAus{width:var(--kw)!important;min-width:0!important;box-sizing:border-box;padding-left:8px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,1.6vw,19px)}
+  html.kopfVoll #btOben, html.kopfVoll #stoppOben, html.kopfVoll #melOben, html.kopfVoll #kopfAus{width:var(--kw)!important;min-width:0!important;box-sizing:border-box;padding-left:8px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,1.6vw,19px)}
   html.kopfVoll #kopfBox.klein{width:var(--kw)!important;display:flex!important;align-items:center;gap:8px;padding:10px!important;min-height:64px;box-sizing:border-box}
   html.kopfVoll #kopfBox.klein #kopfFeld{display:block!important;flex:1;min-width:0;height:40px;margin:0}
   html.kopfVoll #kopfBox.klein #kopfKlapp{width:44px;flex:none;min-height:40px;margin:0;padding:0;font-size:20px}
@@ -528,7 +523,7 @@
   </div>
 
   <div class="leiste" id="hauptLeiste">
-    <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button><button type="button" class="knopf" id="schellKnopf" hidden aria-pressed="false" title="Schellenkranz als Rhythmus-Begleitung an/aus">🔔 Schellenkranz: aus</button><span id="tempoBox" role="group" aria-label="Tempo"><span class="tbName">Tempo</span><button type="button" class="knopf" id="tempoMinus" aria-label="langsamer">−</button><span id="tempoBpm" aria-live="polite">100</span><button type="button" class="knopf" id="tempoPlus" aria-label="schneller">+</button></span></div>
+    <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button><span id="tempoBox" role="group" aria-label="Tempo"><span class="tbName">Tempo</span><button type="button" class="knopf" id="tempoMinus" aria-label="langsamer">−</button><span id="tempoBpm" aria-live="polite">100</span><button type="button" class="knopf" id="tempoPlus" aria-label="schneller">+</button></span></div>
     <div class="kFeld" id="klangLabel"><label><span id="klangName">Klang</span> <select id="klang"></select></label><button type="button" class="knopf" id="klangProbe" aria-label="Klang vorhören">🔊 Vorhören</button>
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label><label class="lautL"><span class="hallKopf"><span>Lautstärke</span></span><input type="range" id="akkLaut" min="0" max="150" step="5" value="100" aria-label="Lautstärke Akkorde"></label></div>
     <div class="kFeld" id="melKlangLabel" hidden><label>Klang – Melodie <select id="melKlang"></select></label><button type="button" class="knopf" id="melProbe" aria-label="Melodie-Klang vorhören">🔊 Vorhören</button>
@@ -601,7 +596,7 @@
   <svg id="kopfZeiger" hidden viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M30 8 L30 44" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M30 8 L30 44" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M30 8 C38 12 48 14 50 26 C46 20 40 19 33 18 Z" fill="#111"/><ellipse cx="22" cy="46" rx="11" ry="8" transform="rotate(-22 22 46)" fill="#111"/></g></svg>
   <button type="button" id="btOben" hidden aria-pressed="false"></button>
   <button type="button" id="stoppOben" hidden aria-pressed="false">■ Stopp</button>
-  <button type="button" id="melOben" hidden aria-pressed="true">🎵 Melodie: an</button><button type="button" id="schellOben" hidden aria-pressed="false">🔔 Schellenkranz: aus</button>
+  <button type="button" id="melOben" hidden aria-pressed="true">🎵 Melodie: an</button>
   <button type="button" id="liveAus" hidden><i></i><span></span></button>
   <button type="button" id="kopfAus" hidden><i></i><span></span></button>
   <div id="touchPad" hidden role="button" aria-label="Touchpad: tippen spielt den nächsten Ton"><button type="button" id="touchAus"><i></i><span></span></button></div>
@@ -822,7 +817,7 @@ function audio(){
   for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2); }
   conv.buffer=b; conv.connect(wet); wet._in=conv;
   mdry=ctx.createGain(); mwet=ctx.createGain(); mdry.gain.value=.9; mwet.gain.value=melHallWert(); mvol=ctx.createGain(); mvol.gain.value=(st.melLaut==null?100:st.melLaut)/100; mvol.connect(master); mdry.connect(mvol); mwet.connect(mvol); const conv2=ctx.createConvolver(); conv2.buffer=b; conv2.connect(mwet); mwet._in=conv2;   /* eigener Hall für die Melodie */
-  ladeKlang(st.klang); if(st.schellAn) ladeKlang('schlag-standard'); if(st.modus==='imp'||st.spielart==='imp') st.imp.klang.forEach(k=>ladeKlang(k));
+  ladeKlang(st.klang); if(st.modus==='imp'||st.spielart==='imp') st.imp.klang.forEach(k=>ladeKlang(k));
 }
 function tonNeu(){ const alt=ctx; ctx=null; try{ alt.close(); }catch(e){} /* geladene Klänge (AudioBuffer) gelten auch im neuen Context – nichts neu laden */
   for(let i=0;i<stimmen.length;i++) stimmen[i]=null; audio(); if(ctx.state!=='running') ctx.resume().catch(()=>{});
@@ -937,7 +932,6 @@ function liedSetzen(){
   st.bpm={};   /* Tempo immer wieder auf den Standard des Liedes (Wunsch Nutzer 08.12.2026) */
   st.akkLaut=100; st.melLaut=100; if(typeof lautZeigen==='function') lautZeigen();   /* Lautstärke: bei jeder Liedwahl wieder Standard */
   stopp(); LIED=liedDaten(st.lied)||liedDaten('lied:freude');
-  st.schellAn=/jingle/i.test(st.lied||'');   /* Schellenkranz: bei Jingle Bells an, sonst aus (Wunsch Nutzer 09.12.2026) */
   setzeToene(); melKnopfZeigen();
   pos=0; zug=0; spieler=[]; if(typeof spielartZeigen==='function') spielartZeigen(); bandBauen(); info();
 }
@@ -1104,29 +1098,12 @@ function stopp(){ impStop(); melStopp(); plan.forEach(p=>{ clearTimeout(p.to); c
 const melKlangId=()=>(KLAENGE[st.melKlang]&&!KLAENGE[st.melKlang].schlag)?st.melKlang:'floete'; let melTo=[];   /* Klang – Melodie, Standard Flöte (Wunsch Nutzer 08.12.2026) */
 function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
 function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
-function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):(melAn()||schellAn()))) return; schellSpielen(von,bis,t0);   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[melKlangId()]) ladeKlang(melKlangId()); const sp=sekProSchlag();
+function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[melKlangId()]) ladeKlang(melKlangId()); const sp=sekProSchlag();
   LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
-    melTo.push(setTimeout(()=>{ try{ VSG.m=Math.max(VSG.m,n.at); if(window.__melLog) window.__melLog.push(n.m); if(melAn()) tonOhneBlitz('mel',n.m,w,d,true,melKlangId()); if(immer||melAn()) blattNote(n.at); if(BG.hoer) bgMarke(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
-function melAbschnitt(k){ if(!(melAn()||schellAn())||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
+    melTo.push(setTimeout(()=>{ try{ VSG.m=Math.max(VSG.m,n.at); if(window.__melLog) window.__melLog.push(n.m); if(melAn()) tonOhneBlitz('mel',n.m,w,d,true,melKlangId()); blattNote(n.at); if(BG.hoer) bgMarke(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
+function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
   const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
-/* 🔔 Schellenkranz (09.12.2026, Wunsch Nutzer): Rhythmus-Begleitung, läuft immer mit der Melodie (Vorspielen durchgehend,
-   Kopf-Spielen nur solange der Melodie-Abschnitt läuft). Achtel, Schläge 2 und 4 betont. Klang: Tamburin aus schlag-standard (Datei 76). */
-const SCHELL_KL='schlag-standard', SCHELL_M=76;
-function schellAn(){ return !!(LIED&&LIED.mel&&st.schellAn); }
-function schellSpielen(von,bis,t0){ if(!LIED||!LIED.mel||!ctx) return; if(!puffer[SCHELL_KL]) ladeKlang(SCHELL_KL); const sp=sekProSchlag();
-  const ende=Math.min(bis,LIED.noten.reduce((s,n)=>s+n.dur,0)), takt=(LIED.blatt&&LIED.blatt.takt)||4, auf=(LIED.blatt&&LIED.blatt.auftakt)||0;
-  for(let b=Math.ceil(von*2-1e-6)/2;b<ende-1e-6;b+=.5){ const w=t0+(b-von)*sp, imTakt=(((b-auf)%takt)+takt)%takt, ganz=Math.abs(imTakt-Math.round(imTakt))<1e-6;
-    const laut=ganz?(Math.round(imTakt)%2===1?1:.6):.38;   /* 2 und 4 betont, 1 und 3 mittel, Achtel dazwischen leise */
-    melTo.push(setTimeout(()=>{ try{ if(schellAn()) schellSchlag(w,laut); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); } }
-function schellSchlag(w,laut){ const B=puffer[SCHELL_KL]; if(!B||!master) return; const k=B[SCHELL_M]?SCHELL_M:Object.keys(B).map(Number).sort((a,b)=>Math.abs(a-SCHELL_M)-Math.abs(b-SCHELL_M))[0];
-  const q=ctx.createBufferSource(), g=ctx.createGain(); q.buffer=B[k]; g.gain.value=.55*laut*((KLAENGE[SCHELL_KL]||{}).pegel||1); q.connect(g); g.connect(master); q.start(Math.max(ctx.currentTime+.005,w)); if(window.__schellLog) window.__schellLog.push(laut); }
-function schellKnopfZeigen(){ const t=st.schellAn?'🔔 Schellenkranz: an':'🔔 Schellenkranz: aus', b=$('schellKnopf'), o=$('schellOben');
-  [b,o].forEach(e=>{ if(!e) return; e.textContent=e===o?t.replace('Schellenkranz','Schellen'):t; e.setAttribute('aria-label',t.slice(3)); e.setAttribute('aria-pressed',!!st.schellAn); }); if(b) b.hidden=!(LIED&&LIED.mel); if(st.schellAn&&!puffer[SCHELL_KL]&&ctx) ladeKlang(SCHELL_KL); }
-function schellUm(e){ st.schellAn=!st.schellAn; schellKnopfZeigen(); if(e&&e.currentTarget) e.currentTarget.blur(); }
-$('schellKnopf').addEventListener('click',schellUm);
-$('schellOben').addEventListener('pointerdown',e=>e.stopPropagation());
-$('schellOben').addEventListener('click',schellUm);
-function melKnopfZeigen(){ melKlangZeigen(); schellKnopfZeigen(); const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
+function melKnopfZeigen(){ melKlangZeigen(); const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
 $('melKnopf').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()&&!laeuft) melStopp(); $('melKnopf').blur(); });
 $('melOben').addEventListener('pointerdown',e=>e.stopPropagation());
 $('melOben').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()&&!laeuft) melStopp(); $('melOben').blur(); });
@@ -1540,7 +1517,7 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   sv.style.marginTop=''; const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
   const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2); if(document.documentElement.classList.contains('kopfVoll')&&!rotU) kw=Math.min(kw,(r.width-260)/weisse);   /* runder roter Knopf unten rechts: Klaviatur bleibt frei davon */   /* Live spielen: Klaviatur so groß wie möglich */
-  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','schellOben','kopfStatus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
+  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','kopfStatus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
   let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&(!LIED.blatt||blattKug)&&LIED.mel?90:140); if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
@@ -1602,7 +1579,7 @@ document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textare
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
 const UE={"🎸 Ohne Melodie":"🎸 Without melody","🎵 Zu meinem Lied":"🎵 For my song","Mein Lied":"My song","🪄 Akkorde vorschlagen":"🪄 Suggest chords","● Akkorde zur Melodie aufnehmen":"● Record chords to the melody","Tempo beim Aufnehmen":"Tempo while recording","normal":"normal","etwas langsamer":"a bit slower","halb so schnell":"half speed","– Kein Wechsel":"– No change","Akkord-Knopf wählen, dann einen Ton antippen – ab dort gilt der Akkord.":"Pick a chord button, then tap a note – the chord starts there.","Name der Begleitung":"Name of the accompaniment","Erst Akkorde setzen":"Set some chords first","Der erste Ton braucht einen Akkord":"The first note needs a chord","Erst oben einen Akkord-Knopf wählen":"First pick a chord button above","Noch kein eigenes Lied da. Spiele zuerst unter „Lied einspielen“ eine Melodie ein und speichere sie.":"No song of your own yet. First record a melody under “Record a song” and save it.",'Lautstärke':'Volume','Lautstärke Akkorde':'Volume chords','Lautstärke Melodie':'Volume melody','langsamer':'slower','schneller':'faster','Klang – Melodie':'Sound – melody','Klang – Akkorde':'Sound – chords','👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus':'✕ Play live off','✕ Kopf aus':'✕ Head off','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
-  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','🎵 Melodie: an':'🎵 Melody: on','🔔 Schellenkranz: an':'🔔 Tambourine: on','🔔 Schellenkranz: aus':'🔔 Tambourine: off','🔔 Schellen: an':'🔔 Tambourine: on','🔔 Schellen: aus':'🔔 Tambourine: off','🎵 Melodie: aus':'🎵 Melody: off','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
+  '🎲 Improvisation einstellen':'🎲 Improvisation settings','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','🎵 Melodie: an':'🎵 Melody: on','🎵 Melodie: aus':'🎵 Melody: off','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
   'Mitspieler:':'Players:','Wer darf spielen?':'Who may play?','🎯 Nur wer dran ist':'🎯 Only whose turn it is','🎶 Alle jederzeit':'🎶 Everyone, any time','✕ Vollbild aus':'✕ Exit full screen',
@@ -1937,7 +1914,6 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
       if(x<links) x=links; o.style.right='auto';
       if(x+w>frei){ o.style.top=Math.round(r.bottom+10)+'px'; o.style.left=Math.round(r.right-w)+'px'; }   /* kein Platz (iPhone): unter den roten Knopf */
       else { o.style.top=''; o.style.left=x+'px'; } }); }
-  { const so=$('schellOben'); if(so){ const zs=vv&&!!rot&&!!(LIED&&LIED.mel)&&document.documentElement.classList.contains('kopfVoll'); so.hidden=!zs; document.documentElement.classList.toggle('mitSchell',zs); } }
   { const mo=$('melOben'); if(mo){ const zm=vv&&!!rot&&!!(LIED&&LIED.mel); mo.hidden=!zm; melKnopfZeigen();
     if(zm) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const a=o.getBoundingClientRect(), r=rot.getBoundingClientRect(), w=mo.offsetWidth;
       let x=a.right+12, y=a.top; if(x+w>r.left-12){ x=Math.max(12,Math.min(a.right-w,innerWidth-w-12)); y=Math.max(a.bottom,r.bottom)+10; }   /* kein Platz: unter „Von vorne“ */
@@ -1954,7 +1930,7 @@ $('stoppOben').addEventListener('pointerdown',e=>e.stopPropagation());
 $('stoppOben').addEventListener('click',()=>{ kopfPause(!KOPF.pause); $('stoppOben').blur(); });
 function kopfMitteAnordnen0(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return;   /* Kopf-Vollbild: Stopp · Von vorne · Kästchen · Melodie zusammen mittig oben, bei wenig Platz in Zeilen (Wunsch Nutzer 08.12.2026) */
   if(!H.classList.contains('kopfVoll')||(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)){ if(kb.style.left){ kb.style.left=''; kb.style.top=''; kopfBoxPlatz(); } return; }
-  const sicht=e=>e&&!e.hidden&&e.getClientRects().length, teile=[$('stoppOben'),$('btOben'),kb,$('melOben'),$('schellOben')].filter(sicht), G=12, maxB=innerWidth-24, zeilen=[[]]; let b=0;
+  const sicht=e=>e&&!e.hidden&&e.getClientRects().length, teile=[$('stoppOben'),$('btOben'),kb,$('melOben')].filter(sicht), G=12, maxB=innerWidth-24, zeilen=[[]]; let b=0;
   teile.forEach(e=>{ const w=e.offsetWidth, z=zeilen[zeilen.length-1]; if(z.length&&b+G+w>maxB){ zeilen.push([e]); b=w; } else { b+=(z.length?G:0)+w; z.push(e); } });
   let y=10; zeilen.forEach(z=>{ const breite=z.reduce((s2,e)=>s2+e.offsetWidth,0)+G*(z.length-1); let x=Math.max(12,Math.round((innerWidth-breite)/2)), h=0;
     z.forEach(e=>{ e.style.right='auto'; e.style.bottom='auto'; e.style.left=x+'px'; e.style.top=y+'px'; x+=e.offsetWidth+G; h=Math.max(h,e.offsetHeight); });

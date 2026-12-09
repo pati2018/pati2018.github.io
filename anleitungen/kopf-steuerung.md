@@ -6,7 +6,7 @@
 
 Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kamera startet, und ein **runder Zeiger** folgt dem Kopf: Kopf nach links/rechts = Zeiger nach links/rechts, Kopf heben/senken = Zeiger nach oben/unten.
 
-- **Klicken ohne Hände:** Den Zeiger auf einem Knopf **ruhig halten**. Ein grüner Ring füllt sich, nach gut einer Sekunde wird geklickt. Der Knopf, der gleich geklickt wird, hat einen **grünen Rahmen**.
+- **Klicken ohne Hände:** Den Zeiger auf einem Knopf **ruhig halten**. Ein grüner Ring füllt sich, nach **2 Sekunden** wird geklickt. Der Knopf, der gleich geklickt wird, hat einen **grünen Rahmen**.
 - **Magnet:** Man muss nicht genau zielen – ein Knopf in der Nähe zählt schon als getroffen, und er bleibt es, auch wenn der Kopf etwas zittert.
 - **Am Rand** bleibt der Zeiger stehen. Kopf wieder gerade = Zeiger wieder in der Mitte. Ganz oben oder unten rollt die Seite.
 - **Kopf spielt:** Wird mit der Kopf-Maus **„😶 Kopf“** oder **„👀 Augen“** gewählt, pausiert die Kopf-Maus – jetzt spielt jede Kopfbewegung Töne. Nach „✕ Kopf aus“ ist der Zeiger wieder da.

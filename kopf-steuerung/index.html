@@ -2028,7 +2028,7 @@ if(/[?&]test/.test(location.search)) { window.__lk=(px,da)=>lkZeiger(px,da); win
    Pausiert, solange der Kopf spielt (Kopf/Augen/Live) – dann gehört die Kamera der Kopfsteuerung. Am Bildschirmrand verschiebt sich die Mitte mit. */
 (function(){
 const $=id=>document.getElementById(id);
-const MAUS_DWELL=1200, SPEICHER='kopf-steuerung-maus';
+const MAUS_DWELL=2000, SPEICHER='kopf-steuerung-maus';
 const M={an:false,laeuft:false,stream:null,loop:0,lastT:-1,cx:null,cy:null,x:innerWidth/2,y:innerHeight/2,ziel:null,fort:0,tAlt:0,gesperrt:null,kand:[],kandT:0,verloren:0,startet:false,fake:null};
 const z=document.createElement('div'); z.id='mausZeiger'; z.hidden=true;
 z.innerHTML='<svg viewBox="-42 -42 84 84" aria-hidden="true"><circle class="mzGrund" r="36"/><circle class="mzRing" r="36"/></svg><div class="mzPunkt"></div>';

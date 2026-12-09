@@ -489,9 +489,9 @@
   #kugInnen .kgK.kgAn .kgT{border-color:#13894a;background:#c9f2d6}
   #kugInnen .kgK.kgAn .kgA:not(:empty){box-shadow:0 0 0 3px #13894a}
   #kugInnen .kgK.kgJetzt .kgT{background:#c0262d;border-color:#c0262d;color:#fff;box-shadow:0 0 0 4px #ffc56b}
-  #kugInnen .kgT{width:var(--kg);min-width:0;padding:0;border-radius:50%;background:var(--gold);border-color:var(--gold)}   /* nur gelbe Kreise, keine Tonnamen (Wunsch Nutzer 09.12.2026) */
-  #kugInnen .kgK.kgAn .kgT{background:#5fd08a;border-color:#13894a}
-  #kugInnen .kgK.kgJetzt .kgT{background:#c0262d;border-color:#c0262d}
+  #kugInnen .kgT{width:var(--kg);min-width:0;padding:0;border-radius:50%;background:#fff;border:3px solid #111}   /* weiße Punkte mit schwarzem Rand, keine Tonnamen (Wunsch Nutzer 09.12.2026) */
+  #kugInnen .kgK.kgAn .kgT{background:#fff;border-color:#13894a;box-shadow:0 0 0 2px #13894a}
+  #kugInnen .kgK.kgJetzt .kgT{background:#111;border-color:#111;box-shadow:none;transform:scale(1.12);transition:transform .15s}   /* schwarze Kugel wandert mit */
   /* Einspielen (Lied/Akkorde): Klang, Vorhören, Hall und Lautstärke in EINER Zeile (Wunsch Nutzer 09.12.2026) */
   body.einspielen #hauptLeiste #klangLabel{display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:16px;max-width:none;width:min(1060px,100%);margin:0 auto;padding:10px 16px;box-sizing:border-box}
   body.einspielen #klangLabel > label:first-child{flex-direction:row;align-items:center;gap:10px;white-space:nowrap;width:auto;flex:0 1 auto;min-width:0}

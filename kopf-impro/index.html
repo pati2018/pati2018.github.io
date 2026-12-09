@@ -342,7 +342,7 @@
   #liveAus span, #kopfAus span{position:relative}
   /* 😶 Kopf im Vollbild (Wunsch Nutzer 04.12.2026): wie Touchpad/Live – Seite fest, große Klaviatur, oben nur Kopf-Einstellungen, Backing-Track und roter Halte-Knopf */
   /* 🎼 Notenblatt im Kopf-Spielbereich (08.12.2026, Wunsch Nutzer) */
-  #blatt{display:none} body.vollbild:not(.einspielen) #blatt:not([hidden]){display:block;position:fixed;z-index:50;background:#fffdf6;color:#111;border-radius:14px;overflow-y:auto;overflow-x:hidden;padding:4px 6px;box-shadow:0 4px 14px rgba(0,0,0,.45);-webkit-overflow-scrolling:touch;touch-action:pan-y}
+  #blatt{display:none;cursor:pointer} body.vollbild:not(.einspielen) #blatt:not([hidden]){display:block;position:fixed;z-index:50;background:#fffdf6;color:#111;border-radius:14px;overflow-y:auto;overflow-x:hidden;padding:4px 6px;box-shadow:0 4px 14px rgba(0,0,0,.45);-webkit-overflow-scrolling:touch;touch-action:pan-y}
   #tasten.weg > *{visibility:hidden} #tasten.weg{outline:2px dashed #f2cf3a;outline-offset:4px;border-radius:10px;cursor:pointer}
   #tasten.weg::after{content:'🎹';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.8;pointer-events:none}
   #blatt svg{display:block;margin:0 auto} #blatt .blattAn{fill:#13894a!important;stroke:#13894a} #blatt .blattFeld{fill:#c9f2d6} #blatt .blattJetzt{fill:#c0262d!important;stroke:#c0262d} #blatt .blattPunkt{fill:#ffc56b}
@@ -559,7 +559,7 @@
   </div>
   <div id="buehnenBox"><div class="innen">
   <div id="band" aria-hidden="true"></div>
-  <div id="blatt" hidden aria-label="Noten"></div>
+  <div id="blatt" hidden aria-label="Noten – antippen schaltet zwischen Noten und Kugeln um"></div>
   <div class="buehne" id="buehne">
     <svg id="svg" viewBox="0 150 1600 760" aria-hidden="true"></svg>
     <div id="akkReihe" role="group" aria-label="Akkorde" hidden></div>
@@ -1505,7 +1505,7 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
   const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2); if(document.documentElement.classList.contains('kopfVoll')&&!rotU) kw=Math.min(kw,(r.width-260)/weisse);   /* runder roter Knopf unten rechts: Klaviatur bleibt frei davon */   /* Live spielen: Klaviatur so groß wie möglich */
   let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','kopfStatus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
-  let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&!LIED.blatt&&LIED.mel?90:140); if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
+  let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&(!LIED.blatt||blattKug)&&LIED.mel?90:140); if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
@@ -2142,6 +2142,7 @@ function blattAbc(B,akkAb,namen,proZeile){
 }
 function blattSoll(){ const H=document.documentElement, B=document.body; return !B.classList.contains('einspielen')&&!H.classList.contains('tpAn')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&(LIED.blatt||LIED.mel)&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
 const BLATT={sch:'',el:[],k:-2};
+var blattKug=false; try{ blattKug=localStorage.getItem('kopf-impro-blattart')==='kug'; }catch(e){}   /* Lieder mit Noten: true = Kugel-Ansicht */
 /* Eigene Begleitung (08.12.2026, Wunsch Nutzer): statt Noten die Melodie als Kugeln, darüber die Akkordwechsel (in SW-Farbe) */
 function kugelBlatt(bl){ const w=bl.clientWidth, h=bl.clientHeight, sch='kug|'+LIED.titel+'|'+w+'|'+h+'|'+LIED.mel.length; if(BLATT.sch===sch) return; BLATT.sch=sch;
   const ab=LIED.akkAb||[], ak=n=>{ let k=0; ab.forEach((a,i)=>{ if(a<=n.at+1e-6) k=i; }); return k; };
@@ -2149,7 +2150,7 @@ function kugelBlatt(bl){ const w=bl.clientWidth, h=bl.clientHeight, sch='kug|'+L
     return '<span class="kgK" data-i="'+i+'" data-a="'+k+'"><span class="kgA"'+(neu&&f>=0?' style="background:'+FARBE[f]+'"':'')+'>'+(neu&&m!=null?akkName(m):'')+'</span><span class="kgT">'+tonName(n.m)+'</span></span>'; }).join('')+'</div>';
   { const n=LIED.mel.length; let g=30; for(let k=96;k>=30;k-=2){ const pro=Math.max(1,Math.floor((w-16+k*.16)/(k*1.16))), zl=Math.ceil(n/pro), hoch=zl*(k*1.64+k*.28)+k*.5; if(hoch<=h-8){ g=k; break; } } bl.firstChild.style.setProperty('--kg',g+'px'); }   /* so groß wie möglich, alles ohne Rollen sichtbar */
   BLATT.el=[...bl.querySelectorAll('.kgK')].map(e=>({kug:true,akk:+e.dataset.a,at:LIED.mel[+e.dataset.i].at,g:[e]})); BLATT.k=-2; blattMarkieren(); }
-function blattZeigen(){ const bl=$('blatt'); if(bl&&!bl.hidden&&LIED&&!LIED.blatt&&LIED.mel) return kugelBlatt(bl); if(!bl||bl.hidden||!window.ABCJS||!LIED||!LIED.blatt) return;
+function blattZeigen(){ const bl=$('blatt'); if(bl&&!bl.hidden&&LIED&&(!LIED.blatt||blattKug)&&LIED.mel) return kugelBlatt(bl); if(!bl||bl.hidden||!window.ABCJS||!LIED||!LIED.blatt) return;
   const w=bl.clientWidth-12, sc=w>=1000?1.45:w>=700?1.25:w>=480?1:.82, sw=Math.floor(w/sc)-12, pz=sw>=1100?4:sw>=430?3:2, sch=LIED.blatt.id+'|'+w+'|'+pz+'|'+(EN?1:0);
   if(BLATT.sch===sch) return; BLATT.sch=sch;
   const R=blattAbc(LIED.blatt,LIED.akkAb,LIED.noten.map(n=>akkName(n.m)),pz);
@@ -2176,6 +2177,12 @@ function blattNote(at){ const bl=$('blatt'); if(!bl||bl.hidden||!BLATT.el.length
   if(!box) return; const r=document.createElementNS('http://www.w3.org/2000/svg','rect'); r.setAttribute('class','blattPunkt'); r.setAttribute('x',box.x0-5); r.setAttribute('y',box.y0-3); r.setAttribute('width',box.x1-box.x0+10); r.setAttribute('height',box.y1-box.y0+6); r.setAttribute('rx',7);
   const feld=svg.querySelector('.blattFeld:last-of-type'); svg.insertBefore(r,feld?feld.nextSibling:svg.firstChild); }
 window.addEventListener('load',()=>{ BLATT.sch=''; if(typeof buehneAnpassen==='function') buehneAnpassen(); });
+/* Noten antippen = Umschalten Noten ⇄ Kugeln (Wunsch Nutzer 09.12.2026) – nur bei Liedern mit echten Noten; Rollen zählt nicht als Tippen */
+{ const bl=$('blatt'); let t0=null;
+  bl.addEventListener('pointerdown',e=>{ t0={x:e.clientX,y:e.clientY,t:Date.now()}; });
+  bl.addEventListener('pointerup',e=>{ const a=t0; t0=null; if(!a||!LIED||!LIED.blatt||!LIED.mel) return; if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>12||Date.now()-a.t>700) return;
+    blattKug=!blattKug; try{ localStorage.setItem('kopf-impro-blattart',blattKug?'kug':'noten'); }catch(e2){} BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); });
+  bl.addEventListener('pointercancel',()=>{ t0=null; }); }
 function tastenNaechst(){ blattMarkieren(); const box=$('tasten'); if(!box) return;   /* markiert ist immer der AKTUELLE Ton/Akkord (der zuletzt gespielte), nicht der nächste – Wunsch Nutzer */
   const k0=laeuft?pos:pos-1, n=st.spielart!=='imp'&&LIED&&k0>=0&&LIED.noten[k0];
   const soll=n?(istAkk(n.m)?akkDrei(n.m):[n.m]):[];

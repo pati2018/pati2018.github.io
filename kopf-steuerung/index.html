@@ -518,6 +518,13 @@
   .mausZiel{outline:5px solid #46b37b!important;outline-offset:4px!important;box-shadow:0 0 0 9px rgba(70,179,123,.35)!important}
   #mausInfo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483001;background:#111;color:#fff;border:2px solid #f2cf3a;border-radius:14px;padding:10px 18px;font-size:20px;font-weight:700;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
   #mausInfo[hidden]{display:none}
+  /* − / + neben den Reglern, nur mit Kopf-Maus (Wunsch Nutzer 09.12.2026: Regler lassen sich mit dem Kopf nicht ziehen) */
+  .mausPM{display:none}
+  html.mausAn .mausPM{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:0;margin:0;border-radius:50%;border:2px solid var(--gold,#f2cf3a);background:#121a33;color:#fff;font:800 24px/1 inherit;font-family:inherit;cursor:pointer}
+  html.mausAn #hall, html.mausAn #akkLaut, html.mausAn #melHall, html.mausAn #melLaut{min-width:40px!important}
+  html.mausAn body.mitMel #spielOben #klangLabel, html.mausAn body.mitMel #spielOben #melKlangLabel, html.mausAn body.mitMel #spielOben #kfLied{width:min(1060px,calc(100vw - 48px))}
+  html.mausAn .hallL, html.mausAn .lautL{gap:6px}
+  @media (max-width:900px){ html.mausAn .mausPM{width:32px;height:32px;font-size:20px;border-width:1.5px} html.mausAn body.einspielen #klangLabel #klang{max-width:150px} html.mausAn body.einspielen #klangLabel{gap:8px!important} html.mausAn .hallL, html.mausAn .lautL{gap:3px!important} html.mausAn #klangLabel .hallKopf, html.mausAn #melKlangLabel .hallKopf{font-size:13px} html.mausAn #hall, html.mausAn #akkLaut, html.mausAn #melHall, html.mausAn #melLaut{min-width:26px!important} }
 </style>
 </head>
 <body>
@@ -2084,7 +2091,7 @@ function treffer(x,y){ const now=performance.now(); if(now-M.kandT>300){ M.kand=
   for(const k of M.kand){ const r=k.r, dx=Math.max(r.left-x,0,x-r.right), dy=Math.max(r.top-y,0,y-r.bottom), d=Math.hypot(dx,dy);
     if(d<=rand&&d<bd){ bd=d; best=k.el; } }
   /* Klebrig: der bisherige Knopf bleibt, solange der Zeiger noch in seinem Rand ist (gegen Zittern) */
-  if(M.ziel&&best!==M.ziel){ const k=M.kand.find(q=>q.el===M.ziel); if(k){ const r=k.r, dx=Math.max(r.left-x,0,x-r.right), dy=Math.max(r.top-y,0,y-r.bottom); if(Math.hypot(dx,dy)<=rand*1.4) return M.ziel; } }
+  if(M.ziel&&best!==M.ziel&&bd>0){   /* liegt der Zeiger mitten auf einem anderen Knopf, gewinnt der */ const k=M.kand.find(q=>q.el===M.ziel); if(k){ const r=k.r, dx=Math.max(r.left-x,0,x-r.right), dy=Math.max(r.top-y,0,y-r.bottom); if(Math.hypot(dx,dy)<=rand*1.4) return M.ziel; } }
   return best; }
 function klick(el){ z.classList.remove('klick'); void z.offsetWidth; z.classList.add('klick');
   M.gesperrt=el; M.kandT=0;
@@ -2115,10 +2122,10 @@ function zeichnen(dt){
   z.style.transform='translate('+M.x+'px,'+M.y+'px)';
   const el=treffer(M.x,M.y); zielSetzen(el);
   if(M.gesperrt&&el!==M.gesperrt) M.gesperrt=null;
-  if(el){ M.fort+=dt/(el===M.gesperrt?MAUS_DWELL*1.6:MAUS_DWELL); if(M.fort>=1){ M.fort=0; klick(el); } }
+  if(el){ M.fort+=dt/(el===M.gesperrt?(el.classList.contains('mausPM')?1000:MAUS_DWELL*1.6):MAUS_DWELL); if(M.fort>=1){ M.fort=0; klick(el); } }
   else { M.fort=0; const rand=innerHeight*.06; if(M.y<rand) scrollBy(0,-10); else if(M.y>innerHeight-rand) scrollBy(0,10); }
   ring.style.strokeDashoffset=UMF*(1-Math.min(1,M.fort)); }
-function schalten(an){ M.an=an; merke(); knopfZeigen(); if(an) starten(); else { anhalten(); M.wartetTipp=false; } }
+function schalten(an){ M.an=an; merke(); knopfZeigen(); document.documentElement.classList.toggle('mausAn',an); if(typeof buehneAnpassen==='function') setTimeout(buehneAnpassen,50); if(an) starten(); else { anhalten(); M.wartetTipp=false; } }
 knopf.addEventListener('click',e=>{ knopf.blur(); if(e.isTrusted||!M.an) schalten(!M.an); else schalten(false); });
 /* Kopf spielt → Kamera freigeben; danach Kopf-Maus wieder an */
 document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#kopfKnopf,#augenKnopf,#liveKopfKnopf,#liveAugenKnopf')&&(M.laeuft||M.stream)) anhalten(); },true);   /* vor kopfStart: Kamera freigeben */
@@ -2127,6 +2134,13 @@ document.addEventListener('pointerdown',()=>{ if(M.an&&M.wartetTipp){ M.wartetTi
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&M.laeuft) anhalten(); });
 addEventListener('keydown',e=>{ if(M.laeuft&&(e.key==='m'||e.key==='M')&&!e.target.closest('input,select,textarea')){ M.cx=null; } });   /* M = Mitte neu */
 try{ M.an=localStorage.getItem(SPEICHER)==='an'; }catch(e){}
+/* − / + Knöpfe an Hall- und Lautstärke-Reglern: ein Schritt = ein Zehntel; Zeiger bleibt drauf = jede Sekunde ein weiterer Schritt */
+['hall','akkLaut','melHall','melLaut'].forEach(id=>{ const h=$(id); if(!h) return;
+  const mk=(z,s)=>{ const b=document.createElement('button'); b.type='button'; b.className='mausPM'; b.textContent=z; b.setAttribute('aria-label',(s<0?L('weniger ','less '):L('mehr ','more '))+(h.getAttribute('aria-label')||id));
+    b.addEventListener('click',()=>{ const mi=+h.min||0, ma=+h.max||100, sch=Math.max(+h.step||1,Math.round((ma-mi)/10/5)*5||1), v=Math.min(ma,Math.max(mi,+h.value+s*sch));
+      if(v!==+h.value){ h.value=v; h.dispatchEvent(new Event('input',{bubbles:true})); h.dispatchEvent(new Event('change',{bubbles:true})); } b.blur(); }); return b; };
+  h.before(mk('−',-1)); h.after(mk('+',1)); });
+document.documentElement.classList.toggle('mausAn',M.an);
 knopfZeigen(); if(M.an) setTimeout(starten,600);
 if(/[?&]test/.test(location.search)) window.__MAUS=M;
 })();

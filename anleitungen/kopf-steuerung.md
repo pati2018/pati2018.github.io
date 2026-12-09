@@ -14,7 +14,10 @@ Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kam
 - Die App merkt sich, dass die Kopf-Maus an ist. Beim nächsten Öffnen startet sie von selbst. Fragt das iPad nach der Kamera oder steht dort „einmal tippen“, muss **eine Begleitperson einmal tippen**.
 - Taste **M** setzt die Mitte neu.
 
-**Noch nicht mit dem Kopf bedienbar** (kommt in den nächsten Schritten): die Auswahllisten (Lied, Klang) und die Schieberegler.
+- **Hall und Lautstärke:** Ist die Kopf-Maus an, stehen neben jedem Regler runde Knöpfe **„−“** und **„+“**. Zeiger 2 Sekunden darauf = ein Schritt; bleibt der Zeiger dort, geht es jede Sekunde einen Schritt weiter.
+- **Ansicht wechseln:** Zeiger 2 Sekunden auf die **Noten** halten = wie Antippen (Noten → Kugeln → nur Klaviatur). Bei „nur Klaviatur“ den Zeiger 2 Sekunden auf die **Klaviatur** halten = wieder Noten. Am besten vor dem Kopf-Spielen einstellen – beim Kopf-Spielen gibt es keinen Zeiger.
+
+**Noch nicht mit dem Kopf bedienbar** (kommt im nächsten Schritt): die Auswahllisten (Lied, Klang).
 
 **Tipp:** iPad und Mac haben auch eine eingebaute Kopfsteuerung für das ganze Gerät (Einstellungen → Bedienungshilfen → Zeigersteuerung bzw. „Kopfzeiger“). Die Kopf-Maus dieser App braucht keine Einrichtung, funktioniert aber nur innerhalb der App.
 

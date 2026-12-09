@@ -461,6 +461,9 @@
   #kugInnen .kgK.kgAn .kgT{border-color:#13894a;background:#c9f2d6}
   #kugInnen .kgK.kgAn .kgA:not(:empty){box-shadow:0 0 0 3px #13894a}
   #kugInnen .kgK.kgJetzt .kgT{background:#c0262d;border-color:#c0262d;color:#fff;box-shadow:0 0 0 4px #ffc56b}
+  #kugInnen .kgT{width:var(--kg);min-width:0;padding:0;border-radius:50%;background:var(--gold);border-color:var(--gold)}   /* nur gelbe Kreise, keine Tonnamen (Wunsch Nutzer 09.12.2026) */
+  #kugInnen .kgK.kgAn .kgT{background:#5fd08a;border-color:#13894a}
+  #kugInnen .kgK.kgJetzt .kgT{background:#c0262d;border-color:#c0262d}
   /* Einspielen (Lied/Akkorde): Klang, Vorhören, Hall und Lautstärke in EINER Zeile (Wunsch Nutzer 09.12.2026) */
   body.einspielen #hauptLeiste #klangLabel{display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:16px;max-width:none;width:min(1060px,100%);margin:0 auto;padding:10px 16px;box-sizing:border-box}
   body.einspielen #klangLabel > label:first-child{flex-direction:row;align-items:center;gap:10px;white-space:nowrap;width:auto;flex:0 1 auto;min-width:0}
@@ -1958,7 +1961,7 @@ const BLATT={sch:'',el:[],k:-2};
 function kugelBlatt(bl){ const w=bl.clientWidth, h=bl.clientHeight, sch='kug|'+LIED.titel+'|'+w+'|'+h+'|'+LIED.mel.length; if(BLATT.sch===sch) return; BLATT.sch=sch;
   const ab=LIED.akkAb||[], ak=n=>{ let k=0; ab.forEach((a,i)=>{ if(a<=n.at+1e-6) k=i; }); return k; };
   bl.innerHTML='<div id="kugInnen">'+LIED.mel.map((n,i)=>{ const k=ak(n), neu=i===0||ak(LIED.mel[i-1])!==k, m=LIED.noten[k]?LIED.noten[k].m:null, f=LIED.set?LIED.set.indexOf(m):-1;
-    return '<span class="kgK" data-i="'+i+'" data-a="'+k+'"><span class="kgA"'+(neu&&f>=0?' style="background:'+FARBE[f]+'"':'')+'>'+(neu&&m!=null?akkName(m):'')+'</span><span class="kgT">'+tonName(n.m)+'</span></span>'; }).join('')+'</div>';
+    return '<span class="kgK" data-i="'+i+'" data-a="'+k+'"><span class="kgA"'+(neu&&f>=0?' style="background:'+FARBE[f]+'"':'')+'>'+(neu&&m!=null?akkName(m):'')+'</span><span class="kgT"></span></span>'; }).join('')+'</div>';
   { const n=LIED.mel.length; let g=30; for(let k=96;k>=30;k-=2){ const pro=Math.max(1,Math.floor((w-16+k*.16)/(k*1.16))), zl=Math.ceil(n/pro), hoch=zl*(k*1.64+k*.28)+k*.5; if(hoch<=h-8){ g=k; break; } } bl.firstChild.style.setProperty('--kg',g+'px'); }   /* so groß wie möglich, alles ohne Rollen sichtbar */
   BLATT.el=[...bl.querySelectorAll('.kgK')].map(e=>({kug:true,akk:+e.dataset.a,at:LIED.mel[+e.dataset.i].at,g:[e]})); BLATT.k=-2; blattMarkieren(); }
 function blattZeigen(){ const bl=$('blatt'); if(bl&&!bl.hidden&&LIED&&!LIED.blatt&&LIED.mel) return kugelBlatt(bl); if(!bl||bl.hidden||!window.ABCJS||!LIED||!LIED.blatt) return;

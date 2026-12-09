@@ -10,10 +10,11 @@ Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kam
 - **Magnet:** Man muss nicht genau zielen – ein Knopf in der Nähe zählt schon als getroffen, und er bleibt es, auch wenn der Kopf etwas zittert.
 - **Am Rand:** Kommt der Zeiger an den Bildschirmrand, rutscht die Mitte einfach mit. Ganz oben oder unten rollt die Seite.
 - **Kopf spielt:** Wird mit der Kopf-Maus **„😶 Kopf“** oder **„👀 Augen“** gewählt, pausiert die Kopf-Maus – jetzt spielt jede Kopfbewegung Töne. Nach „✕ Kopf aus“ ist der Zeiger wieder da.
+- **😮 Kopf-Spielen ohne Hände beenden:** den **Mund öffnen und etwa 2 Sekunden offen halten**. Im roten Knopf „✕ Kopf aus“ füllt sich dabei ein heller Balken – ist er voll, endet das Kopf-Spielen und die Kopf-Maus ist wieder da. Solange der Mund offen ist, spielt der Kopf keine Töne. Mund vorher wieder zu = abgebrochen. Gilt auch für Augen und Live Kopf/Augen.
 - Die App merkt sich, dass die Kopf-Maus an ist. Beim nächsten Öffnen startet sie von selbst. Fragt das iPad nach der Kamera oder steht dort „einmal tippen“, muss **eine Begleitperson einmal tippen**.
 - Taste **M** setzt die Mitte neu.
 
-**Noch nicht mit dem Kopf bedienbar** (kommt in den nächsten Schritten): die Auswahllisten (Lied, Klang), die Schieberegler und das Verlassen des Kopf-Spielens.
+**Noch nicht mit dem Kopf bedienbar** (kommt in den nächsten Schritten): die Auswahllisten (Lied, Klang) und die Schieberegler.
 
 **Tipp:** iPad und Mac haben auch eine eingebaute Kopfsteuerung für das ganze Gerät (Einstellungen → Bedienungshilfen → Zeigersteuerung bzw. „Kopfzeiger“). Die Kopf-Maus dieser App braucht keine Einrichtung, funktioniert aber nur innerhalb der App.
 

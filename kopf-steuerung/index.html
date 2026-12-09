@@ -1788,6 +1788,7 @@ function kopfSchleife(){
   const lm=r&&r.faceLandmarks&&r.faceLandmarks[0], now=performance.now();
   if(!lm){ if(!KOPF.verloren) KOPF.verloren=now; if(now-KOPF.verloren>600){ if(LIVE.an&&LIVE.art==='kopf') lkZeiger(KOPF.px,false); KOPF.gefunden=false; const Q=$('kopfAuf').querySelector('.punkt'); if(Q) Q.classList.add('weg'); kopfStatus(L('Kein Gesicht erkannt','No face detected')); } return; }
   KOPF.verloren=0;
+  if(mundAus(r,now)) return;   /* 😮 Mund offen halten = Kopf-Spielen beenden (Kopf-Maus kommt zurück) */
   const nx=lm[1].x, ny=lm[1].y, neig=kopfNeigung(lm,v);
   /* 👀 Augen: Lage der Pupille im Auge (Augenwinkel 33/133 und 362/263, Iris 468/473) – wie in MIGA; + = Blick nach links (aus Sicht des Spielers) */
   let blick=null, blickY=null;
@@ -1821,6 +1822,21 @@ function kopfSchleife(){
   const P=$('kopfPunkt'); P.style.left=(KOPF.px*100)+'%'; P.style.top=(KOPF.py*100)+'%'; P.classList.toggle('wartet',!KOPF.bereit);
   const Q=$('kopfAuf').querySelector('.punkt'); if(Q){ Q.classList.toggle('wartet',!KOPF.bereit); Q.classList.remove('weg'); }
 }
+/* 😮 Mund öffnen und halten (09.12.2026, Wunsch Nutzer: Kopf-Spielen ohne Hände verlassen): jawOpen > MUND_AUF für MUND_ZEIT ms
+   = wie der rote Knopf; der Balken im roten Knopf füllt sich. Solange der Mund offen ist, spielt der Kopf keine Töne. */
+const MUND_AUF=.45, MUND_ZU=.25, MUND_ZEIT=2000;
+function mundAus(r,now){
+  const sh=r&&r.faceBlendshapes&&r.faceBlendshapes[0]; let jaw=0;
+  if(sh) for(const c of sh.categories) if(c.categoryName==='jawOpen'){ jaw=c.score; break; }
+  const knopf=LIVE.an?$('liveAus'):$('kopfAus'), balken=knopf&&knopf.querySelector('i');
+  if(jaw>MUND_AUF||(KOPF.mund0&&jaw>MUND_ZU)){
+    if(!KOPF.mund0){ KOPF.mund0=now; kopfLoslassen(); }
+    const f=Math.min(1,(now-KOPF.mund0)/MUND_ZEIT); if(balken) balken.style.width=(f*100)+'%';
+    if(f>=1){ KOPF.mund0=0; if(balken) balken.style.width='0';
+      if(LIVE.an) live(false); else { kopfStop(); kopfKnopfZeigen(); } }
+    return true; }
+  if(KOPF.mund0){ KOPF.mund0=0; if(balken) balken.style.width='0'; KOPF.bereit=false; }   /* nach dem Mundschließen erst zur Mitte zurück, dann zählt die nächste Bewegung */
+  return false; }
 // nächster Ton der Notenreihe – wie wenn der SoundWhacker spielt, der gerade dran ist
 function kopfNaechsterTon(){
   if(KOPF.pause) return;   /* ■ Stopp: Kopf spielt nichts */

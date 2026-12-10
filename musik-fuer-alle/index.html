@@ -56,6 +56,7 @@ h1{font-size:clamp(44px,7vw,84px);font-weight:800}
 .card h2{font-size:26px;margin-bottom:6px}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0 18px}
 .meta b{white-space:nowrap}
+.tipp{margin-top:14px;padding-top:12px;border-top:2px dashed var(--ink);font-size:15px;line-height:1.45}
 .btn{display:inline-block;background:var(--coral);color:#fff;font-weight:800;font-size:19px;text-decoration:none;padding:14px 26px;border-radius:999px;border:2px solid var(--ink);min-height:52px}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
@@ -98,7 +99,8 @@ h1{font-size:clamp(28px,3.6vw,52px)}
 .card h2{font-size:clamp(19px,2vw,24px)}
 .meta{gap:2px 12px;margin:8px 0 14px;line-height:1.45}
 .heroGrid{gap:clamp(16px,3vw,40px)}
-@media(min-width:860px){.heroGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.lead{max-width:none}.heroText .card{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:end}.heroText .card h2{grid-column:1/-1}.heroText .card .meta{margin-bottom:0}.heroText .card .btn{margin-bottom:2px}}
+@media(min-width:860px){.heroGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.lead{max-width:none}.heroText .card{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:end}.heroText .card h2{grid-column:1/-1}.heroText .card .meta{margin-bottom:0}.heroText .card .btn{margin-bottom:2px}.heroText .card .tipp{grid-column:1/-1}}
+@media(min-width:860px) and (max-width:1180px){.heroText .card{display:block}.heroText .card .meta{margin-bottom:14px}.heroText .card .btn{display:block;text-align:center}}
 .fig{min-height:340px}
 @media(max-height:460px){.heroText .card{margin-top:10px!important}.hero{padding-top:8px}nav{margin-bottom:8px}h1{font-size:26px}.card{padding:12px 18px}.meta{margin:6px 0 10px}}
 @media(max-width:859px){.heroText{display:flex;flex-direction:column}.heroText .card{order:2;margin-top:22px}.heroText .card .btn{display:block;width:100%;text-align:center;white-space:nowrap;font-size:clamp(15px,4.6vw,19px);padding:14px 12px}.heroText .lead{order:3;margin:16px 0 0}}
@@ -123,6 +125,7 @@ h1{font-size:clamp(28px,3.6vw,52px)}
       <b>Für</b><span><b>Alle</b></span>
      </div>
      <a class="btn" id="anmeldeBtn" href="https://forms.gle/bCU2wp31biWX1B2k6" target="_blank" rel="noopener">Jetzt fürs Webinar anmelden</a>
+     <p class="tipp"><b>📱 Tipp zum Mitmachen:</b> Zoom auf dem Handy oder PC, die App auf dem iPad – Zoom und App können nicht gleichzeitig die Kamera nutzen.</p>
     </div>
    </div>
    <div>

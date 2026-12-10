@@ -983,6 +983,10 @@ function liedDaten(id){
   return null;
 }
 function toeneVon(noten){ return [...new Set(noten.map(x=>x.m))].sort((a,b)=>a-b); }
+/* 0 leicht, 1 mittel, 2 schwer – aus Takt (lieder.js), Tempo und der kürzesten Akkorddauer (der letzte Akkord zählt nicht, er ist oft um den Auftakt gekürzt) */
+function akkStufe(d){ const l=d.mel&&window.HARFE?HARFE.LIEDER.find(x=>x.id===d.mel):null, takt=(l&&l.takt)||4;
+  const du=d.folge.slice(0,-1).map(f=>f[1]); if(!du.length) return 0; const m=Math.min(...du), sek=m*60/(d.tempo||100);
+  if(m<takt/2-1e-6||sek<1) return 2; return m>=takt-1e-6&&sek>=1.8?0:1; }
 function liedListe(){
   const s=$('lied'); s.innerHTML='';
   // ⭐ = höchstens 5 Töne: jede Figur hat ihren eigenen Ton (Vorspielen nach Tonhöhe, „Feste SW-Töne“ möglich)
@@ -994,7 +998,10 @@ function liedListe(){
     .sort((a,b)=>a.l.gruppe==='Weihnachten'&&b.l.gruppe==='Weihnachten'?a.t.localeCompare(b.t,'de'):0)
     .forEach(({l,d,t})=>(l.gruppe==='Weihnachten'?gw:g1).appendChild(new Option(stern(t,d),'lied:'+l.id)));
   if(W==='lied'){ s.appendChild(gw); s.appendChild(g1); }
-  const ga=document.createElement('optgroup'); ga.label='🎸 Akkordfolgen'; AKK_DEMOS.forEach(d=>ga.appendChild(new Option('🎸 '+d.titel,'akk:'+d.id))); if(W==='akk') s.appendChild(ga);
+  /* Schwierigkeit der Begleitungen (10.12.2026, Wunsch Nutzer nach Test in der Klasse): 🟢 Leicht = höchstens ein Wechsel pro Takt, 🟡 Mittel = Wechsel nach halbem Takt, 🔴 Schwer = schnellere Wechsel im Takt */
+  const ST_G=[['🟢',L('🟢 Leicht – Akkord wechselt höchstens einmal pro Takt','🟢 Easy – chord changes at most once per bar')],['🟡',L('🟡 Mittel – Akkord wechselt auch nach einem halben Takt','🟡 Medium – chord also changes after half a bar')],['🔴',L('🔴 Schwer – schnelle Akkordwechsel im Takt','🔴 Hard – quick chord changes within the bar')]].map(([z,t])=>{ const g=document.createElement('optgroup'); g.label=t; g._z=z; return g; });
+  AKK_DEMOS.forEach(d=>{ const k=akkStufe(d); ST_G[k].appendChild(new Option(ST_G[k]._z+' '+d.titel,'akk:'+d.id)); });
+  if(W==='akk') ST_G.forEach(g=>{ if(g.children.length) s.appendChild(g); });
   const e=eigene(), el_=e.filter(l=>!l.akk), ea=e.filter(l=>l.akk);
   if(el_.length&&W==='lied'){ const g2=document.createElement('optgroup'); g2.label='💾 Meine Lieder'; el_.forEach(l=>{ const d=liedDaten('eigen:'+l.name); g2.appendChild(new Option(d?stern(l.name,d):l.name,'eigen:'+l.name)); }); s.appendChild(g2); }
   if(ea.length&&W==='akk'){ const g3=document.createElement('optgroup'); g3.label='Meine Akkordfolgen'; ea.forEach(l=>g3.appendChild(new Option('🎸 '+l.name,'eigen:'+l.name))); s.appendChild(g3); }

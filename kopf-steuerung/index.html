@@ -528,6 +528,28 @@
   /* 🖱 Auswahl-Tafel statt System-Menü (Kopf-Maus, 09.12.2026) */
   #mausTafel{position:fixed;inset:0;z-index:2147482000;background:rgba(8,12,26,.97);display:flex;flex-direction:column;padding:14px 16px;box-sizing:border-box;gap:12px}
   #mausTafel[hidden]{display:none}
+  /* ⌨ Buchstaben-Tafel und Ja/Nein-Fenster (10.12.2026, Wunsch Nutzer: Namen und Fragen ganz ohne Hände) */
+  #mausTast{position:fixed;inset:0;z-index:2147482000;background:rgba(8,12,26,.97);display:flex;flex-direction:column;padding:14px 16px;box-sizing:border-box;gap:10px}
+  #mausTast[hidden]{display:none}
+  #mausTast .mtKopf{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+  #mausTast h2{margin:0;font-size:clamp(18px,2.6vw,26px);color:#fff;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mausTast .tkFeld{flex:0 0 auto;min-height:60px;border-radius:14px;background:#fff;color:#111;font:800 clamp(22px,3.4vw,34px)/1.2 inherit;padding:10px 16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;direction:ltr}
+  #mausTast .tkFeld i{display:inline-block;width:3px;height:1em;background:#46b37b;vertical-align:-0.12em;margin-left:2px;animation:tkBlink 1s steps(1) infinite}
+  @keyframes tkBlink{50%{opacity:0}}
+  #mausTast .tkGitter{flex:1 1 auto;display:grid;gap:8px;min-height:0}
+  #mausTast .tkFuss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:0 0 auto}
+  #mausTast button{font-family:inherit;font-weight:800;border-radius:14px;cursor:pointer;color:#fff;background:#16203f;border:3px solid var(--gold,#f2cf3a);font-size:clamp(18px,2.8vw,30px);padding:4px 6px;min-height:0;overflow:hidden;line-height:1.1}
+  #mausTast .tkFuss button{height:64px;font-size:clamp(15px,2vw,22px)}
+  #mausTast .tkOk{background:#46b37b;border-color:#46b37b}
+  #mausTast .mtZurueck{background:#3f8ee8;border-color:#3f8ee8;min-width:170px;height:60px;flex:0 0 auto;font-size:clamp(15px,2vw,22px)}
+  .jnDialog{position:fixed;inset:0;z-index:2147481500;background:rgba(8,12,26,.88);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+  .jnDialog .jnBox{background:#16203f;border:3px solid var(--gold,#f2cf3a);border-radius:22px;padding:26px 24px;max-width:640px;width:100%;text-align:center;color:#fff}
+  .jnDialog p{font-size:clamp(20px,3vw,28px);font-weight:800;margin:0 0 22px;line-height:1.3}
+  .jnDialog .jnKn{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .jnDialog button{font-family:inherit;font-weight:800;font-size:clamp(18px,2.6vw,26px);min-width:200px;height:84px;border-radius:18px;cursor:pointer;color:#fff;border:3px solid #3f8ee8;background:#3f8ee8;padding:0 18px}
+  .jnDialog button.jnJa{background:#e5484d;border-color:#e5484d}
+  #klickKnopf{display:none}
+  html.mausAn #klickKnopf{display:inline-flex;align-items:center}
   #mausTafel .mtKopf{display:flex;align-items:center;gap:14px;flex:0 0 auto}
   #mausTafel h2{margin:0;font-size:clamp(20px,3vw,30px);color:#fff;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #mausTafel .mtGitter{flex:1 1 auto;display:grid;gap:12px;min-height:0}
@@ -554,6 +576,7 @@
     </div>
     <button class="knopf" id="sprache" lang="en" title="Switch the app to English">🌐 English</button>
     <button type="button" class="knopf" id="mausKnopf" aria-pressed="false" title="Kopf-Maus: der Zeiger folgt dem Kopf, kurz auf einem Knopf bleiben = klicken">🖱 Kopf-Maus</button>
+    <button type="button" class="knopf" id="klickKnopf" title="So wird mit der Kopf-Maus geklickt">Klick: ⏱ 2 s</button>
     <a href="../app.html?id=kopf-steuerung">Anleitung</a>
   </div>
 
@@ -1229,12 +1252,22 @@ function hoerZeige(midi,wann,dauer){ const k=HOER.k++, warte=wann&&ctx?Math.max(
   setTimeout(()=>{ if(!HOER.an) return; hoerAus(); const b=document.querySelector('#recKugeln .kugel[data-k="'+k+'"]'); if(b){ b.classList.add('spielt'); if(typeof anschlag==='function') anschlag(b); }
     const t=istAkk(midi)?akkToene(midi).slice(1):[midi];
     document.querySelectorAll('#klavier [data-m]').forEach(d=>{ if(t.includes(+d.dataset.m)){ d.classList.add('gruen'); if(typeof anschlag==='function') anschlag(d); clearTimeout(d._ht); d._ht=setTimeout(()=>d.classList.remove('gruen'),lang); } }); },warte); }
+/* freier Name: gibt es „Name“ schon, wird es „Name (2)“, „Name (3)“ … */
+function freierName(n){ const l=eigene(); if(!l.some(x=>x.name===n)) return n; let k=2; while(l.some(x=>x.name===n+' ('+k+')')) k++; return n+' ('+k+')'; }
+/* Ja/Nein-Fenster in der App statt confirm() – große Knöpfe, mit Finger, Tastatur und Kopf-Maus bedienbar */
+function jaNein(text,ja,nein){ return new Promise(res=>{ const d=document.createElement('div'); d.className='jnDialog'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="jnBox"><p></p><div class="jnKn"><button type="button" class="jnJa"></button><button type="button" class="jnNein"></button></div></div>';
+  d.querySelector('p').textContent=text; d.querySelector('.jnJa').textContent=ja||L('Ja','Yes'); d.querySelector('.jnNein').textContent=nein||L('Nein','No');
+  const kd=e=>{ if(e.key==='Escape'){ e.stopImmediatePropagation(); zu(false); } }, zu=v=>{ d.remove(); removeEventListener('keydown',kd,true); res(v); };
+  addEventListener('keydown',kd,true); d.querySelector('.jnJa').onclick=()=>zu(true); d.querySelector('.jnNein').onclick=()=>zu(false); document.body.appendChild(d); d.querySelector('.jnNein').focus({preventScroll:true}); }); }
+/* Text abfragen: mit Kopf-Maus die große Buchstaben-Tafel, sonst die normale Eingabe des Browsers */
+function textFrage(titel,wert){ if(window.__mausText&&document.documentElement.classList.contains('mausAn')) return window.__mausText(titel,wert); return Promise.resolve(prompt(titel,wert)); }
 $('recSpeichern').onclick=()=>{
-  const name=$('recName').value.trim(); if(!name){ $('recName').focus(); return toast('Bitte einen Namen eingeben'); }
-  const l=eigene(); const i=l.findIndex(x=>x.name===name);
-  if(i>=0&&!confirm(L('„'+name+'“ gibt es schon. Überschreiben?','“'+name+'” already exists. Overwrite?'))) return;
-  const neu={name,noten:rec.noten}; if(rec.schlag) neu.schlag=true; if(rec.akk){ neu.akk=true; neu.set=rec.set.slice(); } if(i>=0) l[i]=neu; else l.push(neu); eigeneSpeichern(l);
-  st.lied='eigen:'+name; merke(); liedListe(); liedSetzen(); meineZeigen(); toast('💾 „'+name+'“ gespeichert'+(rec.akk?' – zum Spielen „🙌 Mitspielen“ wählen':''));
+  /* Kein Name → automatischer Name; Name gibt es schon → neue Version „Name (2)“ statt Rückfrage (10.12.2026, Wunsch Nutzer: Browser-Meldungen gehen mit der Kopf-Maus nicht) */
+  const name=freierName($('recName').value.trim()||L('Mein Lied','My song'));
+  const l=eigene();
+  const neu={name,noten:rec.noten}; if(rec.schlag) neu.schlag=true; if(rec.akk){ neu.akk=true; neu.set=rec.set.slice(); } l.push(neu); eigeneSpeichern(l);
+  st.lied='eigen:'+name; merke(); liedListe(); liedSetzen(); meineZeigen(); toast('💾 Gespeichert als „'+name+'“'+(rec.akk?' – zum Spielen „🙌 Mitspielen“ wählen':''));
   $('recWeg').click(); $('recName').value='';
 };
 // Klaviatur g – c‴ (frei wählbare Töne)
@@ -1281,9 +1314,9 @@ function meineZeigen(){
     const bb=z.querySelector('b'); bb.dataset.notr=1; bb.textContent=(x.akk?'🎸 ':'')+x.name+' ('+x.noten.length+(x.akk?L(' Akkorde)',' chords)'):L(' Töne)',' notes)'));
     z.onclick=e=>{ const a=e.target.dataset.a; if(!a) return; const LS=eigene(), i=LS.findIndex(y=>y.name===x.name);
       if(a==='spielen'){ st.lied='eigen:'+x.name; merke(); liedListe(); liedSetzen(); modus('vor'); }
-      if(a==='umbenennen'){ const n=(prompt(L('Neuer Name:','New name:'),x.name)||'').trim(); if(!n||n===x.name) return; if(LS.some(y=>y.name===n)) return toast('Diesen Namen gibt es schon'); LS[i].name=n; eigeneSpeichern(LS); if(st.lied==='eigen:'+x.name) st.lied='eigen:'+n; merke(); liedListe(); meineZeigen(); }
+      if(a==='umbenennen') textFrage(L('Neuer Name für „'+x.name+'“','New name for “'+x.name+'”'),x.name).then(r=>{ const n=(r||'').trim(); if(!n||n===x.name) return; const L2=eigene(), j=L2.findIndex(y=>y.name===x.name); if(j<0) return; if(L2.some(y=>y.name===n)) return toast('Diesen Namen gibt es schon'); L2[j].name=n; eigeneSpeichern(L2); if(st.lied==='eigen:'+x.name) st.lied='eigen:'+n; merke(); liedListe(); meineZeigen(); });
       if(a==='laden') herunter([LS[i]],x.name);
-      if(a==='loeschen'){ if(!confirm(L('„'+x.name+'“ wirklich löschen?','Really delete “'+x.name+'”?'))) return; LS.splice(i,1); eigeneSpeichern(LS); liedListe(); liedSetzen(); meineZeigen(); } };
+      if(a==='loeschen') jaNein(L('„'+x.name+'“ wirklich löschen?','Really delete “'+x.name+'”?'),L('🗑 Löschen','🗑 Delete'),L('Abbrechen','Cancel')).then(ok=>{ if(!ok) return; const L2=eigene(), j=L2.findIndex(y=>y.name===x.name); if(j<0) return; L2.splice(j,1); eigeneSpeichern(L2); liedListe(); liedSetzen(); meineZeigen(); }); };
     box.appendChild(z); });
 }
 function herunter(lieder,name){
@@ -1436,11 +1469,10 @@ $('bgHoeren').onclick=()=>{ $('bgHoeren').blur(); audio(); if(BG.hoer||BG.auf){ 
   BG.hoer=true; $('bgHoeren').textContent='■ Stopp'; const mt=st.tempo; st.tempo=100; start(); st.tempo=mt;
   const ende=LIED.noten.reduce((a,x)=>a+x.dur,0)*1000+1500; BG.to.push(setTimeout(bgStopp,ende+(puffer[st.klang]?0:3000))); };
 $('bgSpeichern').onclick=()=>{ const D=bgDaten(); if(!D) return toast('Erst Akkorde setzen');
-  const name=$('bgName').value.trim(); if(!name){ $('bgName').focus(); return toast('Bitte einen Namen eingeben'); }
-  const l=eigene(); const i=l.findIndex(x=>x.name===name);
-  if(i>=0&&!confirm(L('„'+name+'“ gibt es schon. Überschreiben?','“'+name+'” already exists. Overwrite?'))) return;
-  const neu={name,akk:true,set:st.akkSet.slice(),noten:D.noten,mel:D.mel,von:BG.lied}; if(i>=0) l[i]=neu; else l.push(neu); eigeneSpeichern(l);
-  bgStopp(); liedListe(); meineZeigen(); toast('💾 „'+name+'“ gespeichert – zum Spielen „🎸 Akkorde spielen“ wählen'); };
+  const name=freierName($('bgName').value.trim()||((BG.lied||L('Mein Lied','My song'))+' – '+L('Begleitung','accompaniment')));
+  const l=eigene();
+  const neu={name,akk:true,set:st.akkSet.slice(),noten:D.noten,mel:D.mel,von:BG.lied}; l.push(neu); eigeneSpeichern(l);
+  bgStopp(); liedListe(); meineZeigen(); toast('💾 Gespeichert als „'+name+'“ – zum Spielen „🎸 Akkorde spielen“ wählen'); };
 function spielartZeigen(){
   vonVorneZeigen();
   const eff=st.modus==='mit'?spielart():st.spielart;
@@ -2057,6 +2089,12 @@ if(/[?&]test/.test(location.search)) { window.__lk=(px,da)=>lkZeiger(px,da); win
 (function(){
 const $=id=>document.getElementById(id);
 const MAUS_DWELL=2000, SPEICHER='kopf-steuerung-maus';
+/* Klick-Art (10.12.2026, Wunsch Nutzer: „wie beim Profisystem“): ⏱ Verweilen (1/1,5/2/3 s) · 😊 Lächeln · 🔘 Taster (Taste 1, Leertaste, Enter).
+   Bei Lächeln und Taster bleibt Verweilen als Rückfall, aber langsam (3 s). */
+const KL_SP='kopf-steuerung-klick', KL={art:'warte',zeit:MAUS_DWELL};
+try{ const k=JSON.parse(localStorage.getItem(KL_SP)||'{}'); if(['warte','laecheln','taster'].includes(k.art)) KL.art=k.art; if([1000,1500,2000,3000].includes(k.zeit)) KL.zeit=k.zeit; }catch(e){}
+const dwellZeit=()=>KL.art==='warte'?KL.zeit:3000;
+const LAECH_AN=.5, LAECH_AUS=.3;
 const M={an:false,laeuft:false,stream:null,loop:0,lastT:-1,cx:null,cy:null,x:innerWidth/2,y:innerHeight/2,ziel:null,fort:0,tAlt:0,gesperrt:null,kand:[],kandT:0,verloren:0,startet:false,fake:null};
 const z=document.createElement('div'); z.id='mausZeiger'; z.hidden=true;
 z.innerHTML='<svg viewBox="-42 -42 84 84" aria-hidden="true"><circle class="mzGrund" r="36"/><circle class="mzRing" r="36"/></svg><div class="mzPunkt"></div>';
@@ -2095,7 +2133,7 @@ function anhalten(){ M.laeuft=false; cancelAnimationFrame(M.loop); if(M.stream){
 function zielSetzen(el){ if(M.ziel===el) return; if(M.ziel) M.ziel.classList.remove('mausZiel'); M.ziel=el; M.fort=0; if(el) el.classList.add('mausZiel'); }
 /* anklickbare Dinge: Knöpfe, Links, role=button – sichtbar und nicht verdeckt (Auswahllisten kommen in Schritt 2) */
 function kandidaten(){ const out=[];
-  document.querySelectorAll(tafel.hidden?'button, a[href], [role="button"], summary, select':'#mausTafel button').forEach(el=>{
+  document.querySelectorAll(!tast.hidden?'#mausTast button':!tafel.hidden?'#mausTafel button':'button, a[href], [role="button"], summary, select, input[type="text"], input:not([type])').forEach(el=>{
     if(el.disabled||el.id==='kaffeeLink'||el.closest('[hidden],#tasten,#blatt')) return;
     const r=el.getBoundingClientRect(); if(r.width<8||r.height<8||r.bottom<0||r.right<0||r.top>innerHeight||r.left>innerWidth) return;
     const cs=getComputedStyle(el); if(cs.visibility==='hidden'||+cs.opacity<.2||cs.pointerEvents==='none') return;
@@ -2113,6 +2151,7 @@ function treffer(x,y){ const now=performance.now(); if(now-M.kandT>300){ M.kand=
 function klick(el){ z.classList.remove('klick'); void z.offsetWidth; z.classList.add('klick');
   M.gesperrt=el; M.kandT=0;
   if(el.tagName==='SELECT'){ tafelAuf(el); return; }
+  if(el.tagName==='INPUT'){ tastAuf(el.getAttribute('placeholder')||el.getAttribute('aria-label')||L('Text eingeben','Enter text'),el.value).then(w=>{ if(w==null) return; el.value=w; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }); return; }
   try{ el.click(); }catch(e){} if(document.activeElement===el&&el.blur) el.blur(); }
 function schleife(){
   if(!M.laeuft) return; M.loop=requestAnimationFrame(schleife);
@@ -2125,7 +2164,10 @@ function schleife(){
   if(M.verloren){ M.verloren=0; zeigeInfo(''); }
   { let jaw=M.fakeJaw||0; const sh=!M.fake&&r0&&r0.faceBlendshapes&&r0.faceBlendshapes[0]; if(sh) for(const c of sh.categories) if(c.categoryName==='jawOpen'){ jaw=c.score; break; }
     if(jaw>MUND_AUF||(M.mund0&&jaw>MUND_ZU)){ if(!M.mund0) M.mund0=now; }
-    else if(M.mund0){ const d=now-M.mund0; M.mund0=0; if(d>=MUND_KURZ[0]&&d<MUND_KURZ[1]) ansichtWeiter(); } }   /* 😮 Mund kurz auf und zu = Ansicht wechseln */
+    else if(M.mund0){ const d=now-M.mund0; M.mund0=0; if(d>=MUND_KURZ[0]&&d<MUND_KURZ[1]) ansichtWeiter(); }   /* 😮 Mund kurz auf und zu = Ansicht wechseln */
+    /* 😊 Lächeln = Klick auf den Knopf unter dem Zeiger (einmal je Lächeln) */
+    if(KL.art==='laecheln'){ let sm=M.fakeSmile||0; if(sh){ let a=0,n=0; for(const c of sh.categories) if(c.categoryName==='mouthSmileLeft'||c.categoryName==='mouthSmileRight'){ a+=c.score; n++; } if(n) sm=a/n; }
+      if(!M.laech&&sm>LAECH_AN&&!M.mund0){ M.laech=true; if(M.ziel){ M.fort=0; klick(M.ziel); } } else if(M.laech&&sm<LAECH_AUS) M.laech=false; } }
   const nx=lm[1].x, ny=lm[1].y;
   if(M.cx==null){ M.cx=nx; M.cy=ny; M.x=innerWidth/2; M.y=innerHeight/2; zeigeInfo(''); }
   const GX=6.5, GY=10;   /* kleine Kopfbewegung = ganzer Bildschirm */
@@ -2140,7 +2182,7 @@ function zeichnen(dt){
   z.style.transform='translate('+M.x+'px,'+M.y+'px)';
   const el=treffer(M.x,M.y); zielSetzen(el);
   if(M.gesperrt&&el!==M.gesperrt) M.gesperrt=null;
-  if(el){ M.fort+=dt/(el===M.gesperrt?(el.classList.contains('mausPM')?1000:MAUS_DWELL*1.6):MAUS_DWELL); if(M.fort>=1){ M.fort=0; klick(el); } }
+  if(el){ const dz=dwellZeit(); M.fort+=dt/(el===M.gesperrt?(el.classList.contains('mausPM')?Math.min(1000,dz):dz*1.6):dz); if(M.fort>=1){ M.fort=0; klick(el); } }
   else { M.fort=0; const rand=innerHeight*.06; if(M.y<rand) scrollBy(0,-10); else if(M.y>innerHeight-rand) scrollBy(0,10); }
   ring.style.strokeDashoffset=UMF*(1-Math.min(1,M.fort)); }
 function schalten(an){ M.an=an; merke(); knopfZeigen(); document.documentElement.classList.toggle('mausAn',an); if(typeof buehneAnpassen==='function') setTimeout(buehneAnpassen,50); if(an) starten(); else { anhalten(); M.wartetTipp=false; } }
@@ -2151,6 +2193,12 @@ setInterval(()=>{ if(!M.an) return; if(kopfSpielt()){ if(M.laeuft||M.stream) anh
 document.addEventListener('pointerdown',()=>{ if(M.an&&M.wartetTipp){ M.wartetTipp=false; starten(); } },true);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&M.laeuft) anhalten(); });
 addEventListener('keydown',e=>{ if(M.laeuft&&(e.key==='m'||e.key==='M')&&!e.target.closest('input,select,textarea')){ M.cx=null; } });   /* M = Mitte neu */
+/* 🔘 Taster: Taste 1 / Leertaste / Enter klickt den Knopf unter dem Zeiger (SoundWhacker, Fußtaster, Kinntaster …). Ohne Ziel geht die Taste normal an die App. */
+const TASTER=['1',' ','Enter']; let tasterWeg=null;
+addEventListener('keydown',e=>{ if(!(M.an&&M.laeuft&&KL.art==='taster'&&TASTER.includes(e.key))||kopfSpielt()) return;
+  if(e.repeat&&tasterWeg===e.key){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if(!M.ziel) return; e.preventDefault(); e.stopImmediatePropagation(); tasterWeg=e.key; M.fort=0; klick(M.ziel); },true);
+addEventListener('keyup',e=>{ if(tasterWeg&&e.key===tasterWeg){ tasterWeg=null; e.preventDefault(); e.stopImmediatePropagation(); } },true);
 try{ M.an=localStorage.getItem(SPEICHER)==='an'; }catch(e){}
 /* 🖱 Auswahl-Tafel (Wunsch Nutzer 09.12.2026): Auswahlliste verweilen → große Knöpfe; mit Gruppen erst die Gruppe, dann der Eintrag; Seiten mit ▲/▼ */
 const tafel=document.createElement('div'); tafel.id='mausTafel'; tafel.hidden=true; tafel.setAttribute('role','dialog'); tafel.setAttribute('aria-modal','true');
@@ -2185,6 +2233,40 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&!tafel.hidden){ e.stopImmed
     b.addEventListener('click',()=>{ const mi=+h.min||0, ma=+h.max||100, sch=Math.max(+h.step||1,Math.round((ma-mi)/10/5)*5||1), v=Math.min(ma,Math.max(mi,+h.value+s*sch));
       if(v!==+h.value){ h.value=v; h.dispatchEvent(new Event('input',{bubbles:true})); h.dispatchEvent(new Event('change',{bubbles:true})); } b.blur(); }); return b; };
   h.before(mk('−',-1)); h.after(mk('+',1)); });
+/* ⌨ Buchstaben-Tafel (10.12.2026, Wunsch Nutzer: Liednamen mit der Kopf-Maus eingeben). Großbuchstabe am Wortanfang, sonst klein. */
+const tast=document.createElement('div'); tast.id='mausTast'; tast.hidden=true; tast.setAttribute('role','dialog'); tast.setAttribute('aria-modal','true');
+tast.innerHTML='<div class="mtKopf"><button type="button" class="mtZurueck tkAb">↩ '+L('Abbrechen','Cancel')+'</button><h2></h2></div><div class="tkFeld" aria-live="polite"></div><div class="tkGitter"></div>'
+ +'<div class="tkFuss"><button type="button" class="tkLeer">␣ '+L('Leerzeichen','Space')+'</button><button type="button" class="tkWeg">⌫ '+L('Löschen','Delete')+'</button><button type="button" class="tkZahl">123</button><button type="button" class="tkOk">✓ '+L('Fertig','Done')+'</button></div>';
+document.body.appendChild(tast);
+const TK={wert:'',res:null,zahl:false}, BU='ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ-'.split(''), ZA='1234567890.,!?()&+'.split('');
+function tastZeigen(){ const f=tast.querySelector('.tkFeld'); f.textContent=TK.wert; f.appendChild(document.createElement('i')); f.scrollLeft=1e6;
+  tast.querySelector('.tkZahl').textContent=TK.zahl?'ABC':'123';
+  tast.querySelector('.tkLeer').textContent=innerWidth<600?'␣':'␣ '+L('Leerzeichen','Space'); tast.querySelector('.tkWeg').textContent=innerWidth<600?'⌫':'⌫ '+L('Löschen','Delete');
+  const k=TK.zahl?ZA:BU, git=tast.querySelector('.tkGitter'), sp=innerWidth<600?6:(innerWidth<1000?8:10), zr=Math.ceil(k.length/sp);
+  git.style.gridTemplateColumns='repeat('+sp+',1fr)'; git.style.gridTemplateRows='repeat('+zr+',1fr)'; git.innerHTML='';
+  k.forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.textContent=c; b.onclick=()=>{ const gross=!TK.wert||/[\s(\-]$/.test(TK.wert); TK.wert+=(gross?c:c.toLowerCase()); tastZeigen(); }; git.appendChild(b); });
+  M.kandT=0; }
+function tastAuf(titel,wert){ return new Promise(res=>{ if(TK.res) TK.res(null); TK.res=res; TK.wert=wert||''; TK.zahl=false; tast.querySelector('h2').textContent=titel; tast.hidden=false; zielSetzen(null); M.gesperrt=null; tastZeigen(); }); }
+function tastZu(w){ tast.hidden=true; M.kandT=0; zielSetzen(null); const r=TK.res; TK.res=null; if(r) r(w); }
+tast.querySelector('.tkLeer').onclick=()=>{ if(TK.wert&&!/\s$/.test(TK.wert)) TK.wert+=' '; tastZeigen(); };
+tast.querySelector('.tkWeg').onclick=()=>{ TK.wert=TK.wert.slice(0,-1); tastZeigen(); };
+tast.querySelector('.tkZahl').onclick=()=>{ TK.zahl=!TK.zahl; tastZeigen(); };
+tast.querySelector('.tkOk').onclick=()=>tastZu(TK.wert.trim());
+tast.querySelector('.tkAb').onclick=()=>tastZu(null);
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!tast.hidden){ e.stopImmediatePropagation(); tastZu(null); } },true);
+addEventListener('resize',()=>{ if(!tast.hidden) tastZeigen(); });
+window.__mausText=(t,w)=>tastAuf(t,w);
+/* Klick-Art wählen: Knopf neben „Kopf-Maus“ öffnet die große Auswahl-Tafel */
+const kk=$('klickKnopf');
+const KL_ARTEN=[['w1000',L('⏱ Verweilen 1 s','⏱ Dwell 1 s')],['w1500',L('⏱ Verweilen 1,5 s','⏱ Dwell 1.5 s')],['w2000',L('⏱ Verweilen 2 s','⏱ Dwell 2 s')],['w3000',L('⏱ Verweilen 3 s','⏱ Dwell 3 s')],['laecheln',L('😊 Lächeln','😊 Smile')],['taster',L('🔘 Taster (Taste 1 / Leertaste)','🔘 Switch (key 1 / space)')]];
+const klWert=()=>KL.art==='warte'?'w'+KL.zeit:KL.art;
+function klickKnopfZeigen(){ kk.textContent=L('Klick: ','Click: ')+(KL.art==='warte'?'⏱ '+String(KL.zeit/1000).replace('.',L(',','.'))+' s':KL.art==='laecheln'?L('😊 Lächeln','😊 Smile'):L('🔘 Taster','🔘 Switch')); }
+const klSel=document.createElement('select'); klSel.setAttribute('aria-label',L('Klicken mit','Click with'));
+KL_ARTEN.forEach(([w,t])=>klSel.appendChild(new Option(t,w)));
+klSel.addEventListener('change',()=>{ const w=klSel.value; if(w[0]==='w'){ KL.art='warte'; KL.zeit=+w.slice(1); } else KL.art=w; try{ localStorage.setItem(KL_SP,JSON.stringify(KL)); }catch(e){}
+  M.laech=false; klickKnopfZeigen(); zeigeInfo(KL.art==='laecheln'?L('😊 Zeiger auf den Knopf, dann kurz lächeln','😊 Point at a button, then smile'):KL.art==='taster'?L('🔘 Zeiger auf den Knopf, dann den Taster drücken','🔘 Point at a button, then press the switch'):''); setTimeout(()=>zeigeInfo(''),4000); });
+kk.addEventListener('click',()=>{ kk.blur(); klSel.value=klWert(); tafelAuf(klSel); });
+klickKnopfZeigen();
 document.documentElement.classList.toggle('mausAn',M.an);
 knopfZeigen(); if(M.an) setTimeout(starten,600);
 if(/[?&]test/.test(location.search)) window.__MAUS=M;

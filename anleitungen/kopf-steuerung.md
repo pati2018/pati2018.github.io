@@ -16,6 +16,14 @@ Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kam
 
 - **Hall und Lautstärke:** Ist die Kopf-Maus an, stehen neben jedem Regler runde Knöpfe **„−“** und **„+“**. Zeiger 2 Sekunden darauf = ein Schritt; bleibt der Zeiger dort, geht es jede Sekunde einen Schritt weiter.
 - **😮 Ansicht wechseln:** den **Mund kurz öffnen und wieder schließen** (etwa eine halbe Sekunde) = wie Antippen der Noten: Noten → Kugeln → nur Klaviatur → wieder Noten. Das geht mit der Kopf-Maus **und auch mitten beim Kopf-Spielen**. Mund **lange** offen halten (2 Sekunden) beendet dagegen das Kopf-Spielen.
+- **Klicken – drei Arten** (Knopf **„Klick: …“** neben „🖱 Kopf-Maus“, öffnet eine große Auswahl):
+  - **⏱ Verweilen 1 / 1,5 / 2 / 3 Sekunden** – Zeiger ruhig auf dem Knopf halten.
+  - **😊 Lächeln** – Zeiger auf den Knopf, dann kurz lächeln.
+  - **🔘 Taster** – Zeiger auf den Knopf, dann einen Taster drücken (Taste 1, Leertaste oder Enter – z. B. SoundWhacker, Fußtaster, Kinntaster).
+  - Bei Lächeln und Taster klickt Verweilen trotzdem noch, aber erst nach 3 Sekunden.
+- **⌨ Namen eingeben:** Zeiger auf das Namensfeld (z. B. beim Speichern unter „Akkorde einspielen“) → eine große **Buchstaben-Tafel** öffnet sich. Buchstaben antippen, „␣“ = Leerzeichen, „⌫“ = letzten Buchstaben löschen, „123“ = Zahlen, **„✓ Fertig“** übernimmt den Namen. Am Wortanfang kommt automatisch ein Großbuchstabe.
+- **Speichern ohne Rückfrage:** Gibt es den Namen schon, wird automatisch eine **neue Version** gespeichert, z. B. „Mein Lied (2)“. Ohne Namen bekommt das Lied selbst einen Namen.
+- **Löschen und Umbenennen** unter „💾 Meine Lieder“ fragen in einem großen Fenster mit Knöpfen nach (keine Meldung des Browsers mehr).
 
 - **Lied und Klang wählen:** Zeiger 2 Sekunden auf eine Auswahlliste (z. B. „Lied“ oder „Klang“) – statt des kleinen Menüs öffnet sich eine **große Tafel**. Erst die Gruppe wählen (z. B. 🎻 Streichinstrumente oder 🎄 Weihnachtslieder), dann den Eintrag. Der aktuelle Eintrag ist grün. Passen nicht alle auf den Bildschirm: **„▼ weitere“** / **„▲ vorherige“**. **„↩ Zurück“** oben links geht eine Stufe zurück bzw. schließt die Tafel, ohne etwas zu ändern.
 

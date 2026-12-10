@@ -34,7 +34,7 @@ In der Mitte steht das große Kopf-Keyboard-Logo mit grünem Rahmen. Im Rahmen, 
 
 **Unten – was wird gespielt?**
 
-- **🎵 Lied spielen** – Auf den Tasten stehen die Tonnamen. Der Ton, der gerade dran ist, leuchtet grün.
+- **🎵 Lied spielen** – Auf den Tasten stehen die Tonnamen. Jede Kopfbewegung spielt den nächsten Ton, der gespielte Ton leuchtet grün.
 - **🎸 Akkorde spielen** – jede Kopfbewegung spielt den nächsten Akkord. Der aktuelle Akkord ist grün – alle seine Tasten.
 
 ## Spielen

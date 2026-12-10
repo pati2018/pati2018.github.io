@@ -74,3 +74,7 @@ Unter **„🎸 Akkorde einspielen“** gibt es oben zwei Knöpfe: **„🎸 Ohn
    Der erste Ton hat immer einen Akkord.
 4. **„▶ Anhören“** spielt Melodie und Akkorde zusammen, die klingende Kugel leuchtet grün.
 5. Namen eingeben und **„💾 Speichern“**. Die Begleitung steht danach unter **„🎸 Akkorde spielen“** bei „Meine Akkordfolgen“ – mit Klang und Lautstärke für die Melodie, Melodie an/aus, Tempo und Vorspielen. Die Melodie wird mitgespeichert, auch beim Herunterladen. Beim Spielen steht über der kleinen Klaviatur die Melodie als **Kugelreihe**, darüber farbig der Akkord, wo er wechselt. Der aktuelle Akkord ist grün umrandet, der gerade klingende Ton rot (auf dem iPhone hochkant fehlt dafür der Platz).
+
+## 💡 Ideen und Verbesserungen
+
+Auf der Startseite steht unten neben „☕ Einen Kaffee ausgeben“ der Knopf **„💡 Idee oder Verbesserung mailen“**. Er öffnet dein E-Mail-Programm mit fertigem Betreff – schreib einfach deinen Vorschlag hinein und, wenn du magst, auf welchem Gerät (iPad, iPhone, PC) du spielst. Jeder Vorschlag hilft, das Kopf-Keyboard besser zu machen.

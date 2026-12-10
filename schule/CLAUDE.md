@@ -42,6 +42,11 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den Schul-Apps hier e
   - `schule/netzwerke-internet/` – Präsentation „Netzwerke & Internet“ (Dialogmarketing, 28 Folien, Antworten auf Klick, 4 Quiz-Folien).
     **PDF** `schule/netzwerke-internet/Netzwerke-und-Internet.pdf` (alle Antworten aufgedeckt, Quiz als Lösungsseiten), in der Anleitung verlinkt.
     Neu bauen nach Änderungen: Playwright-Skript (Folien 1920×1080 einzeln aufnehmen, `.fragment` sichtbar, Quiz aus `window.QUIZ` als Lösungsseite) + Bilder zu PDF.
+  - `schule/anlasser/` – **Anlasser mit Magnetschalter** (10.12.2026, Wunsch Nutzer): interaktive Schnittzeichnung (SVG) mit Batterie,
+    Zündschloss (Aus/Zündung, Start halten), Magnetschalter (Einzugs-/Haltewicklung, Kontaktbrücke Kl. 30/45, Kl. 50), Hebel, Ritzel + Freilauf, Schwungrad;
+    Stromfluss animiert, Vorglühen, Messwerte, Ablauf in 8 Schritten, Prüfkabel (Plus an Kl. 50) und 6 Fehler (Batterie schwach, Kontakte verbrannt,
+    kein Steuerstrom, Freilauf defekt, Abstellmagnet defekt). Ursprung: claude.ai-Artefakt https://claude.ai/artifact/8LfsnZcjuz7WL13YcLCZL1
+    (dort mit Google-Fonts; hier lokale Schrift Work Sans, `theme.js`, Link „← Meine Apps Schule“). Auf dem Handy rollt die Zeichnung seitlich (min. 760 px).
   - Das **Azubi-Recruiting Dashboard** (`schule/azubi-recruiting/`) wurde auf Wunsch wieder entfernt (Ordner, Eintrag, Anleitung gelöscht; steckt noch in der Git-Geschichte). Projekt pausiert.
   - Eintrag `audioguide` (kein eigener Ordner): **OMIVARO Audioguide** – eigene Web-App des Nutzers unter https://guide.gueck.eu
     – Zielgruppe: Tourist-Informationen/Tourismuszentralen und Gemeinden sowie deren Gäste

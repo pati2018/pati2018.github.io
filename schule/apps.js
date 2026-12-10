@@ -23,6 +23,16 @@
  */
 window.APPS = [
   {
+    id: "anlasser",
+    titel: "Anlasser mit Magnetschalter",
+    kurz: "Interaktive Simulation: Schlüssel drehen, vorglühen, Start halten – und zusehen, wie Magnetschalter, Hebel, Ritzel und Hauptstrom zusammenarbeiten. Mit Messwerten und sechs typischen Fehlern zum Ausprobieren, vom ratternden Schalter bis zum defekten Freilauf.",
+    link: "https://pati2018.github.io/schule/anlasser/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/schule/anlasser",
+    kategorie: "Kfz-Technik",
+    symbol: "🔧",
+    datum: "2026-12-10"
+  },
+  {
     id: "netzwerke-internet",
     titel: "Netzwerke & Internet",
     kurz: "Präsentation für Kaufleute im Dialogmarketing: 18 Fragen und Antworten zu Netzwerken, Internet, Protokollen, Webadressen, VPN und Extranet – mit Skizzen und Beispielen aus dem Kundenservice. Antworten erscheinen erst auf Klick, nach jedem Block ein Quiz zum Mitmachen.",

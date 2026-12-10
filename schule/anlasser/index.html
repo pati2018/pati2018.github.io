@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anlasser mit Magnetschalter</title>
+<meta name="description" content="Interaktive Simulation: So arbeiten Anlasser und Magnetschalter beim Starten eines Motors – mit Stromfluss, Messwerten und typischen Fehlern.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="../../theme.js"></script>
+<style>
+/* VOICE work: technische Erklärung für Schrauber
+   IDEA Schnittzeichnung aus dem Werkstatthandbuch, die sich bewegt
+   PICTURE Anlasser im Schnitt: Magnetschalter, Hebel, Ritzel, Schwungrad, Kabel mit Stromfluss
+   COLOUR weiß, schwarze Tinte, Plus-Rot, Kupfer, Orange Einzug, Blau Halten, Grün Steuerstrom
+   TYPE Work Sans (lokal)
+   LAYOUT Titel mit Status oben, Zeichnung volle Breite, darunter Bedienung | Fehler | Messwerte, dann Ablauf */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16191d,#e9ebee);--mut:light-dark(#5d6670,#9aa3ad);--line:light-dark(#d9dde2,#2c3137);--panel:light-dark(#f4f5f7,#1a1d21);--steel:light-dark(#c9ced4,#4a525b);--steell:light-dark(#eceef1,#262a30);--red:#d8261c;--cu:#c06a28;--cul:light-dark(#f3d9c2,#5a3a22);--or:#f2871f;--blue:#2462d8;--grn:#14935a;--vio:#8a3fd1;--off:light-dark(#e2e5e9,#30353c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Work Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:22px;margin-bottom:10px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end;padding-bottom:12px}
+.top p{margin:8px 0 0;color:var(--mut);max-width:60ch}
+.status{border-left:6px solid var(--ink);padding:6px 0 6px 16px;min-height:96px}
+.status b{display:block;font:700 26px/1.1 "Work Sans",system-ui,sans-serif}
+.status span{display:block;margin-top:4px}
+.status.bad{border-color:var(--red)}.status.good{border-color:var(--grn)}
+.figwrap{overflow-x:auto;border-block:1px solid var(--line)}
+.figwrap svg{display:block;width:100%;min-width:760px;height:auto;max-width:1240px;margin:0 auto}
+svg text{font:600 17px "Work Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+button{font:600 16px "Work Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+button:hover{background:var(--steell)}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hold{display:block;width:100%;min-height:64px;font:700 22px "Work Sans",system-ui,sans-serif;background:var(--red);color:#fff;border-color:var(--red);margin-top:4px}
+.hold:hover{background:#b81f16}
+.hold.down{transform:translateY(2px);box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+.hold.alt{background:var(--bg);color:var(--vio);border-color:var(--vio);font-size:18px;min-height:52px}
+.hold.alt.down{background:var(--vio);color:#fff}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+fieldset{border:0;margin:0;padding:0}
+.fault{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.fault:first-of-type{border-top:0}
+.fault input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--red)}
+.fault small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.m small{display:block;color:var(--mut);font-size:14px}
+.m b{font:700 28px/1.1 "Work Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lamps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.lamp{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--off);vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.lamp.amber{background:#ffb000;box-shadow:0 0 8px #ffb000}.lamp.green{background:var(--grn)}.lamp.red{background:var(--red)}
+.glowbar{height:6px;background:var(--off);border-radius:3px;margin-top:6px;overflow:hidden}.glowbar div{height:100%;width:0;background:#ffb000}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ol li{border-top:4px solid var(--off);padding:8px 4px 0 0;font-size:15px;line-height:1.35;color:var(--mut);transition:color .15s,border-color .15s}
+ol li b{display:block;font:700 20px "Work Sans",system-ui,sans-serif;color:var(--mut)}
+ol li.on{border-color:var(--red);color:var(--ink)}ol li.on b{color:var(--red)}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.flow{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2 14;stroke-linecap:round;opacity:0}
+.flow.on{opacity:1;animation:flow .5s linear infinite}
+.flow.on.slow{animation-duration:1.8s;opacity:.85}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@media(prefers-reduced-motion:reduce){.flow.on{animation:none}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .c3{grid-column:1/-1}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.status b{font-size:22px}}
+body{margin:0}[hidden]{display:none!important}
+.theme-toggle{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.theme-toggle .ico{font-size:16px;line-height:1}
+.back{display:inline-block;margin-bottom:10px;color:var(--mut);font-size:15px;text-decoration:none}.back:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+
+<header class="band"><div class="wrap top">
+  <div>
+    <a class="back" href="../">← Meine Apps Schule</a>
+    <h1>Anlasser mit Magnetschalter</h1>
+    <p>Zündung an, vorglühen lassen, dann Start gedrückt halten. Aufbau wie bei einem kleinen Diesel, vereinfacht.</p>
+  </div>
+  <div class="status" id="status" aria-live="polite"><b id="stT">Zündung aus</b><span id="stD"></span></div>
+</div></header>
+
+<div class="figwrap"><svg viewBox="0 0 1000 560" role="img" aria-label="Schnittzeichnung Anlasser mit Magnetschalter">
+<defs>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0V6" stroke="#000" stroke-opacity=".28" stroke-width="2"/></pattern>
+  <clipPath id="win"><rect x="470" y="282" width="180" height="60" rx="6"/></clipPath>
+</defs>
+<!-- Schwungrad -->
+<g id="fly" transform="translate(1000 320)">
+  <circle r="184" fill="none" stroke="var(--ink)" stroke-width="12" stroke-dasharray="5.9 5.9"/>
+  <circle r="178" fill="var(--steell)" stroke="var(--ink)" stroke-width="2"/>
+  <g id="holes"></g>
+</g>
+<text x="990" y="545" text-anchor="end">Schwungrad mit Zahnkranz</text>
+<!-- Kabel -->
+<path d="M90 420V145H400" fill="none" stroke="var(--red)" stroke-width="9" stroke-linejoin="round"/>
+<path id="fMain" class="flow" d="M90 420V145H400"/>
+<path d="M90 145V70H200" fill="none" stroke="var(--red)" stroke-width="4"/>
+<path d="M262 70H600V100" fill="none" stroke="var(--grn)" stroke-width="4" stroke-linejoin="round"/>
+<path id="fCtl" class="flow" d="M90 145V70H200M262 70H600V100"/>
+<path d="M400 195H370V320H432" fill="none" stroke="var(--cu)" stroke-width="9" stroke-linejoin="round"/>
+<path id="f45" class="flow" d="M400 195H370V320H432"/>
+<path d="M170 420V530H560V378" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/>
+<path id="fGnd" class="flow" d="M560 378V530H170V420"/>
+<path id="bridgeW" d="M112 412C250 300 470 30 600 104" fill="none" stroke="var(--vio)" stroke-width="4" stroke-dasharray="10 6" opacity="0"/>
+<text x="300" y="133">Kl. 30</text><text x="300" y="212">Kl. 45</text>
+<text x="300" y="518">Masse über Motorblock</text>
+<!-- Batterie -->
+<rect x="78" y="408" width="24" height="14" fill="var(--ink)"/><rect x="158" y="408" width="24" height="14" fill="var(--ink)"/>
+<rect x="40" y="420" width="170" height="82" rx="6" fill="var(--steell)" stroke="var(--ink)" stroke-width="2"/>
+<text x="90" y="450" text-anchor="middle" style="font-size:22px">+</text><text x="170" y="450" text-anchor="middle" style="font-size:22px">−</text>
+<text x="125" y="484" text-anchor="middle">Batterie 12 V</text>
+<!-- Zündschloss -->
+<circle cx="230" cy="70" r="30" fill="var(--steell)" stroke="var(--ink)" stroke-width="2"/>
+<g id="key" transform="translate(230 70) rotate(-40)"><rect x="-4" y="-24" width="8" height="48" rx="3" fill="var(--ink)"/><circle r="5" fill="var(--bg)"/></g>
+<text x="196" y="32" text-anchor="middle" style="font-size:14px">0</text><text x="230" y="28" text-anchor="middle" style="font-size:14px">I</text><text x="268" y="32" text-anchor="middle" style="font-size:14px">Start</text>
+<text x="230" y="122" text-anchor="middle">Zündschloss</text>
+<!-- Magnetschalter -->
+<text x="445" y="108">Magnetschalter</text>
+<rect x="595" y="100" width="10" height="20" fill="var(--ink)"/><text x="614" y="96">Kl. 50</text>
+<rect x="430" y="118" width="260" height="104" rx="10" fill="var(--steell)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="395" y="139" width="47" height="12" fill="var(--cu)" stroke="var(--ink)"/>
+<rect x="395" y="189" width="47" height="12" fill="var(--cu)" stroke="var(--ink)"/>
+<g id="pull"><rect x="480" y="126" width="200" height="20"/><rect x="480" y="194" width="200" height="20"/></g>
+<g id="hold"><rect x="480" y="146" width="200" height="10"/><rect x="480" y="184" width="200" height="10"/></g>
+<rect x="480" y="126" width="200" height="30" fill="url(#hatch)"/><rect x="480" y="184" width="200" height="30" fill="url(#hatch)"/>
+<rect x="480" y="156" width="210" height="28" fill="var(--bg)" opacity=".6"/>
+<polyline id="spring" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<line id="rod" y1="170" y2="170" stroke="var(--ink)" stroke-width="4"/>
+<rect id="disc" y="134" width="7" height="72" rx="2" fill="var(--cu)" stroke="var(--ink)"/>
+<rect id="plunger" y="158" width="195" height="24" rx="3" fill="var(--steel)" stroke="var(--ink)" stroke-width="2"/>
+<text x="445" y="248">Kontaktbrücke</text>
+<!-- Motor -->
+<rect x="430" y="262" width="260" height="116" rx="16" fill="var(--steell)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="470" y="282" width="180" height="60" rx="6" fill="var(--cul)" stroke="var(--ink)"/>
+<g id="arm" clip-path="url(#win)"></g>
+<text x="560" y="368" text-anchor="middle">Anlassermotor</text>
+<line id="shaft" x1="690" y1="320" y2="320" stroke="var(--ink)" stroke-width="8"/>
+<rect id="collar" y="302" width="16" height="36" rx="3" fill="var(--steel)" stroke="var(--ink)" stroke-width="2"/>
+<g id="pin"><circle r="22" fill="none" stroke="var(--ink)" stroke-width="9" stroke-dasharray="5.76 5.76"/><circle r="17" fill="var(--steel)" stroke="var(--ink)" stroke-width="2"/><line y1="-14" y2="0" stroke="var(--ink)" stroke-width="3"/></g>
+<polyline id="lever" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="735" cy="240" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+<text x="752" y="236">Hebel</text>
+<text x="745" y="400" text-anchor="middle">Ritzel + Freilauf</text>
+</svg></div>
+
+<section class="band"><div class="wrap">
+  <div class="legend">
+    <span><i style="background:var(--or)"></i>Einzugswicklung</span><span><i style="background:var(--blue)"></i>Haltewicklung</span>
+    <span><i style="background:var(--red)"></i>Hauptstrom Kl. 30</span><span><i style="background:var(--grn)"></i>Steuerstrom Kl. 50</span>
+    <span><i style="background:var(--cu)"></i>Kontaktbrücke / Kl. 45</span><span><i style="background:var(--vio)"></i>Prüfkabel</span>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card">
+      <h2>Schlüssel</h2>
+      <div class="seg"><button id="kOff" aria-pressed="true">0 Aus</button><button id="kOn" aria-pressed="false">I Zündung</button></div>
+      <button class="hold" id="bStart">Start gedrückt halten</button>
+      <button class="hold alt" id="bBridge" style="margin-top:10px">Prüfkabel: Plus direkt an Kl. 50</button>
+      <p class="hint">Das Prüfkabel umgeht Zündschloss und Relais. Gang raus, Handbremse an.</p>
+      <button id="reset" style="margin-top:6px">Zurücksetzen</button>
+    </div>
+    <div class="card">
+      <h2>Fehler einbauen</h2>
+      <fieldset id="faults"></fieldset>
+    </div>
+    <div class="card c3">
+      <h2>Messwerte</h2>
+      <div class="meters">
+        <div class="m"><small>Batteriespannung</small><b id="mU">12,6 V</b></div>
+        <div class="m"><small>Strom Kl. 50</small><b id="mI50">0 A</b></div>
+        <div class="m"><small>Hauptstrom</small><b id="mI">0 A</b></div>
+        <div class="m"><small>Anlasser</small><b id="mArm">0 1/min</b></div>
+        <div class="m"><small>Motor</small><b id="mEng">0 1/min</b></div>
+        <div class="m"><small>Ritzel</small><b id="mPin">zurück</b></div>
+      </div>
+      <div class="lamps">
+        <span><i class="lamp" id="lGlow"></i>Vorglühen</span>
+        <span><i class="lamp" id="lStop"></i><span id="tStop">Abstellmagnet zu</span></span>
+      </div>
+      <div class="glowbar"><div id="gBar"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Ablauf beim Starten</h2>
+  <ol id="steps"></ol>
+  <p class="note">Werte sind typische Größenordnungen für einen kleinen Zweizylinder-Diesel, keine Herstellerangaben. Drehbewegungen sind verlangsamt dargestellt.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const FAULTS=[
+ ['ok','Alles in Ordnung','Startet nach dem Vorglühen normal.'],
+ ['schwach','Batterie schwach oder Masse korrodiert','Schalter rattert klack-klack, Anlasser dreht kaum.'],
+ ['kontakte','Kontakte im Magnetschalter verbrannt','Ein lautes Klack, dann nichts.'],
+ ['steuer','Kein Steuerstrom an Kl. 50','Gar nichts, kein Klick. Prüfkabel testen.'],
+ ['freilauf','Freilauf defekt','Anlasser surrt hoch, Motor bleibt stehen.'],
+ ['abstell','Abstellmagnet an der Einspritzpumpe defekt','Dreht gut durch, springt aber nicht an.']];
+const STEPS=[
+ ['Steuerstrom','Schlüssel auf Start: 12 V an Kl. 50.'],
+ ['Anker zieht','Einzugs- und Haltewicklung ziehen den Anker ein.'],
+ ['Ritzel spurt ein','Der Hebel schiebt das Ritzel in den Zahnkranz.'],
+ ['Kontakt zu','Die Kontaktbrücke verbindet Kl. 30 mit dem Motor.'],
+ ['Nur Halten','Einzugswicklung stromlos, Haltewicklung hält.'],
+ ['Durchdrehen','Der Anlasser dreht den Motor durch.'],
+ ['Freilauf überholt','Motor läuft schneller als das Ritzel.'],
+ ['Zurück','Loslassen: Feder zieht Anker und Ritzel zurück.']];
+$('faults').innerHTML=FAULTS.map((f,i)=>`<label class="fault"><input type="radio" name="f" id="f-${f[0]}" value="${f[0]}"${i?'':' checked'}><span>${f[1]}<small>${f[2]}</small></span></label>`).join('');
+$('steps').innerHTML=STEPS.map((s,i)=>`<li id="s${i}"><b>${i+1}. ${s[0]}</b>${s[1]}</li>`).join('');
+const holes=$('holes');for(let i=0;i<8;i++){const a=i*Math.PI/4,c=document.createElementNS(NS,'circle');c.setAttribute('cx',Math.cos(a)*112);c.setAttribute('cy',Math.sin(a)*112);c.setAttribute('r',18);c.setAttribute('fill','var(--bg)');c.setAttribute('stroke','var(--ink)');holes.appendChild(c)}
+const arm=$('arm'),armL=[];for(let i=0;i<8;i++){const l=document.createElementNS(NS,'line');l.setAttribute('x1',470);l.setAttribute('x2',650);l.setAttribute('stroke','var(--cu)');l.setAttribute('stroke-width',4);arm.appendChild(l);armL.push(l)}
+
+const S={key:0,start:false,bridge:false,fault:'ok',d:0,glow:0,run:false,crank:0,eng:0,arm:0,U:12.6,aPin:0,aFly:0,ph:0,chOff:false,chT:0};
+const setKey=k=>{S.key=k;$('kOff').setAttribute('aria-pressed',k===0);$('kOn').setAttribute('aria-pressed',k===1)};
+$('kOff').onclick=()=>setKey(0);$('kOn').onclick=()=>setKey(1);
+$('reset').onclick=()=>{Object.assign(S,{key:0,start:false,bridge:false,d:0,glow:0,run:false,crank:0,eng:0,arm:0,chOff:false});setKey(0)};
+$('faults').addEventListener('change',e=>{S.fault=e.target.value;S.run=false});
+const hold=(id,prop,fn)=>{const b=$(id);const on=v=>{S[prop]=v;b.classList.toggle('down',v);if(v&&fn)fn()};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}on(true)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,()=>on(false)));
+ b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();on(true)}});
+ b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')on(false)});
+ b.addEventListener('contextmenu',e=>e.preventDefault())};
+hold('bStart','start',()=>{if(S.key===0)setKey(1)});
+hold('bBridge','bridge');
+
+const fmt=(n,d=0)=>n.toFixed(d).replace('.',',');
+const approach=(v,t,k,dt)=>v+(t-v)*Math.min(1,k*dt);
+let last=performance.now(),prevT='';
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ const ign=S.key===1,f=S.fault;
+ const ctlKey=S.start&&ign&&f!=='steuer',ctl=ctlKey||S.bridge;
+ if(f==='schwach'&&ctl&&S.d>.97&&!S.chOff){S.chT+=dt;if(S.chT>.11){S.chOff=true;S.chT=0}}
+ else if(S.chOff){S.chT+=dt;if(S.chT>.14||!ctl){S.chOff=false;S.chT=0}}
+ const en=ctl&&!S.chOff;
+ S.d=Math.max(0,Math.min(1,S.d+(en?7:-10)*dt));
+ const contacts=en&&S.d>.97&&f!=='kontakte',engaged=S.d>.55,pullIn=en&&!contacts;
+ if(!ign){S.glow=0;S.run=false}else if(!S.run)S.glow=Math.min(1,S.glow+dt/3.5);
+ let armT=0;
+ if(contacts)armT=f==='freilauf'?4200:S.run?2300:f==='schwach'?450:1800;else if(en)armT=40;
+ S.arm=approach(S.arm,armT,4,dt);
+ let engT=S.run?900:(engaged&&contacts&&f!=='freilauf'?S.arm/8.2:0);
+ S.eng=approach(S.eng,engT,S.run?2:3,dt);
+ if(!S.run&&S.eng>120){S.crank+=dt;if(S.crank>1.1&&S.glow>=1&&f!=='abstell')S.run=true}else if(S.eng<50)S.crank=0;
+ const pin=engaged?(f==='freilauf'?S.eng*8.2:Math.max(S.arm,S.eng*8.2)):S.arm;
+ let U=f==='schwach'?12.1:12.6;if(S.run)U=14.1;
+ if(contacts)U-=f==='schwach'?5.6:f==='freilauf'?1.1:2.4;else if(en)U-=.4;
+ if(ign&&S.glow<1&&!S.run)U-=.5;
+ S.U=approach(S.U,U,12,dt);
+ const I50=en?(contacts?9:38):0,I=contacts?(f==='freilauf'?70:S.run?35:f==='schwach'?260:190):0;
+ // Zeichnung
+ const d=S.d*28;
+ $('plunger').setAttribute('x',520-d);$('disc').setAttribute('x',468-d);
+ $('rod').setAttribute('x1',474-d);$('rod').setAttribute('x2',520-d);
+ const sx0=482,sx1=520-d;let pts=`${sx0},170`;for(let i=1;i<10;i++)pts+=` ${sx0+(sx1-sx0)*i/10},${i%2?162:178}`;$('spring').setAttribute('points',pts+` ${sx1},170`);
+ const tx=715-d,bx=735+(20+d),px=bx+14;
+ $('lever').setAttribute('points',`${tx},170 735,240 ${bx},310`);
+ $('collar').setAttribute('x',bx-8);$('shaft').setAttribute('x2',px);
+ S.aPin+=pin*6*dt*.12;S.aFly-=S.eng*6*dt*.12;
+ $('pin').setAttribute('transform',`translate(${px} 320) rotate(${S.aPin%360})`);
+ $('fly').setAttribute('transform',`translate(1000 320) rotate(${S.aFly%360})`);
+ S.ph=(S.ph+S.arm*dt*.03)%64;armL.forEach((l,i)=>{const y=282+((i*8+S.ph)%64);l.setAttribute('y1',y);l.setAttribute('y2',y)});
+ $('key').setAttribute('transform',`translate(230 70) rotate(${S.key===0?-40:S.start?40:0})`);
+ [...$('pull').children].forEach(r=>r.setAttribute('fill',pullIn?'var(--or)':'var(--off)'));
+ [...$('hold').children].forEach(r=>r.setAttribute('fill',en?'var(--blue)':'var(--off)'));
+ const fl=(id,on,slow)=>{const e=$(id);e.classList.toggle('on',on);e.classList.toggle('slow',!!slow)};
+ fl('fMain',contacts);fl('fCtl',ctlKey&&en);fl('f45',en,!contacts);fl('fGnd',en,!contacts);
+ $('bridgeW').setAttribute('opacity',S.bridge?1:0);
+ // Messwerte
+ $('mU').textContent=fmt(S.U,1)+' V';$('mI50').textContent=fmt(I50)+' A';$('mI').textContent=fmt(I)+' A';
+ $('mArm').textContent=fmt(Math.round(S.arm/10)*10)+' 1/min';$('mEng').textContent=fmt(Math.round(S.eng/10)*10)+' 1/min';
+ $('mPin').textContent=engaged?(S.run?'überholt':'eingespurt'):'zurück';
+ const glowing=ign&&S.glow<1&&!S.run;$('lGlow').className='lamp'+(glowing?' amber':'');
+ $('gBar').style.width=(glowing?S.glow*100:0)+'%';
+ const stopOpen=ign&&f!=='abstell';$('lStop').className='lamp'+(stopOpen?' green':ign?' red':'');
+ $('tStop').textContent=stopOpen?'Abstellmagnet offen, Diesel frei':'Abstellmagnet zu';
+ // Ablauf
+ const act=[ctl,en&&!contacts,engaged&&en,contacts,contacts,contacts&&S.eng>120&&!S.run,S.run&&engaged,!ctl&&S.d>.02];
+ act.forEach((a,i)=>$('s'+i).classList.toggle('on',a));
+ // Status
+ let T,D,cls='';
+ if(f==='schwach'&&ctl){T='Klack-klack-klack: der Schalter rattert';D='Beim Einschalten des Hauptstroms bricht die Spannung ein. Die Haltewicklung schafft es nicht, der Anker fällt ab, die Spannung erholt sich, er zieht wieder an. Der Magnetschalter selbst ist in Ordnung.';cls='bad'}
+ else if(ctl&&f==='kontakte'&&S.d>.9){T='Ein Klack, dann Stille';D='Das Ritzel ist eingespurt, aber die verbrannte Kontaktbrücke lässt keinen Hauptstrom durch. In diesem Fall ist wirklich der Magnetschalter schuld.';cls='bad'}
+ else if(S.start&&ign&&f==='steuer'&&!S.bridge){T='Nichts passiert, kein Klick';D='An Kl. 50 kommen keine 12 V an. Halte das Prüfkabel: zieht der Schalter dann an, ist er in Ordnung und der Fehler liegt davor, etwa am Zündschloss, Relais oder Sicherheitsschalter.';cls='bad'}
+ else if(pullIn){T='Klack: der Anker zieht an';D='Einzugs- und Haltewicklung ziehen gemeinsam. Der Hebel schiebt das Ritzel zum Zahnkranz. Über die Einzugswicklung dreht der Anlasser dabei ganz langsam mit, damit die Zähne einspuren.'}
+ else if(contacts&&f==='freilauf'){T='Anlasser surrt, Motor steht';D='Der Hauptstrom fließt und der Anker dreht hoch, aber der Freilauf rutscht durch. Das Ritzel steht im Zahnkranz und dreht nicht mit.';cls='bad'}
+ else if(contacts&&S.run){T='Motor läuft, Schlüssel loslassen';D='Das Schwungrad dreht jetzt das Ritzel schneller als der Anlasser. Der Freilauf überholt, damit der Anker nicht überdreht wird.';cls='good'}
+ else if(contacts&&S.glow<1&&ign){T='Dreht, springt aber nicht an';D='Nicht fertig vorgeglüht, der kalte Diesel zündet nicht. Loslassen, warten bis die Vorglühlampe ausgeht, dann neu starten.';cls='bad'}
+ else if(contacts&&f==='abstell'){T='Dreht, springt aber nicht an';D='Der Abstellmagnet an der Einspritzpumpe gibt keinen Diesel frei. Anlasser und Magnetschalter arbeiten einwandfrei.';cls='bad'}
+ else if(contacts){T='Anlasser dreht den Motor durch';D='Die Kontaktbrücke ist zu, rund 190 A fließen von Kl. 30 in den Motor. Die Einzugswicklung hat jetzt an beiden Enden 12 V und ist stromlos, nur die Haltewicklung hält den Anker.'}
+ else if(!ctl&&S.d>.02){T='Loslassen: Feder zieht zurück';D='Die Haltewicklung ist stromlos. Die Rückholfeder drückt den Anker zurück, die Kontaktbrücke öffnet, der Hebel zieht das Ritzel aus dem Zahnkranz.'}
+ else if(S.run){T='Motor läuft im Leerlauf';D='Anlasser ist ausgespurt und stromlos. Die Lichtmaschine lädt, deshalb über 14 V. Zum Abstellen Schlüssel auf 0.';cls='good'}
+ else if(ign&&S.glow<1){T='Vorglühen …';D='Die Glühkerzen heizen die Brennräume. Warte, bis die Lampe ausgeht, dann Start gedrückt halten.'}
+ else if(ign){T='Bereit zum Starten';D='Start gedrückt halten und Magnetschalter beobachten.'}
+ else{T='Zündung aus';D='Schlüssel auf Zündung drehen, dann glühen die Glühkerzen vor. Oder direkt Start gedrückt halten.'}
+ if(T+D!==prevT){prevT=T+D;$('stT').textContent=T;$('stD').textContent=D;$('status').className='status '+cls}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+
+</body>
+</html>

@@ -560,6 +560,11 @@
   #mausTafel .mtFuss{display:flex;gap:12px;flex:0 0 auto;justify-content:center}
   #mausTafel .mtFuss button{height:64px;min-width:200px}
   #mausTafel .mtFuss button[hidden]{display:none}
+  #mitteZaehler{position:fixed;left:50%;top:50%;z-index:9500;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
+  #mitteZaehler[hidden]{display:none}
+  #mitteZaehler b{width:150px;height:150px;border-radius:50%;background:#fff;color:#0b1020;border:10px solid #f2cf3a;box-shadow:0 0 0 5px rgba(0,0,0,.55),0 0 34px #f2cf3a;font:900 84px/130px system-ui,sans-serif;text-align:center}
+  #mitteZaehler.wartet b{animation:laPuls 1s ease-in-out infinite}
+  #mitteZaehler span{background:rgba(11,16,32,.88);color:#fff;font:800 22px/1.3 system-ui,sans-serif;padding:8px 18px;border-radius:14px;text-align:center}
 </style>
 </head>
 <body>
@@ -1947,7 +1952,16 @@ $('kopfNicken').onclick=()=>{ $('kopfNicken').blur(); kopfRichtung('nicken'); };
 const kopfTeil=t=>{ KOPF.einst.teil=t; kopfMerke(); KOPF.cx=null; KOPF.bereit=true; kopfLoslassen(); kopfFeldZeigen(); kopfKnopfZeigen(); if(typeof liveKnopfZeigen==='function') liveKnopfZeigen(); };
 $('kopfTeilKopf').onclick=()=>{ $('kopfTeilKopf').blur(); kopfTeil('kopf'); };
 $('kopfTeilAugen').onclick=()=>{ $('kopfTeilAugen').blur(); kopfTeil('augen'); };
-$('kopfMitte').onclick=()=>{ $('kopfMitte').blur(); if(laAn()){ laEinmessen(); return; } KOPF.cx=null; kopfStatus(L('Mitte neu gesetzt.','Middle set again.')); setTimeout(()=>{ if($('kopfStatus').textContent===L('Mitte neu gesetzt.','Middle set again.')) kopfStatus(''); },2000); };
+/* „Mitte neu setzen“ mit Zähler (10.12.2026, Wunsch Nutzer): erst 3 s Zeit zum Hinsetzen, dann 1 – 2 – 3, dann Mitte messen, danach Einstellungen zuklappen. Solange spielt der Kopf nichts. */
+let MZ=null;
+function mitteZaehler(){ if(MZ) return; const el=$('mitteZaehler'), z=el.querySelector('b'), t=el.querySelector('span'), alt=KOPF.pause; KOPF.pause=true; kopfLoslassen();
+  const schritte=[[L('Bequem und gerade hinsetzen …','Sit comfortably and upright …'),'',3000],['',1,1000],['',2,1000],['',3,1000]]; let i=0;
+  MZ={ende(){ clearTimeout(MZ.t); el.hidden=true; MZ=null; }}; el.hidden=false;
+  const weiter=()=>{ if(!MZ) return; if(!KOPF.an){ KOPF.pause=alt; MZ.ende(); return; } if(i<schritte.length){ const [tx,n,ms]=schritte[i++]; t.textContent=tx||L('Geradeaus schauen','Look straight ahead'); z.textContent=n; el.classList.toggle('wartet',!n); MZ.t=setTimeout(weiter,ms); return; }
+    KOPF.cx=null; KOPF.bereit=true; KOPF.pause=alt; z.textContent='✓'; t.textContent=L('Mitte gesetzt','Middle set'); el.classList.remove('wartet');
+    MZ.t=setTimeout(()=>{ MZ.ende(); if(!$('kopfBox').classList.contains('klein')) $('kopfKlapp').click(); kopfStatus(''); },900); };
+  weiter(); }
+$('kopfMitte').onclick=()=>{ $('kopfMitte').blur(); if(laAn()){ laEinmessen(); return; } mitteZaehler(); };
 /* Live spielen Kopf schiebt die Note nur links/rechts → dort regelt der Regler immer links/rechts (Fehler: bei „Nicken“ tat er dort nichts) */
 function kopfReglerNick(){ return kopfRi()==='nicken'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an&&LIVE.art==='kopf'); }
 $('kopfEmpf').oninput=e=>{ const v=+e.target.value; if(kopfReglerNick()) KOPF.einst.nick=kopfZuNick(v); else KOPF.einst.gain=kopfZuGain(v); kopfMerke(); };
@@ -2757,5 +2771,6 @@ const KAFFEE_LINK='https://paypal.me/soundwhackers';
 document.getElementById('einstZurueck').addEventListener('click',()=>{ const b=document.querySelector('.top .modi button[aria-pressed="true"]'); if(b) b.click(); });
 (function(){ const a=document.getElementById('kaffeeLink'); if(a&&KAFFEE_LINK){ a.href=KAFFEE_LINK; a.hidden=false; } })();
 </script>
+<div id="mitteZaehler" hidden aria-live="assertive"><b></b><span></span></div>
 </body>
 </html>

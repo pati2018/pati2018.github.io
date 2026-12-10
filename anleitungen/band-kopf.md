@@ -7,7 +7,7 @@ Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Ha
 Beim ersten Öffnen fragt das Kopf-Keyboard nach einer Freischaltung. Die App bleibt **kostenlos, ohne Abo und ohne Werbung**. Es gibt zwei Wege:
 
 - **🎟 Ich war im Webinar:** den **Freischaltcode** aus dem Webinar eingeben und auf „🔓 Freischalten“ tippen. Groß- und Kleinschreibung ist egal.
-- **✉ Code per E-Mail anfordern:** Wer nicht im Webinar war, tippt auf „✉ E-Mail schreiben“ – das öffnet eine fertige E-Mail an soundwhackers@gmail.com. Den Code gibt es dann per Antwort.
+- **✉ Code per E-Mail anfordern:** Wer nicht im Webinar war, tippt auf „✉ E-Mail schreiben“ – das öffnet eine fertige E-Mail an soundwhackers@gmail.com. Den Code gibt es dann per Antwort. Wer möchte, setzt vorher das Häkchen „Ja, du darfst mich per E-Mail kontaktieren“ – dann steht in der E-Mail, dass man über neue Apps und Webinare informiert werden möchte. Das Häkchen ist freiwillig, den Code gibt es auch ohne.
 
 Danach merkt sich der Browser die Freischaltung, und die App startet immer direkt – auch ohne Internet. Nur wenn du die Website-Daten im Browser löschst oder einen anderen Browser bzw. ein anderes Gerät benutzt, musst du noch einmal freischalten.
 

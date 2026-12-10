@@ -553,6 +553,7 @@
    <div class="fKarte mail">
     <h2 id="freiMailT">✉ Code per E-Mail anfordern</h2>
     <p id="freiMailP">Du warst nicht im Webinar? Kein Problem – schreib mir eine kurze E-Mail, dann schicke ich dir den Freischaltcode.</p>
+    <label class="fHaken" id="freiOkLabel"><input type="checkbox" id="freiOk"><span id="freiOkT">Ja, du darfst mich per E-Mail kontaktieren, z.&nbsp;B. über neue Apps und Webinare. Freiwillig – jederzeit widerrufbar mit einer kurzen E-Mail.</span></label>
     <a class="fKnopf" id="freiMailKnopf" href="mailto:soundwhackers@gmail.com?subject=Freischaltcode%20Kopf-Keyboard&amp;body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20bitte%20den%20Freischaltcode%20f%C3%BCr%20das%20Kopf-Keyboard.%0A%0AVielen%20Dank!">✉ E-Mail schreiben</a>
     <p class="fKlein" id="freiMailAdr">An: soundwhackers@gmail.com</p>
    </div>
@@ -566,8 +567,12 @@
   const lies=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }, schreib=(k,v)=>{ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
   if(lies(FK)) H.classList.add('freiOk');
   let EN=false; try{ EN=(JSON.parse(localStorage.getItem('band-kopf')||'{}').sprache==='en'); }catch(e){}
-  if(EN){ const t={freiTitel:'Unlock the Head Keyboard',freiLead:'Free, no subscription, no ads. Unlock once – your browser remembers it and the app always starts right away.',freiCodeT:'🎟 I attended the webinar',freiCodeP:'Enter the unlock code from the webinar.',freiCodeL:'Unlock code',freiCodeKnopf:'🔓 Unlock',freiMailT:'✉ Request the code by e-mail',freiMailP:'You did not attend the webinar? No problem – send me a short e-mail and I will send you the unlock code.',freiMailKnopf:'✉ Write an e-mail',freiMailAdr:'To: soundwhackers@gmail.com'};
-    for(const k in t) $(k).textContent=t[k]; $('freiMailKnopf').href='mailto:soundwhackers@gmail.com?subject=Unlock%20code%20Head%20Keyboard&body=Hello%2C%0A%0AI%20would%20like%20the%20unlock%20code%20for%20the%20Head%20Keyboard.%0A%0AThank%20you!'; }
+  if(EN){ const t={freiTitel:'Unlock the Head Keyboard',freiLead:'Free, no subscription, no ads. Unlock once – your browser remembers it and the app always starts right away.',freiCodeT:'🎟 I attended the webinar',freiCodeP:'Enter the unlock code from the webinar.',freiCodeL:'Unlock code',freiCodeKnopf:'🔓 Unlock',freiMailT:'✉ Request the code by e-mail',freiMailP:'You did not attend the webinar? No problem – send me a short e-mail and I will send you the unlock code.',freiMailKnopf:'✉ Write an e-mail',freiMailAdr:'To: soundwhackers@gmail.com',freiOkT:'Yes, you may contact me by e-mail, e.g. about new apps and webinars. Voluntary – withdraw any time with a short e-mail.'};
+    for(const k in t) $(k).textContent=t[k]; }
+  const MAIL=EN?{s:'Unlock code Head Keyboard',b:'Hello,\n\nI would like the unlock code for the Head Keyboard.',ok:'\n\nI agree that you may contact me by e-mail, e.g. about new apps and webinars. I can withdraw this consent at any time.',e:'\n\nThank you!'}
+    :{s:'Freischaltcode Kopf-Keyboard',b:'Hallo,\n\nich möchte bitte den Freischaltcode für das Kopf-Keyboard.',ok:'\n\nIch bin einverstanden, dass du mich per E-Mail kontaktierst, z. B. über neue Apps und Webinare. Diese Einwilligung kann ich jederzeit widerrufen.',e:'\n\nVielen Dank!'};
+  function mailLink(){ $('freiMailKnopf').href='mailto:soundwhackers@gmail.com?subject='+encodeURIComponent(MAIL.s)+'&body='+encodeURIComponent(MAIL.b+($('freiOk').checked?MAIL.ok:'')+MAIL.e); }
+  $('freiOk').addEventListener('change',mailLink); mailLink();
   const T=(de,en)=>EN?en:de;
   /* Solange gesperrt: Tasten (SoundWhacker 1–5, Leertaste …) erreichen die App nicht; Tippen in die Felder geht normal */
   ['keydown','keyup'].forEach(ev=>window.addEventListener(ev,e=>{ if(!H.classList.contains('freiOk')) e.stopImmediatePropagation(); },true));

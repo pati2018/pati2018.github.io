@@ -1351,6 +1351,8 @@ function akkWahlBauen(){
     w.onchange=neu; ar.onchange=neu; k.textContent=akkName(a);   /* nur der Akkordname, kein „SW1“ – Wunsch Nutzer */
     k.addEventListener('pointerdown',e=>{ e.preventDefault(); spielerTon(i); });
     ['pointerup','pointercancel','pointerleave'].forEach(ev=>k.addEventListener(ev,()=>{ loslassen(i); akkKnopf(i,false); }));
+    /* Kopf-Maus (el.click()) und Tastatur (Enter/Leertaste) kommen ohne pointerdown – dann hier anschlagen (Wunsch Nutzer 10.12.2026: Akkorde zu meinem Lied mit der Kopf-Maus) */
+    k.addEventListener('click',e=>{ if(e.isTrusted&&e.detail>0) return; spielerTon(i); setTimeout(()=>{ loslassen(i); akkKnopf(i,false); },600); });
     z.append(k,w,ar); box.appendChild(z); });
 }
 function impWahlBauen(){

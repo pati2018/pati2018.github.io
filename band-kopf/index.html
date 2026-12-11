@@ -286,13 +286,10 @@
   #akkAnzeige .akLampe{display:inline-block;width:.62em;height:.62em;border-radius:50%;vertical-align:middle;margin:0 .32em .12em 0;background:#3a2326;border:.06em solid #6b3a3f;box-shadow:inset 0 .05em .12em rgba(0,0,0,.6)}   /* 🔴 Signalleuchte – aus = dunkel */
   #akkAnzeige .akNext{font-size:.42em;margin-left:.45em;opacity:.75;vertical-align:middle;text-shadow:0 2px 4px #000}
   #akkAnzeige .akName{display:inline-block;vertical-align:middle}
-  #akkAnzeige.sigBald .akLampe{animation:akBlink .5s steps(1) infinite}
-  #akkAnzeige.sigJetzt .akLampe{background:radial-gradient(circle at 35% 30%,#ffb3b5,#ff2a33 45%,#c1121b);border-color:#ff6b70;box-shadow:0 0 .35em #ff2a33,0 0 .8em rgba(255,42,51,.7)}
-  #akkAnzeige.sigJetzt .akNext{opacity:1;color:#ffd0d2;text-shadow:0 0 12px rgba(255,42,51,.9),0 2px 4px #000}
-  @keyframes akBlink{0%{background:#ff2a33;border-color:#ff6b70;box-shadow:0 0 .3em #ff2a33}50%{background:#3a2326;border-color:#6b3a3f;box-shadow:none}}
-  #tasten.sigBald{animation:tBlink .5s steps(1) infinite}
-  #tasten.sigJetzt{box-shadow:0 0 0 5px #ff2a33,0 0 24px rgba(255,42,51,.8)!important}
-  @keyframes tBlink{0%{box-shadow:0 0 0 5px #ff2a33}50%{box-shadow:none}}
+  #akkAnzeige.sigBald .akLampe,#akkAnzeige.sigJetzt .akLampe{background:radial-gradient(circle at 35% 30%,#ffb3b5,#ff2a33 45%,#c1121b);border-color:#ff6b70;box-shadow:0 0 .35em #ff2a33,0 0 .8em rgba(255,42,51,.7)}
+  #akkAnzeige.sigBald .akNext,#akkAnzeige.sigJetzt .akNext{opacity:1;color:#ffd0d2;text-shadow:0 0 12px rgba(255,42,51,.9),0 2px 4px #000}
+  #tasten.sigBald,#tasten.sigJetzt{box-shadow:0 0 0 5px #ff2a33,0 0 24px rgba(255,42,51,.8)!important}
+
   #touchPad{position:fixed;inset:0;z-index:9000;touch-action:none;background:rgba(70,179,123,.06);box-shadow:inset 0 0 0 6px rgba(70,179,123,.55);cursor:pointer;-webkit-user-select:none;user-select:none}
   #touchPad[hidden]{display:none}
   #touchPad .welle{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:rgba(70,179,123,.45);pointer-events:none}
@@ -2412,7 +2409,7 @@ function akkAnzeige(){ let a=$('akkAnzeige'); if(!a){ a=document.createElement('
   if(nm.textContent!==txt){ nm.textContent=txt; if(nm.animate) nm.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'}); }
   akkSignal(); }
 /* 🔴 Signalleuchte (11.12.2026, Wunsch Nutzer): in der Ansicht „nur Klaviatur“ zeigt eine rote Lampe neben dem Akkordnamen, wann der nächste Akkord dran ist –
-   blinkt kurz vorher (2 Schläge, mind. 1 s), leuchtet rot, sobald die Melodie an der Wechselstelle ist, bis der nächste Akkord gespielt wird. Ohne Platz für den Namen (iPhone) leuchtet der Rand der Klaviatur. */
+   geht kurz vorher an (2 Schläge, mind. 1 s; kein Blinken – Wunsch Nutzer), bleibt an, bis der nächste Akkord gespielt wird. Ohne Platz für den Namen (iPhone) leuchtet der Rand der Klaviatur. */
 function akkSignalArt(){ if(!ctx||laeuft||st.modus!=='mit'||!melAn()||!LIED||!LIED.akkAb||MELBIS<=0||pos<=0||pos>=LIED.noten.length) return '';
   const d=MELBIS-ctx.currentTime, vor=Math.max(1,2*sekProSchlag()); return d<=.12?'jetzt':d<=vor?'bald':''; }
 function akkSignal(){ const a=$('akkAnzeige'), t=$('tasten'); if(!t) return;

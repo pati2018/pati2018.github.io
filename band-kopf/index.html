@@ -297,6 +297,9 @@
   html:not(.kopfVoll) #stoppOben{display:none!important}
   #melOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #f2cf3a;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
   #melOben[hidden]{display:none}
+  #stufeOben{position:fixed;top:14px;z-index:9600;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #46b37b;background:#16203a;color:#fff;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;touch-action:manipulation;cursor:pointer;white-space:nowrap}
+  #stufeOben[hidden],#stufeKnopf[hidden]{display:none} #stufeOben[aria-pressed="false"],#kfLied #stufeKnopf[aria-pressed="false"]{border-color:#e5484d!important}
+  #kfLied #stufeKnopf{min-height:44px;padding:6px 14px;font-size:16px;margin-left:10px;white-space:nowrap;border:1.5px solid #46b37b!important}
   #melOben[aria-pressed="false"]{opacity:.75;border-style:dashed}
   #btOben[aria-pressed="true"]{background:#46b37b;color:#fff}
   /* Hauptseite (Wunsch Nutzer 04.12.2026): statt Lied/Klang/Hall ein großes Logo – Lied, Klang und Hall gibt es jetzt auf der Spielen-Seite */
@@ -357,9 +360,10 @@
   html.kopfVoll #kopfBox.klein > .zeile{display:none!important}
   /* alle Knöpfe oben gleich breit, zugeklapptes Kästchen genauso breit und hoch (08.12.2026, Wunsch Nutzer) */
   html.kopfVoll{--kw:clamp(140px,calc((100vw - 72px) / 4),236px)}
+  html.kopfVoll.stufe5{--kw:clamp(120px,calc((100vw - 84px) / 5),236px)}   /* 5 Knöpfe oben mit „Leicht/Schwer“ */
   html.kopfVoll #kopfAus{white-space:normal!important;line-height:1.1;text-overflow:clip!important}
   html.kopfVoll #btOben, html.kopfVoll #kopfBox{border-color:#f2cf3a!important}   /* „Von vorne“ und Kopf-Kästchen gelb umrandet (Wunsch Nutzer) */
-  html.kopfVoll #btOben, html.kopfVoll #stoppOben, html.kopfVoll #melOben, html.kopfVoll #kopfAus{width:var(--kw)!important;min-width:0!important;box-sizing:border-box;padding-left:8px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,1.6vw,19px)}
+  html.kopfVoll #btOben, html.kopfVoll #stoppOben, html.kopfVoll #melOben, html.kopfVoll #stufeOben, html.kopfVoll #kopfAus{width:var(--kw)!important;min-width:0!important;box-sizing:border-box;padding-left:8px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,1.6vw,19px)}
   html.kopfVoll #kopfBox.klein{width:var(--kw)!important;display:flex!important;align-items:center;gap:8px;padding:10px!important;min-height:64px;box-sizing:border-box}
   html.kopfVoll #kopfBox.klein #kopfFeld{display:block!important;flex:1;min-width:0;height:40px;margin:0}
   html.kopfVoll #kopfBox.klein #kopfKlapp{width:44px;flex:none;min-height:40px;margin:0;padding:0;font-size:20px}
@@ -618,7 +622,7 @@
   </div>
 
   <div class="leiste" id="hauptLeiste">
-    <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button><span id="tempoBox" role="group" aria-label="Tempo"><span class="tbName">Tempo</span><button type="button" class="knopf" id="tempoMinus" aria-label="langsamer">−</button><span id="tempoBpm" aria-live="polite">100</span><button type="button" class="knopf" id="tempoPlus" aria-label="schneller">+</button></span></div>
+    <div class="kFeld" id="kfLied"><label>Lied <select id="lied"></select></label><button type="button" class="knopf" id="melKnopf" hidden aria-pressed="true" title="Melodie zu den Akkorden an/aus">🎵 Melodie: an</button><button type="button" class="knopf" id="stufeKnopf" hidden aria-pressed="true">🟢 Leicht</button><span id="tempoBox" role="group" aria-label="Tempo"><span class="tbName">Tempo</span><button type="button" class="knopf" id="tempoMinus" aria-label="langsamer">−</button><span id="tempoBpm" aria-live="polite">100</span><button type="button" class="knopf" id="tempoPlus" aria-label="schneller">+</button></span></div>
     <div class="kFeld" id="klangLabel"><label><span id="klangName">Klang</span> <select id="klang"></select></label><button type="button" class="knopf" id="klangProbe" aria-label="Klang vorhören">🔊 Vorhören</button>
       <label class="hallL"><span class="hallKopf"><span>Hall</span><span id="hallWert"></span></span><input type="range" id="hall" min="0" max="100" step="5" value="20" aria-describedby="hallWert"></label><label class="lautL"><span class="hallKopf"><span>Lautstärke</span></span><input type="range" id="akkLaut" min="0" max="150" step="5" value="100" aria-label="Lautstärke Akkorde"></label></div>
     <div class="kFeld" id="melKlangLabel" hidden><label>Klang – Melodie <select id="melKlang"></select></label><button type="button" class="knopf" id="melProbe" aria-label="Melodie-Klang vorhören">🔊 Vorhören</button>
@@ -692,6 +696,7 @@
   <button type="button" id="btOben" hidden aria-pressed="false"></button>
   <button type="button" id="stoppOben" hidden aria-pressed="false">■ Stopp</button>
   <button type="button" id="melOben" hidden aria-pressed="true">🎵 Melodie: an</button>
+  <button type="button" id="stufeOben" hidden aria-pressed="true">🟢 Leicht</button>
   <button type="button" id="liveAus" hidden><i></i><span></span></button>
   <button type="button" id="kopfAus" hidden><i></i><span></span></button>
   <div id="touchPad" hidden role="button" aria-label="Touchpad: tippen spielt den nächsten Ton"><button type="button" id="touchAus"><i></i><span></span></button></div>
@@ -794,7 +799,7 @@ let st={lied:'lied:freude',tempo:100,aufstellung:'halbkreis',klang:'marimba',mod
 try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
 /* Beim Öffnen immer: Mitspielen → Feste SW-Töne / Akkorde → Alle jederzeit (Wunsch Nutzer). Lied, Klang usw. bleiben wie zuletzt. */
 if(!['lied','akk'].includes(st.wahl)) st.wahl='lied';   /* Improvisieren gibt es hier nicht mehr (Wunsch Nutzer 08.12.2026) – dafür die App „Kopf-Keyboard mit Improvisation“ (kopf-impro/) */
-st.bpm={}; st.tempo=100; st.akkLaut=100; st.melLaut=100;   /* beim Öffnen: Standard-Tempo jedes Liedes */
+st.bpm={}; st.tempo=100; st.akkLaut=100; st.melLaut=100; st.akkLeicht=true;   /* beim Öffnen immer 🟢 Leicht (Wunsch Nutzer 11.12.2026) */   /* beim Öffnen: Standard-Tempo jedes Liedes */
 Object.assign(st,{modus:'mit',spielart:st.wahl==='imp'?'imp':'fest',festFrei:true,figurenAus:false});
 /* Beim Öffnen immer Jingle Bells – als Lied und als Akkordfolge (Wunsch Nutzer 05.12.2026) */
 st.lied_lied='lied:jinglebells'; st.lied_akk='akk:jingle'; if(st.wahl!=='imp') st.lied=st['lied_'+st.wahl];   // Kopfsteuerungs-App: immer Mitspielen, Art nach der Wahl auf der Hauptseite
@@ -1202,15 +1207,26 @@ function stopp(){ impStop(); melStopp(); plan.forEach(p=>{ clearTimeout(p.to); c
 // ---------- Begleiten: Melodie läuft leise mit und wartet auf den nächsten Akkord ----------
 const melKlangId=()=>(KLAENGE[st.melKlang]&&MEL_KLAENGE.has(st.melKlang))?st.melKlang:'floete'; let melTo=[];   /* Klang – Melodie, Standard Flöte (Wunsch Nutzer 08.12.2026) */
 function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
-function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
+function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; MELBIS=0; }
+var MELBIS=0;   /* Ende des laufenden Melodie-Abschnitts (ctx-Zeit) – für 🟢 Leicht */
 function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[melKlangId()]) ladeKlang(melKlangId()); const sp=sekProSchlag();
   LIED.mel.forEach(n=>{ if(n.at<von-1e-6||n.at>=bis-1e-6) return; const w=t0+(n.at-von)*sp, d=Math.max(.15,n.dur*sp*.9);
     melTo.push(setTimeout(()=>{ try{ VSG.m=Math.max(VSG.m,n.at); if(window.__melLog) window.__melLog.push(n.m); if(melAn()) tonOhneBlitz('mel',n.m,w,d,true,melKlangId()); blattNote(n.at); if(BG.hoer) bgMarke(n.at); }catch(e){} },Math.max(0,(w-ctx.currentTime)*1000-150))); }); }
 function melAbschnitt(k){ if(!melAn()||!LIED.akkAb||!ctx) return; melStopp(); const von=LIED.akkAb[k]; if(von==null) return;
-  const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03); }
-function melKnopfZeigen(){ melKlangZeigen(); const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
+  const bis=k+1<LIED.akkAb.length?LIED.akkAb[k+1]:von+LIED.noten[k].dur; melSpielen(von,bis,ctx.currentTime+.03);
+  MELBIS=ctx.currentTime+.03+(bis-von)*sekProSchlag(); if(k+1<LIED.akkAb.length&&akkLeicht()) melTo.push(setTimeout(akkFreiZeigen,Math.max(0,(MELBIS-ctx.currentTime)*1000-120))); }
+/* 🟢 Leicht / 🔴 Schwer (11.12.2026, Wunsch Nutzer): bei Leicht geht der nächste Akkord erst, wenn die Melodie an der Wechselstelle ist – vorher passiert nichts */
+function akkLeicht(){ return st.akkLeicht!==false&&st.modus==='mit'&&!!(LIED&&LIED.akkAb)&&melAn(); }
+function akkGesperrt(){ return akkLeicht()&&!!ctx&&pos>0&&MELBIS>0&&ctx.currentTime<MELBIS-.12; }
+function akkFreiZeigen(){ const a=$('akkAnzeige'); if(a&&!a.hidden&&a.animate) a.animate([{transform:'scale(1)',color:'#fff'},{transform:'scale(1.25)',color:'#7dffb5',offset:.35},{transform:'scale(1)',color:'#fff'}],{duration:600,easing:'ease-out'}); }
+function stufeZeigen(){ const t=st.akkLeicht===false?L('🔴 Schwer','🔴 Hard'):L('🟢 Leicht','🟢 Easy'), ok=!!(LIED&&LIED.akkAb&&LIED.mel);
+  ['stufeKnopf','stufeOben'].forEach(id=>{ const b=$(id); if(!b) return; b.textContent=t; b.setAttribute('aria-pressed',st.akkLeicht!==false); b.title=L('Leicht: der nächste Akkord geht erst, wenn die Melodie an der Wechselstelle ist','Easy: the next chord only plays when the melody reaches the change'); });
+  const k=$('stufeKnopf'); if(k) k.hidden=!ok; document.documentElement.classList.toggle('stufe5',ok&&!!$('stufeOben')&&!$('stufeOben').hidden); }
+function stufeWechseln(e){ st.akkLeicht=st.akkLeicht===false; merke(); stufeZeigen(); if(e&&e.currentTarget) e.currentTarget.blur(); }
+function melKnopfZeigen(){ melKlangZeigen(); try{ stufeZeigen(); }catch(e){} const t=st.melodieAn===false?'🎵 Melodie: aus':'🎵 Melodie: an', b=$('melKnopf'), o=$('melOben'); if(o){ o.textContent=t; o.setAttribute('aria-pressed',st.melodieAn!==false); } if(!b) return; b.hidden=!(LIED&&LIED.mel); b.textContent=t; b.setAttribute('aria-pressed',st.melodieAn!==false); }
 $('melKnopf').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()&&!laeuft) melStopp(); $('melKnopf').blur(); });
 $('melOben').addEventListener('pointerdown',e=>e.stopPropagation());
+$('stufeOben').addEventListener('pointerdown',e=>e.stopPropagation()); $('stufeOben').addEventListener('click',stufeWechseln); $('stufeKnopf').addEventListener('click',stufeWechseln);
 $('melOben').addEventListener('click',()=>{ st.melodieAn=st.melodieAn===false; merke(); melKnopfZeigen(); if(!melAn()&&!laeuft) melStopp(); $('melOben').blur(); });
 
 // ---------- Mitspielen / Spieler ----------
@@ -1235,6 +1251,7 @@ function spielerTon(i){
   if(st.modus==='mit'){ if(!LIED.noten[pos]||figFuer(pos)!==i){
       if(!st.festFrei){ F[i].nein=performance.now(); return; }
       ton(i,m); schlag(i,performance.now(),true); return; } }   // „Alle jederzeit“: klingt, aber das Lied geht erst mit dem Richtigen weiter
+  if(st.modus==='mit'&&akkGesperrt()) return;   /* 🟢 Leicht: Melodie ist noch nicht an der Wechselstelle */
   if(st.modus==='auf' && rec.an){ recIdx[i]=recTon(istSchlag()?setVon().sw[i]:m); }
   ton(i,m); schlag(i,performance.now(),true);
   if(st.modus==='mit'){ melAbschnitt(pos); pos++; if(pos>=LIED.noten.length) return liedRundeFertig(); bandZeigen(); }
@@ -1639,7 +1656,7 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   sv.style.marginTop=''; const rand=2*parseFloat(getComputedStyle(sv).marginTop||0);
   /* kleine Klaviatur wie ein echtes Keyboard (Wunsch Nutzer): weiße Taste höchstens 72 px breit, Höhe ≈ 4,2 × Breite */
   const ah=$('akkReihe').hidden?0:$('akkReihe').offsetHeight+12, weisse=Math.max(1,(TK||[]).filter(k=>k.w).length); let kw=Math.min(liveAn?220:96,(r.width-rand)/weisse,(frei-rand-ah)/4.2); if(document.documentElement.classList.contains('kopfVoll')&&!rotU) kw=Math.min(kw,(r.width-260)/weisse);   /* runder roter Knopf unten rechts: Klaviatur bleibt frei davon */   /* Live spielen: Klaviatur so groß wie möglich */
-  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','kopfStatus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
+  let platz=96; const kb=$('kopfBox'); if(liveAn&&kb&&getComputedStyle(kb).display!=='none'){ const q=kb.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } ['stoppOben','melOben','stufeOben','kopfStatus'].forEach(i=>{ const so=$(i); if(liveAn&&so&&!so.hidden&&so.getClientRects().length){ const q=so.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); } }); const bo=$('btOben'); if(liveAn&&bo&&!bo.hidden){ const q=bo.getBoundingClientRect(); if(q.height>20) platz=Math.max(platz,Math.round(q.bottom-r.top+10)); }   /* Kopf-Kästchen oben links: Klaviatur beginnt darunter */
   let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&(!LIED.blatt||blattKug)&&LIED.mel?90:140); if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
@@ -1938,7 +1955,7 @@ function kopfNaechsterTon(){
   const a=spielart(); let i;
   if(a==='imp') i=Math.floor(Math.random()*5);
   else if(a==='reihe') i=zug%st.reiheN;
-  else { if(pos>=LIED.noten.length) pos=0; i=figFuer(pos); }
+  else { if(pos>=LIED.noten.length) pos=0; i=figFuer(pos); if(akkGesperrt()) return; }   /* 🟢 Leicht: gesperrt – der aktuelle Akkord klingt weiter */
   /* Kopf-Keyboard (Wunsch Nutzer): Ton/Akkord klingt, bis die nächste Kopfbewegung kommt – so gehen auch lange Töne */
   kopfLoslassen(); spielerTon(i); KOPF.halte=i; tastenHalten(KOPF,letzterTon);
 }
@@ -2049,7 +2066,9 @@ function btKnopfZeigen(){ const k=$('btKnopf'); if(!k||!BT) return; const B=docu
   { const mo=$('melOben'); if(mo){ const zm=vv&&!!rot&&!!(LIED&&LIED.mel); mo.hidden=!zm; melKnopfZeigen();
     if(zm) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const a=o.getBoundingClientRect(), r=rot.getBoundingClientRect(), w=mo.offsetWidth;
       let x=a.right+12, y=a.top; if(x+w>r.left-12){ x=Math.max(12,Math.min(a.right-w,innerWidth-w-12)); y=Math.max(a.bottom,r.bottom)+10; }   /* kein Platz: unter „Von vorne“ */
-      mo.style.left=Math.round(x)+'px'; mo.style.top=Math.round(y)+'px'; kopfBoxPlatz(); })); } }
+      mo.style.left=Math.round(x)+'px'; mo.style.top=Math.round(y)+'px'; kopfBoxPlatz(); })); }
+    const so=$('stufeOben'); if(so){ so.hidden=!(mo&&!mo.hidden&&LIED&&LIED.akkAb); stufeZeigen();
+      if(!so.hidden) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const a=mo.getBoundingClientRect(); so.style.left=Math.round(Math.min(a.right+12,innerWidth-so.offsetWidth-12))+'px'; so.style.top=Math.round(a.right+12+so.offsetWidth>innerWidth-12?a.bottom+10:a.top)+'px'; kopfMitteAnordnen0(); })); } }
   requestAnimationFrame(kopfBoxPlatz); requestAnimationFrame(()=>requestAnimationFrame(kopfMitteAnordnen)); }
 /* Kopf/Augen-Vollbild (Wunsch Nutzer 08.12.2026): Kopf-Kästchen genau oben in der Mitte über der Klaviatur,
    links daneben „↺ Von vorne“ (bzw. Backing-Track), rechts daneben „🎵 Melodie“. Passt es nicht neben den roten Knopf → alte Anordnung. */
@@ -2062,7 +2081,7 @@ $('stoppOben').addEventListener('pointerdown',e=>e.stopPropagation());
 $('stoppOben').addEventListener('click',()=>{ kopfPause(!KOPF.pause); $('stoppOben').blur(); });
 function kopfMitteAnordnen0(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return;   /* Kopf-Vollbild: Stopp · Von vorne · Kästchen · Melodie zusammen mittig oben, bei wenig Platz in Zeilen (Wunsch Nutzer 08.12.2026) */
   if(!H.classList.contains('kopfVoll')||(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)){ if(kb.style.left){ kb.style.left=''; kb.style.top=''; kopfBoxPlatz(); } return; }
-  const sicht=e=>e&&!e.hidden&&e.getClientRects().length, teile=[$('stoppOben'),$('btOben'),kb,$('melOben')].filter(sicht), G=12, maxB=innerWidth-24, zeilen=[[]]; let b=0;
+  const sicht=e=>e&&!e.hidden&&e.getClientRects().length, teile=[$('stoppOben'),$('btOben'),kb,$('melOben'),$('stufeOben')].filter(sicht), G=12, maxB=innerWidth-24, zeilen=[[]]; let b=0;
   teile.forEach(e=>{ const w=e.offsetWidth, z=zeilen[zeilen.length-1]; if(z.length&&b+G+w>maxB){ zeilen.push([e]); b=w; } else { b+=(z.length?G:0)+w; z.push(e); } });
   let y=10; zeilen.forEach(z=>{ const breite=z.reduce((s2,e)=>s2+e.offsetWidth,0)+G*(z.length-1); let x=Math.max(12,Math.round((innerWidth-breite)/2)), h=0;
     z.forEach(e=>{ e.style.right='auto'; e.style.bottom='auto'; e.style.left=x+'px'; e.style.top=y+'px'; x+=e.offsetWidth+G; h=Math.max(h,e.offsetHeight); });
@@ -2071,7 +2090,7 @@ function kopfMitteAnordnen0(){ const kb=$('kopfBox'), H=document.documentElement
 /* Schmaler Bildschirm (iPhone hochkant): Kopf-Kästchen rutscht unter den roten Knopf und den Backing-Track-Knopf, statt darunter zu liegen */
 function kopfBoxPlatz(){ const kb=$('kopfBox'), H=document.documentElement; if(!kb) return; if(H.classList.contains('kopfVoll')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)) return; const vor=kb.style.top; kb.style.top='';
   if(H.classList.contains('kopfVoll')||H.classList.contains('liveKopf')){ const q=kb.getBoundingClientRect(); let unten=0;
-    if(q.width>20) ['liveAus','kopfAus','btOben','melOben'].forEach(id=>{ const e=$(id); if(!e||e.hidden||!e.getClientRects().length) return; const r=e.getBoundingClientRect();
+    if(q.width>20) ['liveAus','kopfAus','btOben','melOben','stufeOben'].forEach(id=>{ const e=$(id); if(!e||e.hidden||!e.getClientRects().length) return; const r=e.getBoundingClientRect();
       if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top-1) unten=Math.max(unten,r.bottom); });
     if(unten) kb.style.top=Math.round(unten+10)+'px'; }
   if(kb.style.top!==vor) buehneAnpassen(); }
@@ -2372,7 +2391,7 @@ function akkAnzeige(){ let a=$('akkAnzeige'); if(!a){ a=document.createElement('
   const zeig=!!(document.body.classList.contains('vollbild')&&blattAus&&blattSoll(true)&&st.spielart!=='imp'&&n&&istAkk(n.m)&&t&&t.offsetWidth&&!t.classList.contains('weg'));
   a.hidden=!zeig; if(!zeig) return;
   const r=t.getBoundingClientRect(); let oben=0;   /* freier Platz zwischen den Bedienfeldern oben und der Klaviatur */
-  ['buehne','spielOben','btOben','melOben','stoppOben','kopfBox','kopfAus','liveAus'].forEach(id=>{ const e=$(id); if(!e||!e.offsetWidth||getComputedStyle(e).visibility==='hidden') return; const q=e.getBoundingClientRect();
+  ['buehne','spielOben','btOben','melOben','stufeOben','stoppOben','kopfBox','kopfAus','liveAus'].forEach(id=>{ const e=$(id); if(!e||!e.offsetWidth||getComputedStyle(e).visibility==='hidden') return; const q=e.getBoundingClientRect();
     if(q.bottom<=r.top+2) oben=Math.max(oben,id==='buehne'?q.top:q.bottom); });
   const frei=r.top-oben-8, fs=Math.round(Math.min(120,frei/1.3));
   if(fs<26){ a.hidden=true; return; }

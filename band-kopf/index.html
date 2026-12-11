@@ -283,6 +283,16 @@
   #liveKopfKnopf[aria-pressed="true"],#liveAugenKnopf[aria-pressed="true"],#liveKnopf[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}   /* 🎹 Live spielen: mit dem Finger über die Tasten gleiten */
   #akkAnzeige{position:fixed;left:0;right:0;text-align:center;z-index:50;pointer-events:none;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 0 18px rgba(70,179,123,.85),0 2px 4px #000}   /* Akkordname über der Klaviatur (11.12.2026) */
   #akkAnzeige[hidden]{display:none}
+  #akkAnzeige .akLampe{display:inline-block;width:.62em;height:.62em;border-radius:50%;vertical-align:middle;margin:0 .32em .12em 0;background:#3a2326;border:.06em solid #6b3a3f;box-shadow:inset 0 .05em .12em rgba(0,0,0,.6)}   /* 🔴 Signalleuchte – aus = dunkel */
+  #akkAnzeige .akNext{font-size:.42em;margin-left:.45em;opacity:.75;vertical-align:middle;text-shadow:0 2px 4px #000}
+  #akkAnzeige .akName{display:inline-block;vertical-align:middle}
+  #akkAnzeige.sigBald .akLampe{animation:akBlink .5s steps(1) infinite}
+  #akkAnzeige.sigJetzt .akLampe{background:radial-gradient(circle at 35% 30%,#ffb3b5,#ff2a33 45%,#c1121b);border-color:#ff6b70;box-shadow:0 0 .35em #ff2a33,0 0 .8em rgba(255,42,51,.7)}
+  #akkAnzeige.sigJetzt .akNext{opacity:1;color:#ffd0d2;text-shadow:0 0 12px rgba(255,42,51,.9),0 2px 4px #000}
+  @keyframes akBlink{0%{background:#ff2a33;border-color:#ff6b70;box-shadow:0 0 .3em #ff2a33}50%{background:#3a2326;border-color:#6b3a3f;box-shadow:none}}
+  #tasten.sigBald{animation:tBlink .5s steps(1) infinite}
+  #tasten.sigJetzt{box-shadow:0 0 0 5px #ff2a33,0 0 24px rgba(255,42,51,.8)!important}
+  @keyframes tBlink{0%{box-shadow:0 0 0 5px #ff2a33}50%{box-shadow:none}}
   #touchPad{position:fixed;inset:0;z-index:9000;touch-action:none;background:rgba(70,179,123,.06);box-shadow:inset 0 0 0 6px rgba(70,179,123,.55);cursor:pointer;-webkit-user-select:none;user-select:none}
   #touchPad[hidden]{display:none}
   #touchPad .welle{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:rgba(70,179,123,.45);pointer-events:none}
@@ -2389,14 +2399,28 @@ var tastenWeg=false; try{ tastenWeg=localStorage.getItem('band-kopf-tasten')==='
 function akkAnzeige(){ let a=$('akkAnzeige'); if(!a){ a=document.createElement('div'); a.id='akkAnzeige'; a.setAttribute('aria-live','polite'); a.hidden=true; document.body.appendChild(a); }
   const t=$('tasten'), k0=laeuft?pos:pos-1, n=LIED&&LIED.noten&&k0>=0?LIED.noten[k0]:null;
   const zeig=!!(document.body.classList.contains('vollbild')&&blattAus&&blattSoll(true)&&st.spielart!=='imp'&&n&&istAkk(n.m)&&t&&t.offsetWidth&&!t.classList.contains('weg'));
-  a.hidden=!zeig; if(!zeig) return;
+  a.hidden=!zeig; if(!zeig){ akkSignal(); return; }
   const r=t.getBoundingClientRect(); let oben=0;   /* freier Platz zwischen den Bedienfeldern oben und der Klaviatur */
   ['buehne','spielOben','btOben','melOben','stufeOben','stoppOben','kopfBox','kopfAus','liveAus'].forEach(id=>{ const e=$(id); if(!e||!e.offsetWidth||getComputedStyle(e).visibility==='hidden') return; const q=e.getBoundingClientRect();
     if(q.bottom<=r.top+2) oben=Math.max(oben,id==='buehne'?q.top:q.bottom); });
   const frei=r.top-oben-8, fs=Math.round(Math.min(120,frei/1.3));
-  if(fs<26){ a.hidden=true; return; }
+  if(fs<26){ a.hidden=true; akkSignal(); return; }
   a.style.fontSize=fs+'px'; a.style.top=Math.round(oben+4+(frei-fs*1.25)/2)+'px';
-  const txt=akkName(n.m); if(a.textContent!==txt){ a.textContent=txt; if(a.animate) a.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'}); } }
+  if(!a.firstChild||!a.querySelector('.akName')){ a.innerHTML='<span class="akLampe" aria-hidden="true"></span><span class="akName"></span><span class="akNext"></span>'; }
+  const nm=a.querySelector('.akName'), txt=akkName(n.m), nx=LIED.noten[pos];
+  a.querySelector('.akNext').textContent=(!laeuft&&st.modus==='mit'&&nx&&istAkk(nx.m))?'→ '+akkName(nx.m):'';
+  if(nm.textContent!==txt){ nm.textContent=txt; if(nm.animate) nm.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'}); }
+  akkSignal(); }
+/* 🔴 Signalleuchte (11.12.2026, Wunsch Nutzer): in der Ansicht „nur Klaviatur“ zeigt eine rote Lampe neben dem Akkordnamen, wann der nächste Akkord dran ist –
+   blinkt kurz vorher (2 Schläge, mind. 1 s), leuchtet rot, sobald die Melodie an der Wechselstelle ist, bis der nächste Akkord gespielt wird. Ohne Platz für den Namen (iPhone) leuchtet der Rand der Klaviatur. */
+function akkSignalArt(){ if(!ctx||laeuft||st.modus!=='mit'||!melAn()||!LIED||!LIED.akkAb||MELBIS<=0||pos<=0||pos>=LIED.noten.length) return '';
+  const d=MELBIS-ctx.currentTime, vor=Math.max(1,2*sekProSchlag()); return d<=.12?'jetzt':d<=vor?'bald':''; }
+function akkSignal(){ const a=$('akkAnzeige'), t=$('tasten'); if(!t) return;
+  const sicht=!!(document.body.classList.contains('vollbild')&&blattAus&&blattSoll(true)&&st.spielart!=='imp'&&t.offsetWidth&&!t.classList.contains('weg'));
+  const art=sicht?akkSignalArt():'', mitName=!!(a&&!a.hidden);
+  if(a){ a.classList.toggle('sigBald',art==='bald'); a.classList.toggle('sigJetzt',art==='jetzt'); }
+  t.classList.toggle('sigBald',art==='bald'&&!mitName); t.classList.toggle('sigJetzt',art==='jetzt'&&!mitName);
+  if(sicht&&!akkSignal._i) akkSignal._i=setInterval(akkSignal,100); else if(!sicht&&akkSignal._i){ clearInterval(akkSignal._i); akkSignal._i=0; } }
 function tastenWegZeigen(){ const b=$('tasten'), bl=$('blatt'); if(!b) return; const an=tastenWeg&&!!bl&&!bl.hidden; b.classList.toggle('weg',an); b.setAttribute('aria-label',an?L('Klaviatur ausgeblendet – antippen zum Zeigen','Keyboard hidden – tap to show'):L('Tasten des Liedes','Song keys')); }
 $('tasten').addEventListener('pointerdown',e=>{ if(blattAus&&blattSoll(true)){ e.preventDefault(); e.stopImmediatePropagation();   /* nur Klaviatur: antippen holt die Noten zurück (zuerst die echten Noten) */
     blattAus=false; if(LIED&&LIED.blatt){ blattKug=false; try{ localStorage.setItem('band-kopf-blattart','noten'); }catch(e2){} } BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); return; }

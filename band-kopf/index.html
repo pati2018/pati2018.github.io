@@ -281,6 +281,8 @@
   #touchKnopf[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
   #btKnopf[aria-pressed="true"],#btProbe[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}
   #liveKopfKnopf[aria-pressed="true"],#liveAugenKnopf[aria-pressed="true"],#liveKnopf[aria-pressed="true"]{background:#46b37b!important;color:#fff!important;border-color:#46b37b!important}   /* 🎹 Live spielen: mit dem Finger über die Tasten gleiten */
+  #akkAnzeige{position:fixed;left:0;right:0;text-align:center;z-index:50;pointer-events:none;font-weight:800;line-height:1.25;color:#fff;text-shadow:0 0 18px rgba(70,179,123,.85),0 2px 4px #000}   /* Akkordname über der Klaviatur (11.12.2026) */
+  #akkAnzeige[hidden]{display:none}
   #touchPad{position:fixed;inset:0;z-index:9000;touch-action:none;background:rgba(70,179,123,.06);box-shadow:inset 0 0 0 6px rgba(70,179,123,.55);cursor:pointer;-webkit-user-select:none;user-select:none}
   #touchPad[hidden]{display:none}
   #touchPad .welle{position:absolute;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:rgba(70,179,123,.45);pointer-events:none}
@@ -847,8 +849,7 @@ const KLAENGE={
   spieluhr:{n:'Spieluhr',pegel:1.12}, kalimba:{n:'Kalimba',pegel:1.31}, steeldrums:{n:'Steeldrums',pegel:1.34}, epiano:{n:'E-Piano',pegel:.4},
   fmpiano:{n:'E-Piano hell (FM)',pegel:.68}, cembalo:{n:'Cembalo',pegel:1.36}, clavinet:{n:'Clavinet (Funk)',pegel:1.12},
   jazzorgel:{n:'Jazz-Orgel',pegel:.32}, rockorgel:{n:'Rock-Orgel',pegel:.52}, kirchenorgel:{n:'Kirchenorgel',pegel:.47}, harmonium:{n:'Harmonium',pegel:.35}, akkordeon:{n:'Akkordeon',pegel:.52},
-  polysynth:{n:'Poly-Synth',pegel:.81}, warmpad:{n:'Warmes Pad',pegel:.5}, fantasia:{n:'Glitzer-Pad (Fantasia)',pegel:.62}, halopad:{n:'Halo-Pad',pegel:.57},
-  chorpad:{n:'Chor-Pad',pegel:1.17}, sweeppad:{n:'Sweep-Pad',pegel:.65}, synthbrass:{n:'Synth-Bläser',pegel:.76}, saegezahn:{n:'Sägezahn-Synth',pegel:.5},
+  chor:{n:'Konzertchor „Aah“',pegel:.52}, choruuh:{n:'Chor „Uuh“',pegel:.6}, synthchor:{n:'Synth-Chor',pegel:.51}, sphaerenchor:{n:'Sphären-Chor',pegel:1.17}, solostimme:{n:'Solo-Stimme',pegel:.46},
   gitarre:{n:'Gitarre',pegel:1.36}, koto:{n:'Koto',pegel:2.2},
   overdrive:{n:'Verzerrte Gitarre (Overdrive)',pegel:.46}, distortion:{n:'Verzerrte Gitarre (Distortion)',pegel:.46},
   feedback:{n:'Verzerrte Gitarre (Feedback)',pegel:.45}, wah:{n:'Wah-Wah-Gitarre',pegel:.52},
@@ -869,7 +870,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
   const KN={klavier:'Piano',vibraphon:'Vibraphone',xylophon:'Xylophone',spieluhr:'Music box',steeldrums:'Steel drums',epiano:'Electric piano',gitarre:'Guitar',
     overdrive:'Distorted guitar (Overdrive)',distortion:'Distorted guitar (Distortion)',feedback:'Distorted guitar (Feedback)',wah:'Wah-wah guitar',floete:'Flute',blockfloete:'Recorder',
     panfloete:'Pan flute',piccolo:'Piccolo',okarina:'Ocarina',klarinette:'Clarinet',sopransax:'Soprano saxophone',altsax:'Alto saxophone',tenorsax:'Tenor saxophone',
-    violine:'Violin',viola:'Viola',cello:'Cello',kontrabass:'Double bass',streicher:'String orchestra',streicherlangsam:'Soft strings (slow attack)',pizzicato:'Plucked strings (pizzicato)',synthstreicher:'Synth strings',fmpiano:'Bright electric piano (FM)',cembalo:'Harpsichord',clavinet:'Clavinet (funk)',jazzorgel:'Jazz organ',rockorgel:'Rock organ',kirchenorgel:'Church organ',harmonium:'Harmonium',akkordeon:'Accordion',polysynth:'Poly synth',warmpad:'Warm pad',fantasia:'Sparkle pad (Fantasia)',halopad:'Halo pad',chorpad:'Choir pad',sweeppad:'Sweep pad',synthbrass:'Synth brass',saegezahn:'Sawtooth synth',
+    violine:'Violin',viola:'Viola',cello:'Cello',kontrabass:'Double bass',streicher:'String orchestra',streicherlangsam:'Soft strings (slow attack)',pizzicato:'Plucked strings (pizzicato)',synthstreicher:'Synth strings',fmpiano:'Bright electric piano (FM)',cembalo:'Harpsichord',clavinet:'Clavinet (funk)',jazzorgel:'Jazz organ',rockorgel:'Rock organ',kirchenorgel:'Church organ',harmonium:'Harmonium',akkordeon:'Accordion',chor:'Concert choir “aah”',choruuh:'Choir “ooh”',synthchor:'Synth choir',sphaerenchor:'Space choir',solostimme:'Solo voice',
     effekte:'Noises & effects','schlag-standard':'Drums Standard','schlag-rock':'Drums Rock','schlag-elektro':'Drums Electronic','schlag-808':'Drums 808','schlag-jazz':'Drums Jazz','schlag-besen':'Drums Brushes',harfe:'Harp'};
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
   /* Pop, Kadenz, Blues entfernt (Wunsch Nutzer 08.12.2026) */
@@ -1529,21 +1530,21 @@ $('lied').onchange=()=>{ st.lied=$('lied').value; merke(); liedSetzen(); $('lied
 $('aufstellung').value=st.aufstellung; $('aufstellung').onchange=()=>{ const alt=st.aufstellung; st.aufstellung=$('aufstellung').value; if(st.aufstellung==='frei'&&!(Array.isArray(st.frei)&&st.frei.length===5)) st.frei=positionen(alt).map(p=>p.map(v=>+v.toFixed(3))); merke(); schiebKnopfZeigen(); aufstellen(false); $('aufstellung').blur(); };
 // Klangauswahl in Rubriken
 const RUBRIKEN=[['🎹 Tasteninstrumente',['klavier','epiano','fmpiano','cembalo','clavinet','jazzorgel','rockorgel','kirchenorgel','harmonium','akkordeon']],
-  ['🎛 Synthesizer',['polysynth','warmpad','fantasia','halopad','chorpad','sweeppad','synthbrass','saegezahn']],
+  ['🎤 Chor & Stimmen',['chor','choruuh','synthchor','sphaerenchor','solostimme']],
   ['🎶 Schlaginstrumente (Xylophon & Co.)',['marimba','xylophon','vibraphon','spieluhr','kalimba','steeldrums']],
   ['🎸 Gitarren & Zupfinstrumente',['gitarre','harfe','koto','overdrive','distortion','feedback','wah']],
   ['🎺 Blasinstrumente',['floete','blockfloete','panfloete','piccolo','okarina','klarinette','sopransax','altsax','tenorsax']],
   ['🎻 Streichinstrumente',['synthstreicher','violine','viola','cello','kontrabass','streicher','streicherlangsam','pizzicato']],
   ['🥁 Schlagzeug',Object.keys(KLAENGE).filter(id=>KLAENGE[id].schlag==='schlag')],
   ['✨ Geräusche & Effekte',['effekte']]];
-if(EN) ['🎹 Keyboards','🎛 Synthesizers','🎶 Mallets (xylophone & co.)','🎸 Guitars & plucked strings','🎺 Wind instruments','🎻 String instruments','🥁 Drums','✨ Noises & effects'].forEach((t,i)=>RUBRIKEN[i][0]=t);
+if(EN) ['🎹 Keyboards','🎤 Choir & voices','🎶 Mallets (xylophone & co.)','🎸 Guitars & plucked strings','🎺 Wind instruments','🎻 String instruments','🥁 Drums','✨ Noises & effects'].forEach((t,i)=>RUBRIKEN[i][0]=t);
 const ks=$('klang');
 /* Klang – Akkorde (11.12.2026, Wunsch Nutzer): bei „Akkorde spielen“ nur eine kleine Auswahl – Tasteninstrumente, Marimba, Vibraphon, Gitarre, Harfe,
    Synth-Streicher, Streicher sanft, Streicher gezupft, Geräusche; kein Schlagzeug. „Lied spielen“ behält alle Klänge. Jede Art merkt sich ihren Klang (st.klang_akk / st.klang_lied). */
 const AKK_KLAENGE=new Set([...RUBRIKEN[0][1],...RUBRIKEN[1][1],'marimba','vibraphon','gitarre','harfe','synthstreicher','streicherlangsam','pizzicato','effekte']);
 /* Melodie-Klänge (11.12.2026, Wunsch Nutzer): für „Klang – Melodie“ und „Lied spielen“ – Tasten, Schlaginstrumente, Gitarren & Zupf, Blasinstrumente,
    Streicher nur Violine, Bratsche, Streichorchester, Streicher sanft; kein Schlagzeug, keine Geräusche */
-const MEL_KLAENGE=new Set([...RUBRIKEN[0][1],...RUBRIKEN[2][1],...RUBRIKEN[3][1],...RUBRIKEN[4][1],'violine','viola','streicher','streicherlangsam']);
+const MEL_KLAENGE=new Set([...RUBRIKEN[0][1],...RUBRIKEN[1][1],...RUBRIKEN[2][1],...RUBRIKEN[3][1],...RUBRIKEN[4][1],'violine','viola','streicher','streicherlangsam']);
 let KL_ART=null;
 const klangArt=()=>st.modus!=='mit'?'alle':st.wahl==='akk'?'akk':'lied';   /* alle = Einstell-Bereiche (Lied/Akkorde einspielen …) */
 const klangErlaubt=(art,id)=>art==='akk'?AKK_KLAENGE.has(id):art==='lied'?MEL_KLAENGE.has(id):true;
@@ -1644,6 +1645,7 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
   sv.style.marginTop=(liveAn||blattTH)?platz+'px':'';
   if(typeof tastenWegZeigen==='function') tastenWegZeigen();
+  if(typeof akkAnzeige==='function'){ akkAnzeige(); clearTimeout(akkAnzeige._t); akkAnzeige._t=setTimeout(akkAnzeige,750); }   /* nach dem Gleiten der Klaviatur neu ausrichten */
 }
 var anpT=0; function spaeterAnpassen(){ clearTimeout(anpT); anpT=setTimeout(buehneAnpassen,60); }
 window.addEventListener('resize',spaeterAnpassen); window.addEventListener('orientationchange',()=>setTimeout(buehneAnpassen,350));
@@ -2220,7 +2222,8 @@ function wahlSetzen(w){
   if(w==='imp') document.querySelector('#spielart [data-s="imp"]').click();
   else { document.querySelector('#spielart [data-s="fest"]').click(); const f=document.querySelector('#festZeile [data-f="1"]'); if(f) f.click(); }
   liedListe(); liedSetzen(); klangListe(); merke(); kWahlZeigen(); }
-document.querySelectorAll('#kWahl .kw').forEach(b=>b.onclick=()=>{ b.blur(); wahlSetzen(b.dataset.w); $('vollbild').click(); });   // Wahl-Knopf startet direkt das Spielen (Wunsch Nutzer 05.12.2026)
+document.querySelectorAll('#kWahl .kw').forEach(b=>b.onclick=()=>{ b.blur(); blattAus=b.dataset.w==='akk';   /* Akkorde spielen startet mit „nur Klaviatur“, Lied spielen mit Noten (Wunsch Nutzer 11.12.2026) */
+  wahlSetzen(b.dataset.w); $('vollbild').click(); });   // Wahl-Knopf startet direkt das Spielen (Wunsch Nutzer 05.12.2026)
 // Einspiel-Knöpfe oben: noch einmal tippen = zurück zur Hauptseite
 document.querySelectorAll('.top .modi button').forEach(b=>b.addEventListener('click',e=>{ if(b.dataset.m===st.modus&&b.dataset.m!=='mit'){ e.stopImmediatePropagation(); b.blur(); modus('mit'); wahlSetzen(st.wahl); } },true));
 // „▶ Spielen“: aus jedem Einstell-Bereich direkt ins Spielen (Vollbild)
@@ -2328,7 +2331,7 @@ window.addEventListener('load',()=>{ BLATT.sch=''; if(typeof buehneAnpassen==='f
     if(LIED.blatt&&!blattKug){ blattKug=true; try{ localStorage.setItem('band-kopf-blattart','kug'); }catch(e2){} } else blattAus=true;
     BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); });
   bl.addEventListener('pointercancel',()=>{ t0=null; }); }
-function tastenNaechst(){ blattMarkieren(); const box=$('tasten'); if(!box) return;   /* markiert ist immer der AKTUELLE Ton/Akkord (der zuletzt gespielte), nicht der nächste – Wunsch Nutzer */
+function tastenNaechst(){ blattMarkieren(); try{ akkAnzeige(); }catch(e){} const box=$('tasten'); if(!box) return;   /* markiert ist immer der AKTUELLE Ton/Akkord (der zuletzt gespielte), nicht der nächste – Wunsch Nutzer */
   const k0=laeuft?pos:pos-1, n=st.spielart!=='imp'&&LIED&&k0>=0&&LIED.noten[k0];
   const soll=n?(istAkk(n.m)?akkDrei(n.m):[n.m]):[];
   [...box.children].forEach((d,j)=>d.classList.toggle('naechst',!!TK[j]&&soll.includes(TK[j].m)));
@@ -2359,6 +2362,18 @@ var btHinweisT=0; function btHinweis(){ const n=performance.now(); if(n-btHinwei
 var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ if(impWartet()){ letzterTon=null; btHinweis(); return null; } letzterTon=midi; if(HOER.an&&laeuft) try{ hoerZeige(midi,wann,dauer); }catch(e){} const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
 /* Klaviatur unter den Noten antippen = aus-/einblenden (08.12.2026, Wunsch Nutzer) – der Platz bleibt, gestrichelter Rahmen zum Wiederholen */
 var tastenWeg=false; try{ tastenWeg=localStorage.getItem('band-kopf-tasten')==='weg'; }catch(e){}
+/* Akkordname über der Klaviatur (11.12.2026, Wunsch Nutzer): in der Ansicht „nur Klaviatur“ steht groß der gerade gespielte Akkord (z. B. C, Gm, C7) */
+function akkAnzeige(){ let a=$('akkAnzeige'); if(!a){ a=document.createElement('div'); a.id='akkAnzeige'; a.setAttribute('aria-live','polite'); a.hidden=true; document.body.appendChild(a); }
+  const t=$('tasten'), k0=laeuft?pos:pos-1, n=LIED&&LIED.noten&&k0>=0?LIED.noten[k0]:null;
+  const zeig=!!(document.body.classList.contains('vollbild')&&blattAus&&blattSoll(true)&&st.spielart!=='imp'&&n&&istAkk(n.m)&&t&&t.offsetWidth&&!t.classList.contains('weg'));
+  a.hidden=!zeig; if(!zeig) return;
+  const r=t.getBoundingClientRect(); let oben=0;   /* freier Platz zwischen den Bedienfeldern oben und der Klaviatur */
+  ['buehne','spielOben','btOben','melOben','stoppOben','kopfBox','kopfAus','liveAus'].forEach(id=>{ const e=$(id); if(!e||!e.offsetWidth||getComputedStyle(e).visibility==='hidden') return; const q=e.getBoundingClientRect();
+    if(q.bottom<=r.top+2) oben=Math.max(oben,id==='buehne'?q.top:q.bottom); });
+  const frei=r.top-oben-8, fs=Math.round(Math.min(120,frei/1.3));
+  if(fs<26){ a.hidden=true; return; }
+  a.style.fontSize=fs+'px'; a.style.top=Math.round(oben+4+(frei-fs*1.25)/2)+'px';
+  const txt=akkName(n.m); if(a.textContent!==txt){ a.textContent=txt; if(a.animate) a.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'}); } }
 function tastenWegZeigen(){ const b=$('tasten'), bl=$('blatt'); if(!b) return; const an=tastenWeg&&!!bl&&!bl.hidden; b.classList.toggle('weg',an); b.setAttribute('aria-label',an?L('Klaviatur ausgeblendet – antippen zum Zeigen','Keyboard hidden – tap to show'):L('Tasten des Liedes','Song keys')); }
 $('tasten').addEventListener('pointerdown',e=>{ if(blattAus&&blattSoll(true)){ e.preventDefault(); e.stopImmediatePropagation();   /* nur Klaviatur: antippen holt die Noten zurück (zuerst die echten Noten) */
     blattAus=false; if(LIED&&LIED.blatt){ blattKug=false; try{ localStorage.setItem('band-kopf-blattart','noten'); }catch(e2){} } BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); return; }

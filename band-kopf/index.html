@@ -1382,7 +1382,7 @@ function info(){
   $('info').textContent=t+(fuenf()?'  Töne: '+FIGTON.map((m,i)=>m===null?'–':tonName(m)).join(' · '):'  Dieses Lied hat '+TOENE.length+' verschiedene Töne – jede Taste klingt, der richtige Ton bringt das Lied weiter.');
 }
 function modus(m){
-  stopp(); st.modus=m; merke();
+  stopp(); st.modus=m; try{ klangListe(); }catch(e){} merke();
   document.querySelectorAll('.modi button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
   impStop(); const ein=m==='auf'||m==='akk'||m==='lieder'||m==='imp';
   $('aufPanel').hidden=m!=='auf'; $('akkPanel').hidden=m!=='akk'; $('impPanel').hidden=m!=='imp'; if(m==='imp') impLaden(); document.body.classList.toggle('einspielen',ein); $('buehnenBox').setAttribute('aria-hidden',ein); $('meinePanel').hidden=m!=='lieder';
@@ -1532,11 +1532,22 @@ const RUBRIKEN=[['🎹 Tasteninstrumente',['klavier','epiano']],
   ['🥁 Schlagzeug',Object.keys(KLAENGE).filter(id=>KLAENGE[id].schlag==='schlag')],
   ['✨ Geräusche & Effekte',['effekte']]];
 if(EN) ['🎹 Keyboards','🎶 Mallets (xylophone & co.)','🎸 Guitars & plucked strings','🎺 Wind instruments','🎻 String instruments','🥁 Drums','✨ Noises & effects'].forEach((t,i)=>RUBRIKEN[i][0]=t);
-const ks=$('klang'), schonDrin=new Set();
-for(const [titel,ids] of RUBRIKEN){ const og=document.createElement('optgroup'); og.label=titel; ids.forEach(id=>{ if(KLAENGE[id]){ og.appendChild(new Option(KLAENGE[id].n,id)); schonDrin.add(id); } }); ks.appendChild(og); }
-for(const id in KLAENGE) if(!schonDrin.has(id)) ks.appendChild(new Option(KLAENGE[id].n,id));   /* falls ein neuer Klang noch keine Rubrik hat */
-ks.value=st.klang;
-ks.onchange=()=>{ st.klang=ks.value; merke(); audio(); ladeKlang(st.klang); klavierBeschriften(); info(); ks.blur(); };
+const ks=$('klang');
+/* Klang – Akkorde (11.12.2026, Wunsch Nutzer): bei „Akkorde spielen“ nur eine kleine Auswahl – Tasteninstrumente, Marimba, Vibraphon, Gitarre, Harfe,
+   Synth-Streicher, Streicher sanft, Streicher gezupft, Geräusche; kein Schlagzeug. „Lied spielen“ behält alle Klänge. Jede Art merkt sich ihren Klang (st.klang_akk / st.klang_lied). */
+const AKK_KLAENGE=new Set(['klavier','epiano','marimba','vibraphon','gitarre','harfe','synthstreicher','streicherlangsam','pizzicato','effekte']);
+let KL_ART=null;
+const klangArt=()=>st.modus==='mit'&&st.wahl==='akk'?'akk':'lied';
+function klangListe(){ const art=klangArt(); if(art===KL_ART&&ks.options.length) return;
+  if(KL_ART) st['klang_'+KL_ART]=st.klang; KL_ART=art; const ok=id=>art!=='akk'||AKK_KLAENGE.has(id);
+  ks.innerHTML=''; const schonDrin=new Set();
+  for(const [titel,ids] of RUBRIKEN){ const og=document.createElement('optgroup'); og.label=titel; ids.forEach(id=>{ if(KLAENGE[id]){ schonDrin.add(id); if(ok(id)) og.appendChild(new Option(KLAENGE[id].n,id)); } }); if(og.children.length) ks.appendChild(og); }
+  for(const id in KLAENGE) if(!schonDrin.has(id)&&ok(id)) ks.appendChild(new Option(KLAENGE[id].n,id));   /* falls ein neuer Klang noch keine Rubrik hat */
+  let k=st['klang_'+art]; if(!k||!ok(k)) k=ok(st.klang)?st.klang:'klavier';
+  if(k!==st.klang){ st.klang=k; merke(); if(ctx) ladeKlang(k); try{ klavierBeschriften(); }catch(e){} }
+  ks.value=st.klang; }
+klangListe();
+ks.onchange=()=>{ st.klang=ks.value; st['klang_'+klangArt()]=st.klang; merke(); audio(); ladeKlang(st.klang); klavierBeschriften(); info(); ks.blur(); };
 /* 🔊 Vorhören (Wunsch Nutzer 07.12.2026): kurze Tonfolge mit dem eingestellten Klang – beim Improvisieren aus der eingestellten Skala */
 const PROBE={t:[]};
 async function klangProbe(){ const k=$('klangProbe'); k.blur(); PROBE.t.forEach(clearTimeout); PROBE.t=[];
@@ -2198,7 +2209,7 @@ function wahlSetzen(w){
   if(st.modus!=='mit') modus('mit');
   if(w==='imp') document.querySelector('#spielart [data-s="imp"]').click();
   else { document.querySelector('#spielart [data-s="fest"]').click(); const f=document.querySelector('#festZeile [data-f="1"]'); if(f) f.click(); }
-  liedListe(); liedSetzen(); merke(); kWahlZeigen(); }
+  liedListe(); liedSetzen(); klangListe(); merke(); kWahlZeigen(); }
 document.querySelectorAll('#kWahl .kw').forEach(b=>b.onclick=()=>{ b.blur(); wahlSetzen(b.dataset.w); $('vollbild').click(); });   // Wahl-Knopf startet direkt das Spielen (Wunsch Nutzer 05.12.2026)
 // Einspiel-Knöpfe oben: noch einmal tippen = zurück zur Hauptseite
 document.querySelectorAll('.top .modi button').forEach(b=>b.addEventListener('click',e=>{ if(b.dataset.m===st.modus&&b.dataset.m!=='mit'){ e.stopImmediatePropagation(); b.blur(); modus('mit'); wahlSetzen(st.wahl); } },true));

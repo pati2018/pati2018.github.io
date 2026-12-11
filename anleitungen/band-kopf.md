@@ -37,6 +37,8 @@ In der Mitte steht das große Kopf-Keyboard-Logo mit grünem Rahmen. Im Rahmen, 
 - **🎵 Lied spielen** – Auf den Tasten stehen die Tonnamen. Jede Kopfbewegung spielt den nächsten Ton, der gespielte Ton leuchtet grün.
 - **🎸 Akkorde spielen** – jede Kopfbewegung spielt den nächsten Akkord. Der aktuelle Akkord ist grün – alle seine Tasten.
 
+**🎸 Klang – Akkorde:** Bei „Akkorde spielen“ gibt es eine kleine, passende Auswahl: Klavier, E-Piano, Marimba, Vibraphon, Gitarre, Harfe, Synth-Streicher, Streicher sanft, Streicher gezupft und Geräusche & Effekte. Schlagzeug gibt es dort nicht. Bei „Lied spielen“ stehen weiter alle Klänge zur Wahl. Jede Art merkt sich ihren Klang.
+
 **🟢🟡🔴 Schwierigkeit der Akkord-Lieder:** Bei „Akkorde spielen“ stehen die Lieder in drei Gruppen. **🟢 Leicht**: Der Akkord wechselt höchstens einmal pro Takt (z. B. Jingle Bells, Stille Nacht). **🟡 Mittel**: Der Akkord wechselt auch schon nach einem halben Takt. **🔴 Schwer**: Schnelle Wechsel mitten im Takt (z. B. Happy Birthday, Schneeflöckchen). Tipp: Mit Leicht anfangen und das Tempo mit **−** langsamer stellen.
 
 

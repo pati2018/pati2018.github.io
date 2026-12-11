@@ -2409,9 +2409,9 @@ function akkAnzeige(){ let a=$('akkAnzeige'); if(!a){ a=document.createElement('
   if(nm.textContent!==txt){ nm.textContent=txt; if(nm.animate) nm.animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'}); }
   akkSignal(); }
 /* 🔴 Signalleuchte (11.12.2026, Wunsch Nutzer): in der Ansicht „nur Klaviatur“ zeigt eine rote Lampe neben dem Akkordnamen, wann der nächste Akkord dran ist –
-   geht kurz vorher an (2 Schläge, mind. 1 s; kein Blinken – Wunsch Nutzer), bleibt an, bis der nächste Akkord gespielt wird. Ohne Platz für den Namen (iPhone) leuchtet der Rand der Klaviatur. */
+   geht kurz vorher an (1 Schlag, mind. 0,5 s – 2 Schläge waren zu früh; kein Blinken – Wunsch Nutzer), bleibt an, bis der nächste Akkord gespielt wird. Ohne Platz für den Namen (iPhone) leuchtet der Rand der Klaviatur. */
 function akkSignalArt(){ if(!ctx||laeuft||st.modus!=='mit'||!melAn()||!LIED||!LIED.akkAb||MELBIS<=0||pos<=0||pos>=LIED.noten.length) return '';
-  const d=MELBIS-ctx.currentTime, vor=Math.max(1,2*sekProSchlag()); return d<=.12?'jetzt':d<=vor?'bald':''; }
+  const d=MELBIS-ctx.currentTime, vor=Math.max(.5,sekProSchlag()); return d<=.12?'jetzt':d<=vor?'bald':''; }
 function akkSignal(){ const a=$('akkAnzeige'), t=$('tasten'); if(!t) return;
   const sicht=!!(document.body.classList.contains('vollbild')&&blattAus&&blattSoll(true)&&st.spielart!=='imp'&&t.offsetWidth&&!t.classList.contains('weg'));
   const art=sicht?akkSignalArt():'', mitName=!!(a&&!a.hidden);

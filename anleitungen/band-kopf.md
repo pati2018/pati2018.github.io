@@ -80,3 +80,5 @@ Unter **„🎸 Akkorde einspielen“** gibt es oben zwei Knöpfe: **„🎸 Ohn
 ## 💡 Ideen und Verbesserungen
 
 Auf der Startseite steht unten neben „☕ Einen Kaffee ausgeben“ der Knopf **„💡 Idee oder Verbesserung mailen“**. Er öffnet dein E-Mail-Programm mit fertigem Betreff – schreib einfach deinen Vorschlag hinein und, wenn du magst, auf welchem Gerät (iPad, iPhone, PC) du spielst. Jeder Vorschlag hilft, das Kopf-Keyboard besser zu machen.
+
+Wer **„☕ Einen Kaffee ausgeben“** antippt, kommt zu PayPal. Dort kann man beim Bezahlen auch eine **Nachricht** dazuschreiben – darauf weist ein kleiner Satz unter dem Knopf hin.

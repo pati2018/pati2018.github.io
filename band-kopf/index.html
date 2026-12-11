@@ -1191,7 +1191,7 @@ function tempoLive(){ if(!laeuft||!VS||!ctx||!plan.length) return;   /* läuft d
   const warte=Math.max(0,ab-jetzt)*VS.sp; vorspielenAb(ab,Math.max(.05,warte*sekProSchlag()/VS.sp),Math.max(jetzt+.05,VSG.m+1e-3)); }
 function stopp(){ impStop(); melStopp(); plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); plan=[]; if(ctx) stimmen.forEach((v,i)=>{ if(v){ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,.05); v.s.stop(ctx.currentTime+.3); }catch(e){} stimmen[i]=null; } }); clearTimeout(timer); laeuft=false; $('start').textContent=st.modus==='mit'?'↺ Von vorne':'▶ Start'; }
 // ---------- Begleiten: Melodie läuft leise mit und wartet auf den nächsten Akkord ----------
-const melKlangId=()=>(KLAENGE[st.melKlang]&&!KLAENGE[st.melKlang].schlag)?st.melKlang:'floete'; let melTo=[];   /* Klang – Melodie, Standard Flöte (Wunsch Nutzer 08.12.2026) */
+const melKlangId=()=>(KLAENGE[st.melKlang]&&MEL_KLAENGE.has(st.melKlang))?st.melKlang:'floete'; let melTo=[];   /* Klang – Melodie, Standard Flöte (Wunsch Nutzer 08.12.2026) */
 function melAn(){ return !!(LIED&&LIED.mel&&st.melodieAn!==false); }
 function melStopp(){ melTo.forEach(clearTimeout); melTo=[]; }
 function melSpielen(von,bis,t0,immer){ if(!(immer?!!(LIED&&LIED.mel):melAn())) return;   /* immer = Vorspielen: Melodie und Akkorde immer zusammen (Wunsch Nutzer) */ if(!puffer[melKlangId()]) ladeKlang(melKlangId()); const sp=sekProSchlag();
@@ -1536,13 +1536,18 @@ const ks=$('klang');
 /* Klang – Akkorde (11.12.2026, Wunsch Nutzer): bei „Akkorde spielen“ nur eine kleine Auswahl – Tasteninstrumente, Marimba, Vibraphon, Gitarre, Harfe,
    Synth-Streicher, Streicher sanft, Streicher gezupft, Geräusche; kein Schlagzeug. „Lied spielen“ behält alle Klänge. Jede Art merkt sich ihren Klang (st.klang_akk / st.klang_lied). */
 const AKK_KLAENGE=new Set(['klavier','epiano','marimba','vibraphon','gitarre','harfe','synthstreicher','streicherlangsam','pizzicato','effekte']);
+/* Melodie-Klänge (11.12.2026, Wunsch Nutzer): für „Klang – Melodie“ und „Lied spielen“ – Tasten, Schlaginstrumente, Gitarren & Zupf, Blasinstrumente,
+   Streicher nur Violine, Bratsche, Streichorchester, Streicher sanft; kein Schlagzeug, keine Geräusche */
+const MEL_KLAENGE=new Set([...RUBRIKEN[0][1],...RUBRIKEN[1][1],...RUBRIKEN[2][1],...RUBRIKEN[3][1],'violine','viola','streicher','streicherlangsam']);
 let KL_ART=null;
-const klangArt=()=>st.modus==='mit'&&st.wahl==='akk'?'akk':'lied';
+const klangArt=()=>st.modus!=='mit'?'alle':st.wahl==='akk'?'akk':'lied';   /* alle = Einstell-Bereiche (Lied/Akkorde einspielen …) */
+const klangErlaubt=(art,id)=>art==='akk'?AKK_KLAENGE.has(id):art==='lied'?MEL_KLAENGE.has(id):true;
+function klangOptionen(sel,ok){ sel.innerHTML=''; const schonDrin=new Set();
+  for(const [titel,ids] of RUBRIKEN){ const og=document.createElement('optgroup'); og.label=titel; ids.forEach(id=>{ if(KLAENGE[id]){ schonDrin.add(id); if(ok(id)) og.appendChild(new Option(KLAENGE[id].n,id)); } }); if(og.children.length) sel.appendChild(og); }
+  for(const id in KLAENGE) if(!schonDrin.has(id)&&ok(id)) sel.appendChild(new Option(KLAENGE[id].n,id)); }   /* falls ein neuer Klang noch keine Rubrik hat */
 function klangListe(){ const art=klangArt(); if(art===KL_ART&&ks.options.length) return;
-  if(KL_ART) st['klang_'+KL_ART]=st.klang; KL_ART=art; const ok=id=>art!=='akk'||AKK_KLAENGE.has(id);
-  ks.innerHTML=''; const schonDrin=new Set();
-  for(const [titel,ids] of RUBRIKEN){ const og=document.createElement('optgroup'); og.label=titel; ids.forEach(id=>{ if(KLAENGE[id]){ schonDrin.add(id); if(ok(id)) og.appendChild(new Option(KLAENGE[id].n,id)); } }); if(og.children.length) ks.appendChild(og); }
-  for(const id in KLAENGE) if(!schonDrin.has(id)&&ok(id)) ks.appendChild(new Option(KLAENGE[id].n,id));   /* falls ein neuer Klang noch keine Rubrik hat */
+  if(KL_ART) st['klang_'+KL_ART]=st.klang; KL_ART=art; const ok=id=>klangErlaubt(art,id);
+  klangOptionen(ks,ok);
   let k=st['klang_'+art]; if(!k||!ok(k)) k=ok(st.klang)?st.klang:'klavier';
   if(k!==st.klang){ st.klang=k; merke(); if(ctx) ladeKlang(k); try{ klavierBeschriften(); }catch(e){} }
   ks.value=st.klang; }
@@ -1576,7 +1581,7 @@ $('hall').value=st.hall; hallZeigen(); $('hall').oninput=()=>{ st.hall=+$('hall'
 /* Klang – Melodie (Wunsch Nutzer 08.12.2026): eigener Klang + Vorhören + Hall für die Melodie bei Akkordfolgen mit Melodie */
 function melKlangZeigen(){ bpmZeigen(); const mit=!!(LIED&&LIED.mel&&LIED.akk); const m=$('melKlangLabel'); if(m) m.hidden=!mit; document.body.classList.toggle('mitMel',mit);
   const kn=$('klangName'); if(kn) kn.textContent=mit?L('Klang – Akkorde','Sound – chords'):L('Klang','Sound'); }
-{ const mk=$('melKlang'); [...$('klang').children].forEach(n=>{ const c=n.cloneNode(true); if(c.tagName==='OPTGROUP'&&[...c.children].every(o=>KLAENGE[o.value]&&KLAENGE[o.value].schlag)) return; if(c.tagName==='OPTGROUP') [...c.children].forEach(o=>{ if(KLAENGE[o.value]&&KLAENGE[o.value].schlag) o.remove(); }); else if(KLAENGE[c.value]&&KLAENGE[c.value].schlag) return; mk.appendChild(c); });
+{ const mk=$('melKlang'); klangOptionen(mk,id=>MEL_KLAENGE.has(id));   /* Klang – Melodie: nur Melodie-Klänge (Wunsch Nutzer 11.12.2026) */
   mk.value=melKlangId(); mk.onchange=()=>{ st.melKlang=mk.value; merke(); audio(); ladeKlang(st.melKlang); mk.blur(); }; }
 function melHallZeigen(){ const v=st.melHall==null?20:st.melHall; $('melHallWert').textContent=v+' %'; if(mwet) mwet.gain.setTargetAtTime(melHallWert(),ctx.currentTime,.05); }
 $('melHall').value=st.melHall==null?20:st.melHall; melHallZeigen(); $('melHall').oninput=()=>{ st.melHall=+$('melHall').value; merke(); melHallZeigen(); };

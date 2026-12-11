@@ -289,7 +289,8 @@
   #akkAnzeige .akLampe{width:.85em;height:.85em;margin:0}
   #akkAnzeige.sigBald .akLampe,#akkAnzeige.sigJetzt .akLampe{background:radial-gradient(circle at 35% 30%,#ffb3b5,#ff2a33 45%,#c1121b);border-color:#ff6b70;box-shadow:0 0 .35em #ff2a33,0 0 .8em rgba(255,42,51,.7)}
   #akkAnzeige.sigBald .akNext,#akkAnzeige.sigJetzt .akNext{opacity:1;color:#ffd0d2;text-shadow:0 0 12px rgba(255,42,51,.9),0 2px 4px #000}
-  #akkAnzeige{display:none!important}   /* keine Lampe, keine Akkordnamen über der Klaviatur – stattdessen werden die grünen Tasten rot (Wunsch Nutzer 11.12.2026) */
+  #akkAnzeige{display:none!important}
+  body.liedKlein #tasten .ta b,body.liedKlein #tasten .ta small,body.liedKlein #tasten .ta .nr{display:none}   /* Lied spielen: Tasten ohne Beschriftung */   /* keine Lampe, keine Akkordnamen über der Klaviatur – stattdessen werden die grünen Tasten rot (Wunsch Nutzer 11.12.2026) */
   #tasten.sigBald .ta.w.naechst,#tasten.sigJetzt .ta.w.naechst,#tasten.sigBald .ta.w.an,#tasten.sigJetzt .ta.w.an{background:linear-gradient(#ff7a80,#e5262f);color:#3a0507}
   #tasten.sigBald .ta.s.naechst,#tasten.sigJetzt .ta.s.naechst,#tasten.sigBald .ta.s.an,#tasten.sigJetzt .ta.s.an{background:linear-gradient(#f0444c,#a3131a);color:#fff}
 
@@ -1670,7 +1671,8 @@ function buehneAnpassen(){   /* Kopf-Keyboard: Bühne füllt den freien Platz, d
   let blattTH=0; { const p0=liveAn?platz:10, bl=$('blatt'), av=frei-p0-14, th=Math.round(Math.min(190,Math.max(100,av*.26))), gap=18, bh=av-th-gap-6, an=blattSoll()&&bh>=(LIED&&(!LIED.blatt||blattKug)&&LIED.mel?90:140); if(an){   /* große Noten oben, darunter mit Abstand eine viel kleinere Klaviatur, ganz zu sehen (Wunsch Nutzer 08.12.2026) */
       bl.hidden=false; bl.style.top=Math.round(r.top+p0)+'px'; bl.style.left=Math.round(r.left+6)+'px'; bl.style.width=Math.round(r.width-12)+'px'; bl.style.height=bh+'px';
       platz=p0+bh+gap; blattTH=th; kw=Math.min(kw,th/3.4); } else if(!bl.hidden){ bl.hidden=true; } if(an) blattZeigen(); }
-  if(!blattTH&&blattAus&&blattSoll(true)){ const th=Math.round(Math.min(200,Math.max(100,(frei-platz)*.32))); kw=Math.min(kw,th/3.4,r.width*(innerWidth<700?.8:.9)/weisse); blattTH=th;   /* „nur Klaviatur“ (Noten weggetippt): nicht riesig, mittelgroß – Wunsch Nutzer 09.12.2026 */
+  const liedKl=liedKlein(); document.body.classList.toggle('liedKlein',liedKl);
+  if(!blattTH&&((blattAus&&blattSoll(true))||liedKl)){ const th=Math.round(Math.min(200,Math.max(100,(frei-platz)*(liedKl&&!liveAn?.27:.32))));   /* Lied spielen hat eine Zeile weniger oben → gleich große Tasten wie bei Akkorde spielen */ kw=Math.min(kw,th/3.4,r.width*(innerWidth<700?.8:.9)/weisse); blattTH=th;   /* „nur Klaviatur“ (Noten weggetippt): nicht riesig, mittelgroß – Wunsch Nutzer 09.12.2026 */
     { const p0=liveAn?platz:10, av=frei-p0-14, thN=Math.min(190,Math.max(100,av*.26)), bh=av-thN-24, T=Math.max(p0,p0+bh/2-th/2); platz=Math.round(2*T-frei+th); } }   /* Mitte des Noten-Bereichs (Bühne zentriert per Flex: Rand = 2·Ziel − Höhe + Klaviatur) */   /* genau in die Mitte, wo sonst Noten/Kugeln stehen (Wunsch Nutzer 09.12.2026) */
   if(sv._aus0!==blattAus){ if(sv._aus0!==undefined){ sv.classList.add('gleit'); clearTimeout(sv._gT); sv._gT=setTimeout(()=>sv.classList.remove('gleit'),800); } sv._aus0=blattAus; }   /* Klaviatur gleitet sanft hoch bzw. zurück */
   sv.style.width=Math.round(kw*weisse)+'px'; sv.style.height=Math.round(blattTH?blattTH:liveAn?Math.max(Math.min(kw*3,frei-platz-14),frei-rand-platz-14):kw*4.2)+'px';   /* Live spielen: Tasten so hoch wie möglich, oben Platz für den roten Knopf */
@@ -2318,6 +2320,8 @@ function blattAbc(B,akkAb,namen,proZeile){
   zeilen.forEach(z=>{ abc+=z.musik.replace(/^\s*\|?\s*/,'')+'\n'; if(hatText){ let w=''; z.text.forEach(tk=>{ w+=(w===''||w.endsWith('-')?'':' ')+tk; }); abc+='w: '+w+'\n'; } });
   return {abc,st};
 }
+/* Lied spielen (11.12.2026, Wunsch Nutzer): Klaviatur so groß wie bei „Akkorde spielen“ (nur Klaviatur) und ohne Tonnamen auf den Tasten */
+function liedKlein(){ const H=document.documentElement, B=document.body; return B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.wahl==='lied'&&st.spielart!=='imp'&&!H.classList.contains('tpAn')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!(LIED&&LIED.akk); }
 function blattSoll(ohneAus){ const H=document.documentElement, B=document.body; return (ohneAus||!blattAus)&&!B.classList.contains('einspielen')&&!H.classList.contains('tpAn')&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an)&&!!(LIED&&(LIED.blatt||LIED.mel)&&LIED.akk)&&st.spielart!=='imp'&&document.body.classList.contains('vollbild'); }
 const BLATT={sch:'',el:[],k:-2};
 var blattKug=false; try{ blattKug=localStorage.getItem('band-kopf-blattart')==='kug'; }catch(e){}   /* Lieder mit Noten: true = Kugel-Ansicht */

@@ -37,7 +37,7 @@ In der Mitte steht das große Kopf-Keyboard-Logo mit grünem Rahmen. Im Rahmen, 
 - **🎵 Lied spielen** – Auf den Tasten stehen die Tonnamen. Jede Kopfbewegung spielt den nächsten Ton, der gespielte Ton leuchtet grün.
 - **🎸 Akkorde spielen** – jede Kopfbewegung spielt den nächsten Akkord. Der aktuelle Akkord ist grün – alle seine Tasten.
 
-**🎸 Klang – Akkorde:** Bei „Akkorde spielen“ gibt es eine kleine, passende Auswahl: Klavier, E-Piano, Marimba, Vibraphon, Gitarre, Harfe, Synth-Streicher, Streicher sanft, Streicher gezupft und Geräusche & Effekte. Schlagzeug gibt es dort nicht. **🎵 Klang – Melodie** (bei „Akkorde spielen“) und der Klang bei **„Lied spielen“** bieten: alle Tasteninstrumente, Schlaginstrumente (Marimba, Xylophon & Co.), Gitarren & Zupfinstrumente, Blasinstrumente und bei den Streichern Violine, Bratsche, Streichorchester und Streicher sanft – ohne Schlagzeug und Geräusche. Beim Einspielen stehen weiter alle Klänge zur Wahl. Jede Art merkt sich ihren Klang.
+**🎸 Klang – Akkorde:** Bei „Akkorde spielen“ gibt es eine kleine, passende Auswahl: alle Tasteninstrumente (Klavier, E-Piano, E-Piano hell, Cembalo, Clavinet, Jazz-Orgel, Rock-Orgel, Kirchenorgel, Harmonium, Akkordeon), Marimba, Vibraphon, Gitarre, Harfe, Synth-Streicher, Streicher sanft, Streicher gezupft und Geräusche & Effekte. Schlagzeug gibt es dort nicht. **🎵 Klang – Melodie** (bei „Akkorde spielen“) und der Klang bei **„Lied spielen“** bieten: alle Tasteninstrumente, Schlaginstrumente (Marimba, Xylophon & Co.), Gitarren & Zupfinstrumente, Blasinstrumente und bei den Streichern Violine, Bratsche, Streichorchester und Streicher sanft – ohne Schlagzeug und Geräusche. Beim Einspielen stehen weiter alle Klänge zur Wahl. Jede Art merkt sich ihren Klang.
 
 **🟢🟡🔴 Schwierigkeit der Akkord-Lieder:** Bei „Akkorde spielen“ stehen die Lieder in drei Gruppen. **🟢 Leicht**: Der Akkord wechselt höchstens einmal pro Takt (z. B. Jingle Bells, Stille Nacht). **🟡 Mittel**: Der Akkord wechselt auch schon nach einem halben Takt. **🔴 Schwer**: Schnelle Wechsel mitten im Takt (z. B. Happy Birthday, Schneeflöckchen). Tipp: Mit Leicht anfangen und das Tempo mit **−** langsamer stellen.
 
@@ -80,5 +80,3 @@ Unter **„🎸 Akkorde einspielen“** gibt es oben zwei Knöpfe: **„🎸 Ohn
 ## 💡 Ideen und Verbesserungen
 
 Auf der Startseite steht unten neben „☕ Einen Kaffee ausgeben“ der Knopf **„💡 Idee oder Verbesserung mailen“**. Er öffnet dein E-Mail-Programm mit fertigem Betreff – schreib einfach deinen Vorschlag hinein und, wenn du magst, auf welchem Gerät (iPad, iPhone, PC) du spielst. Jeder Vorschlag hilft, das Kopf-Keyboard besser zu machen.
-
-Wer **„☕ Einen Kaffee ausgeben“** antippt, kommt zu PayPal. Dort kann man beim Bezahlen auch eine **Nachricht** dazuschreiben – darauf weist ein kleiner Satz unter dem Knopf hin.

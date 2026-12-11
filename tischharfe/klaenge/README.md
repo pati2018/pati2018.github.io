@@ -29,3 +29,7 @@ Dateien `55.mp3` … `84.mp3` = Klaviertasten g bis c‴, jede Taste ein Schlagi
 **Streichinstrumente (SoundWhacker Band, Kopf- und Touch-Keyboard, 07.12.2026):** `violine/` (Violin, 0:40), `viola/` (0:41), `cello/` (0:42),
 `kontrabass/` (Contrabass, 0:43), `streicher/` (String Ensemble, 0:48), `streicherlangsam/` (Slow Strings, 0:49), `pizzicato/` (0:45, nur 2,5 s lang),
 `synthstreicher/` (Synth Strings, 0:50) – aus **GeneralUser GS v2.0**, gleiche Töne (54–81) und Aufbereitung wie oben, je ca. 6 s lang.
+
+**Tasteninstrumente (Kopf-Keyboard, 11.12.2026):** `fmpiano/` (FM-E-Piano, 0:5), `cembalo/` (Harpsichord, 0:6), `clavinet/` (0:7), `jazzorgel/` (Drawbar Organ, 0:16),
+`rockorgel/` (Rock Organ, 0:18), `kirchenorgel/` (Church Organ, 0:19), `harmonium/` (Reed Organ, 0:20), `akkordeon/` (Accordion, 0:21) – aus **GeneralUser GS v2.0**
+mit fluidsynth (ohne Hall/Chorus) gerendert, gleiche Töne (54–81) und Aufbereitung wie oben; Orgeln, Harmonium und Akkordeon ca. 5,5 s lang.

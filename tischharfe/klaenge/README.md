@@ -33,3 +33,6 @@ Dateien `55.mp3` … `84.mp3` = Klaviertasten g bis c‴, jede Taste ein Schlagi
 **Tasteninstrumente (Kopf-Keyboard, 11.12.2026):** `fmpiano/` (FM-E-Piano, 0:5), `cembalo/` (Harpsichord, 0:6), `clavinet/` (0:7), `jazzorgel/` (Drawbar Organ, 0:16),
 `rockorgel/` (Rock Organ, 0:18), `kirchenorgel/` (Church Organ, 0:19), `harmonium/` (Reed Organ, 0:20), `akkordeon/` (Accordion, 0:21) – aus **GeneralUser GS v2.0**
 mit fluidsynth (ohne Hall/Chorus) gerendert, gleiche Töne (54–81) und Aufbereitung wie oben; Orgeln, Harmonium und Akkordeon ca. 5,5 s lang.
+
+**Synthesizer (Kopf-Keyboard, 11.12.2026):** `polysynth/` (0:90), `warmpad/` (Warm Pad, 0:89), `fantasia/` (0:88), `halopad/` (0:94), `chorpad/` (Choir Pad, 0:91),
+`sweeppad/` (0:95), `synthbrass/` (Synth Brass, 0:62), `saegezahn/` (Saw Lead, 0:81) – aus **GeneralUser GS v2.0** mit fluidsynth, gleiche Aufbereitung, ca. 5–8 s lang.

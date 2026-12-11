@@ -847,6 +847,8 @@ const KLAENGE={
   spieluhr:{n:'Spieluhr',pegel:1.12}, kalimba:{n:'Kalimba',pegel:1.31}, steeldrums:{n:'Steeldrums',pegel:1.34}, epiano:{n:'E-Piano',pegel:.4},
   fmpiano:{n:'E-Piano hell (FM)',pegel:.68}, cembalo:{n:'Cembalo',pegel:1.36}, clavinet:{n:'Clavinet (Funk)',pegel:1.12},
   jazzorgel:{n:'Jazz-Orgel',pegel:.32}, rockorgel:{n:'Rock-Orgel',pegel:.52}, kirchenorgel:{n:'Kirchenorgel',pegel:.47}, harmonium:{n:'Harmonium',pegel:.35}, akkordeon:{n:'Akkordeon',pegel:.52},
+  polysynth:{n:'Poly-Synth',pegel:.81}, warmpad:{n:'Warmes Pad',pegel:.5}, fantasia:{n:'Glitzer-Pad (Fantasia)',pegel:.62}, halopad:{n:'Halo-Pad',pegel:.57},
+  chorpad:{n:'Chor-Pad',pegel:1.17}, sweeppad:{n:'Sweep-Pad',pegel:.65}, synthbrass:{n:'Synth-Bläser',pegel:.76}, saegezahn:{n:'Sägezahn-Synth',pegel:.5},
   gitarre:{n:'Gitarre',pegel:1.36}, koto:{n:'Koto',pegel:2.2},
   overdrive:{n:'Verzerrte Gitarre (Overdrive)',pegel:.46}, distortion:{n:'Verzerrte Gitarre (Distortion)',pegel:.46},
   feedback:{n:'Verzerrte Gitarre (Feedback)',pegel:.45}, wah:{n:'Wah-Wah-Gitarre',pegel:.52},
@@ -867,7 +869,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
   const KN={klavier:'Piano',vibraphon:'Vibraphone',xylophon:'Xylophone',spieluhr:'Music box',steeldrums:'Steel drums',epiano:'Electric piano',gitarre:'Guitar',
     overdrive:'Distorted guitar (Overdrive)',distortion:'Distorted guitar (Distortion)',feedback:'Distorted guitar (Feedback)',wah:'Wah-wah guitar',floete:'Flute',blockfloete:'Recorder',
     panfloete:'Pan flute',piccolo:'Piccolo',okarina:'Ocarina',klarinette:'Clarinet',sopransax:'Soprano saxophone',altsax:'Alto saxophone',tenorsax:'Tenor saxophone',
-    violine:'Violin',viola:'Viola',cello:'Cello',kontrabass:'Double bass',streicher:'String orchestra',streicherlangsam:'Soft strings (slow attack)',pizzicato:'Plucked strings (pizzicato)',synthstreicher:'Synth strings',fmpiano:'Bright electric piano (FM)',cembalo:'Harpsichord',clavinet:'Clavinet (funk)',jazzorgel:'Jazz organ',rockorgel:'Rock organ',kirchenorgel:'Church organ',harmonium:'Harmonium',akkordeon:'Accordion',
+    violine:'Violin',viola:'Viola',cello:'Cello',kontrabass:'Double bass',streicher:'String orchestra',streicherlangsam:'Soft strings (slow attack)',pizzicato:'Plucked strings (pizzicato)',synthstreicher:'Synth strings',fmpiano:'Bright electric piano (FM)',cembalo:'Harpsichord',clavinet:'Clavinet (funk)',jazzorgel:'Jazz organ',rockorgel:'Rock organ',kirchenorgel:'Church organ',harmonium:'Harmonium',akkordeon:'Accordion',polysynth:'Poly synth',warmpad:'Warm pad',fantasia:'Sparkle pad (Fantasia)',halopad:'Halo pad',chorpad:'Choir pad',sweeppad:'Sweep pad',synthbrass:'Synth brass',saegezahn:'Sawtooth synth',
     effekte:'Noises & effects','schlag-standard':'Drums Standard','schlag-rock':'Drums Rock','schlag-elektro':'Drums Electronic','schlag-808':'Drums 808','schlag-jazz':'Drums Jazz','schlag-besen':'Drums Brushes',harfe:'Harp'};
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
   /* Pop, Kadenz, Blues entfernt (Wunsch Nutzer 08.12.2026) */
@@ -1527,20 +1529,21 @@ $('lied').onchange=()=>{ st.lied=$('lied').value; merke(); liedSetzen(); $('lied
 $('aufstellung').value=st.aufstellung; $('aufstellung').onchange=()=>{ const alt=st.aufstellung; st.aufstellung=$('aufstellung').value; if(st.aufstellung==='frei'&&!(Array.isArray(st.frei)&&st.frei.length===5)) st.frei=positionen(alt).map(p=>p.map(v=>+v.toFixed(3))); merke(); schiebKnopfZeigen(); aufstellen(false); $('aufstellung').blur(); };
 // Klangauswahl in Rubriken
 const RUBRIKEN=[['🎹 Tasteninstrumente',['klavier','epiano','fmpiano','cembalo','clavinet','jazzorgel','rockorgel','kirchenorgel','harmonium','akkordeon']],
+  ['🎛 Synthesizer',['polysynth','warmpad','fantasia','halopad','chorpad','sweeppad','synthbrass','saegezahn']],
   ['🎶 Schlaginstrumente (Xylophon & Co.)',['marimba','xylophon','vibraphon','spieluhr','kalimba','steeldrums']],
   ['🎸 Gitarren & Zupfinstrumente',['gitarre','harfe','koto','overdrive','distortion','feedback','wah']],
   ['🎺 Blasinstrumente',['floete','blockfloete','panfloete','piccolo','okarina','klarinette','sopransax','altsax','tenorsax']],
   ['🎻 Streichinstrumente',['synthstreicher','violine','viola','cello','kontrabass','streicher','streicherlangsam','pizzicato']],
   ['🥁 Schlagzeug',Object.keys(KLAENGE).filter(id=>KLAENGE[id].schlag==='schlag')],
   ['✨ Geräusche & Effekte',['effekte']]];
-if(EN) ['🎹 Keyboards','🎶 Mallets (xylophone & co.)','🎸 Guitars & plucked strings','🎺 Wind instruments','🎻 String instruments','🥁 Drums','✨ Noises & effects'].forEach((t,i)=>RUBRIKEN[i][0]=t);
+if(EN) ['🎹 Keyboards','🎛 Synthesizers','🎶 Mallets (xylophone & co.)','🎸 Guitars & plucked strings','🎺 Wind instruments','🎻 String instruments','🥁 Drums','✨ Noises & effects'].forEach((t,i)=>RUBRIKEN[i][0]=t);
 const ks=$('klang');
 /* Klang – Akkorde (11.12.2026, Wunsch Nutzer): bei „Akkorde spielen“ nur eine kleine Auswahl – Tasteninstrumente, Marimba, Vibraphon, Gitarre, Harfe,
    Synth-Streicher, Streicher sanft, Streicher gezupft, Geräusche; kein Schlagzeug. „Lied spielen“ behält alle Klänge. Jede Art merkt sich ihren Klang (st.klang_akk / st.klang_lied). */
-const AKK_KLAENGE=new Set([...RUBRIKEN[0][1],'marimba','vibraphon','gitarre','harfe','synthstreicher','streicherlangsam','pizzicato','effekte']);
+const AKK_KLAENGE=new Set([...RUBRIKEN[0][1],...RUBRIKEN[1][1],'marimba','vibraphon','gitarre','harfe','synthstreicher','streicherlangsam','pizzicato','effekte']);
 /* Melodie-Klänge (11.12.2026, Wunsch Nutzer): für „Klang – Melodie“ und „Lied spielen“ – Tasten, Schlaginstrumente, Gitarren & Zupf, Blasinstrumente,
    Streicher nur Violine, Bratsche, Streichorchester, Streicher sanft; kein Schlagzeug, keine Geräusche */
-const MEL_KLAENGE=new Set([...RUBRIKEN[0][1],...RUBRIKEN[1][1],...RUBRIKEN[2][1],...RUBRIKEN[3][1],'violine','viola','streicher','streicherlangsam']);
+const MEL_KLAENGE=new Set([...RUBRIKEN[0][1],...RUBRIKEN[2][1],...RUBRIKEN[3][1],...RUBRIKEN[4][1],'violine','viola','streicher','streicherlangsam']);
 let KL_ART=null;
 const klangArt=()=>st.modus!=='mit'?'alle':st.wahl==='akk'?'akk':'lied';   /* alle = Einstell-Bereiche (Lied/Akkorde einspielen …) */
 const klangErlaubt=(art,id)=>art==='akk'?AKK_KLAENGE.has(id):art==='lied'?MEL_KLAENGE.has(id):true;

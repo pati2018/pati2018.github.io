@@ -2113,9 +2113,11 @@ const MAUS_DWELL=2000, SPEICHER='kopf-steuerung-maus';
 /* Klick-Art (10.12.2026, Wunsch Nutzer: „wie beim Profisystem“): ⏱ Verweilen (1/1,5/2/3 s) · 😊 Lächeln · 🔘 Taster (Taste 1, Leertaste, Enter).
    Bei Lächeln und Taster gibt es KEIN Verweilen mehr (12.12.2026, Wunsch Nutzer: der 3-s-Rückfall klickte von selbst – „er macht immer Verweilen“). */
 const KL_SP='kopf-steuerung-klick', KL={art:'warte',zeit:MAUS_DWELL};
-try{ const k=JSON.parse(localStorage.getItem(KL_SP)||'{}'); if(['warte','laecheln','taster'].includes(k.art)) KL.art=k.art; if([1000,1500,2000,3000].includes(k.zeit)) KL.zeit=k.zeit; }catch(e){}
+try{ const k=JSON.parse(localStorage.getItem(KL_SP)||'{}'); if(['warte','laecheln','taster','augen'].includes(k.art)) KL.art=k.art; if([1000,1500,2000,3000].includes(k.zeit)) KL.zeit=k.zeit; }catch(e){}
 const dwellZeit=()=>KL.art==='warte'?KL.zeit:Infinity;
 const LAECH_AN=.4, LAECH_AUS=.25;
+/* 😑 Augen lange schließen (12.12.2026, Wunsch Nutzer: beim Reden im Webinar löste Lächeln aus): beide Augen ≥ AUGEN_ZEIT zu = ein Klick; normales Blinzeln (≈ 0,1–0,3 s) zählt nicht; Ring füllt sich, solange die Augen zu sind; Zeiger steht still */
+const AUGEN_ZEIT=700, AUGEN_AN=.5, AUGEN_AUS=.3;
 const M={an:false,laeuft:false,stream:null,loop:0,lastT:-1,cx:null,cy:null,x:innerWidth/2,y:innerHeight/2,ziel:null,fort:0,tAlt:0,gesperrt:null,kand:[],kandT:0,verloren:0,startet:false,fake:null};
 const z=document.createElement('div'); z.id='mausZeiger'; z.hidden=true;
 z.innerHTML='<svg viewBox="-42 -42 84 84" aria-hidden="true"><circle class="mzGrund" r="36"/><circle class="mzRing" r="36"/></svg><div class="mzPunkt"></div>';
@@ -2188,7 +2190,14 @@ function schleife(){
     else if(M.mund0){ const d=now-M.mund0; M.mund0=0; if(d>=MUND_KURZ[0]&&d<MUND_KURZ[1]) ansichtWeiter(); }   /* 😮 Mund kurz auf und zu = Ansicht wechseln */
     /* 😊 Lächeln = Klick auf den Knopf unter dem Zeiger (einmal je Lächeln) */
     if(KL.art==='laecheln'){ let sm=M.fakeSmile||0; if(sh){ let a=0,n=0; for(const c of sh.categories) if(c.categoryName==='mouthSmileLeft'||c.categoryName==='mouthSmileRight'){ a+=c.score; n++; } if(n) sm=a/n; }
-      if(!M.laech&&sm>LAECH_AN&&!M.mund0){ M.laech=true; if(M.ziel){ M.fort=0; klick(M.ziel); } } else if(M.laech&&sm<LAECH_AUS) M.laech=false; } }
+      if(!M.laech&&sm>LAECH_AN&&!M.mund0){ M.laech=true; if(M.ziel){ M.fort=0; klick(M.ziel); } } else if(M.laech&&sm<LAECH_AUS) M.laech=false; }
+    /* 😑 Augen lange schließen = Klick */
+    if(KL.art==='augen'){ let bl=M.fakeBlink||0; if(sh){ let l=0,rr=0; for(const c of sh.categories){ if(c.categoryName==='eyeBlinkLeft') l=c.score; else if(c.categoryName==='eyeBlinkRight') rr=c.score; } bl=Math.min(l,rr); }
+      if(!M.auge0&&bl>AUGEN_AN){ M.auge0=now; M.augeZiel=M.ziel; M.augeFertig=false; }
+      else if(M.auge0&&bl<AUGEN_AUS){ M.auge0=0; M.augeZiel=null; M.fort=0; }
+      if(M.auge0){ const d=now-M.auge0; M.fort=M.augeFertig?0:Math.min(1,d/AUGEN_ZEIT);
+        if(!M.augeFertig&&d>=AUGEN_ZEIT){ M.augeFertig=true; M.fort=0; const el=M.augeZiel; if(el&&el.isConnected) klick(el); }
+        zeichnen(dt); return; } } }   /* Augen zu: Zeiger bleibt stehen */
   const nx=lm[1].x, ny=lm[1].y;
   if(M.cx==null){ M.cx=nx; M.cy=ny; M.x=innerWidth/2; M.y=innerHeight/2; zeigeInfo(''); }
   const GX=6.5, GY=10;   /* kleine Kopfbewegung = ganzer Bildschirm */
@@ -2203,7 +2212,7 @@ function zeichnen(dt){
   z.style.transform='translate('+M.x+'px,'+M.y+'px)';
   const el=treffer(M.x,M.y); zielSetzen(el);
   if(M.gesperrt&&el!==M.gesperrt) M.gesperrt=null;
-  if(el&&KL.art!=='warte') M.fort=0;
+  if(el&&KL.art!=='warte'){ if(!(KL.art==='augen'&&M.auge0)) M.fort=0; }
   else if(el){ const dz=dwellZeit(); M.fort+=dt/(el===M.gesperrt?(el.classList.contains('mausPM')?Math.min(1000,dz):dz*1.6):dz); if(M.fort>=1){ M.fort=0; klick(el); } }
   else { M.fort=0; const rand=innerHeight*.06; if(M.y<rand) scrollBy(0,-10); else if(M.y>innerHeight-rand) scrollBy(0,10); }
   ring.style.strokeDashoffset=UMF*(1-Math.min(1,M.fort)); }
@@ -2280,13 +2289,13 @@ addEventListener('resize',()=>{ if(!tast.hidden) tastZeigen(); });
 window.__mausText=(t,w)=>tastAuf(t,w);
 /* Klick-Art wählen: Knopf neben „Kopf-Maus“ öffnet die große Auswahl-Tafel */
 const kk=$('klickKnopf');
-const KL_ARTEN=[['w1000',L('⏱ Verweilen 1 s','⏱ Dwell 1 s')],['w1500',L('⏱ Verweilen 1,5 s','⏱ Dwell 1.5 s')],['w2000',L('⏱ Verweilen 2 s','⏱ Dwell 2 s')],['w3000',L('⏱ Verweilen 3 s','⏱ Dwell 3 s')],['laecheln',L('😊 Lächeln','😊 Smile')],['taster',L('🔘 Taster (Taste 1 / Leertaste)','🔘 Switch (key 1 / space)')]];
+const KL_ARTEN=[['w1000',L('⏱ Verweilen 1 s','⏱ Dwell 1 s')],['w1500',L('⏱ Verweilen 1,5 s','⏱ Dwell 1.5 s')],['w2000',L('⏱ Verweilen 2 s','⏱ Dwell 2 s')],['w3000',L('⏱ Verweilen 3 s','⏱ Dwell 3 s')],['laecheln',L('😊 Lächeln','😊 Smile')],['augen',L('😑 Augen lange schließen','😑 Close eyes longer')],['taster',L('🔘 Taster (Taste 1 / Leertaste)','🔘 Switch (key 1 / space)')]];
 const klWert=()=>KL.art==='warte'?'w'+KL.zeit:KL.art;
-function klickKnopfZeigen(){ kk.textContent=L('Klick: ','Click: ')+(KL.art==='warte'?'⏱ '+String(KL.zeit/1000).replace('.',L(',','.'))+' s':KL.art==='laecheln'?L('😊 Lächeln','😊 Smile'):L('🔘 Taster','🔘 Switch')); }
+function klickKnopfZeigen(){ kk.textContent=L('Klick: ','Click: ')+(KL.art==='warte'?'⏱ '+String(KL.zeit/1000).replace('.',L(',','.'))+' s':KL.art==='laecheln'?L('😊 Lächeln','😊 Smile'):KL.art==='augen'?L('😑 Augen zu','😑 Eyes closed'):L('🔘 Taster','🔘 Switch')); }
 const klSel=document.createElement('select'); klSel.setAttribute('aria-label',L('Klicken mit','Click with'));
 KL_ARTEN.forEach(([w,t])=>klSel.appendChild(new Option(t,w)));
 klSel.addEventListener('change',()=>{ const w=klSel.value; if(w[0]==='w'){ KL.art='warte'; KL.zeit=+w.slice(1); } else KL.art=w; try{ localStorage.setItem(KL_SP,JSON.stringify(KL)); }catch(e){}
-  M.laech=false; klickKnopfZeigen(); zeigeInfo(KL.art==='laecheln'?L('😊 Zeiger auf den Knopf, dann kurz lächeln','😊 Point at a button, then smile'):KL.art==='taster'?L('🔘 Zeiger auf den Knopf, dann den Taster drücken','🔘 Point at a button, then press the switch'):''); setTimeout(()=>zeigeInfo(''),4000); });
+  M.laech=false; M.auge0=0; klickKnopfZeigen(); zeigeInfo(KL.art==='laecheln'?L('😊 Zeiger auf den Knopf, dann kurz lächeln','😊 Point at a button, then smile'):KL.art==='taster'?L('🔘 Zeiger auf den Knopf, dann den Taster drücken','🔘 Point at a button, then press the switch'):KL.art==='augen'?L('😑 Zeiger auf den Knopf, dann die Augen kurz zu lassen (bis der Ring voll ist)','😑 Point at a button, then keep your eyes closed until the ring is full'):''); setTimeout(()=>zeigeInfo(''),4000); });
 kk.addEventListener('click',()=>{ kk.blur(); klSel.value=klWert(); tafelAuf(klSel); });
 klickKnopfZeigen();
 document.documentElement.classList.toggle('mausAn',M.an);

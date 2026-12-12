@@ -20,7 +20,8 @@ Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kam
   - **⏱ Verweilen 1 / 1,5 / 2 / 3 Sekunden** – Zeiger ruhig auf dem Knopf halten.
   - **😊 Lächeln** – Zeiger auf den Knopf, dann kurz lächeln.
   - **🔘 Taster** – Zeiger auf den Knopf, dann einen Taster drücken (Taste 1, Leertaste oder Enter – z. B. SoundWhacker, Fußtaster, Kinntaster).
-  - Bei Lächeln und Taster klickt **nur** das Lächeln bzw. der Taster – Verweilen klickt dann nie von selbst. Der Knopf unter dem Zeiger ist grün umrandet.
+  - **😑 Augen lange schließen** – Zeiger auf den Knopf, dann beide Augen zu lassen, bis der Ring voll ist (etwa eine Dreiviertelsekunde). Normales Blinzeln zählt nicht, Reden und Lächeln stören nicht – gut, wenn man dabei spricht (z. B. im Webinar).
+  - Bei Lächeln, Augen und Taster klickt **nur** das Lächeln, das Augen-Schließen bzw. der Taster – Verweilen klickt dann nie von selbst. Der Knopf unter dem Zeiger ist grün umrandet.
 - **⌨ Namen eingeben:** Zeiger auf das Namensfeld (z. B. beim Speichern unter „Akkorde einspielen“) → eine große **Buchstaben-Tafel** öffnet sich. Buchstaben antippen, „␣“ = Leerzeichen, „⌫“ = letzten Buchstaben löschen, „123“ = Zahlen, **„✓ Fertig“** übernimmt den Namen. Am Wortanfang kommt automatisch ein Großbuchstabe.
 - **Speichern ohne Rückfrage:** Gibt es den Namen schon, wird automatisch eine **neue Version** gespeichert, z. B. „Mein Lied (2)“. Ohne Namen bekommt das Lied selbst einen Namen.
 - **Löschen und Umbenennen** unter „💾 Meine Lieder“ fragen in einem großen Fenster mit Knöpfen nach (keine Meldung des Browsers mehr).

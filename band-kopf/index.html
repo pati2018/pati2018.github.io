@@ -1098,9 +1098,9 @@ function akkStufe(d){ if(d.stufe!=null) return d.stufe;   /* feste Stufe (Wunsch
 function liedListe(){
   const s=$('lied'); s.innerHTML='';
   // ⭐ = höchstens 5 Töne: jede Figur hat ihren eigenen Ton (Vorspielen nach Tonhöhe, „Feste SW-Töne“ möglich)
-  const stern=(titel,d)=>(toeneVon(d.noten).length<=5?'⭐ ':'')+titel;
+  const stern=(titel,d)=>titel;   /* kein ⭐ mehr in der Liste (12.12.2026, Wunsch Nutzer) */
   const W=st.wahl==='akk'?'akk':'lied';   // „Akkorde spielen“ zeigt nur Akkordfolgen, „Lied spielen“ nur Melodien
-  const g1=document.createElement('optgroup'); g1.label='🎵 Weitere Lieder (⭐ = höchstens 5 Töne)';
+  const g1=document.createElement('optgroup'); g1.label='🎵 Weitere Lieder';
   const gw=document.createElement('optgroup'); gw.label='🎄 Weihnachtslieder';   /* gruppiert: Weihnachtslieder · weitere Lieder · Meine Lieder (Wunsch Nutzer 04.12.2026) */
   (window.HARFE?HARFE.LIEDER:[]).filter(l=>!l.eigen).map(l=>{ try{ const d=liedDaten('lied:'+l.id); return d&&d.noten.length?{l,d,t:liedTitel(l)}:null; }catch(e){ return null; } }).filter(Boolean)
     .sort((a,b)=>a.l.gruppe==='Weihnachten'&&b.l.gruppe==='Weihnachten'?a.t.localeCompare(b.t,'de'):0)
@@ -1111,7 +1111,7 @@ function liedListe(){
   AKK_DEMOS.forEach(d=>{ const k=akkStufe(d); ST_G[k].appendChild(new Option(ST_G[k]._z+' '+d.titel,'akk:'+d.id)); });
   if(W==='akk') ST_G.forEach(g=>{ if(g.children.length) s.appendChild(g); });
   const e=eigene(), el_=e.filter(l=>!l.akk), ea=e.filter(l=>l.akk);
-  if(el_.length&&W==='lied'){ const g2=document.createElement('optgroup'); g2.label='💾 Meine Lieder'; el_.forEach(l=>{ const d=liedDaten('eigen:'+l.name); g2.appendChild(new Option(d?stern(l.name,d):l.name,'eigen:'+l.name)); }); s.appendChild(g2); }
+  if(false&&el_.length&&W==='lied'){   /* keine „Meine Lieder“ in der Liste (12.12.2026, Wunsch Nutzer) */ const g2=document.createElement('optgroup'); g2.label='💾 Meine Lieder'; el_.forEach(l=>{ const d=liedDaten('eigen:'+l.name); g2.appendChild(new Option(d?stern(l.name,d):l.name,'eigen:'+l.name)); }); s.appendChild(g2); }
   if(ea.length&&W==='akk'){ const g3=document.createElement('optgroup'); g3.label='Meine Akkordfolgen'; ea.forEach(l=>g3.appendChild(new Option('🎸 '+l.name,'eigen:'+l.name))); s.appendChild(g3); }
   if(![...s.options].some(o=>o.value===st.lied)) st.lied=W==='akk'?'akk:'+AKK_DEMOS[0].id:([...s.options].some(o=>o.value==='lied:freude')?'lied:freude':(s.options[0]||{}).value);
   s.value=st.lied;
@@ -1853,7 +1853,7 @@ const UE={"👆 Zeige-Finger: aus":"👆 Pointer: off","👆 Zeige-Finger: an":"
   'Jeder SoundWhacker klingt jederzeit mit seinem Ton/Akkord – das Lied geht weiter, wenn der Richtige spielt':'Every SoundWhacker sounds at any time with its note/chord – the song continues when the right one plays',
   'Nur bei ⭐-Liedern (höchstens 5 Töne)':'Only for ⭐ songs (at most 5 notes)','Fünf Figuren mit SoundWhackern':'Five figures with SoundWhackers','Kopf-Keyboard':'Head Keyboard','Tasten des Liedes':'Keys of the song',
   'Vollbild beenden (Esc)':'Exit full screen (Esc)','Vollbild beenden':'Exit full screen','Klaviatur':'Keyboard','Name des Liedes':'Name of the song','Antippen = ein Zufallston zur Probe':'Tap = one random note to try',
-  'Lieder (⭐ = höchstens 5 Töne)':'Songs (⭐ = at most 5 notes)','🎵 Weitere Lieder (⭐ = höchstens 5 Töne)':'🎵 More songs (⭐ = at most 5 notes)','🎄 Weihnachtslieder':'🎄 Christmas songs','💾 Meine Lieder':'💾 My songs','🎸 Akkordfolgen':'🎸 Chord progressions','Meine Lieder':'My songs','Meine Akkordfolgen':'My chord progressions'};
+  'Lieder (⭐ = höchstens 5 Töne)':'Songs (⭐ = at most 5 notes)','🎵 Weitere Lieder (⭐ = höchstens 5 Töne)':'🎵 More songs (⭐ = at most 5 notes)','🎵 Weitere Lieder':'🎵 More songs','🎄 Weihnachtslieder':'🎄 Christmas songs','💾 Meine Lieder':'💾 My songs','🎸 Akkordfolgen':'🎸 Chord progressions','Meine Lieder':'My songs','Meine Akkordfolgen':'My chord progressions'};
 const UE_RE=[
   [/Die Band spielt „(.*?)“ vor\. Start mit dem Knopf oder der Leertaste\./,'The band plays “$1”. Start with the button or the space bar.'],
   ['SW spielt Melodie / Akkorde: Jede Berührung – egal welcher SoundWhacker – spielt den nächsten Ton oder Akkord. Die Punkte färben sich in der Farbe von dem, der gespielt hat.','Any SW plays melody / chords: every touch – no matter which SoundWhacker – plays the next note or chord. The dots take the color of whoever played.'],
@@ -2944,8 +2944,8 @@ if(window.RiffSteuerung) RiffSteuerung.registriere({
   id:'band-kopf', name:'Kopf-Keyboard', kuerzel:'bandkopf',
   hinweis:'Kopf-Keyboard: statt Figuren eine schwarz-weiße Klaviatur. SoundWhacker 1–5 = Tasten 1–5. ⭐-Lieder: jeder SW hat einen festen Ton.',
   befehle:[
-    {name:'lied_waehlen', beschreibung:'Lied wählen (Teil des Titels, z. B. „Freude“). ⭐ = höchstens 5 Töne, ideal zum Üben.', parameter:{suche:{type:'string'}},
-      aus:async(p,H)=>{ const o=liedSuchen(p.suche); if(!o) return {ok:false,text:'Kein Lied gefunden. ⭐-Lieder: '+[...$('lied').options].filter(x=>x.text.startsWith('⭐')).slice(0,12).map(x=>x.text.slice(2)).join(', ')};
+    {name:'lied_waehlen', beschreibung:'Lied wählen (Teil des Titels, z. B. „Freude“).', parameter:{suche:{type:'string'}},
+      aus:async(p,H)=>{ const o=liedSuchen(p.suche); if(!o) return {ok:false,text:'Kein Lied gefunden. Lieder: '+[...$('lied').options].filter(x=>x.value.startsWith('lied:')).slice(0,12).map(x=>x.text).join(', ')};
         await H.waehle($('lied'),o.value,'Lied: '+o.text); return {text:'Gewählt: '+o.text}; }},
     {name:'melodie_lesen', beschreibung:'Liest die aktuelle Melodie: Töne, Reihenfolge, Zeit, welcher SoundWhacker.', parameter:{},
       aus:async()=>{ const V=vorlage(); if(!V.length) return {ok:false,text:'Kein Lied.'};

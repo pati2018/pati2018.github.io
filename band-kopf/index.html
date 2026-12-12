@@ -536,8 +536,65 @@
   @media (max-width:700px){ body.einspielen #hauptLeiste #klangLabel{flex-wrap:wrap;row-gap:6px;gap:10px} body.einspielen #klangLabel > label:first-child{flex:1 1 0} body.einspielen #klangLabel #klang{flex:1 1 auto;max-width:none} body.einspielen #klangLabel .hallL, body.einspielen #klangLabel .lautL{flex:1 1 calc(50% - 10px)} }
   @media (max-width:520px){ body.einspielen #klangLabel .hallL, body.einspielen #klangLabel .lautL{flex:1 1 100%} }
   #tasten.gleit{transition:margin-top .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1)}
+  /* 🖱 Kopf-Maus (09.12.2026, Wunsch Nutzer): Zeiger folgt dem Kopf, Verweilen = Klick */
+  #mausKnopf[aria-pressed="true"]{background:#3f8ee8;border-color:#3f8ee8;color:#fff}
+  #mausZeiger{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483000;pointer-events:none}
+  #mausZeiger[hidden]{display:none}
+  #mausZeiger .mzPunkt{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:4px solid #111;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(0,0,0,.45);box-sizing:border-box}
+  #mausZeiger .mzPunkt::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#3f8ee8}
+  #mausZeiger svg{position:absolute;left:-42px;top:-42px;width:84px;height:84px;transform:rotate(-90deg);overflow:visible}
+  #mausZeiger .mzRing{fill:none;stroke:#46b37b;stroke-width:9;stroke-linecap:round}
+  #mausZeiger .mzGrund{fill:none;stroke:rgba(0,0,0,.35);stroke-width:9}
+  #mausZeiger.klick .mzPunkt{animation:mzKlick .35s ease-out}
+  @keyframes mzKlick{0%{transform:scale(1.6);background:#46b37b}100%{transform:scale(1)}}
+  .mausZiel{outline:5px solid #46b37b!important;outline-offset:4px!important;box-shadow:0 0 0 9px rgba(70,179,123,.35)!important}
+  #mausInfo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483001;background:#111;color:#fff;border:2px solid #f2cf3a;border-radius:14px;padding:10px 18px;font-size:20px;font-weight:700;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
+  #mausInfo[hidden]{display:none}
+  /* − / + neben den Reglern, nur mit Kopf-Maus (Wunsch Nutzer 09.12.2026: Regler lassen sich mit dem Kopf nicht ziehen) */
+  .mausPM{display:none}
+  html.mausAn .mausPM{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:0;margin:0;border-radius:50%;border:2px solid var(--gold,#f2cf3a);background:#121a33;color:#fff;font:800 24px/1 inherit;font-family:inherit;cursor:pointer}
+  html.mausAn #hall, html.mausAn #akkLaut, html.mausAn #melHall, html.mausAn #melLaut{min-width:40px!important}
+  html.mausAn body.mitMel #spielOben #klangLabel, html.mausAn body.mitMel #spielOben #melKlangLabel, html.mausAn body.mitMel #spielOben #kfLied{width:min(1060px,calc(100vw - 48px))}
+  html.mausAn .hallL, html.mausAn .lautL{gap:6px}
+  @media (max-width:900px){ html.mausAn .mausPM{width:32px;height:32px;font-size:20px;border-width:1.5px} html.mausAn body.einspielen #klangLabel #klang{max-width:150px} html.mausAn body.einspielen #klangLabel{gap:8px!important} html.mausAn .hallL, html.mausAn .lautL{gap:3px!important} html.mausAn #klangLabel .hallKopf, html.mausAn #melKlangLabel .hallKopf{font-size:13px} html.mausAn #hall, html.mausAn #akkLaut, html.mausAn #melHall, html.mausAn #melLaut{min-width:26px!important} }
+  /* 🖱 Auswahl-Tafel statt System-Menü (Kopf-Maus, 09.12.2026) */
+  #mausTafel{position:fixed;inset:0;z-index:2147482000;background:rgba(8,12,26,.97);display:flex;flex-direction:column;padding:14px 16px;box-sizing:border-box;gap:12px}
+  #mausTafel[hidden]{display:none}
+  /* ⌨ Buchstaben-Tafel und Ja/Nein-Fenster (10.12.2026, Wunsch Nutzer: Namen und Fragen ganz ohne Hände) */
+  #mausTast{position:fixed;inset:0;z-index:2147482000;background:rgba(8,12,26,.97);display:flex;flex-direction:column;padding:14px 16px;box-sizing:border-box;gap:10px}
+  #mausTast[hidden]{display:none}
+  #mausTast .mtKopf{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+  #mausTast h2{margin:0;font-size:clamp(18px,2.6vw,26px);color:#fff;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mausTast .tkFeld{flex:0 0 auto;min-height:60px;border-radius:14px;background:#fff;color:#111;font:800 clamp(22px,3.4vw,34px)/1.2 inherit;padding:10px 16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;direction:ltr}
+  #mausTast .tkFeld i{display:inline-block;width:3px;height:1em;background:#46b37b;vertical-align:-0.12em;margin-left:2px;animation:tkBlink 1s steps(1) infinite}
+  @keyframes tkBlink{50%{opacity:0}}
+  #mausTast .tkGitter{flex:1 1 auto;display:grid;gap:8px;min-height:0}
+  #mausTast .tkFuss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:0 0 auto}
+  #mausTast button{font-family:inherit;font-weight:800;border-radius:14px;cursor:pointer;color:#fff;background:#16203f;border:3px solid var(--gold,#f2cf3a);font-size:clamp(18px,2.8vw,30px);padding:4px 6px;min-height:0;overflow:hidden;line-height:1.1}
+  #mausTast .tkFuss button{height:64px;font-size:clamp(15px,2vw,22px)}
+  #mausTast .tkOk{background:#46b37b;border-color:#46b37b}
+  #mausTast .mtZurueck{background:#3f8ee8;border-color:#3f8ee8;min-width:170px;height:60px;flex:0 0 auto;font-size:clamp(15px,2vw,22px)}
+  .jnDialog{position:fixed;inset:0;z-index:2147481500;background:rgba(8,12,26,.88);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+  .jnDialog .jnBox{background:#16203f;border:3px solid var(--gold,#f2cf3a);border-radius:22px;padding:26px 24px;max-width:640px;width:100%;text-align:center;color:#fff}
+  .jnDialog p{font-size:clamp(20px,3vw,28px);font-weight:800;margin:0 0 22px;line-height:1.3}
+  .jnDialog .jnKn{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .jnDialog button{font-family:inherit;font-weight:800;font-size:clamp(18px,2.6vw,26px);min-width:200px;height:84px;border-radius:18px;cursor:pointer;color:#fff;border:3px solid #3f8ee8;background:#3f8ee8;padding:0 18px}
+  .jnDialog button.jnJa{background:#e5484d;border-color:#e5484d}
+  #klickKnopf{display:none}
+  html.mausAn #klickKnopf{display:inline-flex;align-items:center}
+  #mausTafel .mtKopf{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+  #mausTafel h2{margin:0;font-size:clamp(20px,3vw,30px);color:#fff;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mausTafel .mtGitter{flex:1 1 auto;display:grid;gap:12px;min-height:0}
+  #mausTafel button{font-family:inherit;font-weight:800;border-radius:18px;cursor:pointer;color:#fff;background:#16203f;border:3px solid var(--gold,#f2cf3a);font-size:clamp(16px,2.2vw,24px);padding:6px 10px;min-height:0;overflow:hidden;line-height:1.15}
+  #mausTafel button.mtAn{background:#46b37b;border-color:#46b37b}
+  #mausTafel button.mtGruppe{border-color:#3f8ee8}
+  #mausTafel .mtZurueck{background:#3f8ee8;border-color:#3f8ee8;min-width:170px;height:64px;flex:0 0 auto}
+  #mausTafel .mtFuss{display:flex;gap:12px;flex:0 0 auto;justify-content:center}
+  #mausTafel .mtFuss button{height:64px;min-width:200px}
+  #mausTafel .mtFuss button[hidden]{display:none}
   #mitteZaehler{position:fixed;left:50%;top:50%;z-index:9500;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
   #mitteZaehler[hidden]{display:none}
+  #mitteZaehler.maus span{position:absolute;top:calc(100% + 14px);white-space:nowrap}   /* Kopf-Maus: Kreismitte = Bildschirmmitte */
   #mitteZaehler b{width:150px;height:150px;border-radius:50%;background:#fff;color:#0b1020;border:10px solid #f2cf3a;box-shadow:0 0 0 5px rgba(0,0,0,.55),0 0 34px #f2cf3a;font:900 84px/130px system-ui,sans-serif;text-align:center}
   #mitteZaehler.wartet b{animation:laPuls 1s ease-in-out infinite}
   #mitteZaehler span{background:rgba(11,16,32,.88);color:#fff;font:800 22px/1.3 system-ui,sans-serif;padding:8px 18px;border-radius:14px;text-align:center}
@@ -642,6 +699,8 @@
     </div>
     <button type="button" class="knopf" id="zeigerKnopf" aria-pressed="false" title="Zeigt beim Bildschirm-Teilen (z. B. in Zoom), wo du tippst">👆 Zeige-Finger: aus</button>
     <button class="knopf" id="sprache" lang="en" title="Switch the app to English">🌐 English</button>
+    <button type="button" class="knopf" id="mausKnopf" aria-pressed="false" title="Kopf-Maus: der Zeiger folgt dem Kopf, kurz auf einem Knopf bleiben = klicken">🖱 Kopf-Maus</button>
+    <button type="button" class="knopf" id="klickKnopf" title="So wird mit der Kopf-Maus geklickt">Klick: ⏱ 2 s</button>
     <a href="../app.html?id=band-kopf">Anleitung</a>
   </div>
 
@@ -1340,12 +1399,22 @@ function hoerZeige(midi,wann,dauer){ const k=HOER.k++, warte=wann&&ctx?Math.max(
   setTimeout(()=>{ if(!HOER.an) return; hoerAus(); const b=document.querySelector('#recKugeln .kugel[data-k="'+k+'"]'); if(b){ b.classList.add('spielt'); if(typeof anschlag==='function') anschlag(b); }
     const t=istAkk(midi)?akkToene(midi).slice(1):[midi];
     document.querySelectorAll('#klavier [data-m]').forEach(d=>{ if(t.includes(+d.dataset.m)){ d.classList.add('gruen'); if(typeof anschlag==='function') anschlag(d); clearTimeout(d._ht); d._ht=setTimeout(()=>d.classList.remove('gruen'),lang); } }); },warte); }
+/* freier Name: gibt es „Name“ schon, wird es „Name (2)“, „Name (3)“ … */
+function freierName(n){ const l=eigene(); if(!l.some(x=>x.name===n)) return n; let k=2; while(l.some(x=>x.name===n+' ('+k+')')) k++; return n+' ('+k+')'; }
+/* Ja/Nein-Fenster in der App statt confirm() – große Knöpfe, mit Finger, Tastatur und Kopf-Maus bedienbar */
+function jaNein(text,ja,nein){ return new Promise(res=>{ const d=document.createElement('div'); d.className='jnDialog'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="jnBox"><p></p><div class="jnKn"><button type="button" class="jnJa"></button><button type="button" class="jnNein"></button></div></div>';
+  d.querySelector('p').textContent=text; d.querySelector('.jnJa').textContent=ja||L('Ja','Yes'); d.querySelector('.jnNein').textContent=nein||L('Nein','No');
+  const kd=e=>{ if(e.key==='Escape'){ e.stopImmediatePropagation(); zu(false); } }, zu=v=>{ d.remove(); removeEventListener('keydown',kd,true); res(v); };
+  addEventListener('keydown',kd,true); d.querySelector('.jnJa').onclick=()=>zu(true); d.querySelector('.jnNein').onclick=()=>zu(false); document.body.appendChild(d); d.querySelector('.jnNein').focus({preventScroll:true}); }); }
+/* Text abfragen: mit Kopf-Maus die große Buchstaben-Tafel, sonst die normale Eingabe des Browsers */
+function textFrage(titel,wert){ if(window.__mausText&&document.documentElement.classList.contains('mausAn')) return window.__mausText(titel,wert); return Promise.resolve(prompt(titel,wert)); }
 $('recSpeichern').onclick=()=>{
-  const name=$('recName').value.trim(); if(!name){ $('recName').focus(); return toast('Bitte einen Namen eingeben'); }
-  const l=eigene(); const i=l.findIndex(x=>x.name===name);
-  if(i>=0&&!confirm(L('„'+name+'“ gibt es schon. Überschreiben?','“'+name+'” already exists. Overwrite?'))) return;
-  const neu={name,noten:rec.noten}; if(rec.schlag) neu.schlag=true; if(rec.akk){ neu.akk=true; neu.set=rec.set.slice(); } if(i>=0) l[i]=neu; else l.push(neu); eigeneSpeichern(l);
-  st.lied='eigen:'+name; merke(); liedListe(); liedSetzen(); meineZeigen(); toast('💾 „'+name+'“ gespeichert'+(rec.akk?' – zum Spielen „🙌 Mitspielen“ wählen':''));
+  /* Kein Name → automatischer Name; Name gibt es schon → neue Version „Name (2)“ statt Rückfrage (10.12.2026, Wunsch Nutzer: Browser-Meldungen gehen mit der Kopf-Maus nicht) */
+  const name=freierName($('recName').value.trim()||L('Mein Lied','My song'));
+  const l=eigene();
+  const neu={name,noten:rec.noten}; if(rec.schlag) neu.schlag=true; if(rec.akk){ neu.akk=true; neu.set=rec.set.slice(); } l.push(neu); eigeneSpeichern(l);
+  st.lied='eigen:'+name; merke(); liedListe(); liedSetzen(); meineZeigen(); toast('💾 Gespeichert als „'+name+'“'+(rec.akk?' – zum Spielen „🙌 Mitspielen“ wählen':''));
   $('recWeg').click(); $('recName').value='';
 };
 // Klaviatur g – c‴ (frei wählbare Töne)
@@ -1392,9 +1461,9 @@ function meineZeigen(){
     const bb=z.querySelector('b'); bb.dataset.notr=1; bb.textContent=(x.akk?'🎸 ':'')+x.name+' ('+x.noten.length+(x.akk?L(' Akkorde)',' chords)'):L(' Töne)',' notes)'));
     z.onclick=e=>{ const a=e.target.dataset.a; if(!a) return; const LS=eigene(), i=LS.findIndex(y=>y.name===x.name);
       if(a==='spielen'){ st.lied='eigen:'+x.name; merke(); liedListe(); liedSetzen(); modus('vor'); }
-      if(a==='umbenennen'){ const n=(prompt(L('Neuer Name:','New name:'),x.name)||'').trim(); if(!n||n===x.name) return; if(LS.some(y=>y.name===n)) return toast('Diesen Namen gibt es schon'); LS[i].name=n; eigeneSpeichern(LS); if(st.lied==='eigen:'+x.name) st.lied='eigen:'+n; merke(); liedListe(); meineZeigen(); }
+      if(a==='umbenennen') textFrage(L('Neuer Name für „'+x.name+'“','New name for “'+x.name+'”'),x.name).then(r=>{ const n=(r||'').trim(); if(!n||n===x.name) return; const L2=eigene(), j=L2.findIndex(y=>y.name===x.name); if(j<0) return; if(L2.some(y=>y.name===n)) return toast('Diesen Namen gibt es schon'); L2[j].name=n; eigeneSpeichern(L2); if(st.lied==='eigen:'+x.name) st.lied='eigen:'+n; merke(); liedListe(); meineZeigen(); });
       if(a==='laden') herunter([LS[i]],x.name);
-      if(a==='loeschen'){ if(!confirm(L('„'+x.name+'“ wirklich löschen?','Really delete “'+x.name+'”?'))) return; LS.splice(i,1); eigeneSpeichern(LS); liedListe(); liedSetzen(); meineZeigen(); } };
+      if(a==='loeschen') jaNein(L('„'+x.name+'“ wirklich löschen?','Really delete “'+x.name+'”?'),L('🗑 Löschen','🗑 Delete'),L('Abbrechen','Cancel')).then(ok=>{ if(!ok) return; const L2=eigene(), j=L2.findIndex(y=>y.name===x.name); if(j<0) return; L2.splice(j,1); eigeneSpeichern(L2); liedListe(); liedSetzen(); meineZeigen(); }); };
     box.appendChild(z); });
 }
 function herunter(lieder,name){
@@ -1462,6 +1531,8 @@ function akkWahlBauen(){
     w.onchange=neu; ar.onchange=neu; k.textContent=akkName(a);   /* nur der Akkordname, kein „SW1“ – Wunsch Nutzer */
     k.addEventListener('pointerdown',e=>{ e.preventDefault(); spielerTon(i); });
     ['pointerup','pointercancel','pointerleave'].forEach(ev=>k.addEventListener(ev,()=>{ loslassen(i); akkKnopf(i,false); }));
+    /* Kopf-Maus (el.click()) und Tastatur (Enter/Leertaste) kommen ohne pointerdown – dann hier anschlagen (Wunsch Nutzer 10.12.2026: Akkorde zu meinem Lied mit der Kopf-Maus) */
+    k.addEventListener('click',e=>{ if(e.isTrusted&&e.detail>0) return; spielerTon(i); setTimeout(()=>{ loslassen(i); akkKnopf(i,false); },600); });
     z.append(k,w,ar); box.appendChild(z); });
 }
 function impWahlBauen(){
@@ -1545,11 +1616,10 @@ $('bgHoeren').onclick=()=>{ $('bgHoeren').blur(); audio(); if(BG.hoer||BG.auf){ 
   BG.hoer=true; $('bgHoeren').textContent='■ Stopp'; const mt=st.tempo; st.tempo=100; start(); st.tempo=mt;
   const ende=LIED.noten.reduce((a,x)=>a+x.dur,0)*1000+1500; BG.to.push(setTimeout(bgStopp,ende+(puffer[st.klang]?0:3000))); };
 $('bgSpeichern').onclick=()=>{ const D=bgDaten(); if(!D) return toast('Erst Akkorde setzen');
-  const name=$('bgName').value.trim(); if(!name){ $('bgName').focus(); return toast('Bitte einen Namen eingeben'); }
-  const l=eigene(); const i=l.findIndex(x=>x.name===name);
-  if(i>=0&&!confirm(L('„'+name+'“ gibt es schon. Überschreiben?','“'+name+'” already exists. Overwrite?'))) return;
-  const neu={name,akk:true,set:st.akkSet.slice(),noten:D.noten,mel:D.mel,von:BG.lied}; if(i>=0) l[i]=neu; else l.push(neu); eigeneSpeichern(l);
-  bgStopp(); liedListe(); meineZeigen(); toast('💾 „'+name+'“ gespeichert – zum Spielen „🎸 Akkorde spielen“ wählen'); };
+  const name=freierName($('bgName').value.trim()||((BG.lied||L('Mein Lied','My song'))+' – '+L('Begleitung','accompaniment')));
+  const l=eigene();
+  const neu={name,akk:true,set:st.akkSet.slice(),noten:D.noten,mel:D.mel,von:BG.lied}; l.push(neu); eigeneSpeichern(l);
+  bgStopp(); liedListe(); meineZeigen(); toast('💾 Gespeichert als „'+name+'“ – zum Spielen „🎸 Akkorde spielen“ wählen'); };
 function spielartZeigen(){
   vonVorneZeigen();
   const eff=st.modus==='mit'?spielart():st.spielart;
@@ -1939,6 +2009,7 @@ function kopfSchleife(){
   const lm=r&&r.faceLandmarks&&r.faceLandmarks[0], now=performance.now();
   if(!lm){ if(!KOPF.verloren) KOPF.verloren=now; if(now-KOPF.verloren>600){ if(LIVE.an&&LIVE.art==='kopf') lkZeiger(KOPF.px,false); KOPF.gefunden=false; const Q=$('kopfAuf').querySelector('.punkt'); if(Q) Q.classList.add('weg'); kopfStatus(L('Kein Gesicht erkannt','No face detected')); } return; }
   KOPF.verloren=0;
+  if(mundAus(r,now)) return;   /* 😮 Mund offen halten = Kopf-Spielen beenden (Kopf-Maus kommt zurück) */
   const nx=lm[1].x, ny=lm[1].y, neig=kopfNeigung(lm,v);
   /* 👀 Augen: Lage der Pupille im Auge (Augenwinkel 33/133 und 362/263, Iris 468/473) – wie in MIGA; + = Blick nach links (aus Sicht des Spielers) */
   let blick=null, blickY=null;
@@ -1972,6 +2043,27 @@ function kopfSchleife(){
   const P=$('kopfPunkt'); P.style.left=(KOPF.px*100)+'%'; P.style.top=(KOPF.py*100)+'%'; P.classList.toggle('wartet',!KOPF.bereit);
   const Q=$('kopfAuf').querySelector('.punkt'); if(Q){ Q.classList.toggle('wartet',!KOPF.bereit); Q.classList.remove('weg'); }
 }
+/* 😮 Mund öffnen und halten (09.12.2026, Wunsch Nutzer: Kopf-Spielen ohne Hände verlassen): jawOpen > MUND_AUF für MUND_ZEIT ms
+   = wie der rote Knopf; der Balken im roten Knopf füllt sich. Solange der Mund offen ist, spielt der Kopf keine Töne. */
+const MUND_AUF=.45, MUND_ZU=.25, MUND_ZEIT=2000, MUND_KURZ=[300,1200];   /* kurz auf und zu (0,3–1,2 s) = Ansicht wechseln (Wunsch Nutzer 09.12.2026) */
+/* 😮 Ansicht wechseln wie Antippen: Noten → Kugeln → nur Klaviatur → Noten (eigene Begleitungen: Kugeln → nur Klaviatur → Kugeln) */
+function ansichtWeiter(){ if(!LIED||!LIED.mel||!blattSoll(true)) return false;
+  if(blattAus){ blattAus=false; if(LIED.blatt){ blattKug=false; try{ localStorage.setItem(KEY+'-blattart','noten'); }catch(e){} } }
+  else if(LIED.blatt&&!blattKug){ blattKug=true; try{ localStorage.setItem(KEY+'-blattart','kug'); }catch(e){} }
+  else blattAus=true;
+  BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); return true; }
+function mundAus(r,now){
+  const sh=r&&r.faceBlendshapes&&r.faceBlendshapes[0]; let jaw=0;
+  if(sh) for(const c of sh.categories) if(c.categoryName==='jawOpen'){ jaw=c.score; break; }
+  const knopf=LIVE.an?$('liveAus'):$('kopfAus'), balken=knopf&&knopf.querySelector('i');
+  if(jaw>MUND_AUF||(KOPF.mund0&&jaw>MUND_ZU)){
+    if(!KOPF.mund0){ KOPF.mund0=now; kopfLoslassen(); }
+    const f=Math.min(1,(now-KOPF.mund0)/MUND_ZEIT); if(balken) balken.style.width=(f*100)+'%';
+    if(f>=1){ KOPF.mund0=0; if(balken) balken.style.width='0';
+      if(LIVE.an) live(false); else { kopfStop(); kopfKnopfZeigen(); } }
+    return true; }
+  if(KOPF.mund0){ const dauer=now-KOPF.mund0; KOPF.mund0=0; if(balken) balken.style.width='0'; KOPF.bereit=false; if(dauer>=MUND_KURZ[0]&&dauer<MUND_KURZ[1]) ansichtWeiter(); }   /* nach dem Mundschließen erst zur Mitte zurück, dann zählt die nächste Bewegung */
+  return false; }
 // nächster Ton der Notenreihe – wie wenn der SoundWhacker spielt, der gerade dran ist
 function kopfNaechsterTon(){
   if(KOPF.pause) return;   /* ■ Stopp: Kopf spielt nichts */
@@ -2168,6 +2260,218 @@ function liveKopfOderAugen(teil){ const lauft=LIVE.an&&LIVE.art==='kopf';
 $('liveKopfKnopf').onclick=()=>{ $('liveKopfKnopf').blur(); liveKopfOderAugen('kopf'); };   // Live Kopf = immer Kopf
 $('liveAugenKnopf').onclick=()=>{ $('liveAugenKnopf').blur(); liveKopfOderAugen('augen'); };   // Live Augen = immer Augen
 if(/[?&]test/.test(location.search)) { window.__lk=(px,da)=>lkZeiger(px,da); window.__KOPF=KOPF; window.__pos=()=>pos; window.__blatt=()=>BLATT; }   /* nur für Tests */
+/* ---- 🖱 Kopf-Maus (09.12.2026, Wunsch Nutzer: App ganz ohne Hände bedienen) ----
+   Eigene Kamera-Schleife mit demselben Gesichtsmodell wie die Kopfsteuerung (KOPF.face). Nase links/rechts/hoch/runter = Zeiger.
+   Verweilen auf einem Knopf (MAUS_DWELL) = Klick, Ring füllt sich; Magnet: Knopf in der Nähe gilt als getroffen.
+   Pausiert, solange der Kopf spielt (Kopf/Augen/Live) – dann gehört die Kamera der Kopfsteuerung. Am Bildschirmrand verschiebt sich die Mitte mit. */
+(function(){
+const $=id=>document.getElementById(id);
+const MAUS_DWELL=2000, SPEICHER='band-kopf-maus';
+/* Klick-Art (10.12.2026, Wunsch Nutzer: „wie beim Profisystem“): ⏱ Verweilen (1/1,5/2/3 s) · 😊 Lächeln · 🔘 Taster (Taste 1, Leertaste, Enter).
+   Bei Lächeln und Taster gibt es KEIN Verweilen mehr (12.12.2026, Wunsch Nutzer: der 3-s-Rückfall klickte von selbst – „er macht immer Verweilen“). */
+const KL_SP='band-kopf-klick', KL={art:'warte',zeit:MAUS_DWELL};
+try{ const k=JSON.parse(localStorage.getItem(KL_SP)||'{}'); if(['warte','laecheln','taster','augen'].includes(k.art)) KL.art=k.art; if([1000,1500,2000,3000].includes(k.zeit)) KL.zeit=k.zeit; }catch(e){}
+const dwellZeit=()=>KL.art==='warte'?KL.zeit:Infinity;
+const LAECH_AN=.4, LAECH_AUS=.25;
+/* 😑 Augen lange schließen (12.12.2026, Wunsch Nutzer: beim Reden im Webinar löste Lächeln aus): beide Augen ≥ AUGEN_ZEIT zu = ein Klick; normales Blinzeln (≈ 0,1–0,3 s) zählt nicht; Ring füllt sich, solange die Augen zu sind; Zeiger steht still */
+const AUGEN_ZEIT=700, AUGEN_AN=.5, AUGEN_AUS=.3;
+const M={an:false,laeuft:false,stream:null,loop:0,lastT:-1,cx:null,cy:null,x:innerWidth/2,y:innerHeight/2,ziel:null,fort:0,tAlt:0,gesperrt:null,kand:[],kandT:0,verloren:0,startet:false,fake:null};
+const z=document.createElement('div'); z.id='mausZeiger'; z.hidden=true;
+z.innerHTML='<svg viewBox="-42 -42 84 84" aria-hidden="true"><circle class="mzGrund" r="36"/><circle class="mzRing" r="36"/></svg><div class="mzPunkt"></div>';
+document.body.appendChild(z); const ring=z.querySelector('.mzRing'), UMF=2*Math.PI*36; ring.style.strokeDasharray=UMF; ring.style.strokeDashoffset=UMF;
+const info=document.createElement('div'); info.id='mausInfo'; info.hidden=true; info.setAttribute('aria-live','polite'); document.body.appendChild(info);
+const v=document.createElement('video'); v.setAttribute('playsinline',''); v.muted=true; v.autoplay=true; v.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0'; document.body.appendChild(v);
+const zeigeInfo=t=>{ info.textContent=t||''; info.hidden=!t; };
+const knopf=$('mausKnopf');
+function knopfZeigen(){ knopf.setAttribute('aria-pressed',M.an); knopf.textContent=M.an?L('🖱 Kopf-Maus: an','🖱 Head mouse: on'):L('🖱 Kopf-Maus','🖱 Head mouse'); }
+const merke=()=>{ try{ localStorage.setItem(SPEICHER,M.an?'an':'aus'); }catch(e){} };
+const kopfSpielt=()=>(typeof KOPF!=='undefined'&&KOPF.an)||(typeof LIVE!=='undefined'&&LIVE.an);
+async function modell(){ if(KOPF.face) return KOPF.face;
+  zeigeInfo(L('Gesichtserkennung wird geladen …','Loading face detection …'));
+  const vision=await import(KOPF_BASIS+'vision_bundle.mjs'); const fs=await vision.FilesetResolver.forVisionTasks(KOPF_BASIS+'wasm');
+  const opts=d=>({baseOptions:{modelAssetPath:KOPF_BASIS+'face_landmarker.task',delegate:d},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true});
+  try{ KOPF.face=await vision.FaceLandmarker.createFromOptions(fs,opts('GPU')); }catch(e){ KOPF.face=await vision.FaceLandmarker.createFromOptions(fs,opts('CPU')); }
+  return KOPF.face; }
+async function starten(){
+  if(M.laeuft||M.startet||!M.an||kopfSpielt()) return; M.startet=true;
+  try{
+    zeigeInfo(L('Kamera wird gestartet …','Starting camera …'));
+    const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});
+    if(!M.an||kopfSpielt()){ s.getTracks().forEach(t=>t.stop()); M.startet=false; return; }
+    M.stream=s; v.srcObject=s; try{ await v.play(); }catch(e){}
+    for(let k=0;k<40&&v.readyState<2;k++) await new Promise(r=>setTimeout(r,100));
+    await modell();
+    if(!M.an||kopfSpielt()){ anhalten(); M.startet=false; return; }
+    M.cx=null; M.laeuft=true; z.hidden=false; zeigeInfo(''); mausEinrichten();
+    M.tAlt=performance.now(); M.loop=requestAnimationFrame(schleife);
+  }catch(e){
+    anhalten(); M.wartetTipp=true;
+    zeigeInfo(e&&e.name==='NotAllowedError'?L('Kopf-Maus: einmal auf den Bildschirm tippen, dann die Kamera erlauben','Head mouse: tap the screen once, then allow the camera'):L('Kopf-Maus startet nicht – einmal auf den Bildschirm tippen','Head mouse does not start – tap the screen once'));
+  }
+  M.startet=false; }
+/* 🎯 Einrichten beim Einschalten (12.12.2026, Wunsch Nutzer): Kreis in der Bildschirmmitte, 3 s „Auf die Mitte schauen …“, dann 1 – 2 – 3,
+   dann wird die Kopfhaltung als Mitte gemessen (M.cx=null) → Zeiger steht genau in der Mitte. Solange: Zeiger fest in der Mitte, keine Klicks. Taste M = neu einrichten. */
+let ME=null;
+function mausEinrichten(){ const el=$('mitteZaehler'); if(!el) { M.cx=null; return; } if(ME) ME.ende(); const zf=el.querySelector('b'), t=el.querySelector('span');
+  const schritte=[[L('Auf die Mitte schauen …','Look at the middle …'),'',3000],['',1,1000],['',2,1000],['',3,1000]]; let i=0;
+  ME={ende(){ clearTimeout(ME.t); el.hidden=true; el.classList.remove('maus'); M.einr=false; ME=null; }}; M.einr=true; el.classList.add('maus'); el.hidden=false;
+  const weiter=()=>{ if(!ME) return; if(!M.laeuft){ ME.ende(); return; }
+    if(i<schritte.length){ const [tx,n,ms]=schritte[i++]; t.textContent=tx||L('Auf die Mitte schauen','Look at the middle'); zf.textContent=n; el.classList.toggle('wartet',!n); ME.t=setTimeout(weiter,ms); return; }
+    M.cx=null; M.fort=0; zf.textContent='✓'; t.textContent=L('Kopf-Maus ist eingerichtet','Head mouse is set up'); el.classList.remove('wartet');
+    ME.t=setTimeout(()=>ME&&ME.ende(),900); M.einr=false; };
+  weiter(); }
+window.__mausEinrichten=mausEinrichten;
+function anhalten(){ if(ME) ME.ende(); M.laeuft=false; cancelAnimationFrame(M.loop); if(M.stream){ M.stream.getTracks().forEach(t=>t.stop()); M.stream=null; } v.srcObject=null; z.hidden=true; zielSetzen(null); zeigeInfo(''); }
+function zielSetzen(el){ if(M.ziel===el) return; if(M.ziel) M.ziel.classList.remove('mausZiel'); M.ziel=el; M.fort=0; if(el) el.classList.add('mausZiel'); }
+/* anklickbare Dinge: Knöpfe, Links, role=button – sichtbar und nicht verdeckt (Auswahllisten kommen in Schritt 2) */
+function kandidaten(){ const out=[];
+  document.querySelectorAll(!tast.hidden?'#mausTast button':!tafel.hidden?'#mausTafel button':'button, a[href], [role="button"], summary, select, input[type="text"], input:not([type])').forEach(el=>{
+    if(el.disabled||el.id==='kaffeeLink'||el.closest('[hidden],#tasten,#blatt')) return;
+    const r=el.getBoundingClientRect(); if(r.width<8||r.height<8||r.bottom<0||r.right<0||r.top>innerHeight||r.left>innerWidth) return;
+    const cs=getComputedStyle(el); if(cs.visibility==='hidden'||+cs.opacity<.2||cs.pointerEvents==='none') return;
+    const px=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)), py=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));
+    const oben=document.elementFromPoint(px,py); if(oben&&oben!==el&&!el.contains(oben)&&!oben.contains(el)) return;
+    out.push({el,r}); });
+  return out; }
+function treffer(x,y){ const now=performance.now(); if(now-M.kandT>300){ M.kand=kandidaten(); M.kandT=now; }
+  const rand=Math.max(18,Math.min(44,innerWidth*.035)); let best=null, bd=1e9;
+  for(const k of M.kand){ const r=k.r, dx=Math.max(r.left-x,0,x-r.right), dy=Math.max(r.top-y,0,y-r.bottom), d=Math.hypot(dx,dy);
+    if(d<=rand&&d<bd){ bd=d; best=k.el; } }
+  /* Klebrig: der bisherige Knopf bleibt, solange der Zeiger noch in seinem Rand ist (gegen Zittern) */
+  if(M.ziel&&best!==M.ziel&&bd>0){   /* liegt der Zeiger mitten auf einem anderen Knopf, gewinnt der */ const k=M.kand.find(q=>q.el===M.ziel); if(k){ const r=k.r, dx=Math.max(r.left-x,0,x-r.right), dy=Math.max(r.top-y,0,y-r.bottom); if(Math.hypot(dx,dy)<=rand*1.4) return M.ziel; } }
+  return best; }
+function klick(el){ z.classList.remove('klick'); void z.offsetWidth; z.classList.add('klick');
+  M.gesperrt=el; M.kandT=0;
+  if(el.tagName==='SELECT'){ tafelAuf(el); return; }
+  if(el.tagName==='INPUT'){ tastAuf(el.getAttribute('placeholder')||el.getAttribute('aria-label')||L('Text eingeben','Enter text'),el.value).then(w=>{ if(w==null) return; el.value=w; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }); return; }
+  try{ el.click(); }catch(e){} if(document.activeElement===el&&el.blur) el.blur(); }
+function schleife(){
+  if(!M.laeuft) return; M.loop=requestAnimationFrame(schleife);
+  const now=performance.now(), dt=Math.min(100,now-M.tAlt); M.tAlt=now;
+  let lm=null, r0=null;
+  if(M.fake) lm=M.fake;
+  else { if(v.readyState<2||v.currentTime===M.lastT) { zeichnen(dt); return; } M.lastT=v.currentTime;
+    try{ r0=KOPF.face.detectForVideo(v,now); }catch(e){ return; } lm=r0&&r0.faceLandmarks&&r0.faceLandmarks[0]; }
+  if(!lm){ if(!M.verloren) M.verloren=now; if(now-M.verloren>600){ zeigeInfo(L('Kein Gesicht erkannt','No face detected')); zielSetzen(null); } zeichnen(dt); return; }
+  if(M.verloren){ M.verloren=0; zeigeInfo(''); }
+  { let jaw=M.fakeJaw||0; const sh=!M.fake&&r0&&r0.faceBlendshapes&&r0.faceBlendshapes[0]; if(sh) for(const c of sh.categories) if(c.categoryName==='jawOpen'){ jaw=c.score; break; }
+    if(jaw>MUND_AUF||(M.mund0&&jaw>MUND_ZU)){ if(!M.mund0) M.mund0=now; }
+    else if(M.mund0){ const d=now-M.mund0; M.mund0=0; if(d>=MUND_KURZ[0]&&d<MUND_KURZ[1]) ansichtWeiter(); }   /* 😮 Mund kurz auf und zu = Ansicht wechseln */
+    /* 😊 Lächeln = Klick auf den Knopf unter dem Zeiger (einmal je Lächeln) */
+    if(KL.art==='laecheln'){ let sm=M.fakeSmile||0; if(sh){ let a=0,n=0; for(const c of sh.categories) if(c.categoryName==='mouthSmileLeft'||c.categoryName==='mouthSmileRight'){ a+=c.score; n++; } if(n) sm=a/n; }
+      if(!M.laech&&sm>LAECH_AN&&!M.mund0){ M.laech=true; if(M.ziel){ M.fort=0; klick(M.ziel); } } else if(M.laech&&sm<LAECH_AUS) M.laech=false; }
+    /* 😑 Augen lange schließen = Klick */
+    if(KL.art==='augen'){ let bl=M.fakeBlink||0; if(sh){ let l=0,rr=0; for(const c of sh.categories){ if(c.categoryName==='eyeBlinkLeft') l=c.score; else if(c.categoryName==='eyeBlinkRight') rr=c.score; } bl=Math.min(l,rr); }
+      if(!M.auge0&&bl>AUGEN_AN){ M.auge0=now; M.augeZiel=M.ziel; M.augeFertig=false; }
+      else if(M.auge0&&bl<AUGEN_AUS){ M.auge0=0; M.augeZiel=null; M.fort=0; }
+      if(M.auge0){ const d=now-M.auge0; M.fort=M.augeFertig?0:Math.min(1,d/AUGEN_ZEIT);
+        if(!M.augeFertig&&d>=AUGEN_ZEIT){ M.augeFertig=true; M.fort=0; const el=M.augeZiel; if(el&&el.isConnected) klick(el); }
+        zeichnen(dt); return; } } }   /* Augen zu: Zeiger bleibt stehen */
+  const nx=lm[1].x, ny=lm[1].y;
+  if(M.cx==null){ M.cx=nx; M.cy=ny; M.x=innerWidth/2; M.y=innerHeight/2; zeigeInfo(''); }
+  const GX=6.5, GY=10;   /* kleine Kopfbewegung = ganzer Bildschirm */
+  let tx=.5+(M.cx-nx)*GX, ty=.5+(ny-M.cy)*GY;
+  /* Rand: Mitte wandert mit – so findet der Zeiger nie „ins Leere“ */
+  /* Rand: Zeiger bleibt einfach stehen; Kopf in Ruhehaltung = immer Bildschirmmitte (Fehler 09.12.2026: die mitwandernde Mitte lief davon, Zeiger klebte am Rand) */
+  tx=Math.min(1,Math.max(0,tx)); ty=Math.min(1,Math.max(0,ty));
+  const X=tx*innerWidth, Y=ty*innerHeight, d=Math.hypot(X-M.x,Y-M.y);
+  if(d>1.5){ const a=Math.min(1,.12+d/500); M.x+=(X-M.x)*a; M.y+=(Y-M.y)*a; }   /* ruhig bei kleinen, schnell bei großen Bewegungen */
+  zeichnen(dt); }
+function zeichnen(dt){
+  if(M.einr){ M.x=innerWidth/2; M.y=innerHeight/2; z.style.transform='translate('+M.x+'px,'+M.y+'px)'; zielSetzen(null); M.fort=0; ring.style.strokeDashoffset=UMF; return; }
+  z.style.transform='translate('+M.x+'px,'+M.y+'px)';
+  const el=treffer(M.x,M.y); zielSetzen(el);
+  if(M.gesperrt&&el!==M.gesperrt) M.gesperrt=null;
+  if(el&&KL.art!=='warte'){ if(!(KL.art==='augen'&&M.auge0)) M.fort=0; }
+  else if(el){ const dz=dwellZeit(); M.fort+=dt/(el===M.gesperrt?(el.classList.contains('mausPM')?Math.min(1000,dz):dz*1.6):dz); if(M.fort>=1){ M.fort=0; klick(el); } }
+  else { M.fort=0; const rand=innerHeight*.06; if(M.y<rand) scrollBy(0,-10); else if(M.y>innerHeight-rand) scrollBy(0,10); }
+  ring.style.strokeDashoffset=UMF*(1-Math.min(1,M.fort)); }
+function schalten(an){ M.an=an; merke(); knopfZeigen(); document.documentElement.classList.toggle('mausAn',an); if(typeof buehneAnpassen==='function') setTimeout(buehneAnpassen,50); if(an) starten(); else { anhalten(); M.wartetTipp=false; } }
+knopf.addEventListener('click',e=>{ knopf.blur(); if(e.isTrusted||!M.an) schalten(!M.an); else schalten(false); });
+/* Kopf spielt → Kamera freigeben; danach Kopf-Maus wieder an */
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#kopfKnopf,#augenKnopf,#liveKopfKnopf,#liveAugenKnopf')&&(M.laeuft||M.stream)) anhalten(); },true);   /* vor kopfStart: Kamera freigeben */
+setInterval(()=>{ if(!M.an) return; if(kopfSpielt()){ if(M.laeuft||M.stream) anhalten(); } else if(!M.laeuft&&!M.startet&&!M.wartetTipp&&!document.hidden) starten(); },500);
+document.addEventListener('pointerdown',()=>{ if(M.an&&M.wartetTipp){ M.wartetTipp=false; starten(); } },true);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&M.laeuft) anhalten(); });
+addEventListener('keydown',e=>{ if(M.laeuft&&(e.key==='m'||e.key==='M')&&!e.target.closest('input,select,textarea')){ mausEinrichten(); } });   /* M = Mitte neu */
+/* 🔘 Taster: Taste 1 / Leertaste / Enter klickt den Knopf unter dem Zeiger (SoundWhacker, Fußtaster, Kinntaster …). Ohne Ziel geht die Taste normal an die App. */
+const TASTER=['1',' ','Enter']; let tasterWeg=null;
+addEventListener('keydown',e=>{ if(!(M.an&&M.laeuft&&KL.art==='taster'&&TASTER.includes(e.key))||kopfSpielt()) return;
+  if(e.repeat&&tasterWeg===e.key){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if(!M.ziel) return; e.preventDefault(); e.stopImmediatePropagation(); tasterWeg=e.key; M.fort=0; klick(M.ziel); },true);
+addEventListener('keyup',e=>{ if(tasterWeg&&e.key===tasterWeg){ tasterWeg=null; e.preventDefault(); e.stopImmediatePropagation(); } },true);
+try{ M.an=localStorage.getItem(SPEICHER)==='an'; }catch(e){}
+/* 🖱 Auswahl-Tafel (Wunsch Nutzer 09.12.2026): Auswahlliste verweilen → große Knöpfe; mit Gruppen erst die Gruppe, dann der Eintrag; Seiten mit ▲/▼ */
+const tafel=document.createElement('div'); tafel.id='mausTafel'; tafel.hidden=true; tafel.setAttribute('role','dialog'); tafel.setAttribute('aria-modal','true');
+tafel.innerHTML='<div class="mtKopf"><button type="button" class="mtZurueck">↩ '+L('Zurück','Back')+'</button><h2></h2></div><div class="mtGitter"></div><div class="mtFuss"><button type="button" class="mtHoch">▲ '+L('vorherige','previous')+'</button><button type="button" class="mtRunter">▼ '+L('weitere','more')+'</button></div>';
+document.body.appendChild(tafel);
+const T={sel:null,gruppe:null,seite:0};
+const tafelName=sel=>{ const lb=sel.closest('label'); let n=''; if(lb) n=[...lb.childNodes].filter(x=>x!==sel).map(x=>x.textContent).join(' ').replace(/\s+/g,' ').trim(); return n||sel.getAttribute('aria-label')||L('Auswahl','Choice'); };
+function tafelGruppen(sel){ const g=[]; let lose=[]; [...sel.children].forEach(c=>{ if(c.tagName==='OPTGROUP'){ const o=[...c.children].filter(x=>!x.disabled&&!x.hidden); if(o.length) g.push({name:c.label,o}); } else if(c.tagName==='OPTION'&&!c.disabled&&!c.hidden) lose.push(c); });
+  if(lose.length) g.unshift({name:L('Weitere','More'),o:lose}); return g; }
+function tafelZeigen(){ const sel=T.sel, gr=tafelGruppen(sel), stufe1=T.gruppe==null&&gr.length>1;
+  const posten=stufe1?gr.map((g,i)=>({text:g.name,gruppe:i,an:g.o.some(o=>o.selected)})):(gr.length>1?gr[T.gruppe].o:gr.flatMap(g=>g.o)).map(o=>({text:o.textContent,wert:o.value,an:o.value===sel.value}));
+  tafel.querySelector('h2').textContent=tafelName(sel)+(stufe1||gr.length<2?'':' – '+gr[T.gruppe].name);
+  const git=tafel.querySelector('.mtGitter'), W=git.clientWidth||innerWidth-32, H=git.clientHeight||innerHeight-200;
+  const sp=Math.max(1,Math.min(4,Math.floor((W+12)/(innerWidth<600?160:230)))), zr=Math.max(1,Math.min(6,Math.floor((H+12)/(innerHeight<600?70:96)))), pro=sp*zr, seiten=Math.max(1,Math.ceil(posten.length/pro));
+  T.seite=Math.min(T.seite,seiten-1); git.style.gridTemplateColumns='repeat('+sp+',1fr)'; git.style.gridTemplateRows='repeat('+zr+',1fr)';
+  git.innerHTML=''; posten.slice(T.seite*pro,(T.seite+1)*pro).forEach(q=>{ const b=document.createElement('button'); b.type='button'; b.textContent=q.text+(q.gruppe!=null?' ›':''); if(q.an) b.classList.add('mtAn'); if(q.gruppe!=null) b.classList.add('mtGruppe');
+    b.onclick=()=>{ if(q.gruppe!=null){ T.gruppe=q.gruppe; T.seite=0; tafelZeigen(); return; } tafelZu(); if(sel.value!==q.wert){ sel.value=q.wert; sel.dispatchEvent(new Event('input',{bubbles:true})); sel.dispatchEvent(new Event('change',{bubbles:true})); } sel.blur(); };
+    git.appendChild(b); });
+  tafel.querySelector('.mtHoch').hidden=T.seite<=0; tafel.querySelector('.mtRunter').hidden=T.seite>=seiten-1; M.kandT=0; }
+function tafelAuf(sel){ T.sel=sel; T.seite=0; const gr=tafelGruppen(sel); T.gruppe=null; tafel.hidden=false; zielSetzen(null); M.gesperrt=null;
+  /* gleich die Seite zeigen, auf der der aktuelle Eintrag steht, wäre schön – erst die Gruppe wählen ist einfacher */
+  requestAnimationFrame(tafelZeigen); }
+function tafelZu(){ tafel.hidden=true; T.sel=null; M.kandT=0; zielSetzen(null); }
+tafel.querySelector('.mtZurueck').onclick=()=>{ const gr=T.sel?tafelGruppen(T.sel):[]; if(T.gruppe!=null&&gr.length>1){ T.gruppe=null; T.seite=0; tafelZeigen(); } else tafelZu(); };
+tafel.querySelector('.mtHoch').onclick=()=>{ T.seite=Math.max(0,T.seite-1); tafelZeigen(); };
+tafel.querySelector('.mtRunter').onclick=()=>{ T.seite++; tafelZeigen(); };
+addEventListener('resize',()=>{ if(!tafel.hidden) tafelZeigen(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!tafel.hidden){ e.stopImmediatePropagation(); tafelZu(); } },true);
+/* − / + Knöpfe an Hall- und Lautstärke-Reglern: ein Schritt = ein Zehntel; Zeiger bleibt drauf = jede Sekunde ein weiterer Schritt */
+['hall','akkLaut','melHall','melLaut'].forEach(id=>{ const h=$(id); if(!h) return;
+  const mk=(z,s)=>{ const b=document.createElement('button'); b.type='button'; b.className='mausPM'; b.textContent=z; b.setAttribute('aria-label',(s<0?L('weniger ','less '):L('mehr ','more '))+(h.getAttribute('aria-label')||id));
+    b.addEventListener('click',()=>{ const mi=+h.min||0, ma=+h.max||100, sch=Math.max(+h.step||1,Math.round((ma-mi)/10/5)*5||1), v=Math.min(ma,Math.max(mi,+h.value+s*sch));
+      if(v!==+h.value){ h.value=v; h.dispatchEvent(new Event('input',{bubbles:true})); h.dispatchEvent(new Event('change',{bubbles:true})); } b.blur(); }); return b; };
+  h.before(mk('−',-1)); h.after(mk('+',1)); });
+/* ⌨ Buchstaben-Tafel (10.12.2026, Wunsch Nutzer: Liednamen mit der Kopf-Maus eingeben). Großbuchstabe am Wortanfang, sonst klein. */
+const tast=document.createElement('div'); tast.id='mausTast'; tast.hidden=true; tast.setAttribute('role','dialog'); tast.setAttribute('aria-modal','true');
+tast.innerHTML='<div class="mtKopf"><button type="button" class="mtZurueck tkAb">↩ '+L('Abbrechen','Cancel')+'</button><h2></h2></div><div class="tkFeld" aria-live="polite"></div><div class="tkGitter"></div>'
+ +'<div class="tkFuss"><button type="button" class="tkLeer">␣ '+L('Leerzeichen','Space')+'</button><button type="button" class="tkWeg">⌫ '+L('Löschen','Delete')+'</button><button type="button" class="tkZahl">123</button><button type="button" class="tkOk">✓ '+L('Fertig','Done')+'</button></div>';
+document.body.appendChild(tast);
+const TK={wert:'',res:null,zahl:false}, BU='ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ-'.split(''), ZA='1234567890.,!?()&+'.split('');
+function tastZeigen(){ const f=tast.querySelector('.tkFeld'); f.textContent=TK.wert; f.appendChild(document.createElement('i')); f.scrollLeft=1e6;
+  tast.querySelector('.tkZahl').textContent=TK.zahl?'ABC':'123';
+  tast.querySelector('.tkLeer').textContent=innerWidth<600?'␣':'␣ '+L('Leerzeichen','Space'); tast.querySelector('.tkWeg').textContent=innerWidth<600?'⌫':'⌫ '+L('Löschen','Delete');
+  const k=TK.zahl?ZA:BU, git=tast.querySelector('.tkGitter'), sp=innerWidth<600?6:(innerWidth<1000?8:10), zr=Math.ceil(k.length/sp);
+  git.style.gridTemplateColumns='repeat('+sp+',1fr)'; git.style.gridTemplateRows='repeat('+zr+',1fr)'; git.innerHTML='';
+  k.forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.textContent=c; b.onclick=()=>{ const gross=!TK.wert||/[\s(\-]$/.test(TK.wert); TK.wert+=(gross?c:c.toLowerCase()); tastZeigen(); }; git.appendChild(b); });
+  M.kandT=0; }
+function tastAuf(titel,wert){ return new Promise(res=>{ if(TK.res) TK.res(null); TK.res=res; TK.wert=wert||''; TK.zahl=false; tast.querySelector('h2').textContent=titel; tast.hidden=false; zielSetzen(null); M.gesperrt=null; tastZeigen(); }); }
+function tastZu(w){ tast.hidden=true; M.kandT=0; zielSetzen(null); const r=TK.res; TK.res=null; if(r) r(w); }
+tast.querySelector('.tkLeer').onclick=()=>{ if(TK.wert&&!/\s$/.test(TK.wert)) TK.wert+=' '; tastZeigen(); };
+tast.querySelector('.tkWeg').onclick=()=>{ TK.wert=TK.wert.slice(0,-1); tastZeigen(); };
+tast.querySelector('.tkZahl').onclick=()=>{ TK.zahl=!TK.zahl; tastZeigen(); };
+tast.querySelector('.tkOk').onclick=()=>tastZu(TK.wert.trim());
+tast.querySelector('.tkAb').onclick=()=>tastZu(null);
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!tast.hidden){ e.stopImmediatePropagation(); tastZu(null); } },true);
+addEventListener('resize',()=>{ if(!tast.hidden) tastZeigen(); });
+window.__mausText=(t,w)=>tastAuf(t,w);
+/* Klick-Art wählen: Knopf neben „Kopf-Maus“ öffnet die große Auswahl-Tafel */
+const kk=$('klickKnopf');
+const KL_ARTEN=[['w1000',L('⏱ Verweilen 1 s','⏱ Dwell 1 s')],['w1500',L('⏱ Verweilen 1,5 s','⏱ Dwell 1.5 s')],['w2000',L('⏱ Verweilen 2 s','⏱ Dwell 2 s')],['w3000',L('⏱ Verweilen 3 s','⏱ Dwell 3 s')],['laecheln',L('😊 Lächeln','😊 Smile')],['augen',L('😑 Augen lange schließen','😑 Close eyes longer')],['taster',L('🔘 Taster (Taste 1 / Leertaste)','🔘 Switch (key 1 / space)')]];
+const klWert=()=>KL.art==='warte'?'w'+KL.zeit:KL.art;
+function klickKnopfZeigen(){ kk.textContent=L('Klick: ','Click: ')+(KL.art==='warte'?'⏱ '+String(KL.zeit/1000).replace('.',L(',','.'))+' s':KL.art==='laecheln'?L('😊 Lächeln','😊 Smile'):KL.art==='augen'?L('😑 Augen zu','😑 Eyes closed'):L('🔘 Taster','🔘 Switch')); }
+const klSel=document.createElement('select'); klSel.setAttribute('aria-label',L('Klicken mit','Click with'));
+KL_ARTEN.forEach(([w,t])=>klSel.appendChild(new Option(t,w)));
+klSel.addEventListener('change',()=>{ const w=klSel.value; if(w[0]==='w'){ KL.art='warte'; KL.zeit=+w.slice(1); } else KL.art=w; try{ localStorage.setItem(KL_SP,JSON.stringify(KL)); }catch(e){}
+  M.laech=false; M.auge0=0; klickKnopfZeigen(); zeigeInfo(KL.art==='laecheln'?L('😊 Zeiger auf den Knopf, dann kurz lächeln','😊 Point at a button, then smile'):KL.art==='taster'?L('🔘 Zeiger auf den Knopf, dann den Taster drücken','🔘 Point at a button, then press the switch'):KL.art==='augen'?L('😑 Zeiger auf den Knopf, dann die Augen kurz zu lassen (bis der Ring voll ist)','😑 Point at a button, then keep your eyes closed until the ring is full'):''); setTimeout(()=>zeigeInfo(''),4000); });
+kk.addEventListener('click',()=>{ kk.blur(); klSel.value=klWert(); tafelAuf(klSel); });
+klickKnopfZeigen();
+document.documentElement.classList.toggle('mausAn',M.an);
+knopfZeigen(); if(M.an) setTimeout(starten,600);
+if(/[?&]test/.test(location.search)) window.__MAUS=M;
+})();
 function lkLos(){ if(LKH.v&&ctx) try{ aus(LKH.v,Math.max(ctx.currentTime,LKH.v.t0+.06)); }catch(e){} tastenFrei(LKH); LKH.k=null; LKH.v=null; }
 /* Kopf-Zeiger bewegen (aus der Kopf-Schleife): px 0…1 = ganz links … ganz rechts über die Klaviatur; neue Taste unter dem Zeiger klingt, die vorige hört auf */
 /* ---- 👀 Live Augen genauer (Wunsch Nutzer 07.12.2026: „Note folgt nicht exakt meinem Blick“) ----
@@ -2707,5 +3011,6 @@ document.getElementById('einstZurueck').addEventListener('click',()=>{ const b=d
   window.__zeiger=()=>({an,sicht:z.classList.contains('an'),t:z.style.transform});
 })();
 </script>
+<div id="mitteZaehler" hidden aria-live="assertive"><b></b><span></span></div>
 </body>
 </html>

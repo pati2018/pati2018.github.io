@@ -562,6 +562,7 @@
   #mausTafel .mtFuss button[hidden]{display:none}
   #mitteZaehler{position:fixed;left:50%;top:50%;z-index:9500;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
   #mitteZaehler[hidden]{display:none}
+  #mitteZaehler.maus span{position:absolute;top:calc(100% + 14px);white-space:nowrap}   /* Kopf-Maus: Kreismitte = Bildschirmmitte */
   #mitteZaehler b{width:150px;height:150px;border-radius:50%;background:#fff;color:#0b1020;border:10px solid #f2cf3a;box-shadow:0 0 0 5px rgba(0,0,0,.55),0 0 34px #f2cf3a;font:900 84px/130px system-ui,sans-serif;text-align:center}
   #mitteZaehler.wartet b{animation:laPuls 1s ease-in-out infinite}
   #mitteZaehler span{background:rgba(11,16,32,.88);color:#fff;font:800 22px/1.3 system-ui,sans-serif;padding:8px 18px;border-radius:14px;text-align:center}
@@ -2145,14 +2146,26 @@ async function starten(){
     for(let k=0;k<40&&v.readyState<2;k++) await new Promise(r=>setTimeout(r,100));
     await modell();
     if(!M.an||kopfSpielt()){ anhalten(); M.startet=false; return; }
-    M.cx=null; M.laeuft=true; z.hidden=false; zeigeInfo(L('Gerade auf den Bildschirm schauen …','Look straight at the screen …'));
+    M.cx=null; M.laeuft=true; z.hidden=false; zeigeInfo(''); mausEinrichten();
     M.tAlt=performance.now(); M.loop=requestAnimationFrame(schleife);
   }catch(e){
     anhalten(); M.wartetTipp=true;
     zeigeInfo(e&&e.name==='NotAllowedError'?L('Kopf-Maus: einmal auf den Bildschirm tippen, dann die Kamera erlauben','Head mouse: tap the screen once, then allow the camera'):L('Kopf-Maus startet nicht – einmal auf den Bildschirm tippen','Head mouse does not start – tap the screen once'));
   }
   M.startet=false; }
-function anhalten(){ M.laeuft=false; cancelAnimationFrame(M.loop); if(M.stream){ M.stream.getTracks().forEach(t=>t.stop()); M.stream=null; } v.srcObject=null; z.hidden=true; zielSetzen(null); zeigeInfo(''); }
+/* 🎯 Einrichten beim Einschalten (12.12.2026, Wunsch Nutzer): Kreis in der Bildschirmmitte, 3 s „Auf die Mitte schauen …“, dann 1 – 2 – 3,
+   dann wird die Kopfhaltung als Mitte gemessen (M.cx=null) → Zeiger steht genau in der Mitte. Solange: Zeiger fest in der Mitte, keine Klicks. Taste M = neu einrichten. */
+let ME=null;
+function mausEinrichten(){ const el=$('mitteZaehler'); if(!el) { M.cx=null; return; } if(ME) ME.ende(); const zf=el.querySelector('b'), t=el.querySelector('span');
+  const schritte=[[L('Auf die Mitte schauen …','Look at the middle …'),'',3000],['',1,1000],['',2,1000],['',3,1000]]; let i=0;
+  ME={ende(){ clearTimeout(ME.t); el.hidden=true; el.classList.remove('maus'); M.einr=false; ME=null; }}; M.einr=true; el.classList.add('maus'); el.hidden=false;
+  const weiter=()=>{ if(!ME) return; if(!M.laeuft){ ME.ende(); return; }
+    if(i<schritte.length){ const [tx,n,ms]=schritte[i++]; t.textContent=tx||L('Auf die Mitte schauen','Look at the middle'); zf.textContent=n; el.classList.toggle('wartet',!n); ME.t=setTimeout(weiter,ms); return; }
+    M.cx=null; M.fort=0; zf.textContent='✓'; t.textContent=L('Kopf-Maus ist eingerichtet','Head mouse is set up'); el.classList.remove('wartet');
+    ME.t=setTimeout(()=>ME&&ME.ende(),900); M.einr=false; };
+  weiter(); }
+window.__mausEinrichten=mausEinrichten;
+function anhalten(){ if(ME) ME.ende(); M.laeuft=false; cancelAnimationFrame(M.loop); if(M.stream){ M.stream.getTracks().forEach(t=>t.stop()); M.stream=null; } v.srcObject=null; z.hidden=true; zielSetzen(null); zeigeInfo(''); }
 function zielSetzen(el){ if(M.ziel===el) return; if(M.ziel) M.ziel.classList.remove('mausZiel'); M.ziel=el; M.fort=0; if(el) el.classList.add('mausZiel'); }
 /* anklickbare Dinge: Knöpfe, Links, role=button – sichtbar und nicht verdeckt (Auswahllisten kommen in Schritt 2) */
 function kandidaten(){ const out=[];
@@ -2209,6 +2222,7 @@ function schleife(){
   if(d>1.5){ const a=Math.min(1,.12+d/500); M.x+=(X-M.x)*a; M.y+=(Y-M.y)*a; }   /* ruhig bei kleinen, schnell bei großen Bewegungen */
   zeichnen(dt); }
 function zeichnen(dt){
+  if(M.einr){ M.x=innerWidth/2; M.y=innerHeight/2; z.style.transform='translate('+M.x+'px,'+M.y+'px)'; zielSetzen(null); M.fort=0; ring.style.strokeDashoffset=UMF; return; }
   z.style.transform='translate('+M.x+'px,'+M.y+'px)';
   const el=treffer(M.x,M.y); zielSetzen(el);
   if(M.gesperrt&&el!==M.gesperrt) M.gesperrt=null;
@@ -2223,7 +2237,7 @@ document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#k
 setInterval(()=>{ if(!M.an) return; if(kopfSpielt()){ if(M.laeuft||M.stream) anhalten(); } else if(!M.laeuft&&!M.startet&&!M.wartetTipp&&!document.hidden) starten(); },500);
 document.addEventListener('pointerdown',()=>{ if(M.an&&M.wartetTipp){ M.wartetTipp=false; starten(); } },true);
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&M.laeuft) anhalten(); });
-addEventListener('keydown',e=>{ if(M.laeuft&&(e.key==='m'||e.key==='M')&&!e.target.closest('input,select,textarea')){ M.cx=null; } });   /* M = Mitte neu */
+addEventListener('keydown',e=>{ if(M.laeuft&&(e.key==='m'||e.key==='M')&&!e.target.closest('input,select,textarea')){ mausEinrichten(); } });   /* M = Mitte neu */
 /* 🔘 Taster: Taste 1 / Leertaste / Enter klickt den Knopf unter dem Zeiger (SoundWhacker, Fußtaster, Kinntaster …). Ohne Ziel geht die Taste normal an die App. */
 const TASTER=['1',' ','Enter']; let tasterWeg=null;
 addEventListener('keydown',e=>{ if(!(M.an&&M.laeuft&&KL.art==='taster'&&TASTER.includes(e.key))||kopfSpielt()) return;

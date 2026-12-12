@@ -6,6 +6,8 @@
 
 Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kamera startet, und ein **runder Zeiger** folgt dem Kopf: Kopf nach links/rechts = Zeiger nach links/rechts, Kopf heben/senken = Zeiger nach oben/unten.
 
+**🎯 Einrichten:** Beim Einschalten erscheint ein gelber Kreis genau in der Bildschirmmitte: „Auf die Mitte schauen …“ (3 Sekunden), dann zählt er 1 – 2 – 3. Danach ist die Kopfhaltung gemessen und der Zeiger steht genau in der Mitte. Das passiert auch, wenn die Kopf-Maus nach dem Kopf-Spielen zurückkommt. Taste **M** = neu einrichten.
+
 - **Klicken ohne Hände:** Den Zeiger auf einem Knopf **ruhig halten**. Ein grüner Ring füllt sich, nach **2 Sekunden** wird geklickt. Der Knopf, der gleich geklickt wird, hat einen **grünen Rahmen**.
 - **Magnet:** Man muss nicht genau zielen – ein Knopf in der Nähe zählt schon als getroffen, und er bleibt es, auch wenn der Kopf etwas zittert.
 - **Am Rand** bleibt der Zeiger stehen. Kopf wieder gerade = Zeiger wieder in der Mitte. Ganz oben oder unten rollt die Seite.
@@ -16,7 +18,7 @@ Oben links steht der Knopf **„🖱 Kopf-Maus“**. Einmal antippen – die Kam
 
 - **Hall und Lautstärke:** Ist die Kopf-Maus an, stehen neben jedem Regler runde Knöpfe **„−“** und **„+“**. Zeiger 2 Sekunden darauf = ein Schritt; bleibt der Zeiger dort, geht es jede Sekunde einen Schritt weiter.
 - **😮 Ansicht wechseln:** den **Mund kurz öffnen und wieder schließen** (etwa eine halbe Sekunde) = wie Antippen der Noten: Noten → Kugeln → nur Klaviatur → wieder Noten. Das geht mit der Kopf-Maus **und auch mitten beim Kopf-Spielen**. Mund **lange** offen halten (2 Sekunden) beendet dagegen das Kopf-Spielen.
-- **Klicken – drei Arten** (Knopf **„Klick: …“** neben „🖱 Kopf-Maus“, öffnet eine große Auswahl):
+- **Klicken – vier Arten** (Knopf **„Klick: …“** neben „🖱 Kopf-Maus“, öffnet eine große Auswahl):
   - **⏱ Verweilen 1 / 1,5 / 2 / 3 Sekunden** – Zeiger ruhig auf dem Knopf halten.
   - **😊 Lächeln** – Zeiger auf den Knopf, dann kurz lächeln.
   - **🔘 Taster** – Zeiger auf den Knopf, dann einen Taster drücken (Taste 1, Leertaste oder Enter – z. B. SoundWhacker, Fußtaster, Kinntaster).

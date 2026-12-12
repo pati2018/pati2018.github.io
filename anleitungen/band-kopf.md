@@ -25,6 +25,8 @@ Die vier Knöpfe sind zuerst eingeklappt. Oben rechts auf **„⚙ Einstellungen
 
 Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
 
+**👆 Zeige-Finger (für Zoom & Co.):** Unter **⚙ Einstellungen** gibt es den Knopf **„👆 Zeige-Finger: aus/an“**. Ist er an, erscheint überall, wo du mit dem Finger tippst oder wischst, ein großer **Mauspfeil mit gelbem Kreis** (beim Tippen mit kleiner Welle). So sehen die Teilnehmer beim Bildschirm-Teilen (z. B. in Zoom), wo du gerade tippst. Nach dem Loslassen bleibt der Pfeil kurz stehen und verschwindet dann. Die Einstellung bleibt gespeichert, bis du sie wieder ausschaltest.
+
 **Beim Öffnen ist immer „Jingle Bells“ eingestellt** – bei „Lied spielen“ die Melodie, bei „Akkorde spielen“ die Akkordfolge Jingle Bells (C – F – G7 – D7).
 „Meine Lieder“ teilt sich die App mit anderen Musik-Apps auf diesem Gerät.
 

@@ -266,6 +266,14 @@
   #einstKnopf i{display:inline-block;font-style:normal;transition:transform .4s ease}
   #einstKnopf[aria-expanded="true"] i{transform:rotate(180deg)}
   body.einspielen #einstKnopf, body.vollbild #einstKnopf{display:none}
+  #zeigerKnopf{order:4;flex:0 0 auto;margin:14px auto 0;min-height:52px;padding:6px 22px;font-size:17px;font-weight:700;border-radius:999px;border:1.5px solid var(--gold)}
+  #zeigerKnopf[aria-pressed="true"]{background:var(--gold);color:#111}
+  .top.zu #zeigerKnopf, body.einspielen #zeigerKnopf, body.vollbild #zeigerKnopf{display:none}
+  #zeiger{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;opacity:0;transition:opacity .35s ease}
+  #zeiger.an{opacity:1;transition:opacity .08s}
+  #zeiger svg{position:absolute;left:-4px;top:-2px;width:46px;height:58px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+  #zeiger .zRing{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:4px solid #ffd23a;background:rgba(255,210,58,.22);box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+  .zWelle{position:fixed;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:5px solid #ffd23a;z-index:2147483646;pointer-events:none}
   @media (prefers-reduced-motion:reduce){ .top .modi,.top.zu .modi,#einstKnopf i{transition:none} }
   @media (max-width:1000px){ .top .modi{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:8px} .top .modi button{min-height:56px;font-size:15px;white-space:normal} }
   .top h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* Titel + Symbol oben nicht zeigen, nur für Bildschirmleser (Wunsch Nutzer 05.12.2026) */
@@ -629,6 +637,7 @@
       <button data-m="akk" aria-pressed="false">🎸 Akkorde einspielen</button>
       <button data-m="lieder" aria-pressed="false">💾 Meine Lieder</button>
     </div>
+    <button type="button" class="knopf" id="zeigerKnopf" aria-pressed="false" title="Zeigt beim Bildschirm-Teilen (z. B. in Zoom), wo du tippst">👆 Zeige-Finger: aus</button>
     <button class="knopf" id="sprache" lang="en" title="Switch the app to English">🌐 English</button>
     <a href="../app.html?id=band-kopf">Anleitung</a>
   </div>
@@ -1732,7 +1741,7 @@ let tT=0; function toast(t,ms){ let e=document.querySelector('.toast'); if(!e){ 
 document.addEventListener('contextmenu',e=>{ if(!e.target.closest('input,textarea')) e.preventDefault(); });
 
 // ---------- English: alle Texte der Oberfläche (Knöpfe, Hinweise, Meldungen) ----------
-const UE={"🎸 Ohne Melodie":"🎸 Without melody","🎵 Zu meinem Lied":"🎵 For my song","Mein Lied":"My song","🪄 Akkorde vorschlagen":"🪄 Suggest chords","● Akkorde zur Melodie aufnehmen":"● Record chords to the melody","Tempo beim Aufnehmen":"Tempo while recording","normal":"normal","etwas langsamer":"a bit slower","halb so schnell":"half speed","– Kein Wechsel":"– No change","Akkord-Knopf wählen, dann einen Ton antippen – ab dort gilt der Akkord.":"Pick a chord button, then tap a note – the chord starts there.","Name der Begleitung":"Name of the accompaniment","Erst Akkorde setzen":"Set some chords first","Der erste Ton braucht einen Akkord":"The first note needs a chord","Erst oben einen Akkord-Knopf wählen":"First pick a chord button above","Noch kein eigenes Lied da. Spiele zuerst unter „Lied einspielen“ eine Melodie ein und speichere sie.":"No song of your own yet. First record a melody under “Record a song” and save it.",'Lautstärke':'Volume','Lautstärke Akkorde':'Volume chords','Lautstärke Melodie':'Volume melody','langsamer':'slower','schneller':'faster','Klang – Melodie':'Sound – melody','Klang – Akkorde':'Sound – chords','👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus':'✕ Play live off','✕ Kopf aus':'✕ Head off','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
+const UE={"👆 Zeige-Finger: aus":"👆 Pointer: off","👆 Zeige-Finger: an":"👆 Pointer: on","Zeigt beim Bildschirm-Teilen (z. B. in Zoom), wo du tippst":"Shows where you tap when sharing your screen (e.g. in Zoom)","🎸 Ohne Melodie":"🎸 Without melody","🎵 Zu meinem Lied":"🎵 For my song","Mein Lied":"My song","🪄 Akkorde vorschlagen":"🪄 Suggest chords","● Akkorde zur Melodie aufnehmen":"● Record chords to the melody","Tempo beim Aufnehmen":"Tempo while recording","normal":"normal","etwas langsamer":"a bit slower","halb so schnell":"half speed","– Kein Wechsel":"– No change","Akkord-Knopf wählen, dann einen Ton antippen – ab dort gilt der Akkord.":"Pick a chord button, then tap a note – the chord starts there.","Name der Begleitung":"Name of the accompaniment","Erst Akkorde setzen":"Set some chords first","Der erste Ton braucht einen Akkord":"The first note needs a chord","Erst oben einen Akkord-Knopf wählen":"First pick a chord button above","Noch kein eigenes Lied da. Spiele zuerst unter „Lied einspielen“ eine Melodie ein und speichere sie.":"No song of your own yet. First record a melody under “Record a song” and save it.",'Lautstärke':'Volume','Lautstärke Akkorde':'Volume chords','Lautstärke Melodie':'Volume melody','langsamer':'slower','schneller':'faster','Klang – Melodie':'Sound – melody','Klang – Akkorde':'Sound – chords','👀 Jetzt auf den Kreis in der Mitte …':'👀 Now look at the circle in the middle …','🎯 Blick einmessen':'🎯 Calibrate gaze','✓ Eingemessen':'✓ Calibrated','👀 Live Augen':'👀 Live eyes','🔊 Vorhören':'🔊 Preview','⏳ Lädt …':'⏳ Loading …','🔊 Hört …':'🔊 Playing …','🎹 Live Touch':'🎹 Live touch','😶 Live Kopf':'😶 Live head','▶ Backing-Track starten':'▶ Start backing track','■ Backing-Track stoppen':'■ Stop backing track','🥁 Backing-Track: an':'🥁 Backing track: on','🎹 Live spielen Touch':'🎹 Play live touch','😶 Live spielen Kopf':'😶 Play live head','🥁 Backing-Track (G-Dur)':'🥁 Backing track (G major)','langsam':'slow','schnell':'fast','Lautstärke Backing-Track':'Backing track volume','▶ Probe hören':'▶ Preview','✕ Live spielen aus':'✕ Play live off','✕ Kopf aus':'✕ Head off','🎹 Live spielen':'🎹 Play live','● Weiter aufnehmen':'● Continue recording','Oktave':'Octave','sehr tief':'very low','tief':'low','mittel':'middle','hoch':'high','sehr hoch':'very high','⌫ Letzten Ton löschen':'⌫ Delete last note','⌫ Letzten Akkord löschen':'⌫ Delete last chord','▶ Vorspielen':'▶ Band plays','🙌 Mitspielen':'🙌 Play along','● Lied einspielen':'● Record a song','🎸 Akkorde einspielen':'🎸 Record chords',
   '🎲 Improvisation einstellen':'🎲 Improvisation settings','💡 Idee oder Verbesserung mailen':'💡 Send an idea or improvement','💾 Meine Lieder':'💾 My songs','⛶ Vollbild':'⛶ Full screen','▶ Spielen':'▶ Play','▶ Hier tippen zum Spielen':'▶ Tap here to play','⚙ Einstellungen':'⚙ Settings','↩ Zurück':'↩ Back','🎵 Lied spielen':'🎵 Play a song','🎸 Akkorde spielen':'🎸 Play chords','SoundWhacker Band Kopfsteuerung':'SoundWhacker Band Head Control','Zum Spielen: nur Notenreihe und Bühne':'To play: only the notes and the stage','Zurück zum Einstellen (Esc)':'Back to the settings (Esc)','Anleitung':'Guide','🎵 Melodie: an':'🎵 Melody: on','🎵 Melodie: aus':'🎵 Melody: off','☕ Einen Kaffee ausgeben':'☕ Buy me a coffee',
   'Lied':'Song','Aufstellung':'Formation','Reihe':'Row','Halbkreis':'Semicircle','Kreis':'Circle','offenes U':'Open U','✋ Frei (selbst schieben)':'✋ Free (move yourself)','✋ Figur ziehen = verschieben · zwei Finger oder Mausrad = größer/kleiner':'✋ Drag a figure = move · two fingers or mouse wheel = bigger/smaller','Klang':'Sound','🎧 Mit GarageBand':'🎧 With GarageBand','Hall':'Reverb',
   '🔁 SW spielt Melodie / Akkorde':'🔁 Any SW plays melody / chords','🔢 Feste SW-Reihenfolge':'🔢 Fixed SW order','🎯 Feste SW-Töne / Akkorde':'🎯 Fixed SW notes / chords','🎲 Improvisieren':'🎲 Improvise',
@@ -2670,5 +2679,30 @@ document.getElementById('einstZurueck').addEventListener('click',()=>{ const b=d
   a.href='mailto:soundwhackers@gmail.com?subject='+encodeURIComponent(M.s)+'&body='+encodeURIComponent(M.b); })();
 </script>
 <div id="mitteZaehler" hidden aria-live="assertive"><b></b><span></span></div>
+<script>
+/* 👆 Zeige-Finger (12.12.2026, Wunsch Nutzer): beim Bildschirm-Teilen in Zoom sehen die Teilnehmer, wo getippt wird. */
+(()=>{ const K='band-kopf-zeiger', b=document.getElementById('zeigerKnopf'); if(!b) return;
+  let an=false; try{ an=localStorage.getItem(K)==='1'; }catch(e){}
+  const z=document.createElement('div'); z.id='zeiger'; z.setAttribute('aria-hidden','true');
+  z.innerHTML='<div class="zRing"></div><svg viewBox="0 0 24 30"><path d="M2 1 L2 23 L7.5 18 L11 27 L15 25.3 L11.6 16.6 L19 16.6 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(z);
+  const zeig=()=>{ b.setAttribute('aria-pressed',an); b.textContent=an?'👆 Zeige-Finger: an':'👆 Zeige-Finger: aus'; if(!an) z.classList.remove('an'); };
+  b.addEventListener('click',()=>{ an=!an; try{ localStorage.setItem(K,an?'1':'0'); }catch(e){} zeig(); });
+  zeig();
+  let weg=0, unten=false;
+  const hin=(x,y)=>{ z.style.transform='translate('+x+'px,'+y+'px)'; z.classList.add('an'); clearTimeout(weg); };
+  const welle=(x,y)=>{ const w=document.createElement('div'); w.className='zWelle'; w.style.left=x+'px'; w.style.top=y+'px'; document.body.appendChild(w);
+    try{ w.animate([{transform:'scale(.4)',opacity:1},{transform:'scale(1.8)',opacity:0}],{duration:550,easing:'ease-out'}).onfinish=()=>w.remove(); }catch(e){ setTimeout(()=>w.remove(),550); } };
+  const los=()=>{ unten=false; clearTimeout(weg); weg=setTimeout(()=>z.classList.remove('an'),1800); };
+  const o={capture:true,passive:true};
+  addEventListener('pointerdown',e=>{ if(!an) return; unten=true; hin(e.clientX,e.clientY); welle(e.clientX,e.clientY); },o);
+  addEventListener('pointermove',e=>{ if(!an) return; if(unten||e.pointerType==='mouse') hin(e.clientX,e.clientY); if(e.pointerType==='mouse'&&!unten) los(); },o);
+  addEventListener('pointerup',()=>{ if(an) los(); },o);
+  addEventListener('pointercancel',()=>{},o);
+  addEventListener('touchmove',e=>{ if(!an||!e.touches[0]) return; const t=e.touches[0]; hin(t.clientX,t.clientY); },o);
+  addEventListener('touchend',e=>{ if(an&&!e.touches.length) los(); },o);
+  window.__zeiger=()=>({an,sicht:z.classList.contains('an'),t:z.style.transform});
+})();
+</script>
 </body>
 </html>

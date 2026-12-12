@@ -269,6 +269,7 @@
   #zeigerKnopf{order:4;flex:0 0 auto;margin:14px auto 0;min-height:52px;padding:6px 22px;font-size:17px;font-weight:700;border-radius:999px;border:1.5px solid var(--gold)}
   #zeigerKnopf[aria-pressed="true"]{background:var(--gold);color:#111}
   body.einspielen #zeigerKnopf, body.vollbild #zeigerKnopf{display:none}
+  html.startFest, html.startFest body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}   /* Startseite fest, wenn alles passt (Wunsch Nutzer) */
   html.freiOk body:not(.vollbild):not(.einspielen){overscroll-behavior:none}  html.freiOk:has(body:not(.vollbild):not(.einspielen)){overscroll-behavior:none}
   /* Offizielle Fassung ohne Einstellungen (Wunsch Nutzer 12.12.2026): Lied einspielen, Akkorde einspielen, Meine Lieder gibt es nur noch in „Kopf-Keyboard mit Einstellungen“ (kopf-einstellungen/) */
   #einstKnopf, #modiLeiste{display:none!important}
@@ -1806,10 +1807,20 @@ document.addEventListener('touchmove',e=>{ const B=document.body; if(!B.classLis
    passt alles auf den Bildschirm, wird jedes Wischen unterdrückt (auch das Gummiband von Safari); ist der Inhalt höher (kleines Handy), darf man weiter rollen, aber ohne Gummiband. */
 document.addEventListener('touchmove',e=>{ const B=document.body; if(B.classList.contains('vollbild')||B.classList.contains('einspielen')||!document.documentElement.classList.contains('freiOk')) return;
   if(e.target.closest&&e.target.closest('input[type=range]')) return;
-  const passt=document.documentElement.scrollHeight<=innerHeight+2;
+  const passt=document.body.scrollHeight<=innerHeight+2;
   if(passt||e.touches.length>1) e.preventDefault(); },{passive:false});
+/* Nachbesserung (12.12.2026, Wunsch Nutzer: am iPad ließ sich die Startseite trotzdem noch verschieben): passt alles, steht die Seite wie im Vollbild fest (position:fixed) */
+(function(){ const H=document.documentElement, B=document.body;
+  function startFest(){ const start=H.classList.contains('freiOk')&&!B.classList.contains('vollbild')&&!B.classList.contains('einspielen');
+    const soll=start&&B.scrollHeight<=innerHeight+2;   /* Klasse nur bei echter Änderung anfassen – sonst löst der Beobachter sich endlos selbst aus */
+    if(soll!==H.classList.contains('startFest')){ H.classList.toggle('startFest',soll); if(soll) scrollTo(0,0); } }
+  addEventListener('resize',startFest); addEventListener('orientationchange',()=>setTimeout(startFest,300)); addEventListener('load',startFest);
+  new MutationObserver(()=>requestAnimationFrame(startFest)).observe(B,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
+  new MutationObserver(startFest).observe(H,{attributes:true,attributeFilter:['class']});
+  startFest(); setTimeout(startFest,800);
+})();
 /* iPad-Safari: Zwei-Finger-Zoom und Doppeltipp-Zoom im Vollbild unterbinden (Safari hält sich sonst nicht an touch-action) */
-['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>{ if(document.body.classList.contains('vollbild')) e.preventDefault(); },{passive:false}));
+['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>{ if(document.body.classList.contains('vollbild')||document.documentElement.classList.contains('startFest')) e.preventDefault(); },{passive:false}));
 document.addEventListener('dblclick',e=>{ if(document.body.classList.contains('vollbild')) e.preventDefault(); },{passive:false});
 const VP=document.querySelector('meta[name=viewport]'), VP0=VP.getAttribute('content');
 function zoomSperre(an){ VP.setAttribute('content',an?VP0+', maximum-scale=1, user-scalable=no':VP0); }   /* setzt auch einen schon vorhandenen Zoom zurück */

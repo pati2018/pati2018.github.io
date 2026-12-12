@@ -2111,11 +2111,11 @@ if(/[?&]test/.test(location.search)) { window.__lk=(px,da)=>lkZeiger(px,da); win
 const $=id=>document.getElementById(id);
 const MAUS_DWELL=2000, SPEICHER='kopf-steuerung-maus';
 /* Klick-Art (10.12.2026, Wunsch Nutzer: „wie beim Profisystem“): ⏱ Verweilen (1/1,5/2/3 s) · 😊 Lächeln · 🔘 Taster (Taste 1, Leertaste, Enter).
-   Bei Lächeln und Taster bleibt Verweilen als Rückfall, aber langsam (3 s). */
+   Bei Lächeln und Taster gibt es KEIN Verweilen mehr (12.12.2026, Wunsch Nutzer: der 3-s-Rückfall klickte von selbst – „er macht immer Verweilen“). */
 const KL_SP='kopf-steuerung-klick', KL={art:'warte',zeit:MAUS_DWELL};
 try{ const k=JSON.parse(localStorage.getItem(KL_SP)||'{}'); if(['warte','laecheln','taster'].includes(k.art)) KL.art=k.art; if([1000,1500,2000,3000].includes(k.zeit)) KL.zeit=k.zeit; }catch(e){}
-const dwellZeit=()=>KL.art==='warte'?KL.zeit:3000;
-const LAECH_AN=.5, LAECH_AUS=.3;
+const dwellZeit=()=>KL.art==='warte'?KL.zeit:Infinity;
+const LAECH_AN=.4, LAECH_AUS=.25;
 const M={an:false,laeuft:false,stream:null,loop:0,lastT:-1,cx:null,cy:null,x:innerWidth/2,y:innerHeight/2,ziel:null,fort:0,tAlt:0,gesperrt:null,kand:[],kandT:0,verloren:0,startet:false,fake:null};
 const z=document.createElement('div'); z.id='mausZeiger'; z.hidden=true;
 z.innerHTML='<svg viewBox="-42 -42 84 84" aria-hidden="true"><circle class="mzGrund" r="36"/><circle class="mzRing" r="36"/></svg><div class="mzPunkt"></div>';
@@ -2203,7 +2203,8 @@ function zeichnen(dt){
   z.style.transform='translate('+M.x+'px,'+M.y+'px)';
   const el=treffer(M.x,M.y); zielSetzen(el);
   if(M.gesperrt&&el!==M.gesperrt) M.gesperrt=null;
-  if(el){ const dz=dwellZeit(); M.fort+=dt/(el===M.gesperrt?(el.classList.contains('mausPM')?Math.min(1000,dz):dz*1.6):dz); if(M.fort>=1){ M.fort=0; klick(el); } }
+  if(el&&KL.art!=='warte') M.fort=0;
+  else if(el){ const dz=dwellZeit(); M.fort+=dt/(el===M.gesperrt?(el.classList.contains('mausPM')?Math.min(1000,dz):dz*1.6):dz); if(M.fort>=1){ M.fort=0; klick(el); } }
   else { M.fort=0; const rand=innerHeight*.06; if(M.y<rand) scrollBy(0,-10); else if(M.y>innerHeight-rand) scrollBy(0,10); }
   ring.style.strokeDashoffset=UMF*(1-Math.min(1,M.fort)); }
 function schalten(an){ M.an=an; merke(); knopfZeigen(); document.documentElement.classList.toggle('mausAn',an); if(typeof buehneAnpassen==='function') setTimeout(buehneAnpassen,50); if(an) starten(); else { anhalten(); M.wartetTipp=false; } }

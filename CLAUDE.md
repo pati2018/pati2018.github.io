@@ -336,6 +336,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
 ## Offene Ideen
 
 - MIDI-Player und Groove-Werkstatt auf die Übersicht „Meine Web-Apps“ bringen.
+- **Lied per Foto einspielen** (Kopf-Keyboard mit Einstellungen, `kopf-einstellungen/`; besprochen 12.12.2026, „für die Zukunft“ – erst auf Ansage bauen): Foto/Screenshot der Noten hochladen → Claude (Bildverstehen) liest Melodie **und** Akkordsymbole → als Kugeln zeigen, anhören, korrigieren, speichern (eigenes Lied, mit Akkorden als Begleitung `akk:true`+`mel`). Stehen keine Akkorde da → `bgVorschlag()` (🪄). Höchstens 5 Akkorde (zusammenfassen). Braucht eigenen Anthropic-API-Schlüssel, nur lokal im Browser gespeichert (nur weil die App privat ist), Kosten wenige Cent je Foto. Zusätzlich möglich: Import von MusicXML/MIDI (aus Scan-Apps wie PlayScore/Notation Scanner/MuseScore) – zuverlässig, ohne Schlüssel.
 
 ## Diese Datei ist das zentrale Gedächtnis
 

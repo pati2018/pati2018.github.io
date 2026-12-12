@@ -268,7 +268,10 @@
   body.einspielen #einstKnopf, body.vollbild #einstKnopf{display:none}
   #zeigerKnopf{order:4;flex:0 0 auto;margin:14px auto 0;min-height:52px;padding:6px 22px;font-size:17px;font-weight:700;border-radius:999px;border:1.5px solid var(--gold)}
   #zeigerKnopf[aria-pressed="true"]{background:var(--gold);color:#111}
-  .top.zu #zeigerKnopf, body.einspielen #zeigerKnopf, body.vollbild #zeigerKnopf{display:none}
+  body.einspielen #zeigerKnopf, body.vollbild #zeigerKnopf{display:none}
+  /* Offizielle Fassung ohne Einstellungen (Wunsch Nutzer 12.12.2026): Lied einspielen, Akkorde einspielen, Meine Lieder gibt es nur noch in „Kopf-Keyboard mit Einstellungen“ (kopf-einstellungen/) */
+  #einstKnopf, #modiLeiste{display:none!important}
+  #zeigerKnopf{margin-top:18px}
   #zeiger{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;opacity:0;transition:opacity .35s ease}
   #zeiger.an{opacity:1;transition:opacity .08s}
   #zeiger svg{position:absolute;left:-4px;top:-2px;width:46px;height:58px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}

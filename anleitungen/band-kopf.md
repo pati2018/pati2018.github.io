@@ -13,22 +13,9 @@ Danach merkt sich der Browser die Freischaltung, und die App startet immer direk
 
 ## Die Hauptseite
 
-**Oben – „⚙ Einstellungen“: vier Knöpfe zum Einspielen und Einstellen**
-
-Die vier Knöpfe sind zuerst eingeklappt. Oben rechts auf **„⚙ Einstellungen ▾“** tippen – dann klappen sie sanft auf (nochmal tippen = wieder zu). Kommst du aus einem Einstell-Bereich zurück, klappen sie von selbst wieder zu.
-
-| Knopf | Was passiert |
-|---|---|
-| ● Lied einspielen | Eigenes Lied auf der Klaviatur aufnehmen und speichern. Die gespielten Töne erscheinen als kleine Kugeln (antippen = Ton hören). Falscher Ton? **„⌫ Letzten Ton löschen“** – geht beim Aufnehmen und danach. Beim **„▶ Anhören“** leuchtet die jeweilige Kugel, und die Taste wird grün und geht nach unten. Mit **„● Weiter aufnehmen“** geht es danach hinten weiter (nicht von vorne), dann speichern |
-| 🎸 Akkorde einspielen | Bis zu fünf Akkorde auswählen und eine Akkordfolge aufnehmen (falscher Akkord: **„⌫ Letzten Akkord löschen“**) |
-| 💾 Meine Lieder | Eigene Lieder auswählen, umbenennen, herunterladen, löschen |
-
-Noch einmal auf den gelben (aktiven) Knopf tippen = zurück zur Hauptseite.
-
-**👆 Zeige-Finger (für Zoom & Co.):** Unter **⚙ Einstellungen** gibt es den Knopf **„👆 Zeige-Finger: aus/an“**. Ist er an, erscheint überall, wo du mit dem Finger tippst oder wischst, ein großer **Mauspfeil mit gelbem Kreis** (beim Tippen mit kleiner Welle). So sehen die Teilnehmer beim Bildschirm-Teilen (z. B. in Zoom), wo du gerade tippst. Nach dem Loslassen bleibt der Pfeil kurz stehen und verschwindet dann. Die Einstellung bleibt gespeichert, bis du sie wieder ausschaltest.
+**👆 Zeige-Finger (für Zoom & Co.):** Oben auf der Startseite, direkt über dem Logo, steht der Knopf **„👆 Zeige-Finger: aus/an“**. Ist er an, erscheint überall, wo du mit dem Finger tippst oder wischst, ein großer **Mauspfeil mit gelbem Kreis** (beim Tippen mit kleiner Welle). So sehen die Teilnehmer beim Bildschirm-Teilen (z. B. in Zoom), wo du gerade tippst. Nach dem Loslassen bleibt der Pfeil kurz stehen und verschwindet dann. Die Einstellung bleibt gespeichert, bis du sie wieder ausschaltest.
 
 **Beim Öffnen ist immer „Jingle Bells“ eingestellt** – bei „Lied spielen“ die Melodie, bei „Akkorde spielen“ die Akkordfolge Jingle Bells (C – F – G7 – D7).
-„Meine Lieder“ teilt sich die App mit anderen Musik-Apps auf diesem Gerät.
 
 **Mitte – das Logo**
 
@@ -65,19 +52,6 @@ Die Gesichtserkennung läuft nur auf dem Gerät – kein Bild verlässt das iPad
 - Am iPad ohne Safari-Leiste: Teilen → „Zum Home-Bildschirm“. (Altes Symbol ohne Kopf? Das Symbol auf dem Home-Bildschirm entfernen und neu hinzufügen – dann kommt das neue.)
 - Nach dem ersten Öffnen mit Internet geht die App auch offline.
 
-
-## Akkorde zu meinem Lied
-
-Unter **„🎸 Akkorde einspielen“** gibt es oben zwei Knöpfe: **„🎸 Ohne Melodie“** (wie bisher) und **„🎵 Zu meinem Lied“**. Damit gibst du einem selbst eingespielten Lied eine Begleitung.
-
-1. **„🎵 Zu meinem Lied“** antippen und bei **„Mein Lied“** eine Melodie wählen (eingespielt unter „Lied einspielen“).
-2. **„🪄 Akkorde vorschlagen“**: Die App erkennt die Tonart deiner Melodie und legt fünf passende Akkorde auf die Akkord-Knöpfe (z. B. C, F, G7, Am, Dm). Du kannst jeden Akkord wie gewohnt ändern.
-3. **Akkorde setzen** – zwei Wege, die du mischen kannst:
-   - **Aufnehmen:** **„● Akkorde zur Melodie aufnehmen“** – die Melodie läuft (auf Wunsch langsamer). Drücke den Akkord-Knopf immer dann, wenn der Akkord wechseln soll. Der Akkord rastet beim Ton ein, der gerade klingt.
-   - **Antippen:** Akkord-Knopf wählen, dann einen Ton in der Kugelreihe antippen – ab diesem Ton gilt der Akkord. **„– Kein Wechsel“** und dann einen Ton antippen entfernt einen Akkord wieder.
-   Der erste Ton hat immer einen Akkord.
-4. **„▶ Anhören“** spielt Melodie und Akkorde zusammen, die klingende Kugel leuchtet grün.
-5. Namen eingeben und **„💾 Speichern“**. Die Begleitung steht danach unter **„🎸 Akkorde spielen“** bei „Meine Akkordfolgen“ – mit Klang und Lautstärke für die Melodie, Melodie an/aus, Tempo und Vorspielen. Die Melodie wird mitgespeichert, auch beim Herunterladen. Beim Spielen steht über der kleinen Klaviatur die Melodie als **Kugelreihe**, darüber farbig der Akkord, wo er wechselt. Der aktuelle Akkord ist grün umrandet, der gerade klingende Ton rot (auf dem iPhone hochkant fehlt dafür der Platz).
 
 ## 💡 Ideen und Verbesserungen
 

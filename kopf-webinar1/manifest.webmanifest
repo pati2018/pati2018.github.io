@@ -1,0 +1,29 @@
+{
+  "name": "Kopf-Keyboard Kopie 13.12.2026 Webinar 1",
+  "short_name": "Kopf-Keyboard W1",
+  "description": "Schwarz-weiße Klaviatur – spielen per Antippen, SoundWhacker oder Kopfbewegung.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "icons/kk-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/kk-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/kk-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

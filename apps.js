@@ -103,6 +103,20 @@ window.APPS = [
     datum: "2026-12-07"
   },
   {
+    id: "kopf-webinar1",
+    privat: 1,   // Wunsch Nutzer 13.12.2026: Kopie des Kopf-Keyboards, um die Verbesserungsvorschläge aus Webinar 1 erst privat auszuprobieren
+    version: 1, update: "2026-12-13", neu: "Erste Version – Kopie des Kopf-Keyboards vom 13.12.2026 für die Verbesserungen aus dem Webinar.",
+    zaehler: "/kopf-webinar1/",
+    titel: "Kopf-Keyboard – Kopie 13.12.2026 Webinar 1",
+    kurz: "Private Kopie des Kopf-Keyboards zum Ausprobieren der Verbesserungsvorschläge aus dem ersten Webinar. Ohne Freischaltung.",
+    link: "https://pati2018.github.io/kopf-webinar1/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/kopf-webinar1",
+    kategorie: "Musik",
+    symbol: "🎹",
+    bild: "kopf-webinar1/icons/kk-icon-192.png",
+    datum: "2026-12-13"
+  },
+  {
     id: "kopf-einstellungen",
     privat: 1,   // Wunsch Nutzer 12.12.2026: Kopie des Kopf-Keyboards mit allen Einstellungen (Lied/Akkorde einspielen, Meine Lieder); nur im privaten Bereich
     version: 1, update: "2026-12-12", neu: "Erste Version – Kopie des Kopf-Keyboards mit allen Einstellungen.",

@@ -2,6 +2,13 @@
 
 > Private Kopie des Kopf-Keyboards vom 13.12.2026. Hier werden die Verbesserungsvorschläge aus dem ersten Webinar ausprobiert. Keine Freischaltung nötig.
 
+## ✋ Klaviatur verschieben und vergrößern (nur „Lied spielen“ mit Kopf oder Augen)
+
+1. Unten links auf **„✋ Verschieben“** tippen. Klaviatur und Kopf-Feld bekommen einen gelben gestrichelten Rahmen. Solange spielt der Kopf keine Töne.
+2. **Klaviatur ziehen** = verschieben. **Größer/kleiner:** am Tablet mit zwei Fingern auseinander/zusammen, am PC mit dem Mausrad oder am **gelben Griff ⤡** unten rechts ziehen.
+3. **Kopf-Feld** (das orange Feld mit dem Punkt) ebenfalls ziehen = verschieben.
+4. **„✓ Fertig“** – alles rastet ein (nahe der Mitte → genau mittig) und bleibt so, auch beim nächsten Öffnen. **„↺ Wie am Anfang“** stellt alles zurück.
+
 Eine echte **schwarz-weiße Klaviatur** zum **Spielen mit dem Kopf**. Auf der Hauptseite wird alles eingestellt, mit den grünen Knöpfen **„Lied spielen“** oder **„Akkorde spielen“** geht es direkt zum Spielen. Die Klaviatur reicht vom tiefsten bis zum höchsten Ton des Liedes. Jede Kopfbewegung – oder ein Blick mit den Augen – spielt den nächsten Ton. Gespielt wird **nur mit Kopf oder Augen**. (Mit dem Finger spielen: dafür gibt es das **Touch-Keyboard**.) Das Kopf-Keyboard ist **nur zum Lieder-Spielen** da – mit und ohne Akkordbegleitung. **Improvisieren** (mit Backing-Track, Live Kopf und Live Augen) gibt es in der eigenen App **„Kopf-Keyboard mit Improvisation“**.
 
 

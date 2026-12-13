@@ -605,6 +605,14 @@
   @media (min-width:601px){ html body.vollbild:not(.einspielen) #spielOben #kfLied, html body.vollbild:not(.einspielen) #spielOben #klangLabel, html body.vollbild:not(.einspielen) #spielOben #melKlangLabel{width:min(1010px,calc(100vw - 48px))!important;max-width:100%;box-sizing:border-box} html body.vollbild:not(.einspielen) #spielOben #kfLied{justify-content:space-between} }
   @media (min-width:1001px){ html body:not(._) #spielOben #hall, html body:not(._) #spielOben #melHall, html body:not(._) #spielOben #akkLaut, html body:not(._) #spielOben #melLaut{flex:0 0 165px;width:165px!important;min-width:165px;max-width:165px}
     html body.vollbild:not(.einspielen):not(.mitMel) #spielOben #klangLabel{justify-content:space-between} }
+  /* ✋ Verschieben (Webinar 1) */
+  #platzKnopf, #platzReset{position:fixed;left:18px;bottom:14px;z-index:9550;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #f2cf3a;background:rgba(15,20,40,.94);color:#fff;font-family:inherit;font-weight:800;font-size:19px;cursor:pointer;touch-action:manipulation}
+  #platzKnopf.an{background:#46b37b;border-color:#fff}
+  #platzKnopf[hidden], #platzReset[hidden], #platzGriff[hidden]{display:none!important}
+  html.platzAn #tasten, html.platzAn #kopfBox{outline:3px dashed #f2cf3a;outline-offset:6px;cursor:move;touch-action:none}
+  html.platzAn #tasten *, html.platzAn #kopfBox *{pointer-events:none}
+  #platzGriff{position:fixed;z-index:9540;width:52px;height:52px;border-radius:50%;background:#f2cf3a;color:#111;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:nwse-resize;touch-action:none;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+  @media (max-width:600px){ #platzKnopf, #platzReset{min-height:52px;font-size:16px;padding:6px 12px;left:10px;bottom:10px} }
 </style>
 </head>
 <body>
@@ -2279,6 +2287,76 @@ function liveKopfOderAugen(teil){ const lauft=LIVE.an&&LIVE.art==='kopf';
 $('liveKopfKnopf').onclick=()=>{ $('liveKopfKnopf').blur(); liveKopfOderAugen('kopf'); };   // Live Kopf = immer Kopf
 $('liveAugenKnopf').onclick=()=>{ $('liveAugenKnopf').blur(); liveKopfOderAugen('augen'); };   // Live Augen = immer Augen
 if(/[?&]test/.test(location.search)) { window.__lk=(px,da)=>lkZeiger(px,da); window.__KOPF=KOPF; window.__pos=()=>pos; window.__blatt=()=>BLATT; }   /* nur für Tests */
+/* ---- ✋ Klaviatur + Kopf-Kästchen frei platzieren (13.12.2026, Wunsch aus Webinar 1): nur Lied spielen im Kopf-/Augen-Vollbild.
+   Knopf „✋ Verschieben“ unten links → Klaviatur ziehen = verschieben, zwei Finger / Mausrad / Griff unten rechts = Größe; Kopf-Kästchen ziehen = verschieben;
+   „✓ Fertig“ rastet ein (nahe der Mitte → genau mittig) und speichert. Lage als Anteil der Bildschirmgröße, damit Drehen nicht alles verschiebt. ---- */
+const PL_SP=KEY+'-platz', PL={an:false,altPause:false,z:{tx:0,ty:0,s:1,bx:0,by:0}};
+try{ Object.assign(PL.z,JSON.parse(localStorage.getItem(PL_SP)||'{}')); }catch(e){}
+const plMerke=()=>{ try{ localStorage.setItem(PL_SP,JSON.stringify(PL.z)); }catch(e){} };
+function plSoll(){ return document.documentElement.classList.contains('kopfVoll')&&liedKlein(); }
+function plLeer(){ const t=$('tasten'), kb=$('kopfBox'); if(t){ t.style.translate=''; t.style.scale=''; } if(kb) kb.style.translate=''; }
+function plAnwenden(){ const t=$('tasten'), kb=$('kopfBox'), z=PL.z;
+  if(!plSoll()){ plLeer(); plKnopf(); return; }
+  const W=innerWidth, Hh=innerHeight;
+  if(t){ t.style.scale=String(z.s); t.style.translate=Math.round(z.tx*W)+'px '+Math.round(z.ty*Hh)+'px'; }
+  if(kb) kb.style.translate=Math.round(z.bx*W)+'px '+Math.round(z.by*Hh)+'px';
+  plKnopf(); plGriff(); }
+/* Lage nie ganz aus dem Bildschirm: mindestens 60 px bleiben sichtbar */
+function plBegrenzen(){ const W=innerWidth, Hh=innerHeight, z=PL.z, R=60;
+  [[ $('tasten'),'tx','ty'],[ $('kopfBox'),'bx','by']].forEach(([el,kx,ky])=>{ if(!el) return; const r=el.getBoundingClientRect(); let dx=0, dy=0;
+    if(r.right<R) dx=R-r.right; else if(r.left>W-R) dx=W-R-r.left; if(r.bottom<R) dy=R-r.bottom; else if(r.top>Hh-R) dy=Hh-R-r.top;
+    if(dx||dy){ z[kx]+=dx/W; z[ky]+=dy/Hh; } });
+  plAnwenden(); }
+/* Wrapper: die App rechnet ihre Lage immer ohne Verschiebung, danach kommt die eigene Lage oben drauf */
+{ const ba=buehneAnpassen; buehneAnpassen=function(){ plLeer(); const r=ba.apply(this,arguments); plAnwenden(); return r; };
+  const km=kopfMitteAnordnen0; kopfMitteAnordnen0=function(){ plLeer(); const r=km.apply(this,arguments); plAnwenden(); return r; };
+  const kv=kopfVollZeigen; kopfVollZeigen=function(){ const r=kv.apply(this,arguments); if(!document.documentElement.classList.contains('kopfVoll')&&PL.an) plModus(false); plAnwenden(); return r; }; }
+function plKnopf(){ const b=$('platzKnopf'), r=$('platzReset'); if(!b) return; const soll=plSoll(); b.hidden=!soll; r.hidden=!(soll&&PL.an);
+  b.textContent=PL.an?L('✓ Fertig','✓ Done'):L('✋ Verschieben','✋ Move'); b.classList.toggle('an',PL.an); if(!r.hidden) r.style.left=Math.round(b.getBoundingClientRect().right+12)+'px'; }
+function plGriff(){ const g=$('platzGriff'), t=$('tasten'); if(!g) return; const zeig=PL.an&&plSoll()&&t; g.hidden=!zeig; if(!zeig) return;
+  const r=t.getBoundingClientRect(); g.style.left=Math.round(r.right-26)+'px'; g.style.top=Math.round(r.bottom-26)+'px'; }
+function plModus(an){ const H=document.documentElement; if(an===PL.an) return; PL.an=an; H.classList.toggle('platzAn',an);
+  if(an){ PL.altPause=KOPF.pause; KOPF.pause=true; if(typeof kopfLoslassen==='function') kopfLoslassen(); }
+  else { KOPF.pause=PL.altPause;
+    /* Einrasten: Klaviatur nahe der Mitte → genau mittig, sehr nahe Größe 100 % → 100 % */
+    const z=PL.z, t=$('tasten'); if(t){ const r=t.getBoundingClientRect(), mx=(r.left+r.right)/2; if(Math.abs(mx-innerWidth/2)<30) z.tx-= (mx-innerWidth/2)/innerWidth; }
+    if(Math.abs(z.s-1)<.06) z.s=1; plMerke(); }
+  plAnwenden(); }
+(function(){
+  const b=document.createElement('button'); b.type='button'; b.id='platzKnopf'; b.hidden=true; document.body.appendChild(b);
+  const r=document.createElement('button'); r.type='button'; r.id='platzReset'; r.hidden=true; r.textContent=L('↺ Wie am Anfang','↺ Reset'); document.body.appendChild(r);
+  const g=document.createElement('div'); g.id='platzGriff'; g.hidden=true; g.title=L('Ziehen = Größe','Drag = size'); g.textContent='⤡'; document.body.appendChild(g);
+  b.addEventListener('click',()=>{ b.blur(); plModus(!PL.an); });
+  r.addEventListener('click',()=>{ r.blur(); PL.z={tx:0,ty:0,s:1,bx:0,by:0}; plAnwenden(); });
+  const SMIN=.4, SMAX=2.6, kl=v=>Math.max(SMIN,Math.min(SMAX,v));
+  /* Ziehen und zwei Finger auf einem Element */
+  function ziehbar(el,kx,ky,mitGroesse){ const P=new Map(); let start=null;
+    const neu=()=>{ const ps=[...P.values()]; if(!ps.length){ start=null; return; }
+      const m={x:ps.reduce((s,p)=>s+p.x,0)/ps.length, y:ps.reduce((s,p)=>s+p.y,0)/ps.length}, d=ps.length>1?Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y):0;
+      start={m,d,tx:PL.z[kx],ty:PL.z[ky],s:PL.z.s}; };
+    el.addEventListener('pointerdown',e=>{ if(!PL.an||!plSoll()) return; e.preventDefault(); e.stopPropagation(); try{ el.setPointerCapture(e.pointerId); }catch(_){}
+      P.set(e.pointerId,{x:e.clientX,y:e.clientY}); neu(); },true);
+    el.addEventListener('pointermove',e=>{ if(!PL.an||!P.has(e.pointerId)||!start) return; e.preventDefault(); e.stopPropagation(); P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      const ps=[...P.values()], m={x:ps.reduce((s,p)=>s+p.x,0)/ps.length, y:ps.reduce((s,p)=>s+p.y,0)/ps.length};
+      PL.z[kx]=start.tx+(m.x-start.m.x)/innerWidth; PL.z[ky]=start.ty+(m.y-start.m.y)/innerHeight;
+      if(mitGroesse&&ps.length>1&&start.d>10) PL.z.s=kl(start.s*Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)/start.d);
+      plAnwenden(); },true);
+    const ende=e=>{ if(!P.has(e.pointerId)) return; e.stopPropagation(); P.delete(e.pointerId); neu(); if(!P.size) plBegrenzen(); };
+    el.addEventListener('pointerup',ende,true); el.addEventListener('pointercancel',ende,true);
+    ['click','pointerup','mousedown','touchstart'].forEach(t=>el.addEventListener(t,e=>{ if(PL.an&&plSoll()){ if(t!=='pointerup') e.preventDefault(); e.stopPropagation(); } },true));
+    if(mitGroesse) el.addEventListener('wheel',e=>{ if(!PL.an||!plSoll()) return; e.preventDefault(); PL.z.s=kl(PL.z.s*Math.exp(-e.deltaY/500)); plAnwenden(); },{passive:false}); }
+  ziehbar($('tasten'),'tx','ty',true); ziehbar($('kopfBox'),'bx','by',false);
+  /* Griff unten rechts: Maus ziehen = Größe (Ecke folgt dem Zeiger, Klaviatur wächst von der Mitte aus) */
+  let gs=null;
+  g.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); try{ g.setPointerCapture(e.pointerId); }catch(_){} const r2=$('tasten').getBoundingClientRect();
+    gs={cx:(r2.left+r2.right)/2, cy:(r2.top+r2.bottom)/2, d:Math.hypot(e.clientX-(r2.left+r2.right)/2,e.clientY-(r2.top+r2.bottom)/2), s:PL.z.s}; });
+  g.addEventListener('pointermove',e=>{ if(!gs) return; e.preventDefault(); const d=Math.hypot(e.clientX-gs.cx,e.clientY-gs.cy); if(gs.d>5){ PL.z.s=kl(gs.s*d/gs.d); plAnwenden(); } });
+  const gEnde=()=>{ if(gs){ gs=null; plBegrenzen(); } }; g.addEventListener('pointerup',gEnde); g.addEventListener('pointercancel',gEnde);
+  document.addEventListener('keydown',e=>{ if(PL.an&&e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); plModus(false); } },true);
+  addEventListener('resize',()=>setTimeout(plBegrenzen,200));
+  plAnwenden();
+})();
+if(/[?&]test/.test(location.search)) window.__PL=PL;
 /* ---- 🖱 Kopf-Maus (09.12.2026, Wunsch Nutzer: App ganz ohne Hände bedienen) ----
    Eigene Kamera-Schleife mit demselben Gesichtsmodell wie die Kopfsteuerung (KOPF.face). Nase links/rechts/hoch/runter = Zeiger.
    Verweilen auf einem Knopf (MAUS_DWELL) = Klick, Ring füllt sich; Magnet: Knopf in der Nähe gilt als getroffen.

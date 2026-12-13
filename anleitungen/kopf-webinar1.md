@@ -2,7 +2,7 @@
 
 > Private Kopie des Kopf-Keyboards vom 13.12.2026. Hier werden die Verbesserungsvorschläge aus dem ersten Webinar ausprobiert. Keine Freischaltung nötig.
 
-## ✋ Klaviatur verschieben und vergrößern („Lied spielen“ und „Akkorde spielen“ mit Kopf oder Augen)
+## ✋ Klaviatur verschieben und vergrößern („Lied spielen“ und „Akkorde spielen“ mit Kopf oder Augen – bei „Akkorde spielen“ nur in der Ansicht „nur Klaviatur“; bei Noten und Kugeln bleibt alles wie gewohnt)
 
 1. Unten links auf **„✋ Verschieben“** tippen. Klaviatur und Kopf-Feld bekommen einen gelben gestrichelten Rahmen. Solange spielt der Kopf keine Töne.
 2. **Klaviatur ziehen** = verschieben. **Größer/kleiner:** am Tablet mit zwei Fingern auseinander/zusammen, am PC mit dem Mausrad oder am **gelben Griff ⤡** unten rechts ziehen.

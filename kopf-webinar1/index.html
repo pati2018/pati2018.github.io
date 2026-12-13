@@ -2302,12 +2302,14 @@ try{ const g=JSON.parse(localStorage.getItem(PL_SP)||'{}'); if(g.lied||g.akk){ [
 const plW=()=>st.wahl==='akk'?'akk':'lied', plZ=()=>PL.alle[plW()];
 const plMerke=()=>{ try{ localStorage.setItem(PL_SP,JSON.stringify(PL.alle)); }catch(e){} };
 function plSoll(){ const H=document.documentElement, B=document.body;
-  return H.classList.contains('kopfVoll')&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&(st.wahl==='lied'||st.wahl==='akk')&&st.spielart!=='imp'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an); }
+  return H.classList.contains('kopfVoll')&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&(st.wahl==='lied'||(st.wahl==='akk'&&!blattSoll()))&&st.spielart!=='imp'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an); }   /* Akkorde: nur in der Ansicht „nur Klaviatur“ (Wunsch Nutzer) */
 /* zusätzliche Tasten links/rechts (weiße Tasten) für tastenBauen */
-function plErw(){ try{ return (st.modus==='mit'&&st.spielart!=='imp'&&(st.wahl==='lied'||st.wahl==='akk'))?plZ():{l:0,r:0}; }catch(e){ return {l:0,r:0}; } }
+function plErw(){ let e={l:0,r:0}; try{ if(st.modus==='mit'&&st.spielart!=='imp'&&(st.wahl==='lied'||(st.wahl==='akk'&&!blattSoll()))) e=plZ(); }catch(_){} PL_GEBAUT=e.l+'/'+e.r; return e; }
+var PL_GEBAUT='0/0';
 function plLeer(){ const t=$('tasten'), kb=$('kopfBox'); if(t){ t.style.translate=''; t.style.scale=''; } if(kb) kb.style.translate=''; }
 function plAnwenden(){ const t=$('tasten'), kb=$('kopfBox'), z=plZ();
-  if(!plSoll()){ plLeer(); plKnopf(); return; }
+  { let e={l:0,r:0}; try{ if(st.modus==='mit'&&st.spielart!=='imp'&&(st.wahl==='lied'||(st.wahl==='akk'&&!blattSoll()))) e=z; }catch(_){} if(e.l+'/'+e.r!==PL_GEBAUT&&!PL.baut){ PL.baut=true; setTimeout(()=>{ try{ tastenBauen(); }finally{ PL.baut=false; } },0); } }   /* Ansicht gewechselt → Tasten-Zahl anpassen */
+  if(!plSoll()){ if(PL.an) plModus(false); plLeer(); plKnopf(); return; }
   const W=innerWidth, Hh=innerHeight;
   if(t){ t.style.scale=String(z.s); t.style.translate=Math.round(z.tx*W)+'px '+Math.round(z.ty*Hh)+'px'; }
   if(kb) kb.style.translate=Math.round(z.bx*W)+'px '+Math.round(z.by*Hh)+'px';

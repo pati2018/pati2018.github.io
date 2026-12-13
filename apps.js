@@ -105,7 +105,7 @@ window.APPS = [
   {
     id: "kopf-webinar1",
     privat: 1,   // Wunsch Nutzer 13.12.2026: Kopie des Kopf-Keyboards, um die Verbesserungsvorschläge aus Webinar 1 erst privat auszuprobieren
-    version: 3, update: "2026-12-13", neu: "✋ Verschieben jetzt auch bei Akkorde spielen (eigene Lage), ＋/− Tasten links und rechts für eine längere Klaviatur; Fehler behoben: Klaviatur und Kopf-Feld rutschten beim Wechseln nach rechts unten. Davor: ✋ Lied spielen mit Kopf oder Augen: Klaviatur und Kopf-Feld frei verschieben, Klaviatur größer/kleiner (zwei Finger, Mausrad oder gelber Griff), „✓ Fertig“ rastet ein und merkt es sich. Davor: Erste Version – Kopie des Kopf-Keyboards vom 13.12.2026 für die Verbesserungen aus dem Webinar.",
+    version: 4, update: "2026-12-13", neu: "🎸 Akkorde spielen: Verschieben, Größe und mehr Tasten nur noch in der Ansicht „nur Klaviatur“ – bei Noten und Kugeln wieder wie vorher. Davor: ✋ Verschieben jetzt auch bei Akkorde spielen (eigene Lage), ＋/− Tasten links und rechts für eine längere Klaviatur; Fehler behoben: Klaviatur und Kopf-Feld rutschten beim Wechseln nach rechts unten. Davor: ✋ Lied spielen mit Kopf oder Augen: Klaviatur und Kopf-Feld frei verschieben, Klaviatur größer/kleiner (zwei Finger, Mausrad oder gelber Griff), „✓ Fertig“ rastet ein und merkt es sich. Davor: Erste Version – Kopie des Kopf-Keyboards vom 13.12.2026 für die Verbesserungen aus dem Webinar.",
     zaehler: "/kopf-webinar1/",
     titel: "Kopf-Keyboard – Kopie 13.12.2026 Webinar 1",
     kurz: "Private Kopie des Kopf-Keyboards zum Ausprobieren der Verbesserungsvorschläge aus dem ersten Webinar. Ohne Freischaltung.",

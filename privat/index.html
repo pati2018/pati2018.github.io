@@ -85,6 +85,7 @@
       const pfad = l => { try{ return new URL(l, location.href).pathname; }catch(e){ return ''; } };
       // Feste Link-Einträge (nur versteckt, nicht verschlüsselt – die Seiten sind ohnehin öffentlich); vorn in der Liste
       const EXTRA = [
+        { titel:'Projekt Instrumentenwerkstatt', kurz:'Idee Version 1 (14.12.2026): Teilnehmer bauen per Sprache ihr eigenes Instrument aus meiner Vorlage – Server, Guthaben, Sicherheit, Testlauf. Noch nicht gebaut.', symbol:'🛠️', kategorie:'Projekt', update:'2026-12-14', link:'/projekt-instrumentenwerkstatt/' },
         { titel:'Musikinstrumente für alle', kurz:'Webseite zum Weihnachts-Webinar „Das Kopf-Keyboard“ (So, 13.12.2026, 17 Uhr, Zoom) mit Anmeldung über Google-Formular.', symbol:'🎄', kategorie:'Musik', update:'2026-12-06', link:'/musik-fuer-alle/' },
         { titel:'Kopf-Keyboard – Kopie 13.12.2026 Webinar 1', kurz:'Private Kopie des Kopf-Keyboards: hier werden die Verbesserungsvorschläge aus dem ersten Webinar ausprobiert. Ohne Freischaltung.', symbol:'🎹', kategorie:'Musik', update:'2026-12-13', link:'/kopf-webinar1/' },
         { titel:'Kopf-Keyboard mit Einstellungen', kurz:'Kopf-Keyboard mit allen Einstellungen: Lied einspielen, Akkorde einspielen, Akkorde zu meinem Lied und Meine Lieder. Ohne Freischaltung.', symbol:'⚙️', kategorie:'Musik', update:'2026-12-12', link:'/kopf-einstellungen/' },

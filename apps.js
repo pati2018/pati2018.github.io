@@ -87,6 +87,7 @@ window.APPS = [
     repo: "https://github.com/pati2018/pati2018.github.io/tree/main/trommelball",
     kategorie: "Musik",
     symbol: "🥁",
+    bild: "trommelball/icon-192.png",
     datum: "2026-11-26"
   },
   {
@@ -99,6 +100,7 @@ window.APPS = [
     repo: "https://github.com/pati2018/pati2018.github.io/tree/main/visitenkarte",
     kategorie: "Kontakt",
     symbol: "📇",
+    bild: "visitenkarte/icon-192.png",
     datum: "2026-11-26"
   },
   {

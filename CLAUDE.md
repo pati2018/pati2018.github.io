@@ -304,6 +304,7 @@ Braucht ein Chat ein Repo, das nicht in der Sitzung ist, holt er es sich dazu
 - **Update-Anzeige (Wunsch Nutzer, 28.11.2026):** Jede App hat in `apps.js` `version` (Zahl), `update` (Datum JJJJ-MM-TT) und `neu` (kurz, was neu ist).
   Die Karte auf der Übersicht zeigt oben „🔄 Update TT.MM.JJJJ · Version N“ (in den letzten 7 Tagen gelb mit 🆕) und darunter „Neu: …“; die Anleitungsseite zeigt „Letztes Update …“.
   **Feste Regel: Bei jedem Update einer App `version` um 1 erhöhen, `update` auf das heutige Datum und `neu` neu schreiben** – auch für Apps aus anderen Repos (Smart Control, MIGA, Smart Instruments).
+  **`neu` = nur das neueste Update, ein kurzer Satz** (15.12.2026, Wunsch Nutzer) – keine „Davor: …“-Kette anhängen (beim Kopf-Keyboard war sie auf über 7 000 Zeichen gewachsen und machte die Karte mehrere Bildschirme lang). Die Übersicht zeigt zur Sicherheit nur den Teil vor dem ersten „Davor:“ und höchstens ~220 Zeichen (`neuKurz()` in `index.html`). Die Update-Zeile steht in voller Kartenbreite unter Titel/Symbol (`.upd.updZeile`), „Update …“ und „Version …“ brechen nicht mitten durch (`.nw`). Trommelball und Visitenkarte haben jetzt `bild` (eigene `icon-192.png`).
   Startwerte = Anzahl der bisherigen Änderungen in der Git-Geschichte.
 - **Neue App hinzufügen (2 Schritte):**
   1. In `apps.js` einen neuen Block in `window.APPS` eintragen

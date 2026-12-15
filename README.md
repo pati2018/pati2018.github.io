@@ -49,6 +49,7 @@ Speichern, committen – nach ca. einer Minute ist die App auf der Seite.
 | `ki-os/` | Erklärseite „Mein KI-Betriebssystem“ (allgemein: Gedächtnis, Skills & Plugins, Connectors, Routinen); verlinkt von `ki-betriebssystem/` |
 | `motion-watch/` | Musikkompass (früher „Motion Watch“): flach liegend Kreise fahren/drehen oder neigen spielt die Töne einer Skala (Pentatonik, Blues, Dur, Moll) |
 | `beat-baukasten/` | Beat-Baukasten: Beat-Raster mit 5 Schlagzeugspuren (SW-Farben, Tasten 1–5), Tempo, Start/Stopp, Austausch als MIDI-Datei, Beat-Datei oder Code; Klänge aus `../tischharfe/klaenge/schlag-*` |
+| `geige/` | Geige: Griffbrett mit 4 Saiten zum Antippen/Gleiten, Lied Ton für Ton (nächster Ton leuchtet), 5 SW-Knöpfe (Tasten 1–5); Klänge aus `../tischharfe/klaenge/` |
 | `akkord-gitarre/` | Akkord-Gitarre: 5 Akkord-Knöpfe in SW-Farben (Tasten 1–5), Griffbild, Saiten zum Streichen; Klänge aus `../tischharfe/klaenge/` |
 | `trommelball/` | Trommelball: Ball mit 4 Flächen, jede spielt ein Schlagzeug-Instrument (einstellbar, 6 Sets, Tasten 1–4) |
 | `visitenkarte/` | Digitale Visitenkarte (QR-Code → Karte → „Kontakt speichern“ als vCard), offline nutzbar |

@@ -26,6 +26,19 @@
  */
 window.APPS = [
   {
+    id: "geige",
+    version: 1, update: "2026-12-15", neu: "Erste Version",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    zaehler: "/geige/",
+    titel: "Geige",
+    kurz: "Eine Geige zum Antippen: Griffbrett mit vier Saiten (G, D, A, E) – Finger drauf, und die Geige streicht, solange du hältst. Lieder Ton für Ton mitspielen, der nächste Ton leuchtet auf dem Griffbrett. Auch mit SoundWhackern oder Tasten 1–5.",
+    link: "https://pati2018.github.io/geige/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/geige",
+    kategorie: "Musik",
+    symbol: "🎻",
+    bild: "geige/icon-192.png",
+    datum: "2026-12-15"
+  },
+  {
     id: "beat-baukasten",
     version: 1, update: "2026-11-29", neu: "Erste Version",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/beat-baukasten/",

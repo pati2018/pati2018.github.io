@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2a1a3d"/>
+  <g transform="rotate(-35 256 256)">
+    <rect x="240" y="40" width="32" height="150" rx="10" fill="#1a1006"/>
+    <circle cx="256" cy="40" r="26" fill="#6b3a12"/>
+    <path d="M256 170c-62 0-92 34-92 74 0 26 16 40 16 56s-28 30-28 72c0 56 48 96 104 96s104-40 104-96c0-42-28-56-28-72s16-30 16-56c0-40-30-74-92-74z" fill="#c8661c"/>
+    <path d="M256 186c-50 0-76 28-76 60 0 24 16 38 16 54s-28 28-28 70c0 46 40 82 88 82s88-36 88-82c0-42-28-54-28-70s16-30 16-54c0-32-26-60-76-60z" fill="#e0872e"/>
+    <path d="M214 300c8-10 8-30 0-40M298 300c-8-10-8-30 0-40" stroke="#1a1006" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <rect x="226" y="386" width="60" height="16" rx="4" fill="#1a1006"/>
+    <g stroke="#f4f0e0" stroke-width="3"><line x1="246" y1="60" x2="246" y2="390"/><line x1="253" y1="60" x2="253" y2="390"/><line x1="259" y1="60" x2="259" y2="390"/><line x1="266" y1="60" x2="266" y2="390"/></g>
+  </g>
+  <g transform="rotate(30 256 256)">
+    <rect x="70" y="300" width="380" height="10" rx="5" fill="#5a3412"/>
+    <rect x="96" y="312" width="330" height="5" fill="#f4f0e0"/>
+    <rect x="70" y="292" width="26" height="28" rx="5" fill="#1a1006"/>
+  </g>
+  <circle cx="96" cy="100" r="18" fill="#e5484d"/><circle cx="410" cy="88" r="14" fill="#f2cf3a"/><circle cx="420" cy="420" r="16" fill="#3f8ee8"/><circle cx="90" cy="420" r="13" fill="#46b37b"/>
+</svg>

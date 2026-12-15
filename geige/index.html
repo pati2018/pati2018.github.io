@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geige</title>
+<meta name="description" content="Geige: Auf dem Griffbrett antippen oder mit dem Finger gleiten, und die Geige spielt. Lieder Ton für Ton mitspielen – auch mit SoundWhackern oder den Tasten 1–5.">
+<meta name="theme-color" content="#2a1a3d">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geige">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script data-goatcounter="https://pati2018.goatcounter.com/count" data-goatcounter-settings='{"path":"/geige/"}' async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root{--bg:#2a1a3d;--panel:#3a2752;--ink:#fff;--gold:#f6c83f;--holz:#c8661c;--holz2:#8a4512;--griff:#1d130b;
+        --sw1:#e5484d;--sw2:#f4892b;--sw3:#f2cf3a;--sw4:#46b37b;--sw5:#3f8ee8;
+        --f:"Work Sans","Segoe UI",system-ui,sans-serif;--fd:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f)}
+  body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+       padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  button,select{font:inherit;color:inherit}
+  :focus-visible{outline:4px solid #fff;outline-offset:3px}
+
+  header{display:flex;align-items:center;gap:8px;padding:10px 14px 6px;flex-wrap:wrap}
+  h1{font-family:var(--fd);font-weight:800;font-size:clamp(22px,5vw,32px);margin:0 auto 0 0;white-space:nowrap}
+  .knopf{min-height:52px;padding:8px 14px;border-radius:16px;border:1.5px solid var(--gold);background:var(--panel);font-weight:700;font-size:17px;cursor:pointer;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .knopf.an{background:var(--gold);color:#2a1a3d}
+  #leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 14px 6px}
+  #leiste select{min-height:52px;border-radius:14px;border:1.5px solid var(--gold);background:var(--panel);padding:6px 10px;font-size:17px;max-width:100%}
+  #leiste label{display:flex;align-items:center;gap:6px;font-weight:700}
+
+  /* Lied-Anzeige */
+  #lied{display:flex;align-items:center;gap:10px;padding:0 14px 6px;min-height:46px}
+  #liedTon{font-family:var(--fd);font-weight:800;font-size:34px;color:var(--gold);min-width:3ch;text-align:center}
+  #liedReihe{flex:1;display:flex;gap:6px;overflow:hidden;align-items:center}
+  #liedReihe span{flex:none;min-width:40px;height:40px;padding:0 6px;border-radius:20px;background:#fff2;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+  #liedReihe span.jetzt{background:var(--sw4);color:#fff;transform:scale(1.15)}
+  #liedReihe span.weg{opacity:.35}
+
+  /* Griffbrett: 4 Saiten (E oben, G unten), je 5 Felder (leer + 4 Finger) */
+  #geige{flex:1;min-height:0;display:flex;padding:6px 14px;position:relative}
+  #brett{flex:1;position:relative;border-radius:26px;background:linear-gradient(180deg,#2a1c10,var(--griff) 30%,var(--griff) 70%,#2a1c10);border:6px solid var(--holz2);
+         box-shadow:0 0 0 4px var(--holz) inset,0 10px 24px #0007;display:grid;grid-template-rows:repeat(4,1fr);touch-action:none;overflow:hidden;cursor:pointer}
+  .reihe{position:relative;display:grid;grid-template-columns:repeat(5,1fr)}
+  .reihe::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--d);transform:translateY(-50%);background:linear-gradient(#fffbe8,#bfb79a);box-shadow:0 2px 3px #000a;pointer-events:none;z-index:1}
+  .reihe.schwing::before{animation:schwing .35s linear infinite}
+  @keyframes schwing{0%,100%{transform:translateY(-50%)}25%{transform:translateY(calc(-50% - 2px))}75%{transform:translateY(calc(-50% + 2px))}}
+  .feld{position:relative;display:flex;align-items:center;justify-content:center;border-right:2px solid #c9b48a55}
+  .feld:first-child{background:#ffffff0d;border-right:5px solid #e8dcc0}
+  .feld b{position:relative;z-index:2;min-width:54px;height:40px;padding:0 8px;border-radius:20px;background:#000a;display:flex;align-items:center;justify-content:center;font-size:clamp(15px,2.4vw,22px);font-weight:800;pointer-events:none}
+  .feld .saitenName{position:absolute;left:6px;top:4px;font-size:13px;font-weight:700;opacity:.7;z-index:2;pointer-events:none}
+  .feld.an b{background:var(--sw4);color:#fff;transform:scale(1.15);box-shadow:0 0 18px var(--sw4)}
+  .feld.ziel b{outline:4px solid var(--gold);outline-offset:2px;animation:puls 1s ease-in-out infinite}
+  @keyframes puls{50%{outline-color:#f6c83f55}}
+  #bogen{position:absolute;left:10%;right:10%;height:14px;top:50%;border-radius:7px;background:linear-gradient(#7a4a1c,#4a2a0e);box-shadow:0 -6px 0 -2px #f4f0e0;
+         opacity:0;transition:opacity .2s;pointer-events:none;z-index:3}
+  #bogen.an{opacity:.9;animation:streich 1.4s ease-in-out infinite alternate}
+  @keyframes streich{from{transform:translate(-8%,-50%) rotate(-4deg)}to{transform:translate(8%,-50%) rotate(-4deg)}}
+
+  /* SW-Knöpfe */
+  #knoepfe{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,16px);padding:8px 14px 14px}
+  .sw{min-height:clamp(76px,16vh,150px);border-radius:24px;border:0;cursor:pointer;color:#1d1430;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 0 #0006;touch-action:none;padding:4px}
+  .sw .nr{font-size:clamp(14px,2vw,18px);font-weight:700;opacity:.75}
+  .sw .nm{font-family:var(--fd);font-weight:800;font-size:clamp(26px,5.5vw,56px);line-height:1}
+  .sw.hit{transform:translateY(5px);box-shadow:0 1px 0 #0006;filter:brightness(1.3) drop-shadow(0 0 14px #fff)}
+  .sw:nth-child(1){background:var(--sw1)}.sw:nth-child(2){background:var(--sw2)}.sw:nth-child(3){background:var(--sw3)}.sw:nth-child(4){background:var(--sw4)}.sw:nth-child(5){background:var(--sw5)}
+
+  #meldung{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#fff;color:#2a1a3d;padding:12px 18px;border-radius:14px;font-weight:700;font-size:18px;z-index:50;box-shadow:0 8px 24px #0008;max-width:92vw;text-align:center}
+
+  #mehrKnopf,.kurz{display:none}
+  @media (max-width:760px),(max-height:620px){
+    #mehrKnopf{display:inline-flex} body:not(.mehrAn) .mehr{display:none!important}
+    .lang{display:none} .kurz{display:inline} #anlKnopf{min-width:52px}
+    h1{font-size:24px} #leiste select{font-size:16px} #liedSel{max-width:62vw}
+    .feld .saitenName{display:none} .feld b{height:32px;min-width:40px} #bogen{display:none}
+    .knopf{padding:6px 12px}
+  }
+  .reihe{min-height:0}
+  @media (max-height:520px){
+    h1{display:none} #kopf{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px} header,#leiste{display:contents}
+    #leiste label span{display:none} #liedSel{max-width:40vw}
+    #lied{min-height:30px;padding:0 10px 2px} #liedTon{font-size:24px} #liedReihe span{height:28px;min-width:28px;font-size:14px}
+    #geige{padding:2px 10px} #brett{border-width:4px;border-radius:16px}
+    .feld b{height:22px;min-width:32px;font-size:14px}
+    .sw{min-height:54px;border-radius:16px;flex-direction:row;gap:8px} .sw .nm{font-size:26px}
+  }
+  @media (max-height:520px){ header{padding:4px 10px 2px} .knopf,#leiste select{min-height:44px;font-size:15px} #lied{min-height:36px} #liedReihe span{height:32px;min-width:32px} .sw{min-height:60px} #knoepfe{padding:4px 10px 8px} .feld b{height:30px} }
+  @media (max-width:600px){ #leiste label span{display:none} .feld b{min-width:38px;padding:0 4px} }
+</style>
+</head>
+<body>
+<div id="kopf"><header>
+  <h1>🎻 <span class="wort">Geige</span></h1>
+  <button class="knopf" id="mLied" type="button">🎵 Lied spielen</button>
+  <button class="knopf" id="mFrei" type="button">🎻 Frei spielen</button>
+  <button class="knopf" id="mehrKnopf" type="button" aria-expanded="false" aria-label="Klang und Hall einstellen">⚙</button>
+  <a class="knopf" id="anlKnopf" href="/app.html?id=geige" target="_blank" rel="noopener" aria-label="Anleitung"><span class="lang">Anleitung</span><span class="kurz">?</span></a>
+</header>
+<div id="leiste">
+  <label id="liedWahl"><span>Lied</span><select id="liedSel" aria-label="Lied"></select></label>
+  <button class="knopf" id="vonVorne" type="button" aria-label="Von vorne">↺<span class="lang"> Von vorne</span></button>
+  <label id="tonartWahl"><span>Tonart</span><select id="tonart" aria-label="Tonart"></select></label>
+  <label class="mehr"><span>Klang</span><select id="klang" aria-label="Klang"></select></label>
+  <label class="mehr"><span>Hall</span><select id="hall" aria-label="Hall"><option value="0">kein Hall</option><option value="1">wenig Hall</option><option value="2">mittel Hall</option><option value="3">viel Hall</option></select></label>
+</div></div>
+<div id="lied" aria-live="polite"><div id="liedTon">–</div><div id="liedReihe"></div></div>
+<main id="geige"><div id="brett" role="group" aria-label="Griffbrett der Geige"></div><div id="bogen"></div></main>
+<div id="knoepfe"></div>
+<div id="meldung" role="status" hidden></div>
+
+<script src="../tischharfe/lieder.js?v=41"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SPEICHER='geige';
+const NAMEN=['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'];
+const tonName=m=>NAMEN[((m%12)+12)%12];
+const SAITEN=[{n:'E',m:76,d:'2px'},{n:'A',m:69,d:'3px'},{n:'D',m:62,d:'4px'},{n:'G',m:55,d:'5px'}];   // oben hoch, unten tief – wie beim Blick aufs Griffbrett
+const DUR=[0,2,4,5,7,9,11];
+const TONARTEN=[{k:7,n:'G-Dur'},{k:2,n:'D-Dur'},{k:9,n:'A-Dur'},{k:0,n:'C-Dur'},{k:5,n:'F-Dur'},{k:10,n:'B-Dur'}];
+const KLAENGE=[{k:'violine',n:'Geige'},{k:'pizzicato',n:'Gezupft (Pizzicato)'},{k:'viola',n:'Bratsche'},{k:'cello',n:'Cello'},{k:'streicher',n:'Streicher'},{k:'synthstreicher',n:'Synth-Streicher'}];
+const GEHALTEN=k=>k!=='pizzicato';
+const DATEIEN=[54,57,60,63,66,69,72,75,78,81];
+
+let st={modus:'lied',lied:'entchen',tonart:7,klang:'violine',hall:2};
+try{ Object.assign(st,JSON.parse(localStorage.getItem(SPEICHER)||'{}')); }catch(e){}
+const sichern=()=>{ try{localStorage.setItem(SPEICHER,JSON.stringify(st))}catch(e){} };
+
+/* ---------- Ton ---------- */
+let ctx,haupt,hallWeg,hallIn; const roh={},puffer={};
+function sitzung(){ try{ if(navigator.audioSession) navigator.audioSession.type='ambient'; }catch(e){} }
+function audio(){
+  sitzung();
+  if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    haupt=ctx.createGain(); haupt.gain.value=.9;
+    const komp=ctx.createDynamicsCompressor(); haupt.connect(komp); komp.connect(ctx.destination);
+    hallIn=ctx.createConvolver(); hallIn.buffer=hallImpuls(); hallWeg=ctx.createGain(); hallIn.connect(hallWeg); hallWeg.connect(komp);
+    pegel(); vorladen();
+  }
+  if(ctx.state!=='running') ctx.resume().catch(()=>{});
+  return ctx;
+}
+function hallImpuls(){ const l=ctx.sampleRate*2.4,b=ctx.createBuffer(2,l,ctx.sampleRate);
+  for(let c=0;c<2;c++){ const d=b.getChannelData(c); for(let i=0;i<l;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/l,3); } return b; }
+function pegel(){ if(hallWeg) hallWeg.gain.value=[0,.18,.35,.6][st.hall]||0; }
+function holen(k,m){ const s=k+'/'+m; return roh[s]||(roh[s]=fetch('../tischharfe/klaenge/'+k+'/'+m+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete roh[s];throw e})); }
+function laden(k,m){ const s=k+'/'+m; return puffer[s]||(puffer[s]=holen(k,m).then(b=>new Promise((ok,nein)=>audio().decodeAudioData(b.slice(0),ok,nein))).catch(e=>{delete puffer[s];throw e})); }
+function vorladen(){ DATEIEN.forEach(m=>(ctx?laden:holen)(st.klang,m).catch(()=>{})); }
+
+const stimmen=new Map();   // Schlüssel (Finger/Taste) → Stimme
+async function anTon(schl,midi){
+  ausTon(schl,true);
+  audio();
+  const basis=DATEIEN.reduce((a,m)=>Math.abs(m-midi)<Math.abs(a-midi)?m:a);
+  const v={midi,aus:false}; stimmen.set(schl,v); zeigeKlang();
+  let buf; try{ buf=await laden(st.klang,basis); }catch(e){ zeige('Klang lädt noch – bitte Internet prüfen.'); return; }
+  if(v.aus||stimmen.get(schl)!==v) return;
+  const t=ctx.currentTime, q=ctx.createBufferSource(), g=ctx.createGain(), rate=Math.pow(2,(midi-basis)/12);
+  q.buffer=buf; q.playbackRate.value=rate;
+  if(GEHALTEN(st.klang)){ q.loop=true; q.loopStart=Math.min(2,buf.duration*.35); q.loopEnd=Math.max(q.loopStart+.5,buf.duration-.4);
+    const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=5.6; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(rate*.006,t+.5);
+    lfo.connect(lg); lg.connect(q.playbackRate); lfo.start(t); v.lfo=lfo; }
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.9,t+(GEHALTEN(st.klang)?.07:.005));
+  q.connect(g); g.connect(haupt); g.connect(hallIn); q.start(t); v.q=q; v.g=g;
+  if(!GEHALTEN(st.klang)) q.onended=()=>{ if(stimmen.get(schl)===v){ stimmen.delete(schl); zeigeKlang(); } };
+}
+function ausTon(schl,still){
+  const v=stimmen.get(schl); if(!v) return; v.aus=true; stimmen.delete(schl);
+  if(v.q&&ctx){ const t=ctx.currentTime, zeit=GEHALTEN(st.klang)?.28:.6;
+    try{ v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value,t); v.g.gain.linearRampToValueAtTime(0,t+zeit); v.q.stop(t+zeit+.05); if(v.lfo) v.lfo.stop(t+zeit+.05); }catch(e){} }
+  if(!still) zeigeKlang();
+}
+function allesAus(){ [...stimmen.keys()].forEach(k=>ausTon(k)); }
+
+/* ---------- Griffbrett ---------- */
+const brett=$('brett'); let FELDER=[];
+function tonleiter(){ return DUR.map(x=>(x+st.tonart)%12); }
+function brettBauen(){
+  const sk=tonleiter(); brett.innerHTML=''; FELDER=[];
+  SAITEN.forEach((s,si)=>{
+    const r=document.createElement('div'); r.className='reihe'; r.style.setProperty('--d',s.d);
+    let m=s.m; const toene=[m];
+    while(toene.length<5){ m++; if(sk.includes(m%12)) toene.push(m); }
+    toene.forEach((t,fi)=>{ const f=document.createElement('div'); f.className='feld'; f.dataset.m=t;
+      f.innerHTML=(fi===0?`<span class="saitenName">${s.n}-Saite</span>`:'')+`<b>${tonName(t)}</b>`; r.appendChild(f); FELDER.push(f); });
+    brett.appendChild(r);
+  });
+  zielZeigen(); zeigeKlang();
+}
+function zeigeKlang(){
+  const an=new Set([...stimmen.values()].map(v=>v.midi)), feldAn=new Set([...stimmen.values()].map(v=>v.feld).filter(Boolean));
+  FELDER.forEach(f=>f.classList.toggle('an',feldAn.size?feldAn.has(f):an.has(+f.dataset.m)&&f===FELDER.find(x=>+x.dataset.m===+f.dataset.m)));
+  document.querySelectorAll('.reihe').forEach(r=>r.classList.toggle('schwing',[...r.children].some(f=>f.classList.contains('an'))));
+  $('bogen').classList.toggle('an',stimmen.size>0&&GEHALTEN(st.klang));
+}
+/* Finger auf dem Griffbrett: halten = Ton klingt, gleiten = neuer Ton */
+const finger=new Map();
+function feldBei(x,y){ const el=document.elementFromPoint(x,y); return el&&el.closest&&el.closest('.feld'); }
+function feldSpielen(id,f){
+  const schl='p'+id; if(!f){ ausTon(schl); finger.set(id,null); return; }
+  if(finger.get(id)===f) return; finger.set(id,f);
+  const m=+f.dataset.m;
+  if(st.modus==='lied'&&LIED&&LIED.noten[pos]&&LIED.noten[pos].m===m){ weiter(); }
+  anTon(schl,m).then(()=>{}); const v=stimmen.get(schl); if(v) v.feld=f; zeigeKlang();
+}
+brett.addEventListener('pointerdown',e=>{ e.preventDefault(); audio(); try{brett.setPointerCapture(e.pointerId)}catch(_){} feldSpielen(e.pointerId,feldBei(e.clientX,e.clientY)); });
+brett.addEventListener('pointermove',e=>{ if(!finger.has(e.pointerId)) return; const f=feldBei(e.clientX,e.clientY); if(f&&f!==finger.get(e.pointerId)) feldSpielen(e.pointerId,f); });
+const loslassen=e=>{ if(!finger.has(e.pointerId)) return; finger.delete(e.pointerId); ausTon('p'+e.pointerId); };
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>brett.addEventListener(t,loslassen));
+
+/* ---------- Lied ---------- */
+let LIED=null,pos=0;
+function liedLaden(){
+  const l=HARFE.LIEDER.find(x=>x.id===st.lied)||HARFE.LIEDER[0]; st.lied=l.id;
+  const p=HARFE.parse(l), ms=p.noten.filter(n=>n.midi!==null).map(n=>n.midi);
+  const lo=Math.min(...ms),hi=Math.max(...ms);
+  const vers=[0,12,-12,24]; for(let s=1;s<12;s++) vers.push(s,-s);
+  const sh=vers.find(s=>lo+s>=60&&hi+s<=86) ?? vers.find(s=>lo+s>=55&&hi+s<=88) ?? 0;
+  const noten=p.noten.filter(n=>n.midi!==null).map(n=>({m:n.midi+sh,s:n.silbe||''}));
+  // Tonart des Griffbretts = Dur-Tonart, die am besten passt
+  let best=TONARTEN[0].k,bp=-1; TONARTEN.forEach(t=>{ const sk=DUR.map(x=>(x+t.k)%12); const p=noten.filter(n=>sk.includes(n.m%12)).length; if(p>bp){bp=p;best=t.k;} });
+  st.tonart=best; $('tonart').value=best;
+  LIED={titel:l.titel,noten}; pos=0; brettBauen(); liedZeigen();
+}
+function weiter(){ if(!LIED) return; pos++; if(pos>=LIED.noten.length){ zeige('🎉 Geschafft! Das Lied ist zu Ende.'); pos=0; } liedZeigen(); }
+function naechsterTon(schl){ if(!LIED) return; const n=LIED.noten[pos]; anTon(schl,n.m); weiter(); }
+function liedZeigen(){
+  const r=$('liedReihe'); if(!LIED){ r.innerHTML=''; return; }
+  const ab=Math.max(0,pos-2), stueck=LIED.noten.slice(ab,ab+24);
+  r.innerHTML=stueck.map((n,i)=>`<span class="${ab+i<pos?'weg':ab+i===pos?'jetzt':''}">${tonName(n.m)}</span>`).join('');
+  const n=LIED.noten[pos]; $('liedTon').textContent=n?tonName(n.m):'–';
+  zielZeigen();
+}
+function zielZeigen(){
+  FELDER.forEach(f=>f.classList.remove('ziel'));
+  if(st.modus!=='lied'||!LIED) return; const n=LIED.noten[pos]; if(!n) return;
+  const f=FELDER.find(x=>+x.dataset.m===n.m); if(f) f.classList.add('ziel');
+}
+
+/* ---------- SW-Knöpfe / Tasten 1–5 ---------- */
+function freiToene(){ const k=st.tonart, start=k<5?k+72:k+60; return [0,2,4,5,7].map(x=>start+x); }
+function knoepfeBauen(){
+  const kn=$('knoepfe'); kn.innerHTML=''; const ft=freiToene();
+  for(let i=0;i<5;i++){ const b=document.createElement('button'); b.type='button'; b.className='sw';
+    b.innerHTML=`<span class="nr">SW ${i+1}</span><span class="nm">${st.modus==='lied'?'♪':tonName(ft[i])}</span>`;
+    b.setAttribute('aria-label',st.modus==='lied'?`SW ${i+1}: nächster Ton`:`SW ${i+1}: ${tonName(ft[i])}`);
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); try{b.setPointerCapture(e.pointerId)}catch(_){} druck(i); });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,()=>los(i)));
+    b.addEventListener('click',e=>{ if(e.detail===0){ druck(i); setTimeout(()=>los(i),500); } });   // Enter/Leertaste
+    kn.appendChild(b); }
+}
+const gedrueckt=new Set();
+function druck(i){
+  if(gedrueckt.has(i)) return; gedrueckt.add(i); audio();
+  const b=$('knoepfe').children[i]; if(b) b.classList.add('hit');
+  if(st.modus==='lied') naechsterTon('k'+i); else anTon('k'+i,freiToene()[i]);
+}
+function los(i){ gedrueckt.delete(i); const b=$('knoepfe').children[i]; if(b) b.classList.remove('hit'); ausTon('k'+i); }
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('select')) return;
+  const i='12345'.indexOf(e.key); if(i>=0){ e.preventDefault(); if(!e.repeat) druck(i); return; }
+  if(e.key===' '&&st.modus==='lied'&&!(e.target.closest&&e.target.closest('button,a'))){ e.preventDefault(); if(!e.repeat) druck(0); }
+});
+document.addEventListener('keyup',e=>{ const i='12345'.indexOf(e.key); if(i>=0) los(i); else if(e.key===' ') los(0); });
+window.addEventListener('blur',()=>{ [...gedrueckt].forEach(los); allesAus(); });
+
+/* ---------- Bedienung ---------- */
+function modus(m){
+  st.modus=m; sichern(); allesAus();
+  $('mLied').classList.toggle('an',m==='lied'); $('mFrei').classList.toggle('an',m==='frei');
+  $('mLied').setAttribute('aria-pressed',m==='lied'); $('mFrei').setAttribute('aria-pressed',m==='frei');
+  $('liedWahl').hidden=$('vonVorne').hidden=$('lied').hidden=m!=='lied'; $('tonartWahl').hidden=m==='lied';
+  if(m==='lied') liedLaden(); else { LIED=null; brettBauen(); }
+  knoepfeBauen();
+}
+let mT; function zeige(t,ms){ const m=$('meldung'); m.textContent=t; m.hidden=false; clearTimeout(mT); mT=setTimeout(()=>m.hidden=true,ms||2500); }
+
+(function(){
+  const ls=$('liedSel'); const gr={};
+  HARFE.LIEDER.forEach(l=>{ (gr[l.gruppe]=gr[l.gruppe]||[]).push(l); });
+  Object.keys(gr).forEach(g=>{ const og=document.createElement('optgroup'); og.label=g; gr[g].forEach(l=>og.appendChild(new Option(l.titel,l.id))); ls.appendChild(og); });
+  TONARTEN.forEach(t=>$('tonart').appendChild(new Option(t.n,t.k)));
+  KLAENGE.forEach(k=>$('klang').appendChild(new Option(k.n,k.k)));
+  ls.value=st.lied; $('tonart').value=st.tonart; $('klang').value=st.klang; $('hall').value=st.hall;
+  ls.addEventListener('change',()=>{ st.lied=ls.value; sichern(); allesAus(); liedLaden(); ls.blur(); });
+  $('tonart').addEventListener('change',e=>{ st.tonart=+e.target.value; sichern(); allesAus(); brettBauen(); knoepfeBauen(); e.target.blur(); });
+  $('klang').addEventListener('change',e=>{ st.klang=e.target.value; sichern(); allesAus(); vorladen(); e.target.blur(); });
+  $('hall').addEventListener('change',e=>{ st.hall=+e.target.value; sichern(); pegel(); e.target.blur(); });
+  $('vonVorne').addEventListener('click',()=>{ pos=0; allesAus(); liedZeigen(); });
+  $('mehrKnopf').addEventListener('click',()=>{ const a=document.body.classList.toggle('mehrAn'); $('mehrKnopf').setAttribute('aria-expanded',a); $('mehrKnopf').classList.toggle('an',a); });
+  $('mLied').addEventListener('click',()=>modus('lied')); $('mFrei').addEventListener('click',()=>modus('frei'));
+  document.addEventListener('contextmenu',e=>e.preventDefault());
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&ctx&&ctx.state!=='running') ctx.resume().catch(()=>{}); else if(document.hidden) allesAus(); });
+  vorladen(); modus(st.modus==='frei'?'frei':'lied');
+  if(/[?&]test/.test(location.search)) window.__G={st,get pos(){return pos},get LIED(){return LIED},stimmen};
+})();
+</script>
+</body>
+</html>

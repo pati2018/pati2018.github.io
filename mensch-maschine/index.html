@@ -26,6 +26,12 @@ a{color:inherit}
 header h1{font-size:clamp(30px,5vw,50px)}
 header p{color:var(--mute);margin:12px 0 0}
 @media(min-width:960px){header p{white-space:nowrap}}
+.annahme{margin-top:16px;border-left:4px solid var(--warm);background:#123a3f;border-radius:0 12px 12px 0;padding:10px 14px;max-width:900px}
+.annahme summary{cursor:pointer;color:var(--ink);list-style:none}
+.annahme summary::-webkit-details-marker{display:none}
+.annahme .mehr{color:var(--warm);font-weight:700;white-space:nowrap}
+.annahme[open] .mehr{display:none}
+.annahme p{margin:10px 0 0;color:var(--mute)}
 .stage{background:var(--deep);border-radius:20px;margin-top:24px;padding:8px}
 svg{display:block;width:100%;height:auto;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
 svg .h{font-family:var(--head);font-weight:700}
@@ -40,6 +46,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <h1>Der Unterschied ist die Wahl</h1>
 <p>Beide tragen einen Code, das Grundgewissen, in sich. Aber nur einer kann sich auch <mark class="wiss">wissentlich</mark> dagegen entscheiden.</p>
 </header>
+<details class="annahme">
+<summary><b>Voraussetzung:</b> Diese Seite geht davon aus, dass der Mensch einen freien Willen hat. Bewiesen ist das nicht. <span class="mehr">Mehr dazu ▾</span></summary>
+<p>Ob es einen freien Willen gibt, ist unter Philosophen und Hirnforschern umstritten. Berühmt sind die Experimente von Benjamin Libet aus den 1980er-Jahren: Das Gehirn bereitet eine Bewegung schon vor, kurz bevor man sich bewusst dafür entscheidet. Manche schließen daraus, der freie Wille sei eine Täuschung. Andere halten dagegen, dass der Mensch eine Handlung im letzten Moment noch stoppen kann, also ein Veto hat. Das sah auch Libet selbst so. Dieses Nein-Sagen-Können ist genau das, worum es auf dieser Seite geht. Viele Philosophen gehen vom freien Willen aus, ebenso das Christentum, wie der Bibelvers zeigt.</p>
+</details>
 
 <div class="stage">
 <svg viewBox="0 0 800 600" role="img" aria-label="Animation: Mensch und KI-Agent an einer Weggabelung zwischen Gut und Böse">

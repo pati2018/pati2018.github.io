@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mensch und Maschine</title>
+<meta name="description" content="Animation: Mensch und KI-Agent an der Weggabelung zwischen Gut und Böse. Code, Grundgewissen und freier Wille im Vergleich, mit Bibelversen und den Leitlinien der KI-Firmen.">
+<link rel="icon" href="../icons/favicon-32.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0f2f33;--deep:#0a2225;--ink:#eef6f2;--mute:#a9c6c1;--warm:#ffd3a1;--steel:#8fd3e8;--good:#d9f5b5;--bad:#ff6b57;--head:"Work Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--head);font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+a{color:inherit}
+.zurueck{display:inline-block;margin-bottom:14px;color:var(--mute);text-decoration:none;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header h1{font-size:clamp(30px,5vw,50px)}
+header p{color:var(--mute);max-width:62ch;margin:12px 0 0}
+.stage{background:var(--deep);border-radius:20px;margin-top:24px;padding:8px}
+svg{display:block;width:100%;height:auto;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+svg .h{font-family:var(--head);font-weight:700}
+.cap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
+#caption{font-size:18px;min-height:2.6em;flex:1 1 320px}
+button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+</style>
+<section class="band"><div class="wrap">
+<a class="zurueck" href="/privat/">← Meine privaten Web-Apps</a>
+<header>
+<h1>Der Unterschied ist die Wahl</h1>
+<p>Beide tragen einen Code und ein Grundgewissen in sich. Aber nur einer kann sich auch dagegen entscheiden.</p>
+</header>
+
+<div class="stage">
+<svg viewBox="0 0 800 600" role="img" aria-label="Animation: Mensch und KI-Agent an einer Weggabelung zwischen Gut und Böse">
+<defs>
+<linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7c4" stop-opacity=".75"/><stop offset="1" stop-color="#ffd3a1" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd3a1" stop-opacity=".55"/><stop offset="1" stop-color="#ffd3a1" stop-opacity="0"/></radialGradient>
+</defs>
+
+<line x1="400" y1="20" x2="400" y2="560" stroke="#1d4a4f" stroke-width="2" stroke-dasharray="4 8"/>
+
+<text x="200" y="40" text-anchor="middle" class="h" font-size="26" fill="#ffd3a1">Mensch</text>
+<text x="600" y="40" text-anchor="middle" class="h" font-size="26" fill="#8fd3e8">KI-Agent</text>
+
+<!-- Mensch: Licht von oben -->
+<polygon points="185,70 215,70 260,330 140,330" fill="url(#ray)"/>
+<text x="200" y="64" text-anchor="middle" font-size="15" fill="#ffe7c4">Freier Wille, geschenkt von Gott</text>
+<circle cx="200" cy="200" r="90" fill="url(#glow)"/>
+<circle cx="200" cy="150" r="26" fill="#ffd3a1"/>
+<path d="M150 300 Q150 190 200 186 Q250 190 250 300 Z" fill="#ffd3a1"/>
+<path d="M200 248 c-8-12-26-6-20 8 c4 9 20 18 20 18 s16-9 20-18 c6-14-12-20-20-8z" fill="#d9f5b5"/>
+<text x="200" y="322" text-anchor="middle" font-size="14" fill="#a9c6c1">Grundgewissen</text>
+<g font-size="14" fill="#d9f5b5" text-anchor="end">
+<text x="138" y="242" font-style="italic">„ins Herz</text>
+<text x="138" y="259" font-style="italic">geschrieben“</text>
+<text x="138" y="277" fill="#a9c6c1" font-size="13">Römer 2,15</text>
+</g>
+<line x1="142" y1="258" x2="176" y2="260" stroke="#d9f5b5" stroke-width="1.5" opacity=".7"/>
+<g font-size="13" fill="#ffe7c4" font-style="italic">
+<text x="14" y="364">„Ich habe euch Leben</text>
+<text x="14" y="380">und Tod vorgelegt,</text>
+<text x="14" y="396">daß du das Leben</text>
+<text x="14" y="412">erwählest.“</text>
+<text x="14" y="430" font-style="normal" fill="#a9c6c1">5. Mose 30,19</text>
+</g>
+
+<!-- Maschine: Kabel von oben -->
+<path d="M600 72 C600 90 640 96 600 118" stroke="#8fd3e8" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+<text x="600" y="64" text-anchor="middle" font-size="15" fill="#cdeef7">Grundgewissen, trainiert von Menschen</text>
+<line x1="600" y1="118" x2="600" y2="128" stroke="#8fd3e8" stroke-width="3"/>
+<circle cx="600" cy="118" r="5" fill="#d9f5b5"/>
+<rect x="568" y="128" width="64" height="48" rx="10" fill="#8fd3e8"/>
+<rect x="580" y="144" width="12" height="10" rx="3" fill="#0a2225"/><rect x="608" y="144" width="12" height="10" rx="3" fill="#0a2225"/>
+<rect x="586" y="162" width="28" height="4" rx="2" fill="#0a2225"/>
+<rect x="556" y="186" width="88" height="114" rx="14" fill="#8fd3e8"/>
+<rect x="568" y="198" width="64" height="34" rx="6" fill="#0a2225"/>
+<text x="600" y="221" text-anchor="middle" font-size="14" fill="#8fd3e8" id="bits">0110</text>
+<path d="M600 248 c-8-12-26-6-20 8 c4 9 20 18 20 18 s16-9 20-18 c6-14-12-20-20-8z" fill="#d9f5b5"/>
+<text x="600" y="322" text-anchor="middle" font-size="14" fill="#a9c6c1">Grundgewissen</text>
+<g font-size="14" fill="#d9f5b5">
+<text x="662" y="242" font-style="italic">„in Leitlinien</text>
+<text x="662" y="259" font-style="italic">geschrieben“</text>
+<text x="662" y="277" fill="#a9c6c1" font-size="13">von Menschen</text>
+</g>
+<g font-size="13" fill="#8fd3e8">
+<text x="662" y="299">engl. Guidelines</text>
+<text x="662" y="317">Anthropic:</text>
+<a href="#constitution" class="svglink" data-ziel="constitution"><text x="662" y="333" font-weight="700" text-decoration="underline">Constitution</text></a>
+<a href="#modelspec" class="svglink" data-ziel="modelspec"><text x="662" y="351">OpenAI: <tspan font-weight="700" text-decoration="underline">Model Spec</tspan></text></a>
+</g>
+<line x1="624" y1="260" x2="658" y2="258" stroke="#d9f5b5" stroke-width="1.5" opacity=".7"/>
+
+<!-- Wege -->
+<path id="hG" d="M200 330 V400 L120 482" stroke="#d9f5b5" stroke-width="4" fill="none" opacity=".55"/>
+<path id="hB" d="M200 330 V400 L280 482" stroke="#ff6b57" stroke-width="4" fill="none" opacity=".55"/>
+<path id="mG" d="M600 330 V400 L520 482" stroke="#d9f5b5" stroke-width="4" fill="none" opacity=".55"/>
+<path d="M600 400 L680 482" stroke="#ff6b57" stroke-width="4" fill="none" opacity=".18" stroke-dasharray="6 8"/>
+<rect x="622" y="408" width="10" height="56" rx="3" fill="#8fd3e8" transform="rotate(-45 627 436)"/>
+<text x="664" y="420" font-size="13" fill="#8fd3e8">Grenze</text>
+
+<g class="h" font-size="16" text-anchor="middle">
+<circle cx="120" cy="500" r="22" fill="#d9f5b5"/><text x="120" y="506" fill="#0a2225">Gut</text>
+<circle cx="280" cy="500" r="22" fill="#ff6b57"/><text x="280" y="506" fill="#0a2225" font-size="13">Böse</text>
+<circle cx="520" cy="500" r="22" fill="#d9f5b5"/><text x="520" y="506" fill="#0a2225">Gut</text>
+<circle cx="680" cy="500" r="22" fill="#ff6b57" opacity=".25"/><text x="680" y="506" fill="#ff6b57" font-size="13" opacity=".6">Böse</text>
+</g>
+<g font-size="14" fill="#a9c6c1" text-anchor="middle">
+<text x="120" y="544" id="cHG">0×</text><text x="280" y="544" id="cHB">0×</text>
+<text x="520" y="544" id="cMG">0×</text><text x="680" y="544">0×</text>
+</g>
+
+<text x="200" y="584" text-anchor="middle" font-size="15" fill="#ffd3a1" id="dna">DNS: A T G C A A T G</text>
+<text x="600" y="584" text-anchor="middle" font-size="15" fill="#8fd3e8" id="bin">Code: 00 01 10 11 00</text>
+
+<circle r="9" fill="#fff4e4" id="dotH" cx="200" cy="330"/>
+<circle r="9" fill="#e7f8ff" id="dotM" cx="600" cy="330"/>
+<text x="200" y="384" text-anchor="middle" class="h" font-size="17" fill="#ff6b57" opacity="0" id="nein">„Nein“ zum Gewissen</text>
+</svg>
+</div>
+
+<div class="cap">
+<div id="caption" aria-live="polite">Ein Impuls entsteht. Beide stehen an der Weggabelung.</div>
+<button id="play" type="button">Pause</button>
+</div>
+</div></section>
+
+<style>
+.steps{background:var(--ink);color:#0f2f33}
+.steps h2{font-size:clamp(26px,4vw,40px);margin-bottom:20px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.row article{border-top:4px solid #0f2f33;padding-top:14px}
+.row h3{font:700 20px var(--head);margin:0 0 6px}
+.row p{margin:0}
+.tag{display:inline-block;font-weight:700;font-size:14px;padding:2px 10px;border-radius:999px;margin-top:10px}
+.same{background:#d9f5b5}.diff{background:#ff6b57;color:#fff}
+.end{font:700 clamp(22px,3vw,30px)/1.2 var(--head);margin:28px 0 0;color:#0f2f33}
+.box{margin-top:32px;background:#0f2f33;color:#eef6f2;border-radius:18px;padding:clamp(18px,3vw,32px)}
+.box h3{font:700 clamp(22px,3vw,28px)/1.1 var(--head);margin:0 0 6px}
+.box>p{color:#a9c6c1;margin:0 0 18px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.flow li{background:#8fd3e8;color:#0a2225;font-weight:700;border-radius:999px;padding:6px 14px}
+.flow li+li::before{content:"→ "}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.two h4{font:700 19px var(--head);margin:0 0 6px;color:#8fd3e8}
+.two ul{margin:0;padding-left:1.1em}
+.two li{margin-bottom:6px}
+.wahl{margin-top:12px}
+.wahl summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#8fd3e8;color:#0a2225;font-weight:700;cursor:pointer;list-style:none}
+.wahl summary::-webkit-details-marker{display:none}
+.wahl[open] summary{background:#d9f5b5}
+.wahl div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wahl a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #8fd3e8;color:#eef6f2;text-decoration:none;font-weight:700}
+.wahl a small{font-weight:400;color:#a9c6c1;margin-left:6px}
+.wahl a:hover{background:#163f44}
+</style>
+<section class="band steps"><div class="wrap">
+<h2>Was wir herausgearbeitet haben</h2>
+<div class="row">
+<article><h3>Code</h3><p>Die DNS hat vier Buchstaben, A, T, G und C. Die KI hat Nullen und Einsen. Jeder DNS-Buchstabe lässt sich mit zwei Bits schreiben. Beides ist eine Art Programm.</p><span class="tag same">Kein Unterschied</span></article>
+<article><h3>Grundgewissen</h3><p>Der Säugling bringt eines mit, angelegt vom Schöpfer. Die KI bekommt eines von ihren Schöpfern, den Menschen, aufgeschrieben in Leitlinien. Im Fachjargon heißen sie Guidelines, bei Anthropic „Constitution“, bei OpenAI „Model Spec“. Beide sind aufs Gute ausgerichtet.</p><span class="tag same">Kein großer Unterschied</span></article>
+<article><h3>Freier Wille</h3><p>Der Mensch kann sich auch gegen sein Gewissen entscheiden, für Gut oder Böse. Die KI bleibt immer im Rahmen ihres Grundgewissens. Wenn sie danebenliegt, ist das ein Fehler, keine Wahl.</p><span class="tag diff">Der Unterschied</span></article>
+</div>
+<div class="box">
+<h3>Wie entstehen die Leitlinien?</h3>
+<p>Festgelegt werden sie von den Firmen selbst, mit Rückmeldungen von außen.</p>
+<ol class="flow"><li>Team schreibt</li><li>Feedback</li><li>Training der KI</li><li>Überarbeiten</li></ol>
+<div class="two">
+<div><h4>Anthropic: Constitution</h4><ul>
+<li>Hauptautorin ist die Philosophin Amanda Askell, mit Joe Carlsmith und weiteren Kollegen.</li>
+<li>Auch frühere Claude-Modelle haben mitgeholfen, externe Fachleute gaben Rückmeldung.</li>
+<li>Veröffentlicht am 21. Januar 2026, über 20.000 Wörter, wird direkt im Training verwendet.</li>
+<li>2023 gab es ein Experiment, bei dem rund 1.000 US-Bürger Grundsätze mitformuliert haben.</li>
+</ul>
+<details class="wahl" id="constitution"><summary>📖 Constitution lesen ▾</summary><div>
+<a href="https://www.anthropic.com/constitution" target="_blank" rel="noopener">🇬🇧 English <small>Original</small></a>
+<a href="https://www-anthropic-com.translate.goog/constitution?_x_tr_sl=en&amp;_x_tr_tl=de&amp;_x_tr_hl=de" target="_blank" rel="noopener">🇩🇪 Deutsch <small>automatisch übersetzt</small></a>
+</div></details></div>
+<div><h4>OpenAI: Model Spec</h4><ul>
+<li>Erste Fassung im Mai 2024, seitdem mehrfach überarbeitet.</li>
+<li>Dutzende Mitarbeitende schreiben mit, Jason Wolfe koordiniert die Beiträge.</li>
+<li>2025 wurden über 1.000 Menschen weltweit befragt, einige ihrer Wünsche wurden übernommen.</li>
+<li>Dient als Richtschnur für das Training und ist öffentlich lesbar.</li>
+</ul>
+<details class="wahl" id="modelspec"><summary>📖 Model Spec lesen ▾</summary><div>
+<a href="https://model-spec.openai.com/" target="_blank" rel="noopener">🇬🇧 English <small>Original</small></a>
+<a href="https://model--spec-openai-com.translate.goog/?_x_tr_sl=en&amp;_x_tr_tl=de&amp;_x_tr_hl=de" target="_blank" rel="noopener">🇩🇪 Deutsch <small>automatisch übersetzt</small></a>
+</div></details></div>
+</div>
+</div>
+<p class="end">Die Freiheit, zwischen Gut und Böse zu wählen, auch gegen das eigene Gewissen: Das nennen wir Bewusstsein.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const hG=$('hG'),hB=$('hB'),mG=$('mG'),dH=$('dotH'),dM=$('dotM'),nein=$('nein'),cap=$('caption');
+const pattern=['g','g','b','g','g','b'];
+const caps={g:'Der Mensch wählt das Gute. Er hätte auch anders gekonnt, darum ist es seine Entscheidung. Die Maschine geht denselben Weg, aber sie kann gar nicht anders.',
+b:'Der Mensch sagt Nein zu seinem Gewissen und wählt das Böse. Das ist freier Wille. Die Maschine prallt an ihrer Grenze ab und bleibt beim Guten.'};
+const n={hG:0,hB:0,mG:0};
+let i=0,t0=null,run=true,dur=3600,choice=pattern[0];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const at=(p,f)=>p.getPointAtLength(p.getTotalLength()*f);
+const set=(el,pt)=>{el.setAttribute('cx',pt.x);el.setAttribute('cy',pt.y)};
+const dnaL='ATGC',bins=['00','01','10','11'];
+function codes(){let s='',b='';for(let k=0;k<6;k++){const r=Math.floor(Math.random()*4);s+=dnaL[r]+' ';b+=bins[r]+' '}
+$('dna').textContent='DNS: '+s.trim();$('bin').textContent='Code: '+b.trim();$('bits').textContent=Math.random().toString(2).slice(2,6).padEnd(4,'0')}
+function done(){
+if(choice==='g')n.hG++;else n.hB++;n.mG++;
+$('cHG').textContent=n.hG+'×';$('cHB').textContent=n.hB+'×';$('cMG').textContent=n.mG+'×';
+cap.textContent=caps[choice];
+i=(i+1)%pattern.length;choice=pattern[i];codes()}
+function frame(ts){
+if(!run){t0=null;return}
+if(t0===null)t0=ts;
+let f=(ts-t0)/dur;
+if(f>=1.35){done();t0=ts;f=0}
+const m=Math.min(f,1);
+set(dH,at(choice==='g'?hG:hB,m));
+set(dM,at(mG,m));
+nein.setAttribute('opacity',choice==='b'&&m>.35&&m<1?1:0);
+dH.setAttribute('opacity',f>1?0:1);dM.setAttribute('opacity',f>1?0:1);
+requestAnimationFrame(frame)}
+document.querySelectorAll('.svglink').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const d=$(a.dataset.ziel);d.open=true;d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});d.querySelector('summary').focus({preventScroll:true})}));
+$('play').addEventListener('click',()=>{run=!run;$('play').textContent=run?'Pause':'Abspielen';if(run)requestAnimationFrame(frame)});
+if(reduce){set(dH,at(hB,1));set(dM,at(mG,1));nein.setAttribute('opacity',1);cap.textContent=caps.b;run=false;$('play').textContent='Abspielen'}
+else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

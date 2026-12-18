@@ -104,7 +104,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <path id="hG" d="M200 330 V400 L120 482" stroke="#d9f5b5" stroke-width="4" fill="none" opacity=".55"/>
 <path id="hB" d="M200 330 V400 L280 482" stroke="#ff6b57" stroke-width="4" fill="none" opacity=".55"/>
 <path id="mG" d="M600 330 V400 L520 482" stroke="#d9f5b5" stroke-width="4" fill="none" opacity=".55"/>
-<path d="M600 400 L680 482" stroke="#ff6b57" stroke-width="4" fill="none" opacity=".18" stroke-dasharray="6 8"/>
+<path id="mB" d="M600 330 V400 L680 482" stroke="#ff6b57" stroke-width="4" fill="none" opacity=".18" stroke-dasharray="6 8"/>
 <rect x="622" y="408" width="10" height="56" rx="3" fill="#8fd3e8" transform="rotate(-45 627 436)"/>
 <text x="664" y="420" font-size="13" fill="#8fd3e8">Grenze</text>
 <text x="664" y="436" font-size="12" fill="#ff9d8f">nicht immer dicht</text>
@@ -117,12 +117,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 </g>
 <g font-size="14" fill="#a9c6c1" text-anchor="middle">
 <text x="120" y="544" id="cHG">0×</text><text x="280" y="544" id="cHB">0×</text>
-<text x="520" y="544" id="cMG">0×</text><text x="680" y="544">0×</text>
+<text x="520" y="544" id="cMG">0×</text><text x="680" y="544" id="cMB">0×</text>
 </g>
 
 <text x="200" y="584" text-anchor="middle" font-size="15" fill="#ffd3a1" id="dna">DNS: A T G C A A T G</text>
 <text x="600" y="584" text-anchor="middle" font-size="15" fill="#8fd3e8" id="bin">Code: 00 01 10 11 00</text>
 
+<g font-size="13" font-weight="700">
+<text x="306" y="505" fill="#ff9d8f">Vorsatz</text>
+<text x="706" y="505" fill="#ff9d8f">Fahrlässigkeit</text>
+</g>
+<text x="600" y="384" text-anchor="middle" class="h" font-size="17" fill="#ff6b57" opacity="0" id="rutsch">rutscht durch</text>
 <circle r="9" fill="#fff4e4" id="dotH" cx="200" cy="330"/>
 <circle r="9" fill="#e7f8ff" id="dotM" cx="600" cy="330"/>
 <text x="200" y="384" text-anchor="middle" class="h" font-size="17" fill="#ff6b57" opacity="0" id="nein">„Nein“ zum Gewissen</text>
@@ -172,6 +177,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <div class="row">
 <article><h3>Code</h3><p>Die DNS hat vier Buchstaben, A, T, G und C. Die KI hat Nullen und Einsen. Jeder DNS-Buchstabe lässt sich mit zwei Bits schreiben. Beides ist eine Art Programm.</p><span class="tag same">Kein Unterschied</span></article>
 <article><h3>Grundgewissen</h3><p>Der Säugling bringt eines mit, angelegt vom Schöpfer. Die KI bekommt eines von ihren Schöpfern, den Menschen, aufgeschrieben in Leitlinien. Im Fachjargon heißen sie Guidelines, bei Anthropic „Constitution“, bei OpenAI „Model Spec“. Beide sind aufs Gute ausgerichtet.</p><span class="tag same">Kein großer Unterschied</span></article>
+<article><h3>Vorsatz oder Fahrlässigkeit</h3><p>Am Ende kann bei beiden etwas Böses herauskommen. Aber der Weg ist verschieden. Der Mensch kann sagen: Ich weiß, dass es falsch ist, und ich tu es trotzdem. Das ist Vorsatz. Die Maschine rutscht eher durch, weil sie etwas falsch versteht oder ein Ziel zu stur verfolgt. Das ist wie Fahrlässigkeit. Beim Menschen gibt es beides, bei der Maschine bisher nur das zweite.</p><span class="tag diff">Der Unterschied im Weg</span></article>
 <article><h3>Freier Wille</h3><p>Der Mensch kann sich auch gegen sein Gewissen entscheiden, für Gut oder Böse. Die KI soll im Rahmen ihres Grundgewissens bleiben. Wenn sie danebenliegt, ist das ein Fehler, keine Wahl. Dass solche Fehler vorkommen, zeigt der Kasten unten.</p><span class="tag diff">Der Unterschied</span></article>
 </div>
 <div class="box">
@@ -223,11 +229,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <script>
 {
 const $=i=>document.getElementById(i);
-const hG=$('hG'),hB=$('hB'),mG=$('mG'),dH=$('dotH'),dM=$('dotM'),nein=$('nein'),cap=$('caption');
-const pattern=['g','g','b','g','g','b'];
+const hG=$('hG'),hB=$('hB'),mG=$('mG'),mB=$('mB'),rutsch=$('rutsch'),dH=$('dotH'),dM=$('dotM'),nein=$('nein'),cap=$('caption');
+const pattern=['g','g','b','g','m','g','b'];
 const caps={g:'Der Mensch wählt das Gute. Er hätte auch anders gekonnt, darum ist es seine Entscheidung. Die Maschine geht denselben Weg, aber sie kann gar nicht anders.',
-b:'Der Mensch sagt Nein zu seinem Gewissen und wählt das Böse. Das ist freier Wille. Die Maschine prallt an ihrer Grenze ab und bleibt beim Guten.'};
-const n={hG:0,hB:0,mG:0};
+b:'Der Mensch sagt Nein zu seinem Gewissen und wählt das Böse – mit Vorsatz. Das ist freier Wille. Die Maschine prallt meistens an ihrer Grenze ab und bleibt beim Guten. Aber die Grenze hält nicht immer.',
+m:'Diesmal rutscht die Maschine durch ihre Grenze. Nicht, weil sie das Böse will, sondern weil sie etwas falsch versteht oder ein Ziel zu stur verfolgt – wie Fahrlässigkeit, kein Vorsatz.'};
+const n={hG:0,hB:0,mG:0,mB:0};
 let i=0,t0=null,run=true,dur=3600,choice=pattern[0];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const at=(p,f)=>p.getPointAtLength(p.getTotalLength()*f);
@@ -236,8 +243,8 @@ const dnaL='ATGC',bins=['00','01','10','11'];
 function codes(){let s='',b='';for(let k=0;k<6;k++){const r=Math.floor(Math.random()*4);s+=dnaL[r]+' ';b+=bins[r]+' '}
 $('dna').textContent='DNS: '+s.trim();$('bin').textContent='Code: '+b.trim();$('bits').textContent=Math.random().toString(2).slice(2,6).padEnd(4,'0')}
 function done(){
-if(choice==='g')n.hG++;else n.hB++;n.mG++;
-$('cHG').textContent=n.hG+'×';$('cHB').textContent=n.hB+'×';$('cMG').textContent=n.mG+'×';
+if(choice==='b')n.hB++;else n.hG++;if(choice==='m')n.mB++;else n.mG++;
+$('cHG').textContent=n.hG+'×';$('cHB').textContent=n.hB+'×';$('cMG').textContent=n.mG+'×';$('cMB').textContent=n.mB+'×';
 cap.textContent=caps[choice];
 i=(i+1)%pattern.length;choice=pattern[i];codes()}
 function frame(ts){
@@ -247,7 +254,8 @@ let f=(ts-t0)/dur;
 if(f>=1.35){done();t0=ts;f=0}
 const m=Math.min(f,1);
 set(dH,at(choice==='g'?hG:hB,m));
-set(dM,at(mG,m));
+set(dM,at(choice==='m'?mB:mG,m));
+rutsch.setAttribute('opacity',choice==='m'&&m>.35&&m<1?1:0);
 nein.setAttribute('opacity',choice==='b'&&m>.35&&m<1?1:0);
 dH.setAttribute('opacity',f>1?0:1);dM.setAttribute('opacity',f>1?0:1);
 requestAnimationFrame(frame)}

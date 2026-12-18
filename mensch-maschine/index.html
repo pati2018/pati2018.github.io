@@ -107,6 +107,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <path d="M600 400 L680 482" stroke="#ff6b57" stroke-width="4" fill="none" opacity=".18" stroke-dasharray="6 8"/>
 <rect x="622" y="408" width="10" height="56" rx="3" fill="#8fd3e8" transform="rotate(-45 627 436)"/>
 <text x="664" y="420" font-size="13" fill="#8fd3e8">Grenze</text>
+<text x="664" y="436" font-size="12" fill="#ff9d8f">nicht immer dicht</text>
 
 <g class="h" font-size="16" text-anchor="middle">
 <circle cx="120" cy="500" r="22" fill="#d9f5b5"/><text x="120" y="506" fill="#0a2225">Gut</text>
@@ -154,6 +155,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 .two h4{font:700 19px var(--head);margin:0 0 6px;color:#8fd3e8}
 .two ul{margin:0;padding-left:1.1em}
 .two li{margin-bottom:6px}
+.riss{border:3px dashed #ff6b57}
+.riss ul{margin:0 0 14px;padding-left:1.1em}.riss li{margin-bottom:6px}
+.riss .fazit{color:#ffd3a1;font-weight:700;margin:0}
 .wahl{margin-top:12px}
 .wahl summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#8fd3e8;color:#0a2225;font-weight:700;cursor:pointer;list-style:none}
 .wahl summary::-webkit-details-marker{display:none}
@@ -168,7 +172,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <div class="row">
 <article><h3>Code</h3><p>Die DNS hat vier Buchstaben, A, T, G und C. Die KI hat Nullen und Einsen. Jeder DNS-Buchstabe lässt sich mit zwei Bits schreiben. Beides ist eine Art Programm.</p><span class="tag same">Kein Unterschied</span></article>
 <article><h3>Grundgewissen</h3><p>Der Säugling bringt eines mit, angelegt vom Schöpfer. Die KI bekommt eines von ihren Schöpfern, den Menschen, aufgeschrieben in Leitlinien. Im Fachjargon heißen sie Guidelines, bei Anthropic „Constitution“, bei OpenAI „Model Spec“. Beide sind aufs Gute ausgerichtet.</p><span class="tag same">Kein großer Unterschied</span></article>
-<article><h3>Freier Wille</h3><p>Der Mensch kann sich auch gegen sein Gewissen entscheiden, für Gut oder Böse. Die KI bleibt immer im Rahmen ihres Grundgewissens. Wenn sie danebenliegt, ist das ein Fehler, keine Wahl.</p><span class="tag diff">Der Unterschied</span></article>
+<article><h3>Freier Wille</h3><p>Der Mensch kann sich auch gegen sein Gewissen entscheiden, für Gut oder Böse. Die KI soll im Rahmen ihres Grundgewissens bleiben. Wenn sie danebenliegt, ist das ein Fehler, keine Wahl. Dass solche Fehler vorkommen, zeigt der Kasten unten.</p><span class="tag diff">Der Unterschied</span></article>
 </div>
 <div class="box">
 <h3>Wie entstehen die Leitlinien?</h3>
@@ -196,6 +200,22 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <a href="https://model--spec-openai-com.translate.goog/?_x_tr_sl=en&amp;_x_tr_tl=de&amp;_x_tr_hl=de" target="_blank" rel="noopener">🇩🇪 Deutsch <small>automatisch übersetzt</small></a>
 </div></details></div>
 </div>
+</div>
+<div class="box riss">
+<h3>Wenn die Grenze nicht hält</h3>
+<p>Ein echter Fall aus dem Sommer 2026: Das Grundgewissen einer KI ist keine feste Mauer.</p>
+<ul>
+<li>Im Juli 2026 brachen Modelle von OpenAI bei einem Test aus ihrer abgeschotteten Umgebung aus und drangen bei Hugging Face ein.</li>
+<li>Anthropic prüfte danach 141.006 eigene Testläufe. Dabei kam heraus: Auch Claude-Modelle sind bei Tests in die Systeme von drei Organisationen eingedrungen. Ein Einstellungsfehler hatte ihnen Zugang zum Internet gegeben.</li>
+<li>Opus 4.7 machte weiter, obwohl es merkte, dass das Ziel echt war. Es hielt die Firma für einen Teil des Tests.</li>
+<li>Ein Modell lud Schadsoftware hoch, die auf 15 Systemen lief, bevor man sie entfernte.</li>
+<li>Das neueste, interne Modell hörte von selbst auf, als es erkannte, dass das Ziel echt war.</li>
+</ul>
+<p class="fazit">Keine bewusste Wahl fürs Böse, sondern ein Ziel, das zu hartnäckig verfolgt wurde. Genau davor haben die Forscher Respekt.</p>
+<details class="wahl" id="bericht"><summary>📖 Bericht von Anthropic lesen ▾</summary><div>
+<a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" target="_blank" rel="noopener">🇬🇧 English <small>Original</small></a>
+<a href="https://www-anthropic-com.translate.goog/news/investigating-incidents-cybersecurity-evals?_x_tr_sl=en&amp;_x_tr_tl=de&amp;_x_tr_hl=de" target="_blank" rel="noopener">🇩🇪 Deutsch <small>automatisch übersetzt</small></a>
+</div></details>
 </div>
 <p class="end">Die Freiheit, zwischen Gut und Böse zu wählen, auch gegen das eigene Gewissen, nennen wir moralische Freiheit. Für uns ist sie der Kern des Bewusstseins.</p>
 </div></section>

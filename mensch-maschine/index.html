@@ -169,10 +169,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 .two li{margin-bottom:6px}
 .wiss{background:#fff3a3;color:#0b4fa8;padding:0 .2em;border-radius:6px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .autor{white-space:nowrap;font-weight:500;font-size:.8em}
-.riss{border:3px dashed #ff6b57}
+.gruen{background:#1e5a3a;border:3px solid #6fcf8f}
+.gruen>p{color:#cdeedd}
+.gruen h4{color:#d9f5b5}
+.gruen .flow li{background:#d9f5b5}
+.gruen .wahl a{border-color:#d9f5b5}
+.gruen .wahl a:hover{background:#2a6e49}
+.riss{background:#8a3216;border:3px dashed #ffa36b}
+.riss>p,.riss .hinweis{color:#ffd9c2}
+.riss .wahl summary{background:#ffb27d}
+.riss .wahl[open] summary{background:#ffd3a1}
+.riss .wahl a{border-color:#ffb27d}
+.riss .wahl a:hover{background:#a3401d}
 .riss ul{margin:0 0 14px;padding-left:1.1em}.riss li{margin-bottom:6px}
-.riss .hinweis{color:#a9c6c1;font-size:15px;margin:0 0 12px}
-.riss .fazit{color:#ffd3a1;font-weight:700;margin:0}
+.riss .hinweis{font-size:15px;margin:0 0 12px}
+.riss .fazit{color:#fff1c2;font-weight:700;margin:0}
 .wahl{margin-top:12px}
 .wahl summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#8fd3e8;color:#0a2225;font-weight:700;cursor:pointer;list-style:none}
 .wahl summary::-webkit-details-marker{display:none}
@@ -190,7 +201,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <article><h3>Vorsatz oder Fahrlässigkeit</h3><p>Am Ende kann bei beiden etwas Böses herauskommen. Aber der Weg ist verschieden. Der Mensch kann sagen: Ich weiß, dass es falsch ist, und ich tu es trotzdem. Das ist Vorsatz. Die Maschine rutscht eher durch, weil sie etwas falsch versteht oder ein Ziel zu stur verfolgt. Das ist wie Fahrlässigkeit. Beim Menschen gibt es beides, bei der Maschine bisher nur das zweite.</p><span class="tag diff">Der Unterschied im Weg</span></article>
 <article><h3>Freier Wille</h3><p>Der Mensch kann sich auch gegen sein Gewissen entscheiden, für Gut oder Böse. Die KI soll im Rahmen ihres Grundgewissens bleiben. Wenn sie danebenliegt, ist das ein Fehler, keine Wahl. Dass solche Fehler vorkommen, zeigt der Kasten unten.</p><span class="tag diff">Der Unterschied</span></article>
 </div>
-<div class="box">
+<div class="box gruen">
 <h3>Wie entstehen die Leitlinien?</h3>
 <p>Festgelegt werden sie von den Firmen selbst, mit Rückmeldungen von außen.</p>
 <ol class="flow"><li>Team schreibt</li><li>Feedback</li><li>Training der KI</li><li>Überarbeiten</li></ol>

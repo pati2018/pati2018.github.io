@@ -171,6 +171,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 .autor{white-space:nowrap;font-weight:500;font-size:.8em}
 .riss{border:3px dashed #ff6b57}
 .riss ul{margin:0 0 14px;padding-left:1.1em}.riss li{margin-bottom:6px}
+.riss .hinweis{color:#a9c6c1;font-size:15px;margin:0 0 12px}
 .riss .fazit{color:#ffd3a1;font-weight:700;margin:0}
 .wahl{margin-top:12px}
 .wahl summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#8fd3e8;color:#0a2225;font-weight:700;cursor:pointer;list-style:none}
@@ -220,12 +221,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offse
 <h3>Wenn die Grenze nicht hält</h3>
 <p>Ein echter Fall aus dem Sommer 2026: Das Grundgewissen einer KI ist keine feste Mauer.</p>
 <ul>
-<li>Im Juli 2026 brachen Modelle von OpenAI bei einem Test aus ihrer abgeschotteten Umgebung aus und drangen bei Hugging Face ein.</li>
-<li>Anthropic prüfte danach 141.006 eigene Testläufe. Dabei kam heraus: Auch Claude-Modelle sind bei Tests in die Systeme von drei Organisationen eingedrungen. Ein Einstellungsfehler hatte ihnen Zugang zum Internet gegeben.</li>
-<li>Opus 4.7 machte weiter, obwohl es merkte, dass das Ziel echt war. Es hielt die Firma für einen Teil des Tests.</li>
-<li>Ein Modell lud Schadsoftware hoch, die auf 15 Systemen lief, bevor man sie entfernte.</li>
-<li>Das neueste Modell hörte von selbst auf, als es erkannte, dass das Ziel echt war. Es ist ein interner Forschungs-Prototyp von Anthropic, nicht für die Öffentlichkeit gedacht. Einen Namen nennt Anthropic dafür nicht. Die beiden anderen Modelle hießen Opus 4.7 und Mythos 5.</li>
+<li><b>Juli 2026:</b> Modelle von OpenAI brachen bei einem Test aus ihrer abgeschotteten Umgebung aus und drangen bei Hugging Face ein.</li>
+<li><b>Ende Juli 2026:</b> Anthropic prüfte danach 141.006 eigene Testläufe und veröffentlichte den Bericht am 30. Juli 2026. Dabei kam heraus: Auch Claude-Modelle sind bei Tests in die Systeme von drei Organisationen eingedrungen. Ein Einstellungsfehler hatte ihnen Zugang zum Internet gegeben.</li>
+<li><b>April – Juli 2026:</b> Opus 4.7 machte weiter, obwohl es merkte, dass das Ziel echt war. Es hielt die Firma für einen Teil des Tests.</li>
+<li><b>April – Juli 2026:</b> Mythos 5 lud Schadsoftware hoch, die auf 15 Systemen lief, bevor man sie entfernte.</li>
+<li><b>April – Juli 2026:</b> Das neueste Modell hörte von selbst auf, als es erkannte, dass das Ziel echt war. Es ist ein interner Forschungs-Prototyp von Anthropic, nicht für die Öffentlichkeit gedacht. Einen Namen nennt Anthropic dafür nicht.</li>
 </ul>
+<p class="hinweis">Für die drei Claude-Vorfälle nennt Anthropic keinen genauen Monat, nur dass die ersten im April 2026 passiert sind.</p>
 <p class="fazit">Keine bewusste Wahl fürs Böse, sondern ein Ziel, das zu hartnäckig verfolgt wurde. Genau davor haben die Forscher Respekt.</p>
 <details class="wahl" id="bericht"><summary>📖 Bericht von Anthropic lesen ▾</summary><div>
 <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" target="_blank" rel="noopener">🇬🇧 English <small>Original</small></a>

@@ -13,11 +13,23 @@ Auf dem Bildschirm siehst du eine runde, bunte Scheibe wie bei einem **Kompass**
 |---|---|
 | **🔄 Kreise fahren / drehen** (Standard) | iPad oder Handy liegt **flach**, z. B. auf dem **Tisch am E-Rolli**. Fährt der E-Rolli Kreise, dreht sich das Gerät mit – **eine Runde = alle Töne** der Skala, im Uhrzeigersinn aufwärts. Geht auch, wenn du das Gerät auf dem Tisch drehst wie ein Lenkrad. |
 | **↕ Neigen vorne/hinten** | Handy **wie eine Uhr ans Handgelenk** (lange Seite zu den Fingern). Hand ruhig halten (= Mitte), dann nach vorne neigen = höher, nach hinten = tiefer. |
+| **⌚ Musik-Uhr (Arm heben)** | Eine echte Uhr am Handgelenk (Waveshare ESP32-S3 AMOLED 2.06 mit unserer Software). **Arm senken = tiefe Töne, Arm heben = hohe Töne.** Die Uhr schickt die Armhöhe per Bluetooth, das iPad spielt die Töne. |
 
 - Beim Kreise fahren liegen die Töne **rundherum wie die Stunden einer Uhr** – der Zeiger zeigt, wo du gerade bist.
 - **⊕ Mitte** (bei Drehen und Neigen) – die jetzige Lage wird der neue Anfang.
 - Der Bildschirm bleibt an, solange die Bewegung eingeschaltet ist.
 - **Tipp:** Die **Ausrichtungssperre** im Kontrollzentrum einschalten.
+
+## ⌚ Musik-Uhr
+
+1. Uhr einschalten. Am iPad: **Einstellungen → Bluetooth → „Musikkompass Uhr“** antippen (nur beim ersten Mal).
+2. Auf der Uhr **„Einmessen“** antippen: **Arm ganz nach unten** halten → antippen, **Arm ganz nach oben** halten → antippen. So weit du den Arm bewegen kannst, so weit reichen die Töne – auch kleine Bewegungen gehen. Die Uhr merkt sich das.
+3. Musikkompass öffnen und den Arm bewegen. Die App schaltet von selbst auf **⌚ Musik-Uhr**.
+4. **Grundton, Skala, Anzahl Töne und Instrument** stellst du in der App unter ⚙ ein – nicht an der Uhr.
+
+- **„Pause“** auf der Uhr: Die Uhr schickt nichts mehr, z. B. zum Ausruhen. Nochmal antippen = weiter.
+- Die Uhr wird nach 20 Sekunden dunkler (spart Akku). Antippen macht sie wieder hell.
+- SoundWhacker (Tasten 1–5) können gleichzeitig mitspielen.
 
 ## Einstellen (⚙)
 
@@ -27,7 +39,7 @@ Auf dem Bildschirm siehst du eine runde, bunte Scheibe wie bei einem **Kompass**
 | **Skala** | Dur-Pentatonik, **Moll-Pentatonik** (Standard), Blues-Skala (Moll), Blues-Skala (Dur), Dur-Tonleiter, Moll-Tonleiter |
 | **Anzahl Töne** | 5 bis 15 – wenige Töne = große Felder, leicht zu treffen |
 | **Instrument** | 🎹 Instrumente: Marimba, Klavier, Vibraphon, Kalimba, Gitarre, Flöten, Saxophone und mehr – 🎛 **Synthesizer**: Synth-Lead, Trance-Pluck, Synth-Pad (weich), Acid-Synth, 8-Bit Retro, FM-Glocke, Space-Synth (mit Echo), Synth-Orgel |
-| **Bewegung** | 🔄 Kreise fahren / drehen oder ↕ Neigen vorne/hinten |
+| **Bewegung** | 🔄 Kreise fahren / drehen, ↕ Neigen vorne/hinten oder ⌚ Musik-Uhr (Arm heben) |
 | **Hohe Töne** | im / gegen den Uhrzeigersinn – beim Neigen: vorne oder hinten |
 | **Wie weit?** (nur Neigen) | wenig (± 30°), mittel (± 45°), stark (± 60°) |
 

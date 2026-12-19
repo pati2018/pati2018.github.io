@@ -66,7 +66,7 @@ window.APPS = [
   },
   {
     id: "motion-watch",
-    version: 10, update: "2026-11-28", neu: "Auch am iPhone mit GarageBand im Hintergrund (Stummschalter aus)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 11, update: "2026-12-19", neu: "Neu: ⌚ Musik-Uhr – Arm heben und senken spielt die Töne (Waveshare-Uhr per Bluetooth)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/motion-watch/",
     titel: "Musikkompass",
     kurz: "Eine runde, bunte Klangscheibe: iPad oder Handy flach hinlegen und Kreise fahren (z. B. am E-Rolli) oder drehen – eine Runde spielt alle Töne einer Skala. Oder wie eine Uhr am Handgelenk nach vorne/hinten neigen. Dur-/Moll-Pentatonik, Blues, Dur, Moll; Grundton, Anzahl Töne und Instrument einstellbar – auch coole Synthesizer-Klänge.",

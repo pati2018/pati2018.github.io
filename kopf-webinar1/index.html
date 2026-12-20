@@ -373,6 +373,11 @@
   /* 🎼 Notenblatt im Kopf-Spielbereich (08.12.2026, Wunsch Nutzer) */
   #blatt{display:none;cursor:pointer} body.vollbild:not(.einspielen) #blatt:not([hidden]){display:block;position:fixed;z-index:50;background:#fffdf6;color:#111;border-radius:14px;overflow-y:auto;overflow-x:hidden;padding:4px 6px;box-shadow:0 4px 14px rgba(0,0,0,.45);-webkit-overflow-scrolling:touch;touch-action:pan-y}
   #tasten.weg > *{visibility:hidden} #tasten.weg{outline:2px dashed #f2cf3a;outline-offset:4px;border-radius:10px;cursor:pointer}
+  /* 👁 Ausblenden per Antippen (20.12.2026, Wunsch Nutzer, Lied spielen mit Kopf/Augen): Kopf-Kästchen antippen = aus/ein */
+  html.kopfVoll #kopfBox.aus{background:transparent!important;box-shadow:none!important;border:2px dashed #f2cf3a!important;cursor:pointer;min-height:60px}
+  html.kopfVoll #kopfBox.aus > *{visibility:hidden}
+  html.kopfVoll #kopfBox.aus::after{content:attr(data-sym);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;opacity:.85;pointer-events:none}
+  html.kopfVoll #kopfBox:not(.aus) #kopfFeld{cursor:pointer}
   #tasten.weg::after{content:'🎹';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.8;pointer-events:none}
   #blatt svg{display:block;margin:0 auto} #blatt .blattAn{fill:#13894a!important;stroke:#13894a} #blatt .blattFeld{fill:#c9f2d6} #blatt .blattJetzt{fill:#c0262d!important;stroke:#c0262d} #blatt .blattPunkt{fill:#ffc56b}
   html.kopfVoll, html.kopfVoll body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}
@@ -2833,6 +2838,22 @@ var btHinweisT=0; function btHinweis(){ const n=performance.now(); if(n-btHinwei
     k.animate([{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'},{transform:'scale(1.12)',boxShadow:'0 0 0 10px rgba(70,179,123,.7)'},{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'}],{duration:600,easing:'ease-out'}); }); }
 var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ if(impWartet()){ letzterTon=null; btHinweis(); return null; } letzterTon=midi; if(HOER.an&&laeuft) try{ hoerZeige(midi,wann,dauer); }catch(e){} const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
 /* Klaviatur unter den Noten antippen = aus-/einblenden (08.12.2026, Wunsch Nutzer) – der Platz bleibt, gestrichelter Rahmen zum Wiederholen */
+/* 👁 Lied spielen mit Kopf/Augen (20.12.2026, Wunsch Nutzer): Klaviatur antippen = aus/ein, Kopf-Kästchen antippen = aus/ein.
+   Knöpfe und Regler im Kästchen (⚙ Einstellungen, Mitte neu setzen …) funktionieren weiter; ist es aus, holt ein Tippen es zurück.
+   Nicht im Verschiebe-Modus (✋). Gespeichert in kopf-webinar1-liedaus {t,k}. */
+const AUSB={t:false,k:false}; try{ Object.assign(AUSB,JSON.parse(localStorage.getItem(KEY+'-liedaus')||'{}')); }catch(e){}
+const ausbMerke=()=>{ try{ localStorage.setItem(KEY+'-liedaus',JSON.stringify(AUSB)); }catch(e){} };
+function ausbSoll(){ return plSoll()&&st.wahl==='lied'; }
+function ausbZeigen(){ const kb=$('kopfBox'); if(!kb) return; const an=ausbSoll()&&AUSB.k&&!PL.an;
+  kb.classList.toggle('aus',an); kb.dataset.sym=kopfAugen()?'👀':'😶';
+  kb.setAttribute('aria-label',an?L('Kopfsteuerung ausgeblendet – antippen zum Zeigen','Head control hidden – tap to show'):L('Kopfsteuerung','Head control'));
+  if(typeof tastenWegZeigen==='function') tastenWegZeigen(); }
+$('tasten').addEventListener('pointerdown',e=>{ if(!ausbSoll()||PL.an) return; e.preventDefault(); e.stopImmediatePropagation();
+  AUSB.t=!AUSB.t; ausbMerke(); ausbZeigen(); },true);
+$('kopfBox').addEventListener('click',e=>{ if(!ausbSoll()||PL.an) return; const kb=$('kopfBox');
+  if(!kb.classList.contains('aus')&&e.target.closest('button,input,select,a,label')) return;   /* Einstellungen bleiben bedienbar */
+  e.preventDefault(); e.stopPropagation(); AUSB.k=!AUSB.k; ausbMerke(); ausbZeigen(); },true);
+{ const pa=plAnwenden; plAnwenden=function(){ const r=pa.apply(this,arguments); ausbZeigen(); return r; }; }
 var tastenWeg=false; try{ tastenWeg=localStorage.getItem('kopf-webinar1-tasten')==='weg'; }catch(e){}
 /* Akkordname über der Klaviatur (11.12.2026, Wunsch Nutzer): in der Ansicht „nur Klaviatur“ steht groß der gerade gespielte Akkord (z. B. C, Gm, C7) */
 function akkAnzeige(){ let a=$('akkAnzeige'); if(!a){ a=document.createElement('div'); a.id='akkAnzeige'; a.setAttribute('aria-live','polite'); a.hidden=true; document.body.appendChild(a); }
@@ -2860,7 +2881,7 @@ function akkSignal(){ const a=$('akkAnzeige'), t=$('tasten'); if(!t) return;
   if(a){ a.classList.toggle('sigBald',art==='bald'); a.classList.toggle('sigJetzt',art==='jetzt'); }
   t.classList.toggle('sigBald',art==='bald'&&!mitName); t.classList.toggle('sigJetzt',art==='jetzt'&&!mitName);
   if(sicht&&!akkSignal._i) akkSignal._i=setInterval(akkSignal,100); else if(!sicht&&akkSignal._i){ clearInterval(akkSignal._i); akkSignal._i=0; } }
-function tastenWegZeigen(){ const b=$('tasten'), bl=$('blatt'); if(!b) return; const an=tastenWeg&&!!bl&&!bl.hidden; b.classList.toggle('weg',an); b.setAttribute('aria-label',an?L('Klaviatur ausgeblendet – antippen zum Zeigen','Keyboard hidden – tap to show'):L('Tasten des Liedes','Song keys')); }
+function tastenWegZeigen(){ const b=$('tasten'), bl=$('blatt'); if(!b) return; const an=(tastenWeg&&!!bl&&!bl.hidden)||(typeof ausbSoll==='function'&&ausbSoll()&&AUSB.t&&!PL.an); b.classList.toggle('weg',an); b.setAttribute('aria-label',an?L('Klaviatur ausgeblendet – antippen zum Zeigen','Keyboard hidden – tap to show'):L('Tasten des Liedes','Song keys')); }
 $('tasten').addEventListener('pointerdown',e=>{ if(blattAus&&blattSoll(true)){ e.preventDefault(); e.stopImmediatePropagation();   /* nur Klaviatur: antippen holt die Noten zurück (zuerst die echten Noten) */
     blattAus=false; if(LIED&&LIED.blatt){ blattKug=false; try{ localStorage.setItem('kopf-webinar1-blattart','noten'); }catch(e2){} } BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); return; }
   const bl=$('blatt'); if(!bl||bl.hidden) return; e.preventDefault(); e.stopImmediatePropagation();

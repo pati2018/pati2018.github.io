@@ -120,7 +120,7 @@ window.APPS = [
   {
     id: "kopf-webinar1",
     privat: 1,   // Wunsch Nutzer 13.12.2026: Kopie des Kopf-Keyboards, um die Verbesserungsvorschläge aus Webinar 1 erst privat auszuprobieren
-    version: 7, update: "2026-12-20", neu: "🎸 Akkorde spielen mit Kopf oder Augen: Kopf-Feld antippen = aus/ein – die Klaviatur bleibt, wie sie ist.",
+    version: 8, update: "2026-12-20", neu: "⏳ Beim Start von Kopf oder Augen zeigt ein großes rotes Feld: bitte kurz warten, die Gesichtserkennung lädt.",
     zaehler: "/kopf-webinar1/",
     titel: "Kopf-Keyboard – Kopie 13.12.2026 Webinar 1",
     kurz: "Private Kopie des Kopf-Keyboards zum Ausprobieren der Verbesserungsvorschläge aus dem ersten Webinar. Ohne Freischaltung.",
@@ -176,7 +176,7 @@ window.APPS = [
   {
     id: "band-kopf",
     // seit 09.12.2026 wieder auf der Übersicht, aber mit Freischaltung (Webinar-Code oder E-Mail) – Wunsch Nutzer
-    version: 152, update: "2026-12-20", neu: "✋ Klaviatur und Kopf-Feld frei verschieben und vergrößern, mehr Tasten links/rechts; Klaviatur und Kopf-Feld per Antippen aus- und einblenden.",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 153, update: "2026-12-20", neu: "⏳ Beim Start von Kopf oder Augen zeigt ein großes rotes Feld: bitte kurz warten, die Gesichtserkennung lädt.",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     zaehler: "/band-kopf/",
     titel: "Kopf-Keyboard",
     kurz: "Eine echte schwarz-weiße Klaviatur über den Tonumfang des Liedes. Lied oder Akkorde wählen, auf „▶ Spielen“ tippen – jede Kopfbewegung (links/rechts oder Nicken) spielt den nächsten Ton. Auch mit den Augen. 🔒 Einmal freischalten mit dem Code aus dem Webinar – oder den Code kostenlos per E-Mail anfordern.",

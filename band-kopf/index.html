@@ -557,6 +557,14 @@
   .mausZiel{outline:5px solid #46b37b!important;outline-offset:4px!important;box-shadow:0 0 0 9px rgba(70,179,123,.35)!important}
   #mausInfo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483001;background:#111;color:#fff;border:2px solid #f2cf3a;border-radius:14px;padding:10px 18px;font-size:20px;font-weight:700;max-width:calc(100% - 32px);text-align:center;pointer-events:none}
   #mausInfo[hidden]{display:none}
+  /* ⏳ Laden deutlich zeigen (20.12.2026, Wunsch Nutzer: groß, rot, damit man weiß: kurz warten) */
+  #ladeBanner{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483002;background:#d7262e;color:#fff;border:4px solid #fff;border-radius:24px;padding:26px 40px;box-shadow:0 10px 40px rgba(0,0,0,.6);text-align:center;pointer-events:none;max-width:calc(100% - 32px);box-sizing:border-box;animation:ladePuls 1.2s ease-in-out infinite}
+  #ladeBanner[hidden]{display:none}
+  #ladeBanner b{display:block;font-size:clamp(30px,5.5vw,56px);line-height:1.15;font-weight:900}
+  #ladeBanner span{display:block;margin-top:10px;font-size:clamp(18px,2.8vw,28px);font-weight:700}
+  #ladeBanner i{display:inline-block;font-style:normal;animation:ladeDreh 1.6s linear infinite}
+  @keyframes ladePuls{0%,100%{box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 0 rgba(215,38,46,.7)}50%{box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 22px rgba(215,38,46,0)}}
+  @keyframes ladeDreh{to{transform:rotate(360deg)}}
   /* − / + neben den Reglern, nur mit Kopf-Maus (Wunsch Nutzer 09.12.2026: Regler lassen sich mit dem Kopf nicht ziehen) */
   .mausPM{display:none}
   html.mausAn .mausPM{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:0;margin:0;border-radius:50%;border:2px solid var(--gold,#f2cf3a);background:#121a33;color:#fff;font:800 24px/1 inherit;font-family:inherit;cursor:pointer}
@@ -1983,7 +1991,13 @@ const kopfAugen=()=>KOPF.einst.teil==='augen';
 const kopfRi=()=>KOPF.einst.richtung;   /* Augen: links/rechts oder hoch/runter (wie Nicken) */
 const KOPF_AUGEN=.28;   /* Blick ist viel kleiner als eine Kopfdrehung: Pupille um ~8 % der Augenbreite = Auslösen (wie MIGA) */
 const KOPF_BASIS=new URL('../tischharfe/kopf/',location.href).href, KOPF_AUS=.2, KOPF_MITTE=.11;
-const kopfStatus=t=>{ $('kopfStatus').textContent=t; };
+const kopfStatus=t=>{ $('kopfStatus').textContent=t; ladeBanner(t); };
+/* ⏳ großes rotes Feld, solange Kamera / Gesichtserkennung geladen werden (20.12.2026, Wunsch Nutzer) */
+function ladeBanner(t){ let b=document.getElementById('ladeBanner');
+  const lade=!!t&&[L('Kamera wird gestartet …','Starting camera …'),L('Gesichtserkennung wird geladen …','Loading face detection …')].includes(t);
+  if(!b){ if(!lade) return; b=document.createElement('div'); b.id='ladeBanner'; b.setAttribute('role','status'); b.setAttribute('aria-live','assertive'); document.body.appendChild(b); }
+  if(lade) b.innerHTML='<b><i>⏳</i> '+L('Bitte kurz warten …','Please wait a moment …')+'</b><span></span>', b.querySelector('span').textContent=t;
+  b.hidden=!lade; }
 const kopfHinweis=()=>'';   /* Hinweistext („Nicken … = nächster Ton“) auf Wunsch Nutzer entfernt */
 function kopfKnopfZeigen(){ const k=$('kopfKnopf'); if(!k) return; const B=document.body;
   const ok=B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&(st.modus==='mit'||st.modus==='vor');
@@ -2032,7 +2046,7 @@ async function kopfStart(){
     const t=m[e&&e.name]||(L('Kopfsteuerung startet nicht: ','Head control does not start: ')+((e&&e.message)||e)); kopfStop(); KOPF.an=true; kopfKnopfZeigen(); kopfStatus(t); KOPF.an=false; }
 }
 function kopfLoslassen(){ if(KOPF.halte!=null){ loslassen(KOPF.halte); KOPF.halte=null; } tastenFrei(KOPF); }
-function kopfStop(){ kopfLoslassen(); KOPF.an=false; cancelAnimationFrame(KOPF.loop);
+function kopfStop(){ ladeBanner(''); kopfLoslassen(); KOPF.an=false; cancelAnimationFrame(KOPF.loop);
   if(KOPF.stream){ KOPF.stream.getTracks().forEach(t=>t.stop()); KOPF.stream=null; }
   const v=$('kopfVideo'); if(v) v.srcObject=null; KOPF.gefunden=false; KOPF.bereit=true;
   const k=$('kopfKnopf'); if(k){ k.textContent=L('😶 Kopf','😶 Head'); k.setAttribute('aria-pressed',false); } if($('augenKnopf')) $('augenKnopf').setAttribute('aria-pressed',false); document.body.classList.remove('kopfAn'); kopfAufZeigen(); kopfVollZeigen(); }
@@ -2400,7 +2414,7 @@ z.innerHTML='<svg viewBox="-42 -42 84 84" aria-hidden="true"><circle class="mzGr
 document.body.appendChild(z); const ring=z.querySelector('.mzRing'), UMF=2*Math.PI*36; ring.style.strokeDasharray=UMF; ring.style.strokeDashoffset=UMF;
 const info=document.createElement('div'); info.id='mausInfo'; info.hidden=true; info.setAttribute('aria-live','polite'); document.body.appendChild(info);
 const v=document.createElement('video'); v.setAttribute('playsinline',''); v.muted=true; v.autoplay=true; v.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0'; document.body.appendChild(v);
-const zeigeInfo=t=>{ info.textContent=t||''; info.hidden=!t; };
+const zeigeInfo=t=>{ ladeBanner(t); const b=document.getElementById('ladeBanner'); info.textContent=t||''; info.hidden=!t||!!(b&&!b.hidden); };
 const knopf=$('mausKnopf');
 function knopfZeigen(){ knopf.setAttribute('aria-pressed',M.an); knopf.textContent=M.an?L('🖱 Kopf-Maus: an','🖱 Head mouse: on'):L('🖱 Kopf-Maus','🖱 Head mouse'); }
 const merke=()=>{ try{ localStorage.setItem(SPEICHER,M.an?'an':'aus'); }catch(e){} };

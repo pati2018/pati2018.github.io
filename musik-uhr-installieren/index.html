@@ -132,7 +132,7 @@
       <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm der Uhr tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt.</li>
       <li><b>Einstellen:</b> Auf der Uhr das <b>Zahnrad oben rechts 2 Sekunden halten</b>.
         <ul><li><b>„1 SW“</b>: Nummer mit − / + wählen, Farbe antippen.</li>
-            <li><b>„Alle 5“</b>: Der Bildschirm wird in 5 farbige Streifen geteilt (SW 1 oben … SW 5 unten). Zwei Finger gleichzeitig gehen.</li></ul>
+            <li><b>„Alle 5“</b>: 5 runde Knöpfe wie die 5 auf einem Würfel (oben links SW 1, oben rechts SW 2, Mitte SW 3, unten links SW 4, unten rechts SW 5). Zwei Finger gleichzeitig gehen.</li></ul>
         Dann „Fertig“. Das gilt sofort – kein Neustart und kein neues Koppeln.</li>
     </ol>
     <p class="klein">Einmessung (Musikkompass) und Nummer/Farbe (SoundWhacker) bleiben beim Aufspielen gespeichert. Du kannst jederzeit zwischen den beiden Programmen wechseln.</p>
@@ -179,7 +179,7 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
 ];
 const PROGRAMME = {
   kompass: { name: 'Musikkompass-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/musikkompass-v3.enc' },
-  sw:      { name: 'SoundWhacker-Uhr', version: 2, datum: '20.12.2026', datei: 'firmware/soundwhacker-v2.enc' },
+  sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.
 // Ohne den richtigen Code kann der Browser sie nicht lesen. Der Code steht nirgends im Quelltext.

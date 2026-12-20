@@ -52,7 +52,7 @@ Speichern, committen – nach ca. einer Minute ist die App auf der Seite.
 | `geige/` | Geige: Griffbrett mit 4 Saiten zum Antippen/Gleiten, Lied Ton für Ton (nächster Ton leuchtet), 5 SW-Knöpfe (Tasten 1–5); Klänge aus `../tischharfe/klaenge/` |
 | `akkord-gitarre/` | Akkord-Gitarre: 5 Akkord-Knöpfe in SW-Farben (Tasten 1–5), Griffbild, Saiten zum Streichen; Klänge aus `../tischharfe/klaenge/` |
 | `trommelball/` | Trommelball: Ball mit 4 Flächen, jede spielt ein Schlagzeug-Instrument (einstellbar, 6 Sets, Tasten 1–4) |
-| `musik-uhr-installieren/` | Musik-Uhr-Software (Waveshare ESP32-S3-Uhr) im Browser aufspielen – ohne Arduino (Chrome/Edge am PC, esptool-js), nur im privaten Bereich verlinkt |
+| `musik-uhr-installieren/` | Software für die Waveshare ESP32-S3-Uhr (Musikkompass-Uhr oder SoundWhacker-Uhr) im Browser aufspielen – ohne Arduino (Chrome/Edge am PC, esptool-js), nur im privaten Bereich verlinkt |
 | `visitenkarte/` | Digitale Visitenkarte (QR-Code → Karte → „Kontakt speichern“ als vCard), offline nutzbar |
 | `ki-betriebssystem/` | Erklärseite „So entstehen meine Apps“ (Schaubild, verlinkt alle Musik-Apps); keine App, darum nicht in `apps.js` |
 | `tischharfe/` | Tischharfe mit Unterlegnoten; `lieder.js` enthält die Lieder, `kopf.js` die Kopfsteuerung, `aufnahme.js` die Video-Aufnahme |

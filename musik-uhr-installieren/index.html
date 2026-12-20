@@ -45,6 +45,15 @@
   #log{white-space:pre-wrap;word-break:break-word;font:14px/1.4 ui-monospace,Consolas,monospace;background:#0c1024;color:#cfd6f5;
        border-radius:12px;padding:12px;max-height:280px;overflow:auto;margin-top:8px}
   .klein{font-size:16px;color:var(--leise)}
+  .wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.wahl{grid-template-columns:1fr}}
+  .wahl label{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:2px solid #3a4677;border-radius:18px;
+       padding:14px 16px;cursor:pointer;min-height:96px}
+  .wahl label:has(input:checked){border-color:var(--gold);background:#3a3520}
+  .wahl input{width:26px;height:26px;margin:4px 0 0;accent-color:var(--gold);flex:none}
+  .wahl b{display:block;font-family:var(--fd);font-size:22px;line-height:1.2}
+  .wahl span{display:block;color:var(--leise);font-size:17px;line-height:1.35;margin-top:4px}
+  .wahl label:focus-within{outline:4px solid #fff;outline-offset:3px}
   kbd{background:var(--panel2);border:1px solid #4a5688;border-radius:6px;padding:1px 6px;font-family:inherit}
 </style>
 </head>
@@ -52,7 +61,7 @@
 <main>
   <a class="zurueck" href="/privat/">← Mein privater Bereich</a>
   <h1>⌚ Musik-Uhr aufspielen</h1>
-  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06) direkt hier im Browser aufspielen – ganz ohne Arduino. <span id="fwInfo"></span></p>
+  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06) direkt hier im Browser aufspielen – ganz ohne Arduino. Zwei Programme stehen zur Wahl.</p>
 
   <section class="karte warnung" id="keinBrowser" hidden>
     <h2>⚠ Dieser Browser kann das nicht</h2>
@@ -60,11 +69,21 @@
   </section>
 
   <section class="karte">
-    <h2>So geht es</h2>
+    <h2>1. Welche Software?</h2>
+    <div class="wahl" role="radiogroup" aria-label="Welche Software soll auf die Uhr?">
+      <label><input type="radio" name="prog" value="kompass" checked>
+        <div><b>🧭 Musikkompass-Uhr</b><span>Arm heben und senken = Töne. Für die App Musikkompass.</span><span class="klein" id="v-kompass"></span></div></label>
+      <label><input type="radio" name="prog" value="sw">
+        <div><b>👆 SoundWhacker-Uhr</b><span>Bildschirm antippen = Ton – genau wie ein SoundWhacker. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
+    </div>
+  </section>
+
+  <section class="karte">
+    <h2>2. So geht es</h2>
     <ol class="schritte">
       <li>Die Uhr mit einem <b>USB-C-Kabel</b> an den PC anschließen. Das Kabel muss Daten übertragen – nicht jedes Ladekabel kann das.</li>
       <li>Ist die <b>Arduino IDE</b> offen? Dann den seriellen Monitor schließen (oder Arduino ganz beenden).</li>
-      <li>Unten auf <b>„Uhr-Software aufspielen“</b> klicken.</li>
+      <li>Unten auf den gelben Knopf <b>„… aufspielen“</b> klicken.</li>
       <li>Im Fenster des Browsers die Uhr auswählen (z. B. <b>„USB JTAG/serial debug unit“</b> oder „ESP32-S3“) und <b>„Verbinden“</b> klicken.</li>
       <li>Warten, bis der Balken voll ist (etwa eine Minute). Die Uhr startet dann von selbst neu.</li>
     </ol>
@@ -76,13 +95,20 @@
 
   <section class="karte fertig" id="fertig" hidden>
     <h2>✓ Fertig – die Software ist drauf!</h2>
-    <ol class="schritte">
+    <ol class="schritte" data-prog="kompass">
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
       <li>Beim allerersten Start kommt das <b>Einmessen</b>: Arm locker hängen lassen → antippen, Arm hochheben → antippen.</li>
       <li>Am iPad: <b>Einstellungen → Bluetooth → „Musikkompass Uhr“</b> koppeln (nur beim ersten Mal).</li>
       <li>Den <a href="/motion-watch/">Musikkompass</a> öffnen und den Arm bewegen.</li>
     </ol>
-    <p class="klein">Hattest du schon einmal eingemessen? Die Einmessung bleibt beim Aufspielen erhalten.</p>
+    <ol class="schritte" data-prog="sw" hidden>
+      <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker Uhr 1“</b> koppeln (nur beim ersten Mal).</li>
+      <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm der Uhr tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt.</li>
+      <li><b>Andere Nummer oder Farbe?</b> Auf der Uhr das <b>Zahnrad oben rechts 2 Sekunden halten</b> → Nummer mit − / + wählen, Farbe antippen → „Fertig“. Bei einer neuen Nummer startet die Uhr neu und heißt dann z. B. „SoundWhacker Uhr 3“ – am iPad einmal neu koppeln.</li>
+    </ol>
+    <p class="klein">Einmessung (Musikkompass) und Nummer/Farbe (SoundWhacker) bleiben beim Aufspielen gespeichert. Du kannst jederzeit zwischen den beiden Programmen wechseln.</p>
+    <p class="klein"><b>Uhr verbindet sich nicht mehr?</b> Das kann nach einem Wechsel passieren. Am iPad unter Bluetooth beim Namen der Uhr auf ⓘ tippen → „Dieses Gerät ignorieren“ und dann neu koppeln.</p>
   </section>
 
   <section class="karte hilfe" id="hilfe" hidden>
@@ -98,7 +124,8 @@
   <section class="karte">
     <h2>Gut zu wissen</h2>
     <ul>
-      <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert, und die Einmessung bleibt gespeichert.</li>
+      <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert. Einmessung und Nummer bleiben gespeichert.</li>
+      <li>Am iPad erscheint jedes Programm als eigenes Gerät: „Musikkompass Uhr“ bzw. „SoundWhacker Uhr 1“ (2, 3 …).</li>
       <li>Es geht nur mit dieser Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher). Andere Geräte, z. B. SoundWhacker, erkennt die Seite und bricht ab.</li>
       <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
     </ul>
@@ -114,20 +141,31 @@
 import { ESPLoader, Transport } from './lib/esptool-js-0.7.1.js';
 
 // ===== Diese Software wird aufgespielt =====
-// Bei jeder neuen Uhr-Version: Ordner firmware/v<N>/ neu bauen (siehe privat/CLAUDE.md) und hier eintragen.
-const FW = {
-  version: 3, datum: '20.12.2026', ordner: 'firmware/v3/',
-  teile: [                                   // Adressen wie in Arduino-ESP32 3.3.11 (ESP32-S3)
-    { datei: 'bootloader.bin', adresse: 0x0 },
-    { datei: 'partitions.bin', adresse: 0x8000 },
-    { datei: 'boot_app0.bin',  adresse: 0xe000 },
-    { datei: 'app.bin',        adresse: 0x10000 },
-  ],
+// Bei jeder neuen Uhr-Version: Ordner firmware/<…>/ neu bauen (siehe privat/CLAUDE.md) und hier eintragen.
+const TEILE = [                              // Adressen wie in Arduino-ESP32 3.3.11 (ESP32-S3)
+  { datei: 'bootloader.bin', adresse: 0x0 },
+  { datei: 'partitions.bin', adresse: 0x8000 },
+  { datei: 'boot_app0.bin',  adresse: 0xe000 },
+  { datei: 'app.bin',        adresse: 0x10000 },
+];
+const PROGRAMME = {
+  kompass: { name: 'Musikkompass-Uhr', version: 3, datum: '20.12.2026', ordner: 'firmware/v3/', teile: TEILE },
+  sw:      { name: 'SoundWhacker-Uhr', version: 1, datum: '20.12.2026', ordner: 'firmware/sw-v1/', teile: TEILE },
 };
+let FW = PROGRAMME.kompass;
 
 const $ = id => document.getElementById(id);
 const los = $('los'), status = $('status'), logEl = $('log');
-$('fwInfo').textContent = `Version ${FW.version} vom ${FW.datum}.`;
+for(const [k, p] of Object.entries(PROGRAMME)) $('v-' + k).textContent = `Version ${p.version} vom ${p.datum}`;
+function knopfText(){ return `⚡ ${FW.name} aufspielen`; }
+function programmWaehlen(k, merken){
+  if(!PROGRAMME[k]) k = 'kompass';
+  FW = PROGRAMME[k];
+  document.querySelector(`input[name=prog][value=${k}]`).checked = true;
+  document.querySelectorAll('#fertig ol[data-prog]').forEach(ol => ol.hidden = ol.dataset.prog !== k);
+  if(!laeuft && 'serial' in navigator) los.textContent = knopfText();
+  if(merken){ try{ localStorage.setItem('musik-uhr-programm', k); }catch(e){} }
+}
 
 function log(t){ logEl.textContent += t + '\n'; logEl.scrollTop = logEl.scrollHeight; }
 const terminal = { clean(){}, writeLine: log, write: t => { logEl.textContent += t; } };
@@ -158,6 +196,12 @@ async function dateienLaden(){
 }
 
 let laeuft = false;
+{ let k = new URLSearchParams(location.search).get('programm');
+  if(!k){ try{ k = localStorage.getItem('musik-uhr-programm'); }catch(e){} }
+  programmWaehlen(k || 'kompass', false); }
+document.querySelectorAll('input[name=prog]').forEach(i => i.addEventListener('change', () => {
+  if(i.checked){ programmWaehlen(i.value, true); $('fertig').hidden = true; }
+}));
 los.addEventListener('click', async () => {
   if(laeuft) return;
   $('fertig').hidden = true; $('hilfe').hidden = true;
@@ -174,6 +218,7 @@ los.addEventListener('click', async () => {
     return;
   }
   laeuft = true; los.disabled = true; los.textContent = '⏳ Bitte warten …';
+  document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = true);
   try{
     zeige('Software wird vorbereitet …');
     const teile = await dateienLaden();
@@ -208,13 +253,13 @@ los.addEventListener('click', async () => {
     balken(1);
     zeige('Uhr startet neu …');
     await esp.after('hard_reset');
-    zeige('✓ Fertig! Die Software ist auf der Uhr.', 'ok');
+    zeige(`✓ Fertig! Die ${FW.name} ist drauf.`, 'ok');
     $('fertig').hidden = false;
     $('fertig').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }catch(e){
     const m = String(e && e.message || e);
     log('FEHLER: ' + m);
-    if(m.startsWith('FALSCH:')) zeige(`Das ist nicht die Musik-Uhr – gefunden wurde ein ${m.slice(7)}. Bitte die Waveshare-Uhr anschließen.`, 'fehler');
+    if(m.startsWith('FALSCH:')) zeige(`Das ist nicht die Waveshare-Uhr – gefunden wurde ein ${m.slice(7)}. Bitte die Uhr anschließen.`, 'fehler');
     else if(m.startsWith('SPEICHER:')) zeige(`Dieses Gerät hat nur ${m.slice(9)} Speicher – das ist nicht die Waveshare-Uhr mit 16 MB.`, 'fehler');
     else if(m.startsWith('BELEGT')) zeige('Der Anschluss ist belegt. Bitte Arduino (seriellen Monitor) schließen und nochmal klicken.', 'fehler');
     else if(m.startsWith('VERBINDUNG')) zeige('Die Uhr antwortet nicht. Bitte den Lade-Modus versuchen (siehe unten) und nochmal klicken.', 'fehler');
@@ -223,11 +268,12 @@ los.addEventListener('click', async () => {
     $('hilfe').hidden = false;
   }finally{
     try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){}
-    laeuft = false; los.disabled = false; los.textContent = '⚡ Uhr-Software aufspielen';
+    laeuft = false; los.disabled = false; los.textContent = knopfText();
+    document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false);
   }
 });
 
-if(location.search.includes('test')) window.__INST = { FW, dateienLaden, ESPLoader, Transport };
+if(location.search.includes('test')) window.__INST = { get FW(){ return FW; }, PROGRAMME, programmWaehlen, dateienLaden, ESPLoader, Transport };
 </script>
 </body>
 </html>

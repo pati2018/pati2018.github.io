@@ -372,6 +372,11 @@
   /* 🎼 Notenblatt im Kopf-Spielbereich (08.12.2026, Wunsch Nutzer) */
   #blatt{display:none;cursor:pointer} body.vollbild:not(.einspielen) #blatt:not([hidden]){display:block;position:fixed;z-index:50;background:#fffdf6;color:#111;border-radius:14px;overflow-y:auto;overflow-x:hidden;padding:4px 6px;box-shadow:0 4px 14px rgba(0,0,0,.45);-webkit-overflow-scrolling:touch;touch-action:pan-y}
   #tasten.weg > *{visibility:hidden} #tasten.weg{outline:2px dashed #f2cf3a;outline-offset:4px;border-radius:10px;cursor:pointer}
+  /* 👁 Ausblenden per Antippen (20.12.2026, Wunsch Nutzer, Lied spielen mit Kopf/Augen): Kopf-Kästchen antippen = aus/ein */
+  html.kopfVoll #kopfBox.aus{background:transparent!important;box-shadow:none!important;border:2px dashed #f2cf3a!important;cursor:pointer;min-height:60px}
+  html.kopfVoll #kopfBox.aus > *{visibility:hidden}
+  html.kopfVoll #kopfBox.aus::after{content:attr(data-sym);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;opacity:.85;pointer-events:none}
+  html.kopfVoll #kopfBox:not(.aus) #kopfFeld{cursor:pointer}
   #tasten.weg::after{content:'🎹';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.8;pointer-events:none}
   #blatt svg{display:block;margin:0 auto} #blatt .blattAn{fill:#13894a!important;stroke:#13894a} #blatt .blattFeld{fill:#c9f2d6} #blatt .blattJetzt{fill:#c0262d!important;stroke:#c0262d} #blatt .blattPunkt{fill:#ffc56b}
   html.kopfVoll, html.kopfVoll body{overscroll-behavior:none;overflow:hidden;touch-action:none;position:fixed;inset:0}
@@ -604,6 +609,20 @@
   @media (min-width:601px){ html body.vollbild:not(.einspielen) #spielOben #kfLied, html body.vollbild:not(.einspielen) #spielOben #klangLabel, html body.vollbild:not(.einspielen) #spielOben #melKlangLabel{width:min(1010px,calc(100vw - 48px))!important;max-width:100%;box-sizing:border-box} html body.vollbild:not(.einspielen) #spielOben #kfLied{justify-content:space-between} }
   @media (min-width:1001px){ html body:not(._) #spielOben #hall, html body:not(._) #spielOben #melHall, html body:not(._) #spielOben #akkLaut, html body:not(._) #spielOben #melLaut{flex:0 0 165px;width:165px!important;min-width:165px;max-width:165px}
     html body.vollbild:not(.einspielen):not(.mitMel) #spielOben #klangLabel{justify-content:space-between} }
+  /* ✋ Verschieben (Webinar 1) */
+  #platzKnopf, #platzReset{position:fixed;left:18px;bottom:14px;z-index:9550;min-height:64px;padding:8px 20px;border-radius:16px;border:2px solid #f2cf3a;background:rgba(15,20,40,.94);color:#fff;font-family:inherit;font-weight:800;font-size:19px;cursor:pointer;touch-action:manipulation}
+  #platzKnopf.an{background:#46b37b;border-color:#fff}
+  #platzKnopf[hidden], #platzReset[hidden], #platzGriff[hidden]{display:none!important}
+  html.platzAn #tasten, html.platzAn #kopfBox{outline:3px dashed #f2cf3a;outline-offset:6px;cursor:move;touch-action:none}
+  html.platzAn #tasten *, html.platzAn #kopfBox *{pointer-events:none}
+  #platzL, #platzR{position:fixed;z-index:9545;display:flex;flex-direction:column;gap:10px}
+  #platzL[hidden], #platzR[hidden]{display:none!important}
+  .platzSeite button{min-height:56px;min-width:64px;padding:6px 14px;border-radius:14px;border:2px solid #f2cf3a;background:rgba(15,20,40,.94);color:#fff;font-family:inherit;font-weight:800;font-size:18px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+  .platzSeite button[data-d="-1"]{font-size:26px;line-height:1}
+  .platzSeite button:disabled{opacity:.35;cursor:default}
+  @media (max-width:600px){ .platzSeite button{min-height:46px;min-width:46px;font-size:14px;padding:4px 8px} }
+  #platzGriff{position:fixed;z-index:9540;width:52px;height:52px;border-radius:50%;background:#f2cf3a;color:#111;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:nwse-resize;touch-action:none;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+  @media (max-width:600px){ #platzKnopf, #platzReset{min-height:52px;font-size:16px;padding:6px 12px;left:10px;bottom:10px} }
 </style>
 </head>
 <body>
@@ -2278,6 +2297,88 @@ function liveKopfOderAugen(teil){ const lauft=LIVE.an&&LIVE.art==='kopf';
 $('liveKopfKnopf').onclick=()=>{ $('liveKopfKnopf').blur(); liveKopfOderAugen('kopf'); };   // Live Kopf = immer Kopf
 $('liveAugenKnopf').onclick=()=>{ $('liveAugenKnopf').blur(); liveKopfOderAugen('augen'); };   // Live Augen = immer Augen
 if(/[?&]test/.test(location.search)) { window.__lk=(px,da)=>lkZeiger(px,da); window.__KOPF=KOPF; window.__pos=()=>pos; window.__blatt=()=>BLATT; }   /* nur für Tests */
+/* ---- ✋ Klaviatur + Kopf-Kästchen frei platzieren (13.12.2026, Wunsch aus Webinar 1): Lied spielen und Akkorde spielen im Kopf-/Augen-Vollbild.
+   Knopf „✋ Verschieben“ unten links → Klaviatur ziehen = verschieben, zwei Finger / Mausrad / Griff unten rechts = Größe; Kopf-Kästchen ziehen = verschieben;
+   ＋/− links und rechts = mehr oder weniger Tasten; „✓ Fertig“ rastet ein und speichert – getrennt für Lied und Akkorde.
+   Lage als Anteil der Bildschirmgröße. ---- */
+const PL_SP=KEY+'-platz', PL_LEER=()=>({tx:0,ty:0,s:1,bx:0,by:0,l:0,r:0}), PL={an:false,altPause:false,alle:{lied:PL_LEER(),akk:PL_LEER()}};
+try{ const g=JSON.parse(localStorage.getItem(PL_SP)||'{}'); if(g.lied||g.akk){ ['lied','akk'].forEach(w=>Object.assign(PL.alle[w],g[w]||{})); } else Object.assign(PL.alle.lied,g); }catch(e){}
+const plW=()=>st.wahl==='akk'?'akk':'lied', plZ=()=>PL.alle[plW()];
+const plMerke=()=>{ try{ localStorage.setItem(PL_SP,JSON.stringify(PL.alle)); }catch(e){} };
+function plSoll(){ const H=document.documentElement, B=document.body;
+  return H.classList.contains('kopfVoll')&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&(st.wahl==='lied'||(st.wahl==='akk'&&!blattSoll()))&&st.spielart!=='imp'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an); }   /* Akkorde: nur in der Ansicht „nur Klaviatur“ (Wunsch Nutzer) */
+/* zusätzliche Tasten links/rechts (weiße Tasten) für tastenBauen */
+function plErw(){ let e={l:0,r:0}; try{ if(st.modus==='mit'&&st.spielart!=='imp'&&(st.wahl==='lied'||(st.wahl==='akk'&&!blattSoll()))) e=plZ(); }catch(_){} PL_GEBAUT=e.l+'/'+e.r; return e; }
+var PL_GEBAUT='0/0';
+function plLeer(){ const t=$('tasten'), kb=$('kopfBox'); if(t){ t.style.translate=''; t.style.scale=''; } if(kb) kb.style.translate=''; }
+function plAnwenden(){ const t=$('tasten'), kb=$('kopfBox'), z=plZ();
+  { let e={l:0,r:0}; try{ if(st.modus==='mit'&&st.spielart!=='imp'&&(st.wahl==='lied'||(st.wahl==='akk'&&!blattSoll()))) e=z; }catch(_){} if(e.l+'/'+e.r!==PL_GEBAUT&&!PL.baut){ PL.baut=true; setTimeout(()=>{ try{ tastenBauen(); }finally{ PL.baut=false; } },0); } }   /* Ansicht gewechselt → Tasten-Zahl anpassen */
+  if(!plSoll()){ if(PL.an) plModus(false); plLeer(); plKnopf(); plGriff(); return; }
+  const W=innerWidth, Hh=innerHeight;
+  if(t){ t.style.scale=String(z.s); t.style.translate=Math.round(z.tx*W)+'px '+Math.round(z.ty*Hh)+'px'; }
+  if(kb) kb.style.translate=Math.round(z.bx*W)+'px '+Math.round(z.by*Hh)+'px';
+  plKnopf(); plGriff(); }
+/* Lage nie ganz aus dem Bildschirm: mindestens 60 px bleiben sichtbar (nur wenn wirklich zu sehen – versteckte Elemente haben Maße 0) */
+function plBegrenzen(){ if(!plSoll()) return; const W=innerWidth, Hh=innerHeight, z=plZ(), R=60;
+  [[ $('tasten'),'tx','ty'],[ $('kopfBox'),'bx','by']].forEach(([el,kx,ky])=>{ if(!el) return; const r=el.getBoundingClientRect(); if(r.width<5||r.height<5) return; let dx=0, dy=0;
+    if(r.right<R) dx=R-r.right; else if(r.left>W-R) dx=W-R-r.left; if(r.bottom<R) dy=R-r.bottom; else if(r.top>Hh-R) dy=Hh-R-r.top;
+    if(dx||dy){ z[kx]+=dx/W; z[ky]+=dy/Hh; } });
+  plAnwenden(); }
+/* Wrapper: die App rechnet ihre Lage immer ohne Verschiebung, danach kommt die eigene Lage oben drauf */
+{ const ba=buehneAnpassen; buehneAnpassen=function(){ plLeer(); const r=ba.apply(this,arguments); plAnwenden(); return r; };
+  const km=kopfMitteAnordnen0; kopfMitteAnordnen0=function(){ plLeer(); const r=km.apply(this,arguments); plAnwenden(); return r; };
+  const kv=kopfVollZeigen; kopfVollZeigen=function(){ const r=kv.apply(this,arguments); if(!plSoll()&&PL.an) plModus(false); plAnwenden(); return r; }; }
+function plKnopf(){ const b=$('platzKnopf'), r=$('platzReset'); if(!b) return; const soll=plSoll(); b.hidden=!soll; r.hidden=!(soll&&PL.an);
+  b.textContent=PL.an?L('✓ Fertig','✓ Done'):L('✋ Verschieben','✋ Move'); b.classList.toggle('an',PL.an); if(!r.hidden) r.style.left=Math.round(b.getBoundingClientRect().right+12)+'px'; }
+function plGriff(){ const g=$('platzGriff'), t=$('tasten'), el=$('platzL'), er=$('platzR'); if(!g) return; const zeig=PL.an&&plSoll()&&t; g.hidden=el.hidden=er.hidden=!zeig; if(!zeig) return;
+  const r=t.getBoundingClientRect(), z=plZ(), my=Math.round((r.top+r.bottom)/2);
+  g.style.left=Math.round(r.right-26)+'px'; g.style.top=Math.round(r.bottom-26)+'px';
+  el.style.left=Math.max(4,Math.round(r.left-el.offsetWidth-16))+'px'; el.style.top=Math.round(my-el.offsetHeight/2)+'px';
+  er.style.left=Math.min(innerWidth-er.offsetWidth-4,Math.round(r.right+16))+'px'; er.style.top=Math.round(my-er.offsetHeight/2)+'px';
+  el.querySelector('[data-d="-1"]').disabled=!z.l; er.querySelector('[data-d="-1"]').disabled=!z.r; }
+function plModus(an){ const H=document.documentElement; if(an===PL.an) return; PL.an=an; H.classList.toggle('platzAn',an);
+  if(an){ PL.altPause=KOPF.pause; KOPF.pause=true; if(typeof kopfLoslassen==='function') kopfLoslassen(); }
+  else { KOPF.pause=PL.altPause;
+    /* Einrasten: Klaviatur nahe der Mitte → genau mittig, sehr nahe Größe 100 % → 100 % */
+    const z=plZ(), t=$('tasten'); if(t&&plSoll()){ const r=t.getBoundingClientRect(), mx=(r.left+r.right)/2; if(r.width>5&&Math.abs(mx-innerWidth/2)<30) z.tx-=(mx-innerWidth/2)/innerWidth; }
+    if(Math.abs(z.s-1)<.06) z.s=1; plMerke(); }
+  plAnwenden(); }
+(function(){
+  const mk=(tag,id,txt)=>{ const e=document.createElement(tag); if(tag==='button') e.type='button'; e.id=id; e.hidden=true; if(txt) e.textContent=txt; document.body.appendChild(e); return e; };
+  const b=mk('button','platzKnopf'), r=mk('button','platzReset',L('↺ Wie am Anfang','↺ Reset')), g=mk('div','platzGriff','⤡');
+  g.title=L('Ziehen = Größe','Drag = size');
+  const seite=(id,s)=>{ const d=mk('div',id); d.className='platzSeite';
+    d.innerHTML=s==='l'?'<button type="button" data-d="1">'+L('◀ ＋ Taste','◀ ＋ key')+'</button><button type="button" data-d="-1">−</button>':'<button type="button" data-d="1">'+L('＋ Taste ▶','＋ key ▶')+'</button><button type="button" data-d="-1">−</button>';
+    d.addEventListener('click',e=>{ const k=e.target.closest('button'); if(!k) return; k.blur(); const z=plZ(); z[s]=Math.max(0,Math.min(28,z[s]+(+k.dataset.d))); plMerke(); tastenBauen(); }); return d; };
+  seite('platzL','l'); seite('platzR','r');
+  b.addEventListener('click',()=>{ b.blur(); plModus(!PL.an); });
+  r.addEventListener('click',()=>{ r.blur(); const alt=plZ(), neu=PL_LEER(); PL.alle[plW()]=neu; plMerke(); if(alt.l||alt.r) tastenBauen(); plAnwenden(); });
+  const SMIN=.4, SMAX=2.6, kl=v=>Math.max(SMIN,Math.min(SMAX,v));
+  /* Ziehen auf Fensterebene (Capture) – kommt vor allen Handlern der Klaviatur (z. B. „Klaviatur antippen = Ansicht wechseln“) */
+  const P=new Map(); let ziel=null, start=null;
+  const mitte=()=>{ const ps=[...P.values()]; return {x:ps.reduce((s,p)=>s+p.x,0)/ps.length, y:ps.reduce((s,p)=>s+p.y,0)/ps.length, d:ps.length>1?Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y):0}; };
+  const neu=()=>{ if(!P.size){ start=null; return; } const z=plZ(), [kx,ky]=ziel==='k'?['tx','ty']:['bx','by']; start={m:mitte(),tx:z[kx],ty:z[ky],s:z.s,kx,ky}; };
+  const welches=t=>{ if(!t||!t.closest) return null; if(t.closest('#tasten')) return 'k'; if(t.closest('#kopfBox')) return 'b'; return null; };
+  addEventListener('pointerdown',e=>{ if(!PL.an||!plSoll()) return; const w=welches(e.target); if(!w) return; if(ziel&&w!==ziel) return;
+    e.preventDefault(); e.stopPropagation(); ziel=w; P.set(e.pointerId,{x:e.clientX,y:e.clientY}); neu(); },true);
+  addEventListener('pointermove',e=>{ if(!P.has(e.pointerId)||!start) return; e.preventDefault(); e.stopPropagation(); P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    const m=mitte(), z=plZ(); z[start.kx]=start.tx+(m.x-start.m.x)/innerWidth; z[start.ky]=start.ty+(m.y-start.m.y)/innerHeight;
+    if(ziel==='k'&&P.size>1&&start.m.d>10) z.s=kl(start.s*m.d/start.m.d); plAnwenden(); },true);
+  const ende=e=>{ if(!P.has(e.pointerId)) return; e.stopPropagation(); P.delete(e.pointerId); neu(); if(!P.size){ ziel=null; plBegrenzen(); } };
+  addEventListener('pointerup',ende,true); addEventListener('pointercancel',ende,true);
+  ['click','mousedown','touchstart'].forEach(t=>addEventListener(t,e=>{ if(PL.an&&plSoll()&&welches(e.target)){ e.preventDefault(); e.stopPropagation(); } },{capture:true,passive:false}));
+  addEventListener('wheel',e=>{ if(!PL.an||!plSoll()||welches(e.target)!=='k') return; e.preventDefault(); const z=plZ(); z.s=kl(z.s*Math.exp(-e.deltaY/500)); plAnwenden(); },{passive:false});
+  /* Griff unten rechts: Maus ziehen = Größe (Ecke folgt dem Zeiger, Klaviatur wächst von der Mitte aus) */
+  let gs=null;
+  g.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); try{ g.setPointerCapture(e.pointerId); }catch(_){} const r2=$('tasten').getBoundingClientRect();
+    gs={cx:(r2.left+r2.right)/2, cy:(r2.top+r2.bottom)/2, d:Math.hypot(e.clientX-(r2.left+r2.right)/2,e.clientY-(r2.top+r2.bottom)/2), s:plZ().s}; });
+  g.addEventListener('pointermove',e=>{ if(!gs) return; e.preventDefault(); const d=Math.hypot(e.clientX-gs.cx,e.clientY-gs.cy); if(gs.d>5){ plZ().s=kl(gs.s*d/gs.d); plAnwenden(); } });
+  const gEnde=()=>{ if(gs){ gs=null; plBegrenzen(); } }; g.addEventListener('pointerup',gEnde); g.addEventListener('pointercancel',gEnde);
+  document.addEventListener('keydown',e=>{ if(PL.an&&e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); plModus(false); } },true);
+  addEventListener('resize',()=>setTimeout(plBegrenzen,250));
+  plAnwenden();
+})();
+if(/[?&]test/.test(location.search)) window.__PL=PL;
 /* ---- 🖱 Kopf-Maus (09.12.2026, Wunsch Nutzer: App ganz ohne Hände bedienen) ----
    Eigene Kamera-Schleife mit demselben Gesichtsmodell wie die Kopfsteuerung (KOPF.face). Nase links/rechts/hoch/runter = Zeiger.
    Verweilen auf einem Knopf (MAUS_DWELL) = Klick, Ring füllt sich; Magnet: Knopf in der Nähe gilt als getroffen.
@@ -2608,9 +2709,11 @@ function tastenBauen(){ const box=$('tasten'); if(!box||!LIED) return;
   else if(LIED.akk){ // Akkorde: Klaviatur über alle Töne der Dreiklänge (ohne den tiefen Bass), Akkordnamen darüber
     const alle=[]; FIGTON.forEach(m=>{ if(m!=null) alle.push(...akkToene(m).slice(1)); });
     let lo=Math.min(...alle), hi=Math.max(...alle); if(schwarz(lo)) lo--; if(schwarz(hi)) hi++;
+    { const e=plErw(); for(let i=0;i<e.l;i++){ lo--; if(schwarz(lo)) lo--; } for(let i=0;i<e.r;i++){ hi++; if(schwarz(hi)) hi++; } }   /* ✋ mehr Tasten (Webinar 1) */
     TK=[]; for(let m=lo;m<=hi;m++) TK.push({m,w:!schwarz(m),b:''}); }
   else { // Melodie: echte Klaviatur vom tiefsten bis zum höchsten Ton des Liedes (an den Rändern immer weiße Tasten)
     let lo=Math.min(...TOENE), hi=Math.max(...TOENE); if(schwarz(lo)) lo--; if(schwarz(hi)) hi++;
+    { const e=plErw(); for(let i=0;i<e.l;i++){ lo--; if(schwarz(lo)) lo--; } for(let i=0;i<e.r;i++){ hi++; if(schwarz(hi)) hi++; } }   /* ✋ mehr Tasten (Webinar 1) */
     TK=[]; for(let m=lo;m<=hi;m++){ const f=fuenf()?FIGTON.indexOf(m):-1, k={m,w:!schwarz(m),b:TOENE.includes(m)?tonName(m):''}; if(f>=0){ k.fig=f; k.nr=f+1; } TK.push(k); } }
   const weiss=TK.filter(k=>k.w).length, bw=100/weiss; let wi=0;
   box.innerHTML=TK.map((k,j)=>{ let st_;
@@ -2734,6 +2837,26 @@ var btHinweisT=0; function btHinweis(){ const n=performance.now(); if(n-btHinwei
     k.animate([{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'},{transform:'scale(1.12)',boxShadow:'0 0 0 10px rgba(70,179,123,.7)'},{transform:'scale(1)',boxShadow:'0 0 0 0 rgba(70,179,123,0)'}],{duration:600,easing:'ease-out'}); }); }
 var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ if(impWartet()){ letzterTon=null; btHinweis(); return null; } letzterTon=midi; if(HOER.an&&laeuft) try{ hoerZeige(midi,wann,dauer); }catch(e){} const v=tonOhneBlitz.apply(this,arguments); try{ const t=istAkk(midi)?akkDrei(midi):[midi]; tasteBlitz(k=>t.includes(k.m),wann,dauer,midi); }catch(e){} return v; };
 /* Klaviatur unter den Noten antippen = aus-/einblenden (08.12.2026, Wunsch Nutzer) – der Platz bleibt, gestrichelter Rahmen zum Wiederholen */
+/* 👁 Lied spielen mit Kopf/Augen (20.12.2026, Wunsch Nutzer): Klaviatur antippen = aus/ein, Kopf-Kästchen antippen = aus/ein.
+   Knöpfe und Regler im Kästchen (⚙ Einstellungen, Mitte neu setzen …) funktionieren weiter; ist es aus, holt ein Tippen es zurück.
+   Nicht im Verschiebe-Modus (✋). Gespeichert in band-kopf-liedaus {t,k}. */
+const AUSB={t:false,k:false,ka:false}; try{ Object.assign(AUSB,JSON.parse(localStorage.getItem(KEY+'-liedaus')||'{}')); }catch(e){}
+const ausbMerke=()=>{ try{ localStorage.setItem(KEY+'-liedaus',JSON.stringify(AUSB)); }catch(e){} };
+function ausbSoll(){ return plSoll()&&st.wahl==='lied'; }
+/* 🎸 Akkorde spielen (20.12.2026, Wunsch Nutzer): nur das Kopf-Kästchen aus/ein – in jeder Ansicht (Noten, Kugeln, nur Klaviatur); Klaviatur bleibt unberührt. Eigener Speicher AUSB.ka */
+function ausbAkkSoll(){ const H=document.documentElement, B=document.body;
+  return H.classList.contains('kopfVoll')&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.wahl==='akk'&&st.spielart!=='imp'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an); }
+const ausbBoxSoll=()=>ausbSoll()||ausbAkkSoll(), ausbBoxK=()=>st.wahl==='akk'?'ka':'k';
+function ausbZeigen(){ const kb=$('kopfBox'); if(!kb) return; const an=ausbBoxSoll()&&!!AUSB[ausbBoxK()]&&!PL.an;
+  kb.classList.toggle('aus',an); kb.dataset.sym=kopfAugen()?'👀':'😶';
+  kb.setAttribute('aria-label',an?L('Kopfsteuerung ausgeblendet – antippen zum Zeigen','Head control hidden – tap to show'):L('Kopfsteuerung','Head control'));
+  if(typeof tastenWegZeigen==='function') tastenWegZeigen(); }
+$('tasten').addEventListener('pointerdown',e=>{ if(!ausbSoll()||PL.an) return; e.preventDefault(); e.stopImmediatePropagation();
+  AUSB.t=!AUSB.t; ausbMerke(); ausbZeigen(); },true);
+$('kopfBox').addEventListener('click',e=>{ if(!ausbBoxSoll()||PL.an) return; const kb=$('kopfBox');
+  if(!kb.classList.contains('aus')&&e.target.closest('button,input,select,a,label')) return;   /* Einstellungen bleiben bedienbar */
+  e.preventDefault(); e.stopPropagation(); const k=ausbBoxK(); AUSB[k]=!AUSB[k]; ausbMerke(); ausbZeigen(); },true);
+{ const pa=plAnwenden; plAnwenden=function(){ const r=pa.apply(this,arguments); ausbZeigen(); return r; }; }
 var tastenWeg=false; try{ tastenWeg=localStorage.getItem('band-kopf-tasten')==='weg'; }catch(e){}
 /* Akkordname über der Klaviatur (11.12.2026, Wunsch Nutzer): in der Ansicht „nur Klaviatur“ steht groß der gerade gespielte Akkord (z. B. C, Gm, C7) */
 function akkAnzeige(){ let a=$('akkAnzeige'); if(!a){ a=document.createElement('div'); a.id='akkAnzeige'; a.setAttribute('aria-live','polite'); a.hidden=true; document.body.appendChild(a); }
@@ -2761,7 +2884,7 @@ function akkSignal(){ const a=$('akkAnzeige'), t=$('tasten'); if(!t) return;
   if(a){ a.classList.toggle('sigBald',art==='bald'); a.classList.toggle('sigJetzt',art==='jetzt'); }
   t.classList.toggle('sigBald',art==='bald'&&!mitName); t.classList.toggle('sigJetzt',art==='jetzt'&&!mitName);
   if(sicht&&!akkSignal._i) akkSignal._i=setInterval(akkSignal,100); else if(!sicht&&akkSignal._i){ clearInterval(akkSignal._i); akkSignal._i=0; } }
-function tastenWegZeigen(){ const b=$('tasten'), bl=$('blatt'); if(!b) return; const an=tastenWeg&&!!bl&&!bl.hidden; b.classList.toggle('weg',an); b.setAttribute('aria-label',an?L('Klaviatur ausgeblendet – antippen zum Zeigen','Keyboard hidden – tap to show'):L('Tasten des Liedes','Song keys')); }
+function tastenWegZeigen(){ const b=$('tasten'), bl=$('blatt'); if(!b) return; const an=(tastenWeg&&!!bl&&!bl.hidden)||(typeof ausbSoll==='function'&&ausbSoll()&&AUSB.t&&!PL.an); b.classList.toggle('weg',an); b.setAttribute('aria-label',an?L('Klaviatur ausgeblendet – antippen zum Zeigen','Keyboard hidden – tap to show'):L('Tasten des Liedes','Song keys')); }
 $('tasten').addEventListener('pointerdown',e=>{ if(blattAus&&blattSoll(true)){ e.preventDefault(); e.stopImmediatePropagation();   /* nur Klaviatur: antippen holt die Noten zurück (zuerst die echten Noten) */
     blattAus=false; if(LIED&&LIED.blatt){ blattKug=false; try{ localStorage.setItem('band-kopf-blattart','noten'); }catch(e2){} } BLATT.sch=''; buehneAnpassen(); blattZeigen(); blattMarkieren(); return; }
   const bl=$('blatt'); if(!bl||bl.hidden) return; e.preventDefault(); e.stopImmediatePropagation();

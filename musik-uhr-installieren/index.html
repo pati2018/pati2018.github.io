@@ -128,12 +128,12 @@
     </ol>
     <ol class="schritte" data-prog="sw" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
-      <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker Uhr 1“</b> koppeln (nur beim ersten Mal).</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker Uhr-…“</b> koppeln (nur beim ersten Mal). Die zwei Zeichen am Ende sind die Kennung dieser Uhr – sie steht auch in den Einstellungen der Uhr.</li>
       <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm der Uhr tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt.</li>
       <li><b>Einstellen:</b> Auf der Uhr das <b>Zahnrad oben rechts 2 Sekunden halten</b>.
         <ul><li><b>„1 SW“</b>: Nummer mit − / + wählen, Farbe antippen.</li>
             <li><b>„Alle 5“</b>: Der Bildschirm wird in 5 farbige Streifen geteilt (SW 1 oben … SW 5 unten). Zwei Finger gleichzeitig gehen.</li></ul>
-        Dann „Fertig“. Bei neuer Nummer oder Art startet die Uhr neu und heißt z. B. „SoundWhacker Uhr 3“ oder „SoundWhacker Uhr 1-5“ – am iPad einmal neu koppeln.</li>
+        Dann „Fertig“. Das gilt sofort – kein Neustart und kein neues Koppeln.</li>
     </ol>
     <p class="klein">Einmessung (Musikkompass) und Nummer/Farbe (SoundWhacker) bleiben beim Aufspielen gespeichert. Du kannst jederzeit zwischen den beiden Programmen wechseln.</p>
     <p class="klein"><b>Uhr verbindet sich nicht mehr?</b> Das kann nach einem Wechsel passieren. Am iPad unter Bluetooth beim Namen der Uhr auf ⓘ tippen → „Dieses Gerät ignorieren“ und dann neu koppeln.</p>
@@ -153,7 +153,7 @@
     <h2>Gut zu wissen</h2>
     <ul>
       <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert. Einmessung und Nummer bleiben gespeichert.</li>
-      <li>Am iPad erscheint jedes Programm als eigenes Gerät: „Musikkompass Uhr“ bzw. „SoundWhacker Uhr 1“ (2, 3 …).</li>
+      <li>Am iPad erscheint jedes Programm als eigenes Gerät: „Musikkompass Uhr“ bzw. „SoundWhacker Uhr-…“.</li>
       <li>Es geht nur mit dieser Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher). Andere Geräte, z. B. SoundWhacker, erkennt die Seite und bricht ab.</li>
       <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
       <li>Der Code wird nur in diesem Browser gespeichert. Beim nächsten Besuch muss man ihn nicht neu eingeben.</li>
@@ -179,7 +179,7 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
 ];
 const PROGRAMME = {
   kompass: { name: 'Musikkompass-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/musikkompass-v3.enc' },
-  sw:      { name: 'SoundWhacker-Uhr', version: 1, datum: '20.12.2026', datei: 'firmware/soundwhacker-v1.enc' },
+  sw:      { name: 'SoundWhacker-Uhr', version: 2, datum: '20.12.2026', datei: 'firmware/soundwhacker-v2.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.
 // Ohne den richtigen Code kann der Browser sie nicht lesen. Der Code steht nirgends im Quelltext.

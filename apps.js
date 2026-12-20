@@ -120,7 +120,7 @@ window.APPS = [
   {
     id: "kopf-webinar1",
     privat: 1,   // Wunsch Nutzer 13.12.2026: Kopie des Kopf-Keyboards, um die Verbesserungsvorschläge aus Webinar 1 erst privat auszuprobieren
-    version: 6, update: "2026-12-20", neu: "Fehler behoben: Nach dem Verschieben blieben die Knöpfe „＋ Taste“ und der Größen-Griff auf der Startseite stehen.",
+    version: 7, update: "2026-12-20", neu: "🎸 Akkorde spielen mit Kopf oder Augen: Kopf-Feld antippen = aus/ein – die Klaviatur bleibt, wie sie ist.",
     zaehler: "/kopf-webinar1/",
     titel: "Kopf-Keyboard – Kopie 13.12.2026 Webinar 1",
     kurz: "Private Kopie des Kopf-Keyboards zum Ausprobieren der Verbesserungsvorschläge aus dem ersten Webinar. Ohne Freischaltung.",

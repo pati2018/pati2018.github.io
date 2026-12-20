@@ -2841,18 +2841,22 @@ var tonOhneBlitz=ton; ton=function(fig,midi,wann,dauer){ if(impWartet()){ letzte
 /* 👁 Lied spielen mit Kopf/Augen (20.12.2026, Wunsch Nutzer): Klaviatur antippen = aus/ein, Kopf-Kästchen antippen = aus/ein.
    Knöpfe und Regler im Kästchen (⚙ Einstellungen, Mitte neu setzen …) funktionieren weiter; ist es aus, holt ein Tippen es zurück.
    Nicht im Verschiebe-Modus (✋). Gespeichert in kopf-webinar1-liedaus {t,k}. */
-const AUSB={t:false,k:false}; try{ Object.assign(AUSB,JSON.parse(localStorage.getItem(KEY+'-liedaus')||'{}')); }catch(e){}
+const AUSB={t:false,k:false,ka:false}; try{ Object.assign(AUSB,JSON.parse(localStorage.getItem(KEY+'-liedaus')||'{}')); }catch(e){}
 const ausbMerke=()=>{ try{ localStorage.setItem(KEY+'-liedaus',JSON.stringify(AUSB)); }catch(e){} };
 function ausbSoll(){ return plSoll()&&st.wahl==='lied'; }
-function ausbZeigen(){ const kb=$('kopfBox'); if(!kb) return; const an=ausbSoll()&&AUSB.k&&!PL.an;
+/* 🎸 Akkorde spielen (20.12.2026, Wunsch Nutzer): nur das Kopf-Kästchen aus/ein – in jeder Ansicht (Noten, Kugeln, nur Klaviatur); Klaviatur bleibt unberührt. Eigener Speicher AUSB.ka */
+function ausbAkkSoll(){ const H=document.documentElement, B=document.body;
+  return H.classList.contains('kopfVoll')&&B.classList.contains('vollbild')&&!B.classList.contains('einspielen')&&st.modus==='mit'&&st.wahl==='akk'&&st.spielart!=='imp'&&!(typeof LIVE!=='undefined'&&LIVE&&LIVE.an); }
+const ausbBoxSoll=()=>ausbSoll()||ausbAkkSoll(), ausbBoxK=()=>st.wahl==='akk'?'ka':'k';
+function ausbZeigen(){ const kb=$('kopfBox'); if(!kb) return; const an=ausbBoxSoll()&&!!AUSB[ausbBoxK()]&&!PL.an;
   kb.classList.toggle('aus',an); kb.dataset.sym=kopfAugen()?'👀':'😶';
   kb.setAttribute('aria-label',an?L('Kopfsteuerung ausgeblendet – antippen zum Zeigen','Head control hidden – tap to show'):L('Kopfsteuerung','Head control'));
   if(typeof tastenWegZeigen==='function') tastenWegZeigen(); }
 $('tasten').addEventListener('pointerdown',e=>{ if(!ausbSoll()||PL.an) return; e.preventDefault(); e.stopImmediatePropagation();
   AUSB.t=!AUSB.t; ausbMerke(); ausbZeigen(); },true);
-$('kopfBox').addEventListener('click',e=>{ if(!ausbSoll()||PL.an) return; const kb=$('kopfBox');
+$('kopfBox').addEventListener('click',e=>{ if(!ausbBoxSoll()||PL.an) return; const kb=$('kopfBox');
   if(!kb.classList.contains('aus')&&e.target.closest('button,input,select,a,label')) return;   /* Einstellungen bleiben bedienbar */
-  e.preventDefault(); e.stopPropagation(); AUSB.k=!AUSB.k; ausbMerke(); ausbZeigen(); },true);
+  e.preventDefault(); e.stopPropagation(); const k=ausbBoxK(); AUSB[k]=!AUSB[k]; ausbMerke(); ausbZeigen(); },true);
 { const pa=plAnwenden; plAnwenden=function(){ const r=pa.apply(this,arguments); ausbZeigen(); return r; }; }
 var tastenWeg=false; try{ tastenWeg=localStorage.getItem('kopf-webinar1-tasten')==='weg'; }catch(e){}
 /* Akkordname über der Klaviatur (11.12.2026, Wunsch Nutzer): in der Ansicht „nur Klaviatur“ steht groß der gerade gespielte Akkord (z. B. C, Gm, C7) */

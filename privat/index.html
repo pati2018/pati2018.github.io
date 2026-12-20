@@ -85,6 +85,7 @@
       const pfad = l => { try{ return new URL(l, location.href).pathname; }catch(e){ return ''; } };
       // Feste Link-Einträge (nur versteckt, nicht verschlüsselt – die Seiten sind ohnehin öffentlich); vorn in der Liste
       const EXTRA = [
+        { titel:'Hörbuch: Die Verfassung von Claude', kurz:'Kurzfassung der Verfassung von Claude (Anthropic) auf Deutsch in einfacher Sprache – 36 Minuten, 8 Kapitel, Stimme Alexander. Mit Kapitel-Sprüngen, Text zum Mitlesen und MP3-Download.', symbol:'🎧', kategorie:'Wissen', update:'2026-12-20', link:'/hoerbuch-verfassung/' },
         { titel:'Uhr-Shop: Verkauf der Uhr-Software', kurz:'Dashboard mit Verkäufen, Bestellungen und E-Mails · Einstellungen (Preise, Digistore24, OpenELAB-Werbelink) · So funktioniert\'s (Affiliate, Lizenz per Chip-Nummer, Cloudflare, Haftung) · Rechtliches (Checkliste, AV-Verträge, Verarbeitungsverzeichnis) · Einrichtung Schritt für Schritt.', symbol:'🛒', kategorie:'Verkauf', update:'2026-12-20', link:'/uhr-shop/admin/' },
         { titel:'Mensch und Maschine', kurz:'Animation: Mensch und KI-Agent an der Weggabelung zwischen Gut und Böse – Code, Grundgewissen, freier Wille, mit Bibelversen und den Leitlinien der KI-Firmen (Constitution, Model Spec).', symbol:'🤖', kategorie:'Wissen', update:'2026-12-18', link:'/mensch-maschine/' },
         { titel:'Musikinstrumente für alle', kurz:'Webseite zum Weihnachts-Webinar „Das Kopf-Keyboard“ (So, 13.12.2026, 17 Uhr, Zoom) mit Anmeldung über Google-Formular.', symbol:'🎄', kategorie:'Musik', update:'2026-12-06', link:'/musik-fuer-alle/' },

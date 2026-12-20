@@ -23,9 +23,9 @@ Auf dem Bildschirm siehst du eine runde, bunte Scheibe wie bei einem **Kompass**
 ## ⌚ Musik-Uhr
 
 1. Uhr einschalten. Am iPad: **Einstellungen → Bluetooth → „Musikkompass Uhr“** antippen (nur beim ersten Mal).
-2. Auf der Uhr **„Einmessen“** antippen: **Arm ganz nach unten** halten → antippen, **Arm ganz nach oben** halten → antippen. So weit du den Arm bewegen kannst, so weit reichen die Töne – auch kleine Bewegungen gehen. Die Uhr merkt sich das.
+2. Auf der Uhr **„Einmessen“** antippen (beim allerersten Start kommt es von selbst): **Arm locker nach unten hängen lassen** → antippen, **Arm so hoch heben, wie du spielen willst** → antippen. So weit du den Arm bewegen kannst, so weit reichen die Töne – auch kleine Bewegungen gehen. Wie herum die Uhr am Arm sitzt, ist egal. Die Uhr merkt sich das.
 3. Musikkompass öffnen und den Arm bewegen. Die App schaltet von selbst auf **⌚ Musik-Uhr**.
-4. **Grundton, Skala, Anzahl Töne und Instrument** stellst du in der App unter ⚙ ein – nicht an der Uhr.
+4. **Grundton, Skala, Anzahl Töne, Instrument und Reaktion** stellst du in der App unter ⚙ ein – nicht an der Uhr. Weniger Töne = jeder Ton hat mehr Platz am Arm.
 
 - **„Pause“** auf der Uhr: Die Uhr schickt nichts mehr, z. B. zum Ausruhen. Nochmal antippen = weiter.
 - Die Uhr wird nach 20 Sekunden dunkler (spart Akku). Antippen macht sie wieder hell.
@@ -42,6 +42,7 @@ Auf dem Bildschirm siehst du eine runde, bunte Scheibe wie bei einem **Kompass**
 | **Bewegung** | 🔄 Kreise fahren / drehen, ↕ Neigen vorne/hinten oder ⌚ Musik-Uhr (Arm heben) |
 | **Hohe Töne** | im / gegen den Uhrzeigersinn – beim Neigen: vorne oder hinten |
 | **Wie weit?** (nur Neigen) | wenig (± 30°), mittel (± 45°), stark (± 60°) |
+| **Reaktion** (nur Musik-Uhr) | 🎯 feinfühlig (schon eine kleine Bewegung wechselt den Ton), ⚖ mittel (Standard), 🧘 ruhig (der Ton bleibt, wenn der Arm zittert – wechselt erst bei deutlicher Bewegung und kurzem Halten) |
 
 Die App merkt sich alle Einstellungen.
 

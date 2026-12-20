@@ -112,9 +112,11 @@
       <option value="1">im Uhrzeigersinn</option><option value="-1">gegen den Uhrzeigersinn</option></select></div>
     <div class="zeile" id="zWeit"><span>Wie weit?</span><select id="wWeit" aria-label="Wie weit neigen?">
       <option value="30">wenig (± 30°)</option><option value="45">mittel (± 45°)</option><option value="60">stark (± 60°)</option></select></div>
+    <div class="zeile" id="zReakt"><span>Reaktion</span><select id="wReakt" aria-label="Wie fein reagiert die Musik-Uhr?">
+      <option value="fein">🎯 feinfühlig</option><option value="mittel">⚖ mittel</option><option value="ruhig">🧘 ruhig</option></select></div>
     <p class="tipp" id="handyTipp">„📱 Bewegung“ einschalten. 🔄 Kreise fahren: iPad/Handy liegt flach (z. B. auf dem Tisch am E-Rolli) und dreht sich mit – eine Runde = alle Töne. Neigen: Handy wie eine Uhr ans Handgelenk. Jeder neue Ton auf der Uhr erklingt.
       Ohne Bewegung: Töne antippen, Tasten/SoundWhacker 1–9 oder Pfeiltasten ↑ ↓.</p>
-    <p class="tipp" id="uhrTipp">⌚ <b>Musik-Uhr</b> (Waveshare-Uhr mit Bewegungssensor): einmal per Bluetooth koppeln („Musikkompass Uhr“), auf der Uhr „Einmessen“ – dann spielt Arm heben und senken die Töne dieser Skala. Grundton, Skala, Anzahl Töne und Instrument stellst du hier ein.</p>
+    <p class="tipp" id="uhrTipp">⌚ <b>Musik-Uhr</b> (Waveshare-Uhr mit Bewegungssensor): einmal per Bluetooth koppeln („Musikkompass Uhr“), auf der Uhr „Einmessen“ – dann spielt Arm heben und senken die Töne dieser Skala. Grundton, Skala, Anzahl Töne und Instrument stellst du hier ein. Weniger Töne = jeder Ton hat mehr Platz am Arm. Reaktion: <b>feinfühlig</b> = schon eine kleine Bewegung wechselt den Ton, <b>ruhig</b> = der Ton bleibt, wenn der Arm zittert.</p>
     <button class="knopf" id="fertig" type="button">✓ Fertig</button>
   </div>
 </div>
@@ -140,9 +142,10 @@ const SYNTHS={'syn-lead':'Synth-Lead','syn-pluck':'Trance-Pluck','syn-pad':'Synt
   'syn-8bit':'8-Bit Retro','syn-fm':'FM-Glocke','syn-space':'Space-Synth','syn-orgel':'Synth-Orgel'};
 const FARBEN=['var(--sw1)','var(--sw2)','var(--sw3)','var(--sw4)','var(--sw5)'];
 const SPEICHER='motion-watch';
-let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', richt:1, weit:45};   // A-Moll-Pentatonik
+let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', richt:1, weit:45, reakt:'mittel'};   // A-Moll-Pentatonik
 try{Object.assign(st,JSON.parse(localStorage.getItem(SPEICHER)||'{}'))}catch(e){}
 if(!(st.v>=3)){ st.modus='dreh'; st.v=3; }
+if(!['fein','mittel','ruhig'].includes(st.reakt)) st.reakt='mittel';
 if(!['dreh','vh','uhr'].includes(st.modus)) st.modus='dreh';   // „Im Kreis schieben“ und „Neigen links/rechts“ wurden entfernt   // neuer Standard: Kreise fahren = drehen (z. B. E-Rolli)
 const sichern=()=>{try{localStorage.setItem(SPEICHER,JSON.stringify(st))}catch(e){}};
 
@@ -318,15 +321,26 @@ function zeige(t,ms){ hinweis.textContent=t; hinweis.hidden=false; clearTimeout(
 const bewKnopf=document.getElementById('bewKnopf'), mitteKnopf=document.getElementById('mitteKnopf');
 let bewAn=false, mitte=null, roh=null, bekommen=false, wachLock=null;
 // neuer Ton erst, wenn der Zeiger deutlich im neuen Feld ist (kein Flattern an der Grenze)
+// Reaktion der Musik-Uhr: [Schwelle, Wartezeit ms]. Schwelle = wie weit (in Ton-Feldern ab Mitte
+// des aktuellen Tons) der Arm sein muss, bis der neue Ton kommt (0,5 = genau an der Grenze).
+// „ruhig“ wartet zusätzlich kurz, ob der Arm dort bleibt – gegen Zittern.
+const REAKT={fein:[.52,0], mittel:[.65,0], ruhig:[.9,180]};
+let wartTon=null, letztPos=0;
 function zuFeld(pos){
   const n=TOENE.length;
   if(rund()) pos=((pos%n)+n)%n;
-  zeigerAuf(pos);
+  zeigerAuf(pos); letztPos=pos;
   const k=Math.max(0,Math.min(n-1,Math.floor(pos)));
   if(aktiv<0){ aktiv=k; gTon.textContent=tonName(TOENE[k]); return; }   // erster Wert: nur merken
-  if(k===aktiv) return;
-  let d=pos-(aktiv+0.5); if(rund()){ d=((d%n)+n)%n; if(d>n/2) d-=n; }
-  if(Math.abs(d)>0.65 || (!rund()&&(pos<=0||pos>=n))) spieleIndex(k,true);
+  const [schw,ms]=st.modus==='uhr'?(REAKT[st.reakt]||REAKT.mittel):[.65,0];
+  const weit=p=>{ let d=p-(aktiv+0.5); if(rund()){ d=((d%n)+n)%n; if(d>n/2) d-=n; } return Math.abs(d)>schw || (!rund()&&(p<=0||p>=n)); };
+  if(k===aktiv || !weit(pos)){ clearTimeout(wartTon); wartTon=null; return; }
+  if(!ms) return spieleIndex(k,true);
+  if(!wartTon) wartTon=setTimeout(()=>{   // nach der Wartezeit: gilt die neueste Armhöhe
+    wartTon=null;
+    const k2=Math.max(0,Math.min(TOENE.length-1,Math.floor(letztPos)));
+    if(k2!==aktiv && weit(letztPos)) spieleIndex(k2,true);
+  },ms);
 }
 function aufOrientierung(e){
   if(e.beta==null||e.gamma==null||st.modus==='uhr') return;
@@ -378,7 +392,7 @@ mitteKnopf.addEventListener('click',()=>{ mitte=roh?roh.slice():null; aktiv=-1; 
 
 /* ---------- Einstellungen ---------- */
 const einst=document.getElementById('einst');
-const W={grund:'wGrund',skala:'wSkala',anzahl:'wAnzahl',inst:'wInst',modus:'wModus',richt:'wRicht',weit:'wWeit'};
+const W={grund:'wGrund',skala:'wSkala',anzahl:'wAnzahl',inst:'wInst',modus:'wModus',richt:'wRicht',weit:'wWeit',reakt:'wReakt'};
 for(const k in W) W[k]=document.getElementById(W[k]);
 TONNAME.forEach((n,i)=>W.grund.add(new Option(n,i)));
 for(const k in SKALEN) W.skala.add(new Option(SKALEN[k].n,k));
@@ -396,6 +410,7 @@ function zeilenZeigen(){
   const r=rund(), u=st.modus==='uhr';
   document.getElementById('zWeit').hidden=r||u;
   document.getElementById('zRicht').hidden=u;
+  document.getElementById('zReakt').hidden=!u;
   document.getElementById('uhrTipp').hidden=!u; document.getElementById('handyTipp').hidden=u;
   W.richt.options[0].text=r?'im Uhrzeigersinn':'vorne';
   W.richt.options[1].text=r?'gegen den Uhrzeigersinn':'hinten';
@@ -408,7 +423,7 @@ einst.addEventListener('pointerdown',e=>{ if(e.target===einst) zu(); });
 
 function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
 neu(); bewZeigen();
-if(location.search.includes('test')) window.__MK={st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv};
+if(location.search.includes('test')) window.__MK={st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT};
 })();
 </script>
 </body>

@@ -54,6 +54,19 @@
   .wahl b{display:block;font-family:var(--fd);font-size:22px;line-height:1.2}
   .wahl span{display:block;color:var(--leise);font-size:17px;line-height:1.35;margin-top:4px}
   .wahl label:focus-within{outline:4px solid #fff;outline-offset:3px}
+  .sperre{border-color:var(--gold)}
+  .sperre form{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .sperre input{flex:1 1 220px;min-height:60px;border-radius:14px;border:2px solid #4a5688;background:#0c1024;color:#fff;
+       font:700 24px/1 var(--f);padding:0 16px;letter-spacing:.06em;text-transform:uppercase}
+  .sperre button{min-height:60px;border-radius:14px;border:2px solid var(--gold);background:var(--gold);color:#141a33;
+       font:800 21px/1 var(--fd);padding:0 22px;cursor:pointer}
+  .sperre button:disabled{opacity:.6;cursor:default}
+  #codeMeldung{min-height:1.4em;margin:8px 0 0;font-weight:700}
+  #codeMeldung.fehler{color:#ffb4b6}
+  .mailKnopf{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;padding:6px 16px;border-radius:14px;
+       border:2px solid #9cc6ff;color:#cfe3ff;text-decoration:none;font-weight:700}
+  body:not(.frei) .nachCode{opacity:.45}
+  body:not(.frei) .nachCode input{pointer-events:none}
   kbd{background:var(--panel2);border:1px solid #4a5688;border-radius:6px;padding:1px 6px;font-family:inherit}
 </style>
 </head>
@@ -68,7 +81,19 @@
     <p>Zum Aufspielen braucht man einen <b>PC oder Mac mit Chrome oder Edge</b>. Am iPad, iPhone, in Safari und Firefox geht es leider nicht – dort dürfen Webseiten nicht mit USB-Geräten sprechen.</p>
   </section>
 
-  <section class="karte">
+  <section class="karte sperre" id="sperre">
+    <h2>🔒 Code eingeben</h2>
+    <p>Die Uhr-Software ist mit einem Code geschützt. Den Code bekommst du im Webinar oder per E-Mail.</p>
+    <form id="codeForm" autocomplete="off">
+      <label for="code" class="klein" style="flex-basis:100%">Code</label>
+      <input id="code" name="code" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="z. B. ABCDE-1234">
+      <button id="codeLos" type="submit">Freischalten</button>
+    </form>
+    <p id="codeMeldung" role="status" aria-live="polite"></p>
+    <a class="mailKnopf" href="mailto:soundwhackers@gmail.com?subject=Code%20f%C3%BCr%20die%20Musik-Uhr&body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20die%20Software%20auf%20meine%20Waveshare-Uhr%20spielen%20und%20bitte%20um%20den%20Code.%0A%0AViele%20Gr%C3%BC%C3%9Fe">✉ Code per E-Mail anfordern</a>
+  </section>
+
+  <section class="karte nachCode">
     <h2>1. Welche Software?</h2>
     <div class="wahl" role="radiogroup" aria-label="Welche Software soll auf die Uhr?">
       <label><input type="radio" name="prog" value="kompass" checked>
@@ -78,7 +103,7 @@
     </div>
   </section>
 
-  <section class="karte">
+  <section class="karte nachCode">
     <h2>2. So geht es</h2>
     <ol class="schritte">
       <li>Die Uhr mit einem <b>USB-C-Kabel</b> an den PC anschließen. Das Kabel muss Daten übertragen – nicht jedes Ladekabel kann das.</li>
@@ -131,6 +156,7 @@
       <li>Am iPad erscheint jedes Programm als eigenes Gerät: „Musikkompass Uhr“ bzw. „SoundWhacker Uhr 1“ (2, 3 …).</li>
       <li>Es geht nur mit dieser Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher). Andere Geräte, z. B. SoundWhacker, erkennt die Seite und bricht ab.</li>
       <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
+      <li>Der Code wird nur in diesem Browser gespeichert. Beim nächsten Besuch muss man ihn nicht neu eingeben.</li>
     </ul>
     <details>
       <summary>🔧 Technische Meldungen (für die Fehlersuche)</summary>
@@ -152,9 +178,31 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
   { datei: 'app.bin',        adresse: 0x10000 },
 ];
 const PROGRAMME = {
-  kompass: { name: 'Musikkompass-Uhr', version: 3, datum: '20.12.2026', ordner: 'firmware/v3/', teile: TEILE },
-  sw:      { name: 'SoundWhacker-Uhr', version: 1, datum: '20.12.2026', ordner: 'firmware/sw-v1/', teile: TEILE },
+  kompass: { name: 'Musikkompass-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/musikkompass-v3.enc' },
+  sw:      { name: 'SoundWhacker-Uhr', version: 1, datum: '20.12.2026', datei: 'firmware/soundwhacker-v1.enc' },
 };
+// Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.
+// Ohne den richtigen Code kann der Browser sie nicht lesen. Der Code steht nirgends im Quelltext.
+const CODE_KEY = 'musik-uhr-code';
+const normCode = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+let CODE = '';
+const klarCache = {};
+async function entschluesseln(datei, code){
+  const r = await fetch(datei, { cache: 'no-cache' });
+  if(!r.ok) throw new Error('Datei fehlt: ' + datei);
+  const b = new Uint8Array(await r.arrayBuffer());
+  if(String.fromCharCode(...b.slice(0, 4)) !== 'MUH1') throw new Error('Datei beschädigt: ' + datei);
+  const c = crypto.subtle;
+  const k = await c.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+  const key = await c.deriveKey({ name: 'PBKDF2', salt: b.slice(4, 20), iterations: 600000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  let klar;
+  try{ klar = new Uint8Array(await c.decrypt({ name: 'AES-GCM', iv: b.slice(20, 32) }, key, b.slice(32))); }
+  catch(e){ throw new Error('CODE'); }
+  const n = new DataView(klar.buffer).getUint32(0, true);
+  const liste = JSON.parse(new TextDecoder().decode(klar.slice(4, 4 + n)));
+  let pos = 4 + n;
+  return liste.map(t => { const data = klar.slice(pos, pos + t.laenge); pos += t.laenge; return { datei: t.datei, adresse: t.adresse, data }; });
+}
 let FW = PROGRAMME.kompass;
 
 const $ = id => document.getElementById(id);
@@ -166,7 +214,7 @@ function programmWaehlen(k, merken){
   FW = PROGRAMME[k];
   document.querySelector(`input[name=prog][value=${k}]`).checked = true;
   document.querySelectorAll('#fertig ol[data-prog]').forEach(ol => ol.hidden = ol.dataset.prog !== k);
-  if(!laeuft && 'serial' in navigator) los.textContent = knopfText();
+  if(!laeuft && 'serial' in navigator && CODE) los.textContent = knopfText();
   if(merken){ try{ localStorage.setItem('musik-uhr-programm', k); }catch(e){} }
 }
 
@@ -185,23 +233,47 @@ if(!('serial' in navigator)){
 }
 
 async function dateienLaden(){
-  const teile = [];
-  for(const t of FW.teile){
-    const r = await fetch(FW.ordner + t.datei, { cache: 'no-cache' });
-    if(!r.ok) throw new Error('Datei fehlt: ' + t.datei);
-    const data = new Uint8Array(await r.arrayBuffer());
-    if((t.datei === 'bootloader.bin' || t.datei === 'app.bin') && data[0] !== 0xE9)
-      throw new Error('Datei beschädigt: ' + t.datei);
-    teile.push({ data, address: t.adresse });
-    log(`${t.datei}: ${data.length} Bytes → 0x${t.adresse.toString(16)}`);
+  if(!CODE) throw new Error('CODE');
+  const teile = klarCache[FW.datei] || (klarCache[FW.datei] = await entschluesseln(FW.datei, CODE));
+  for(const t of teile){
+    if((t.datei === 'bootloader.bin' || t.datei === 'app.bin') && t.data[0] !== 0xE9) throw new Error('Datei beschädigt: ' + t.datei);
+    log(`${t.datei}: ${t.data.length} Bytes → 0x${t.adresse.toString(16)}`);
   }
-  return teile;
+  return teile.map(t => ({ data: t.data, address: t.adresse }));
 }
+
+// ===== Code eingeben =====
+function frei(an){
+  document.body.classList.toggle('frei', an);
+  $('sperre').hidden = an;
+  if('serial' in navigator){ los.disabled = !an; if(!laeuft) los.textContent = an ? knopfText() : '🔒 Erst oben den Code eingeben'; }
+}
+async function codePruefen(roh, still){
+  const code = normCode(roh);
+  if(!code){ $('codeMeldung').textContent = 'Bitte den Code eingeben.'; $('codeMeldung').className = 'fehler'; return false; }
+  $('codeLos').disabled = true; $('codeMeldung').className = ''; $('codeMeldung').textContent = 'Code wird geprüft …';
+  try{
+    klarCache[FW.datei] = await entschluesseln(FW.datei, code);
+    CODE = code; try{ localStorage.setItem(CODE_KEY, code); }catch(e){}
+    $('codeMeldung').textContent = ''; frei(true); return true;
+  }catch(e){
+    if(!still){
+      $('codeMeldung').className = 'fehler';
+      $('codeMeldung').textContent = e.message === 'CODE' ? 'Der Code stimmt nicht. Bitte nochmal prüfen.' : 'Die Software konnte nicht geladen werden. Bitte die Seite neu laden.';
+    } else $('codeMeldung').textContent = '';
+    try{ if(still) localStorage.removeItem(CODE_KEY); }catch(e2){}
+    return false;
+  }finally{ $('codeLos').disabled = false; }
+}
+$('codeForm').addEventListener('submit', e => { e.preventDefault(); codePruefen($('code').value, false); });
 
 let laeuft = false;
 { let k = new URLSearchParams(location.search).get('programm');
   if(!k){ try{ k = localStorage.getItem('musik-uhr-programm'); }catch(e){} }
   programmWaehlen(k || 'kompass', false); }
+frei(false);
+{ let c = ''; try{ c = localStorage.getItem(CODE_KEY) || ''; }catch(e){}
+  if(c) codePruefen(c, true); }          // schon einmal freigeschaltet: still prüfen
 document.querySelectorAll('input[name=prog]').forEach(i => i.addEventListener('change', () => {
   if(i.checked){ programmWaehlen(i.value, true); $('fertig').hidden = true; }
 }));
@@ -267,16 +339,17 @@ los.addEventListener('click', async () => {
     else if(m.startsWith('BELEGT')) zeige('Der Anschluss ist belegt. Bitte Arduino (seriellen Monitor) schließen und nochmal klicken.', 'fehler');
     else if(m.startsWith('VERBINDUNG')) zeige('Die Uhr antwortet nicht. Bitte den Lade-Modus versuchen (siehe unten) und nochmal klicken.', 'fehler');
     else if(m.startsWith('Datei')) zeige(m + ' – bitte die Seite neu laden.', 'fehler');
+    else if(m === 'CODE'){ zeige('Der Code passt nicht zu dieser Software. Bitte den Code neu eingeben.', 'fehler'); CODE = ''; frei(false); }
     else zeige('Das hat nicht geklappt. Bitte nochmal versuchen (Hilfe siehe unten).', 'fehler');
     $('hilfe').hidden = false;
   }finally{
     try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){}
-    laeuft = false; los.disabled = false; los.textContent = knopfText();
+    laeuft = false; los.disabled = !CODE; los.textContent = CODE ? knopfText() : '🔒 Erst oben den Code eingeben';
     document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false);
   }
 });
 
-if(location.search.includes('test')) window.__INST = { get FW(){ return FW; }, PROGRAMME, programmWaehlen, dateienLaden, ESPLoader, Transport };
+if(location.search.includes('test')) window.__INST = { get FW(){ return FW; }, PROGRAMME, programmWaehlen, dateienLaden, codePruefen, entschluesseln, ESPLoader, Transport };
 </script>
 </body>
 </html>

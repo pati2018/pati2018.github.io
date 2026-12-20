@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musik-Uhren – Musik machen mit der Uhr</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Software für die Waveshare-Uhr: SoundWhacker-Uhr (antippen = Ton) und Musikkompass-Uhr (Arm heben = Töne). Barrierefrei musizieren mit iPad und PC.">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="stylesheet" href="shop.css?v=1">
+<style>
+.heroGrid{display:grid;gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:880px){.heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.heroKnoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+/* Demo-Film */
+.film{position:relative;background:var(--schwarz);border:2px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;aspect-ratio:16/11}
+.film svg{position:absolute;inset:0;width:100%;height:100%}
+.filmText{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 14px;background:linear-gradient(transparent,#0d0f2bcc 40%);color:#fff;font:800 clamp(18px,2.4vw,24px)/1.25 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;text-align:center}
+.filmPause{position:absolute;top:10px;right:10px;min-height:44px;min-width:44px;border-radius:999px;border:2px solid #fff;background:#0008;color:#fff;font:800 16px/1 system-ui;padding:0 14px;cursor:pointer}
+.filmPunkte{position:absolute;top:16px;left:16px;display:flex;gap:6px}
+.filmPunkte i{width:10px;height:10px;border-radius:50%;background:#fff5}
+.filmPunkte i.an{background:var(--gelb)}
+.szene{opacity:0;transition:opacity .6s}
+.szene.an{opacity:1}
+@keyframes tipp{0%,100%{opacity:0}10%,40%{opacity:1}}
+@keyframes leucht{0%,100%{filter:none;opacity:.55}12%,45%{opacity:1;filter:drop-shadow(0 0 10px currentColor)}}
+@keyframes note{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(150px,-60px);opacity:0}}
+@keyframes arm{0%,100%{transform:translateY(60px)}50%{transform:translateY(-55px)}}
+@keyframes stufe{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes welle{0%{opacity:.9;r:6}100%{opacity:0;r:60}}
+.szene.an .sw-k{animation:leucht 3s infinite}
+.szene.an .finger{animation:tipp 1s infinite}
+.szene.an .noteFlug{animation:note 1.5s infinite}
+.szene.an .armUhr{animation:arm 3.2s ease-in-out infinite}
+.szene.an .welle{animation:welle 1.6s infinite}
+/* Produkte */
+.produkte{display:grid;gap:28px}
+@media(min-width:900px){.produkte{grid-template-columns:1fr 1fr}}
+.produkt{display:flex;flex-direction:column;gap:14px}
+.produkt .bild{background:var(--sun);border:2px solid var(--ink);border-radius:18px;display:grid;place-items:center;padding:14px}
+.produkt .bild svg{width:min(240px,70%);height:auto}
+.produkt h3{font-size:clamp(28px,3vw,36px)}
+.produkt ul{margin:0;padding-left:1.2em}
+.produkt li{margin:4px 0}
+.preis{font:800 clamp(30px,3.4vw,40px)/1 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+.preis small{font-size:16px;font-weight:700;opacity:.75}
+.kauf{display:grid;gap:10px;margin-top:auto}
+.kauf .btn{width:100%;justify-content:flex-start;text-align:left}
+.kauf .nr{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);flex:none;font-size:17px}
+.werbung{font-size:13px;font-weight:700;opacity:.8;margin:-4px 0 0 4px}
+.schritte{display:grid;gap:22px}
+@media(min-width:760px){.schritte{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.schritt .gross{font:800 44px/1 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+.schritt h3{font-size:24px;margin:8px 0 6px}
+.schritt p{margin:0}
+details.faq{border:2px solid var(--ink);border-radius:18px;padding:4px 18px;margin:12px 0;background:var(--bg)}
+details.faq summary{cursor:pointer;font-weight:800;font-size:19px;min-height:52px;display:flex;align-items:center}
+details.faq p{margin:4px 0 14px}
+.videoBox{margin-top:22px}
+.videoBox video,.videoBox iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:18px;background:#000}
+.vorschauHinweis{background:var(--coral);color:#fff;text-align:center;font-weight:800;padding:8px 16px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="vorschauHinweis" id="vorschau" hidden>Vorschau – der Verkauf ist noch nicht gestartet.</div>
+
+<header class="band hero">
+ <div class="wrap">
+  <nav><span class="logo">⌚ Musik-Uhren</span>
+   <span><a href="#uhren">Die Uhren</a><a href="#so-gehts">So geht's</a><a href="#fragen">Fragen</a><a href="#impressum">Impressum</a></span></nav>
+  <div class="heroGrid">
+   <div>
+    <h1>Musik machen mit der Uhr.</h1>
+    <p class="lead">Eine Uhr am Arm wird zum Musikinstrument: <b>antippen</b> oder <b>den Arm heben</b> – und es klingt. Per Bluetooth am iPad oder PC, mit allen SoundWhacker-Apps. Gemacht für Menschen mit und ohne Behinderung.</p>
+    <div class="heroKnoepfe"><a class="btn" href="#uhren">Uhren ansehen</a><a class="btn hell" href="#so-gehts">So funktioniert's</a></div>
+   </div>
+   <div>
+    <div class="film" id="film" role="img" aria-label="Kurzer Demo-Film: Die Uhr wird angetippt und klingt, der Arm wird gehoben und spielt Töne, alles per Bluetooth am iPad.">
+     <svg viewBox="0 0 640 440" aria-hidden="true">
+      <defs>
+       <g id="uhrKoerper">
+        <rect x="-62" y="-150" width="124" height="70" rx="10" fill="#2d3160"/>
+        <rect x="-62" y="80" width="124" height="70" rx="10" fill="#2d3160"/>
+        <rect x="-86" y="-100" width="172" height="200" rx="38" fill="#3a3f72" stroke="#fff" stroke-width="3"/>
+        <rect x="-74" y="-88" width="148" height="176" rx="30" fill="#05060f"/>
+        <rect x="86" y="-30" width="7" height="34" rx="3" fill="#8a90c8"/>
+       </g>
+      </defs>
+      <!-- Szene 1: antippen -->
+      <g class="szene an" data-text="SoundWhacker-Uhr: antippen – und es klingt.">
+       <g transform="translate(250 220)">
+        <use href="#uhrKoerper"/>
+        <circle class="sw-k" cx="-38" cy="-48" r="22" fill="var(--sw1)" color="var(--sw1)"/>
+        <circle class="sw-k" cx="38" cy="-48" r="22" fill="var(--sw2)" color="var(--sw2)" style="animation-delay:.6s"/>
+        <circle class="sw-k" cx="0" cy="0" r="22" fill="var(--sw3)" color="var(--sw3)" style="animation-delay:1.2s"/>
+        <circle class="sw-k" cx="-38" cy="48" r="22" fill="var(--sw4)" color="var(--sw4)" style="animation-delay:1.8s"/>
+        <circle class="sw-k" cx="38" cy="48" r="22" fill="var(--sw5)" color="var(--sw5)" style="animation-delay:2.4s"/>
+        <g class="finger"><circle cx="0" cy="0" r="30" fill="none" stroke="#fff" stroke-width="4"/></g>
+        <g class="noteFlug" fill="var(--gelb)"><text x="40" y="-20" font-size="48" font-weight="800">♪</text></g>
+        <g class="noteFlug" fill="#fff" style="animation-delay:.75s"><text x="20" y="10" font-size="40" font-weight="800">♫</text></g>
+       </g>
+       <g transform="translate(470 150)"><rect width="130" height="170" rx="16" fill="#e9ecff"/><rect x="10" y="12" width="110" height="140" rx="6" fill="#1b1d4a"/>
+        <rect x="20" y="104" width="18" height="40" fill="#fff"/><rect x="40" y="104" width="18" height="40" fill="var(--gelb)"/><rect x="60" y="104" width="18" height="40" fill="#fff"/><rect x="80" y="104" width="18" height="40" fill="#fff"/><rect x="100" y="104" width="12" height="40" fill="#fff"/></g>
+      </g>
+      <!-- Szene 2: Arm heben -->
+      <g class="szene" data-text="Musikkompass-Uhr: Arm heben und senken = Töne.">
+       <g transform="translate(140 60)">
+        <g fill="none" stroke="#fff3" stroke-width="3"><line x1="0" y1="0" x2="0" y2="320"/></g>
+        <g font-size="22" font-weight="800" fill="#fff">
+         <text x="14" y="30" style="animation:stufe 3.2s infinite;animation-delay:1.3s">a'</text><text x="14" y="95" style="animation:stufe 3.2s infinite;animation-delay:1s">g</text><text x="14" y="160" style="animation:stufe 3.2s infinite;animation-delay:.6s">e</text><text x="14" y="225" style="animation:stufe 3.2s infinite;animation-delay:.3s">d</text><text x="14" y="290" style="animation:stufe 3.2s infinite">c</text></g>
+       </g>
+       <g class="armUhr"><g transform="translate(330 220) scale(.8)"><use href="#uhrKoerper"/>
+        <path d="M0 -50 L28 -10 H10 V45 H-10 V-10 H-28 Z" fill="var(--gelb)"/></g></g>
+       <g transform="translate(500 120)" fill="var(--gelb)"><text font-size="64" font-weight="800" x="0" y="80">♪</text><text font-size="44" font-weight="800" x="50" y="150" fill="#fff">♫</text></g>
+      </g>
+      <!-- Szene 3: Bluetooth -->
+      <g class="szene" data-text="Per Bluetooth an iPad und PC – wie eine Tastatur.">
+       <g transform="translate(160 220) scale(.85)"><use href="#uhrKoerper"/><circle cx="0" cy="0" r="40" fill="var(--sw4)"/><text x="0" y="14" text-anchor="middle" font-size="40" font-weight="800" fill="#fff">1</text></g>
+       <g fill="none" stroke="var(--gelb)" stroke-width="4"><circle class="welle" cx="290" cy="220" r="6"/><circle class="welle" cx="290" cy="220" r="6" style="animation-delay:.55s"/><circle class="welle" cx="290" cy="220" r="6" style="animation-delay:1.1s"/></g>
+       <g transform="translate(380 120)"><rect width="210" height="160" rx="16" fill="#e9ecff"/><rect x="12" y="12" width="186" height="136" rx="6" fill="#1b1d4a"/>
+        <g transform="translate(30 40)"><circle r="14" cx="10" cy="20" fill="var(--sw1)"/><circle r="14" cx="45" cy="20" fill="var(--sw2)"/><circle r="14" cx="80" cy="20" fill="var(--sw3)"/><circle r="14" cx="115" cy="20" fill="var(--sw4)"/><circle r="14" cx="150" cy="20" fill="var(--sw5)"/>
+        <text x="80" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">SoundWhacker-Apps</text></g></g>
+      </g>
+     </svg>
+     <div class="filmPunkte" aria-hidden="true"><i class="an"></i><i></i><i></i></div>
+     <button class="filmPause" id="filmPause" type="button" aria-label="Film anhalten">❚❚</button>
+     <div class="filmText" id="filmText" aria-live="off">SoundWhacker-Uhr: antippen – und es klingt.</div>
+    </div>
+    <p class="klein" style="text-align:center;margin:10px 0 0">Demo-Film · ein echtes Video folgt</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="uhren">
+ <div class="wrap">
+  <h2 class="sec">Zwei Uhren – eine Hardware</h2>
+  <p style="margin:-8px 0 24px;max-width:44em">Beide Programme laufen auf derselben Uhr: der <b>Waveshare ESP32-S3-Touch-AMOLED-2.06</b>. Du kaufst die Uhr beim Händler und die Software bei uns. Dann spielst du die Software hier im Browser auf – ganz ohne Programmieren.</p>
+  <div class="produkte">
+   <article class="karte produkt" data-prog="sw">
+    <div class="bild"><svg viewBox="-110 -160 220 320" aria-hidden="true"><use href="#uhrKoerper"/>
+     <circle cx="-38" cy="-48" r="22" fill="var(--sw1)"/><circle cx="38" cy="-48" r="22" fill="var(--sw2)"/><circle cx="0" cy="0" r="22" fill="var(--sw3)"/><circle cx="-38" cy="48" r="22" fill="var(--sw4)"/><circle cx="38" cy="48" r="22" fill="var(--sw5)"/></svg></div>
+    <span class="tag">Neu</span>
+    <h3>👆 SoundWhacker-Uhr</h3>
+    <ul>
+     <li><b>Bildschirm antippen = Ton</b> – genau wie ein SoundWhacker.</li>
+     <li>Ein großer Knopf (SW 1–9) oder <b>alle 5</b> wie die Augen auf einem Würfel.</li>
+     <li>Spielt mit der SoundWhacker Band, Smart Control und allen SoundWhacker-Apps.</li>
+    </ul>
+    <div class="preis" data-feld="preis">Preis folgt <small></small></div>
+    <div class="kauf">
+     <a class="btn gelb" data-feld="openelab" target="_blank" rel="sponsored noopener"><span class="nr">1</span>Uhr bei OpenELAB kaufen ↗</a>
+     <p class="werbung">Werbelink: Kaufst du darüber, bekommen wir eine kleine Provision. Für dich ändert sich der Preis nicht.</p>
+     <a class="btn" data-feld="kaufen" target="_blank" rel="noopener"><span class="nr">2</span><span data-feld="kaufText">Software kaufen</span></a>
+     <a class="btn hell" data-feld="aufspielen" href="aufspielen/?programm=sw"><span class="nr">3</span>Software aufspielen</a>
+    </div>
+   </article>
+   <article class="karte produkt" data-prog="kompass">
+    <div class="bild"><svg viewBox="-110 -160 220 320" aria-hidden="true"><use href="#uhrKoerper"/>
+     <path d="M0 -60 L32 -14 H12 V50 H-12 V-14 H-32 Z" fill="var(--gelb)"/></svg></div>
+    <span class="tag">Neu</span>
+    <h3>🧭 Musikkompass-Uhr</h3>
+    <ul>
+     <li><b>Arm heben und senken = Töne</b> – oben hoch, unten tief.</li>
+     <li>Tonart, Skala und Instrument stellst du in der App Musikkompass ein.</li>
+     <li>Einmal einmessen: Arm unten, Arm oben – fertig.</li>
+    </ul>
+    <div class="preis" data-feld="preis">Preis folgt <small></small></div>
+    <div class="kauf">
+     <a class="btn gelb" data-feld="openelab" target="_blank" rel="sponsored noopener"><span class="nr">1</span>Uhr bei OpenELAB kaufen ↗</a>
+     <p class="werbung">Werbelink: Kaufst du darüber, bekommen wir eine kleine Provision. Für dich ändert sich der Preis nicht.</p>
+     <a class="btn" data-feld="kaufen" target="_blank" rel="noopener"><span class="nr">2</span><span data-feld="kaufText">Software kaufen</span></a>
+     <a class="btn hell" data-feld="aufspielen" href="aufspielen/?programm=kompass"><span class="nr">3</span>Software aufspielen</a>
+    </div>
+   </article>
+  </div>
+  <div class="videoBox" id="videoBox" hidden></div>
+ </div>
+</section>
+
+<section class="band" id="so-gehts" style="background:var(--soft)">
+ <div class="wrap">
+  <h2 class="sec">So geht's – in 3 Schritten</h2>
+  <div class="schritte">
+   <div class="karte schritt"><div class="gross">1</div><h3>Uhr kaufen</h3><p>Die Waveshare-Uhr bekommst du bei OpenELAB in Deutschland. Verkäufer der Uhr ist OpenELAB – Rechnung, Versand und Garantie laufen dort.</p></div>
+   <div class="karte schritt"><div class="gross">2</div><h3>Software kaufen</h3><p>Die Software kaufst du über Digistore24. Danach bekommst du eine E-Mail mit deiner <b>Bestellnummer</b> – das ist dein Freischalt-Code.</p></div>
+   <div class="karte schritt"><div class="gross">3</div><h3>Aufspielen</h3><p>Uhr per USB-Kabel an den PC oder Mac, Seite in Chrome oder Edge öffnen, Bestellnummer eingeben, klicken – fertig.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="fragen">
+ <div class="wrap schmal">
+  <h2 class="sec">Gut zu wissen</h2>
+  <details class="faq"><summary>Für wie viele Uhren gilt eine Lizenz?</summary><p>Eine Lizenz gilt für <b>eine Uhr</b>. Beim ersten Aufspielen merkt sich unser System die Chip-Nummer dieser Uhr. Für mehrere Uhren kaufst du die passende Anzahl – eine Bestellung mit Menge 5 schaltet 5 Uhren frei.</p></details>
+  <details class="faq"><summary>Ich habe meine Bestellnummer verloren.</summary><p>Kein Problem: Steck einfach dieselbe Uhr wieder an und klick auf „Aufspielen“. Die Uhr wird erkannt – ganz ohne Nummer. Die Nummer steht außerdem in der E-Mail von Digistore24.</p></details>
+  <details class="faq"><summary>Kann ich die Software später neu aufspielen oder Updates bekommen?</summary><p>Ja. Auf derselben Uhr kannst du die Software so oft aufspielen, wie du willst – auch neue Versionen.</p></details>
+  <details class="faq"><summary>Meine Uhr ist kaputt oder ich habe eine neue.</summary><p>Schreib uns kurz an <a data-feld="mail" href="mailto:soundwhackers@gmail.com">soundwhackers@gmail.com</a> mit deiner Bestellnummer. Wir geben die Lizenz für die neue Uhr frei.</p></details>
+  <details class="faq"><summary>Was brauche ich zum Aufspielen?</summary><p>Einen PC oder Mac mit <b>Chrome</b> oder <b>Edge</b> und ein USB-C-Kabel. Am iPad oder iPhone geht das Aufspielen nicht – danach spielst du die Uhr aber per Bluetooth auch am iPad.</p></details>
+  <details class="faq"><summary>Wer verkauft was?</summary><p>Die <b>Uhr</b> verkauft OpenELAB (Werbelink – wir sind kein Händler und keine Vertretung von OpenELAB oder Waveshare). Die <b>Software</b> verkauft Digistore24 als Wiederverkäufer – von dort kommen Rechnung und Widerrufsbelehrung. Entwickelt wird die Software von Patrick Schäfer (SoundWhackers).</p></details>
+  <details class="faq" id="lizenz"><summary>Lizenzbedingungen kurz</summary><p>Mit dem Kauf darfst du die Software auf so vielen Uhren nutzen, wie du Lizenzen gekauft hast – privat, in der Schule oder in der Einrichtung. Die Software darf nicht kopiert, weitergegeben oder weiterverkauft werden. Die Software wird an die Chip-Nummer der Uhr gebunden.</p></details>
+ </div>
+</section>
+</main>
+
+<section class="band legal" id="impressum">
+ <div class="wrap">
+  <div>
+   <h2>Impressum</h2>
+   <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+   <p><b>Patrick Schäfer</b><br>Limbacher Weg 12<br>66459 Kirkel</p>
+   <p>E-Mail: soundwhackers@gmail.com</p>
+   <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Patrick Schäfer, Anschrift wie oben.</p>
+  </div>
+  <div id="datenschutz">
+   <h2>Datenschutz für den Uhr-Shop</h2>
+   <h3>1. Verantwortlicher</h3>
+   <p>Patrick Schäfer, Kontakt siehe Impressum.</p>
+   <h3>2. Diese Seite</h3>
+   <p>Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch deine IP-Adresse, um die Seite auszuliefern. Diese Seite setzt keine Cookies und zählt keine Besucher. Mehr in der <a href="/datenschutz/">allgemeinen Datenschutzerklärung</a>.</p>
+   <h3>3. Kauf über Digistore24</h3>
+   <p>Die Software kaufst du bei der Digistore24 GmbH (Hildesheim) als Wiederverkäufer. Für den Bezahlvorgang gilt die Datenschutzerklärung von Digistore24. Nach dem Kauf übermittelt uns Digistore24 <b>Bestellnummer, Produkt, Menge, Betrag und deine E-Mail-Adresse</b>. Wir brauchen diese Angaben, um deine Lizenz freizuschalten und dir bei Fragen zu helfen (Art. 6 Abs. 1 lit. b DSGVO – Vertrag). Werbung schicken wir dir nicht. Schreibst du uns eine E-Mail, liegt sie in unserem Postfach bei Google (Gmail, Google Ireland Limited); dabei kann es zu einer Übermittlung in die USA kommen.</p>
+   <h3>4. Freischalten der Uhr</h3>
+   <p>Beim Aufspielen liest dein Browser die <b>Chip-Nummer</b> (MAC-Adresse) der Uhr aus und schickt sie mit der Bestellnummer an unseren Lizenz-Dienst. Er läuft bei Cloudflare, Inc. (USA; Auftragsverarbeitung, abgesichert über das EU-US Data Privacy Framework und Standardvertragsklauseln). Gespeichert werden nur Bestellnummer, Programm und Chip-Nummer. Deine IP-Adresse speichern wir nicht; gegen massenhaftes Durchprobieren wird sie für höchstens eine Stunde als unumkehrbarer Hash gezählt.</p>
+   <h3>5. Wie lange wir speichern</h3>
+   <p>Deine <b>E-Mail-Adresse</b> löscht unser System automatisch <b>3 Jahre nach dem Kauf</b> oder früher, wenn du es möchtest. Bestellnummer und Chip-Nummer bleiben, solange die Lizenz genutzt wird – sonst könnte die Uhr nicht neu aufgespielt werden. Rechnungen bewahrt Digistore24 nach den gesetzlichen Fristen auf.</p>
+   <h3>6. Werbelink zu OpenELAB</h3>
+   <p>Klickst du auf „Uhr bei OpenELAB kaufen“, kommst du auf die Seite der OpenELAB GmbH (Garching). Dort gilt deren Datenschutzerklärung; OpenELAB erfasst über den Link, dass der Kauf von uns vermittelt wurde. Wir erfahren dabei nicht, wer du bist.</p>
+   <h3>7. Video</h3>
+   <p>Ist ein YouTube-Video eingebunden, lädt es erst, wenn du auf „Video laden“ klickst (erweiterter Datenschutzmodus, youtube-nocookie.com). Erst dann gehen Daten an Google.</p>
+   <h3>8. Deine Rechte</h3>
+   <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreib einfach an soundwhackers@gmail.com. Du kannst dich auch bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. beim Unabhängigen Datenschutzzentrum Saarland.</p>
+  </div>
+ </div>
+</section>
+<footer class="band" style="padding-block:20px"><div class="wrap klein"><span><b>Musik-Uhren</b> · SoundWhackers · Patrick Schäfer</span><span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#lizenz">Lizenz</a></span></div></footer>
+
+<script src="konfig.js?v=1"></script>
+<script>
+// ===== Demo-Film: 3 Szenen, wechselt alle 5 s, anhaltbar =====
+(() => {
+  const sz = [...document.querySelectorAll('#film .szene')], punkte = [...document.querySelectorAll('.filmPunkte i')];
+  const text = document.getElementById('filmText'), knopf = document.getElementById('filmPause');
+  let i = 0, t = null;
+  const zeige = n => { i = (n + sz.length) % sz.length; sz.forEach((s, k) => s.classList.toggle('an', k === i)); punkte.forEach((p, k) => p.classList.toggle('an', k === i)); text.textContent = sz[i].dataset.text; };
+  const start = () => { t = setInterval(() => zeige(i + 1), 5000); knopf.textContent = '❚❚'; knopf.setAttribute('aria-label', 'Film anhalten'); sz.forEach(s => s.style.animationPlayState = ''); document.getElementById('film').classList.remove('pause'); };
+  const stopp = () => { clearInterval(t); t = null; knopf.textContent = '▶'; knopf.setAttribute('aria-label', 'Film weiter abspielen'); };
+  knopf.onclick = () => t ? stopp() : start();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) stopp(); else start();
+})();
+
+// ===== Preise und Links vom Lizenz-Helfer =====
+(async () => {
+  const d = await uhrShopDaten();
+  if (d.quelle !== 'helfer') document.getElementById('vorschau').hidden = false;
+  document.querySelectorAll('[data-feld=mail]').forEach(a => { a.href = 'mailto:' + d.kontakt; a.textContent = d.kontakt; });
+  for (const art of document.querySelectorAll('.produkt')) {
+    const p = d.programme[art.dataset.prog];
+    if (!p) continue;
+    art.querySelector('[data-feld=preis]').innerHTML = p.preis ? `${esc(p.preis)} <small>einmalig, inkl. MwSt.</small>` : 'Preis folgt';
+    const ol = art.querySelector('[data-feld=openelab]');
+    if (p.openelabLink) ol.href = p.openelabLink; else ol.setAttribute('aria-disabled', 'true');
+    const k = art.querySelector('[data-feld=kaufen]'), kt = art.querySelector('[data-feld=kaufText]');
+    if (p.aktiv && p.digistoreLink) { k.href = p.digistoreLink; kt.textContent = 'Software kaufen' + (p.preis ? ' – ' + p.preis : '') + ' ↗'; }
+    else { k.removeAttribute('href'); k.setAttribute('aria-disabled', 'true'); kt.textContent = 'Software kaufen – bald erhältlich'; }
+  }
+  // Video: echtes Video aus den Einstellungen (MP4 direkt, YouTube erst nach Klick)
+  const v = (d.programme.sw.video || d.programme.kompass.video || '').trim();
+  if (v) {
+    const box = document.getElementById('videoBox'); box.hidden = false;
+    const yt = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+    if (yt) {
+      box.innerHTML = '<button class="btn gelb" type="button">▶ Video laden (YouTube)</button><p class="klein">Beim Laden gehen Daten an YouTube/Google. Mehr im Datenschutz.</p>';
+      box.querySelector('button').onclick = () => { box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" title="Video zu den Musik-Uhren" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`; };
+    } else if (/^https:\/\/.+\.(mp4|webm)(\?|$)/i.test(v)) box.innerHTML = `<video src="${esc(v)}" controls preload="metadata" playsinline></video>`;
+    else box.hidden = true;
+  }
+})();
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+</body>
+</html>

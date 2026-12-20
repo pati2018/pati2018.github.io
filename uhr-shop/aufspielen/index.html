@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uhr-Software aufspielen</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="stylesheet" href="../shop.css?v=1">
+<style>
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.wahl{grid-template-columns:1fr}}
+.wahl label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:14px 16px;cursor:pointer;min-height:90px;font-weight:400}
+.wahl label:has(input:checked){background:var(--sun);box-shadow:4px 4px 0 var(--ink)}
+.wahl input{width:26px;height:26px;margin:4px 0 0;accent-color:var(--schwarz);flex:none}
+.wahl b{display:block;font-size:21px;line-height:1.2}
+.wahl span{display:block;font-size:16px;line-height:1.35;margin-top:4px}
+#nr{width:100%;font-size:24px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+#los{width:100%;min-height:92px;font-size:clamp(22px,4.5vw,30px);margin-top:6px}
+#status{font-size:21px;font-weight:800;margin:14px 0 6px;min-height:1.5em}
+#status.ok{color:var(--ok)} #status.fehler{color:var(--fehler)}
+.balken{height:28px;border-radius:14px;background:var(--soft);overflow:hidden;border:2px solid var(--ink)}
+.balken i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+ol.schritte li{margin:8px 0}
+#log{white-space:pre-wrap;word-break:break-word;font:13px/1.4 ui-monospace,Consolas,monospace;background:#0c1024;color:#cfd6f5;border-radius:12px;padding:12px;max-height:240px;overflow:auto;margin-top:8px}
+.stapel{display:grid;gap:18px}
+</style>
+</head>
+<body>
+<header class="band hero" style="padding-bottom:28px">
+ <div class="wrap schmal">
+  <nav><a class="logo" href="../" style="border:0;padding:0;background:none">⌚ Musik-Uhren</a><span><a href="../#fragen">Hilfe</a></span></nav>
+  <h1 style="font-size:clamp(34px,6vw,56px)">Software aufspielen</h1>
+  <p class="lead">Uhr per USB-Kabel anschließen, Bestellnummer eingeben, klicken – fertig. Ganz ohne Programmieren.</p>
+ </div>
+</header>
+<main class="band"><div class="wrap schmal stapel">
+
+ <section class="karte" id="keinBrowser" hidden style="border-color:var(--coral)">
+  <h2>Dieser Browser kann nicht aufspielen</h2>
+  <p>Zum Aufspielen brauchst du <b>Chrome</b> oder <b>Edge</b> an einem <b>PC oder Mac</b>. Am iPad und iPhone geht das leider nicht. Spielen kannst du die Uhr danach aber auch am iPad.</p>
+ </section>
+
+ <section class="karte">
+  <h2>1. Welches Programm?</h2>
+  <div class="wahl" role="radiogroup" aria-label="Programm wählen" style="margin-top:12px">
+   <label><input type="radio" name="prog" value="sw" checked><div><b>👆 SoundWhacker-Uhr</b><span>Antippen = Ton – wie ein SoundWhacker.</span></div></label>
+   <label><input type="radio" name="prog" value="kompass"><div><b>🧭 Musikkompass-Uhr</b><span>Arm heben und senken = Töne.</span></div></label>
+  </div>
+ </section>
+
+ <section class="karte">
+  <h2><label for="nr">2. Bestellnummer</label></h2>
+  <p class="klein" style="margin:6px 0 10px">Steht in der E-Mail von Digistore24 nach dem Kauf. <b>Schon einmal aufgespielt?</b> Dann leer lassen – deine Uhr wird erkannt.</p>
+  <input id="nr" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. ABC12DEF">
+ </section>
+
+ <section class="karte">
+  <h2>3. Aufspielen</h2>
+  <ol class="schritte">
+   <li>Uhr mit dem <b>USB-C-Kabel</b> an den Rechner stecken.</li>
+   <li>Auf den gelben Knopf klicken und im Fenster die Uhr auswählen (heißt meist „USB JTAG/serial debug unit“).</li>
+   <li>Warten, bis „Fertig“ erscheint. Kabel nicht abziehen.</li>
+  </ol>
+  <button id="los" class="btn gelb" type="button">⚡ Uhr verbinden und aufspielen</button>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="balken" id="balkenBox" hidden aria-hidden="true"><i id="balken"></i></div>
+  <div id="prozent" class="klein" hidden></div>
+ </section>
+
+ <section class="karte" id="fertig" hidden style="background:var(--soft)">
+  <h2>🎉 Fertig!</h2>
+  <ol class="schritte" data-prog="sw">
+   <li>Die Uhr startet neu und zeigt einen großen Kreis.</li>
+   <li>Am iPad oder PC: <b>Einstellungen → Bluetooth</b> → „SoundWhacker Uhr-…“ koppeln.</li>
+   <li>Eine SoundWhacker-App öffnen und den Bildschirm antippen – es klingt.</li>
+   <li>Einstellungen auf der Uhr: Zahnrad oben rechts 2 Sekunden halten.</li>
+  </ol>
+  <ol class="schritte" data-prog="kompass" hidden>
+   <li>Die Uhr startet neu und fragt nach dem Einmessen: Arm locker unten → antippen, Arm oben → antippen.</li>
+   <li>Am iPad oder PC: <b>Einstellungen → Bluetooth</b> → „Musikkompass Uhr“ koppeln.</li>
+   <li>Die App <a href="/motion-watch/">Musikkompass</a> öffnen und den Arm bewegen.</li>
+  </ol>
+  <p class="klein">Tipp: War die Uhr schon mit dem iPad gekoppelt, dort einmal „Dieses Gerät ignorieren“ und neu koppeln.</p>
+ </section>
+
+ <section class="karte" id="hilfe" hidden>
+  <h2>Hilfe</h2>
+  <ul>
+   <li><b>Die Uhr antwortet nicht?</b> Lade-Modus: Uhr abziehen, die BOOT-Taste an der Seite gedrückt halten, wieder anstecken, loslassen, nochmal klicken.</li>
+   <li><b>„Anschluss belegt“?</b> Andere Programme schließen, die die Uhr benutzen (z. B. Arduino), und nochmal klicken.</li>
+   <li><b>Uhr nicht in der Liste?</b> Anderes USB-Kabel probieren – manche Kabel laden nur.</li>
+   <li>Klappt es gar nicht: Schreib an <a href="mailto:soundwhackers@gmail.com">soundwhackers@gmail.com</a> – mit Bestellnummer.</li>
+  </ul>
+  <details><summary>Technische Meldungen</summary><div id="log"></div></details>
+ </section>
+
+ <p class="klein leise">Beim Aufspielen liest der Browser die Chip-Nummer der Uhr und schickt sie mit der Bestellnummer an unseren Lizenz-Dienst. So gilt die Lizenz für diese eine Uhr. Mehr im <a href="../#datenschutz">Datenschutz</a>.</p>
+</div></main>
+<footer class="band" style="padding-block:20px"><div class="wrap klein"><span><b>Musik-Uhren</b> · Patrick Schäfer</span><span><a href="../#impressum">Impressum</a><a href="../#datenschutz">Datenschutz</a></span></div></footer>
+
+<script src="../konfig.js?v=1"></script>
+<script type="module">
+import { ESPLoader, Transport } from '/musik-uhr-installieren/lib/esptool-js-0.7.1.js';
+
+// Firmware-Dateien liegen verschlüsselt bei der Installier-Seite. Den Schlüssel gibt der Lizenz-Helfer
+// erst heraus, wenn Bestellnummer und Chip-Nummer passen.
+const PROGRAMME = {
+  kompass: { name: 'Musikkompass-Uhr', datei: '/musik-uhr-installieren/firmware/musikkompass-v3.enc' },
+  sw:      { name: 'SoundWhacker-Uhr', datei: '/musik-uhr-installieren/firmware/soundwhacker-v3.enc' },
+};
+const W = window.UHR_KONFIG.WORKER_URL;
+const $ = id => document.getElementById(id);
+const los = $('los'), status = $('status'), logEl = $('log');
+let FW = 'sw', laeuft = false;
+
+function log(t){ logEl.textContent += t + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+const terminal = { clean(){}, writeLine: log, write: t => { logEl.textContent += t; } };
+function zeige(t, art=''){ status.textContent = t; status.className = art; }
+function balken(p){ $('balkenBox').hidden = false; $('prozent').hidden = false; $('balken').style.width = (p*100).toFixed(1) + '%'; $('prozent').textContent = Math.round(p*100) + ' %'; }
+function waehle(k){ if(!PROGRAMME[k]) k = 'sw'; FW = k; document.querySelector(`input[name=prog][value=${k}]`).checked = true;
+  document.querySelectorAll('#fertig ol[data-prog]').forEach(o => o.hidden = o.dataset.prog !== k); }
+
+async function entschluesseln(datei, code){
+  const r = await fetch(datei, { cache: 'no-cache' });
+  if(!r.ok) throw new Error('Datei fehlt: ' + datei);
+  const b = new Uint8Array(await r.arrayBuffer());
+  if(String.fromCharCode(...b.slice(0, 4)) !== 'MUH1') throw new Error('Datei beschädigt');
+  const c = crypto.subtle;
+  const k = await c.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+  const key = await c.deriveKey({ name: 'PBKDF2', salt: b.slice(4, 20), iterations: 600000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  let klar; try{ klar = new Uint8Array(await c.decrypt({ name: 'AES-GCM', iv: b.slice(20, 32) }, key, b.slice(32))); } catch(e){ throw new Error('SCHLUESSEL'); }
+  const n = new DataView(klar.buffer).getUint32(0, true);
+  const liste = JSON.parse(new TextDecoder().decode(klar.slice(4, 4 + n)));
+  let pos = 4 + n;
+  return liste.map(t => { const data = klar.slice(pos, pos + t.laenge); pos += t.laenge; return { data, address: t.adresse, datei: t.datei }; });
+}
+async function freischalten(mac){
+  if(!W) throw new Error('LIZENZ:Der Verkauf ist noch nicht gestartet. Bitte später nochmal versuchen.');
+  let r, d;
+  try{ r = await fetch(W + '/freischalten', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ programm: FW, mac, bestellung: $('nr').value }) }); d = await r.json(); }
+  catch(e){ throw new Error('LIZENZ:Keine Verbindung zum Lizenz-Dienst. Bitte Internet prüfen und nochmal klicken.'); }
+  if(!d.ok) throw new Error('LIZENZ:' + (d.text || 'Freischalten hat nicht geklappt.'));
+  if(d.bestellung){ $('nr').value = d.bestellung; try{ localStorage.setItem('uhr-bestellung', d.bestellung); }catch(e){} }
+  return d;
+}
+
+// Start
+{ const q = new URLSearchParams(location.search); waehle(q.get('programm') || 'sw');
+  let nr = q.get('bestellung') || q.get('order_id') || ''; if(!nr){ try{ nr = localStorage.getItem('uhr-bestellung') || ''; }catch(e){} }
+  $('nr').value = nr; }
+document.querySelectorAll('input[name=prog]').forEach(i => i.addEventListener('change', () => { if(i.checked){ waehle(i.value); $('fertig').hidden = true; } }));
+if(!('serial' in navigator)){ $('keinBrowser').hidden = false; los.disabled = true; los.textContent = '⚡ Nur mit Chrome oder Edge am PC'; }
+
+los.addEventListener('click', async () => {
+  if(laeuft) return;
+  $('fertig').hidden = true; $('hilfe').hidden = true; $('balkenBox').hidden = true; $('prozent').hidden = true;
+  let port, transport;
+  try{ port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }, { usbVendorId: 0x1a86 }, { usbVendorId: 0x10c4 }, { usbVendorId: 0x0403 }] }); }
+  catch(e){ if(e && e.name === 'NotFoundError') zeige('Keine Uhr ausgewählt. Nochmal klicken und die Uhr auswählen.'); else { zeige('Der Browser darf nicht auf USB zugreifen.', 'fehler'); $('hilfe').hidden = false; } return; }
+  laeuft = true; los.disabled = true; los.textContent = '⏳ Bitte warten …';
+  document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = true);
+  try{
+    zeige('Verbinde mit der Uhr …');
+    transport = new Transport(port);
+    const esp = new ESPLoader({ transport, baudrate: 115200, romBaudrate: 115200, terminal, debugLogging: false });
+    let chip;
+    try{ chip = await esp.main(); }
+    catch(e){ const t = String(e && e.message || e); throw new Error(/failed to open|busy|InvalidState|NetworkError|access denied/i.test(t) ? 'BELEGT' : 'VERBINDUNG'); }
+    log('Gefunden: ' + chip);
+    const name = esp.chip && esp.chip.CHIP_NAME;
+    if(name !== 'ESP32-S3') throw new Error('FALSCH:' + (name || chip));
+    const groesse = await esp.detectFlashSize().catch(() => undefined);
+    if(groesse && groesse !== '16MB' && groesse !== '32MB') throw new Error('FALSCH:Gerät mit ' + groesse);
+    const mac = await esp.chip.readMac(esp);
+    log('Chip-Nummer: ' + mac);
+
+    zeige('Lizenz wird geprüft …');
+    const lz = await freischalten(mac);
+    zeige(lz.schonFrei ? 'Deine Uhr ist bekannt ✓ Software wird vorbereitet …' : 'Lizenz gilt ✓ Software wird vorbereitet …');
+    const teile = await entschluesseln(PROGRAMME[FW].datei, lz.code);
+    for(const t of teile) if((t.datei === 'bootloader.bin' || t.datei === 'app.bin') && t.data[0] !== 0xE9) throw new Error('Datei beschädigt');
+
+    zeige('Software wird aufgespielt – bitte das Kabel nicht abziehen …');
+    const gesamt = teile.reduce((s, t) => s + t.data.length, 0);
+    const vorher = teile.map((t, i) => teile.slice(0, i).reduce((s, x) => s + x.data.length, 0));
+    balken(0);
+    await esp.writeFlash({ fileArray: teile, flashMode: 'keep', flashFreq: 'keep', flashSize: 'keep', eraseAll: false, compress: true,
+      reportProgress: (i, g, gr) => balken((vorher[i] + g / gr * teile[i].data.length) / gesamt) });
+    balken(1);
+    zeige('Uhr startet neu …');
+    await esp.after('hard_reset');
+    zeige(`✓ Fertig! Die ${PROGRAMME[FW].name} ist drauf.`, 'ok');
+    $('fertig').hidden = false; $('fertig').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }catch(e){
+    const m = String(e && e.message || e);
+    log('FEHLER: ' + m);
+    if(m.startsWith('LIZENZ:')) zeige(m.slice(7), 'fehler');
+    else if(m.startsWith('FALSCH:')) zeige('Das ist nicht die Waveshare-Uhr (gefunden: ' + m.slice(7) + '). Bitte die richtige Uhr anschließen.', 'fehler');
+    else if(m === 'BELEGT') zeige('Der Anschluss ist belegt. Bitte andere Programme schließen und nochmal klicken.', 'fehler');
+    else if(m === 'VERBINDUNG') zeige('Die Uhr antwortet nicht. Bitte den Lade-Modus versuchen (siehe Hilfe).', 'fehler');
+    else zeige('Das hat nicht geklappt. Bitte nochmal versuchen (Hilfe siehe unten).', 'fehler');
+    $('hilfe').hidden = false;
+  }finally{
+    try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){}
+    laeuft = false; los.disabled = false; los.textContent = '⚡ Uhr verbinden und aufspielen';
+    document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false);
+  }
+});
+if(location.search.includes('test')) window.__AUF = { freischalten, entschluesseln, waehle, get FW(){ return FW; } };
+</script>
+</body>
+</html>

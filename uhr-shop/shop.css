@@ -1,0 +1,52 @@
+/* Uhr-Shop – Gestaltung wie „Musikinstrumente für alle“: Sonnengelb, tiefes Tintenblau, schwarze Ränder mit hartem Schatten, Koralle, Türkis */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14163a);--ink:light-dark(#1b1d4a,#f3f3ff);--sun:light-dark(#ffcf3f,#2a2d6e);
+  --coral:#ff5a4e;--teal:light-dark(#11806f,#3fd1b9);--soft:light-dark(#fff6d6,#1d2052);--line:light-dark(#1b1d4a22,#ffffff22);
+  --gelb:#ffcf3f;--schwarz:#1b1d4a;--ok:light-dark(#11806f,#3fd1b9);--fehler:light-dark(#c4271c,#ff8f86);
+  --sw1:#e5484d;--sw2:#f28c28;--sw3:#f2cf3a;--sw4:#46b37b;--sw5:#3f8ee8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.schmal{max-width:780px}
+.hero{background:var(--sun)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(20px,4vw,40px);font-weight:800}
+nav > span:last-child{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;min-height:44px;display:inline-flex;align-items:center;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+nav a:hover{background:var(--bg)}
+.logo{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;font-size:22px;font-weight:800}
+h1{font-size:clamp(40px,6.5vw,76px)}
+h2.sec{font-size:clamp(30px,4.2vw,46px);margin-bottom:22px}
+.lead{font-size:clamp(18px,2vw,22px);max-width:36em;margin:16px 0 0}
+.karte{background:var(--bg);border-radius:22px;padding:22px 24px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.weich{background:var(--soft);border-radius:22px;padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--coral);color:#fff;font-weight:800;font-size:19px;text-decoration:none;
+  padding:12px 24px;border-radius:999px;border:2px solid var(--ink);min-height:56px;cursor:pointer;font-family:inherit;text-align:center;line-height:1.2}
+.btn:hover{transform:translateY(-2px)}
+.btn.gelb{background:var(--gelb);color:var(--schwarz)}
+.btn.hell{background:var(--bg);color:var(--ink)}
+.btn.tuerkis{background:var(--teal);color:#fff}
+.btn[aria-disabled=true],.btn:disabled{background:var(--soft);color:color-mix(in srgb,var(--ink) 55%,transparent);border-style:dashed;cursor:default;transform:none}
+.klein{font-size:15px;line-height:1.45}
+.leise{opacity:.78}
+.tag{display:inline-block;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;background:var(--teal);color:#fff}
+.tag.koralle{background:var(--coral)}
+.legal{border-top:2px solid var(--line)}
+.legal .wrap{display:grid;gap:40px}
+@media(min-width:900px){.legal .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}}
+.legal h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+.legal h3{font-size:19px;margin:20px 0 6px}
+.legal p,.legal li{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
+.legal ul{padding-left:1.2em;margin:0 0 8px}
+footer{border-top:2px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{margin-left:16px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:10px 14px;min-height:52px}
+label{font-weight:700}
+.meldung{font-weight:800;min-height:1.5em;margin:10px 0 0}
+.meldung.ok{color:var(--ok)} .meldung.fehler{color:var(--fehler)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

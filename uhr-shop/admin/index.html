@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uhr-Shop – Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="stylesheet" href="../shop.css?v=1">
+<style>
+body{font-size:17px}
+.kopf{background:var(--sun);border-bottom:2px solid var(--ink)}
+.kopf .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.kopf h1{font-size:clamp(26px,4vw,38px)}
+.reiter{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.reiter button{font:800 16px/1.1 inherit;min-height:48px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.reiter button[aria-selected=true]{background:var(--schwarz);color:var(--gelb)}
+.raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.zahl{font:800 clamp(30px,4vw,42px)/1 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;margin-top:6px}
+.zahl small{font-size:15px;font-weight:700;opacity:.7}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+.tabelleBox{overflow-x:auto}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;background:var(--soft);border:1.5px solid var(--ink)}
+.pill.bezahlt{background:#d8f3ea;color:#0b5a4d;border-color:#0b5a4d}
+.pill.erstattet,.pill.zurueckgebucht,.pill.gesperrt{background:#ffe0dd;color:#9a1d14;border-color:#9a1d14}
+.feld{display:grid;gap:6px;margin:10px 0}
+.feld input,.feld select{width:100%}
+.zwei{display:grid;gap:16px}
+@media(min-width:900px){.zwei{grid-template-columns:1fr 1fr}}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn.klein2{min-height:44px;font-size:16px;padding:8px 16px}
+dialog{border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);max-width:min(720px,94vw);width:100%;padding:22px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.doku h2{font-size:clamp(24px,3vw,32px);margin:28px 0 10px}
+.doku h3{font-size:20px;margin:20px 0 6px}
+.doku p,.doku li{max-width:52em}
+.doku .karte{margin:14px 0}
+.check{list-style:none;padding:0}
+.check li{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check input{width:24px;height:24px;margin-top:3px;accent-color:var(--teal)}
+.fluss{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:stretch;margin:12px 0}
+.fluss div{border:2px solid var(--ink);border-radius:16px;padding:12px;background:var(--soft);font-size:15px}
+.fluss b{display:block;font-size:17px;margin-bottom:4px}
+pre.code{white-space:pre-wrap;background:#0c1024;color:#e6e9ff;padding:12px;border-radius:12px;font-size:14px}
+.warn{border-color:var(--coral)!important}
+</style>
+</head>
+<body>
+<header class="kopf band" style="padding-block:18px">
+ <div class="wrap">
+  <h1>⌚ Uhr-Shop · Admin</h1>
+  <span class="knoepfe" style="margin:0"><a class="btn hell klein2" href="../" target="_blank">Verkaufsseite ↗</a><a class="btn hell klein2" href="/privat/">← Privat</a><button class="btn hell klein2" id="abmelden" type="button" hidden>🔒 Abmelden</button></span>
+ </div>
+ <div class="wrap"><div class="reiter" role="tablist">
+  <button role="tab" data-t="uebersicht" aria-selected="true">📊 Übersicht</button>
+  <button role="tab" data-t="bestellungen">📦 Bestellungen</button>
+  <button role="tab" data-t="einstellungen">⚙ Einstellungen</button>
+  <button role="tab" data-t="konzept">📘 So funktioniert's</button>
+  <button role="tab" data-t="recht">⚖️ Rechtliches</button>
+  <button role="tab" data-t="einrichtung">🛠 Einrichtung</button>
+ </div></div>
+</header>
+
+<main class="band" style="padding-top:24px"><div class="wrap">
+
+ <!-- Anmelden -->
+ <section class="karte" id="login" hidden style="max-width:560px">
+  <h2>🔒 Anmelden</h2>
+  <p class="klein">Das Admin-Passwort hast du bei Cloudflare als <code>ADMIN_PASSWORT</code> hinterlegt. Es bleibt nur bis zum Schließen dieses Tabs gespeichert.</p>
+  <form id="loginForm" class="knoepfe"><input id="pw" type="password" autocomplete="current-password" placeholder="Admin-Passwort" style="flex:1 1 240px"><button class="btn" type="submit">Anmelden</button></form>
+  <p class="meldung" id="loginMeldung" role="status"></p>
+ </section>
+ <section class="karte warn" id="ohneHelfer" hidden>
+  <h2>Der Lizenz-Helfer ist noch nicht eingerichtet</h2>
+  <p>Verkäufe, Bestellungen und Einstellungen erscheinen hier, sobald der Helfer bei Cloudflare läuft und seine Adresse in <code>uhr-shop/konfig.js</code> steht. Schritt für Schritt: Reiter <b>🛠 Einrichtung</b>.</p>
+ </section>
+
+ <!-- Übersicht -->
+ <section data-tab="uebersicht" class="daten">
+  <div class="raster">
+   <div class="karte"><div class="klein">Verkäufe</div><div class="zahl" id="zVerk">–</div></div>
+   <div class="karte"><div class="klein">Umsatz (brutto)</div><div class="zahl" id="zUms">–</div></div>
+   <div class="karte"><div class="klein">Uhren freigeschaltet</div><div class="zahl" id="zUhr">–</div></div>
+   <div class="karte"><div class="klein">Erstattungen</div><div class="zahl" id="zErst">–</div></div>
+  </div>
+  <div class="zwei" style="margin-top:18px">
+   <div class="karte"><h3>Je Uhr</h3><table><thead><tr><th>Programm</th><th>Verkäufe</th><th>Lizenzen</th><th>Umsatz</th></tr></thead><tbody id="jeProg"></tbody></table></div>
+   <div class="karte"><h3>Letzte Bestellungen</h3><div class="tabelleBox"><table><tbody id="letzte"></tbody></table></div></div>
+  </div>
+  <p class="klein" id="stand" style="margin-top:10px"></p>
+ </section>
+
+ <!-- Bestellungen -->
+ <section data-tab="bestellungen" class="daten" hidden>
+  <div class="karte">
+   <div class="knoepfe" style="margin:0 0 12px">
+    <input id="suche" type="search" placeholder="Suchen: Bestellnummer …" style="flex:1 1 240px">
+    <button class="btn tuerkis klein2" id="neuHand" type="button">＋ Lizenz von Hand</button>
+    <button class="btn hell klein2" id="csv" type="button">⬇ Liste als CSV (Excel)</button>
+    <button class="btn hell klein2" id="auskunft" type="button">🔎 Auskunft zu einer E-Mail</button>
+   </div>
+   <div class="tabelleBox"><table><thead><tr><th>Datum</th><th>Bestellnr.</th><th>Uhr</th><th>Status</th><th>Lizenzen</th><th>Betrag</th><th>E-Mail</th></tr></thead><tbody id="liste"></tbody></table></div>
+   <p class="klein" style="margin-top:10px">Antippen = Details (E-Mail, Uhren, Verlauf). E-Mails werden 3 Jahre nach dem Kauf automatisch gelöscht.</p>
+  </div>
+ </section>
+
+ <!-- Einstellungen -->
+ <section data-tab="einstellungen" class="daten" hidden>
+  <form id="einstForm">
+   <div class="zwei" id="progFelder"></div>
+   <div class="karte" style="margin-top:16px"><div class="feld"><label for="kontakt">Kontakt-E-Mail auf der Verkaufsseite</label><input id="kontakt" type="email"></div>
+    <button class="btn" type="submit">💾 Speichern</button><p class="meldung" id="einstMeldung" role="status"></p></div>
+  </form>
+ </section>
+
+ <!-- Konzept -->
+ <section data-tab="konzept" class="doku" hidden>
+  <h2 style="margin-top:0">📘 So funktioniert der Uhr-Verkauf</h2>
+  <p>Zum Nachlesen und zum Erklären – zum Beispiel für Partner, Schulen oder die Steuerberatung.</p>
+  <div class="karte"><h3 style="margin-top:0">Die Idee in einem Satz</h3>
+   <p>Wir verkaufen <b>keine Hardware</b>, sondern nur die <b>Software</b>. Die Uhr kauft der Kunde selbst beim Händler – wir vermitteln nur, wie ein Reisebüro.</p></div>
+  <h3>Wer macht was?</h3>
+  <div class="fluss">
+   <div><b>⌚ OpenELAB</b>verkauft die Uhr (Waveshare ESP32-S3-Touch-AMOLED-2.06). Rechnung, Versand, Garantie, CE, Akku, Elektroschrott-Registrierung: alles dort.</div>
+   <div><b>🔗 Wir (Werbelink)</b>empfehlen die Uhr über einen Affiliate-Link. Pro vermitteltem Kauf gibt es 5 % Provision. Der Kunde zahlt dasselbe.</div>
+   <div><b>💳 Digistore24</b>verkauft die Software als Wiederverkäufer („Merchant of Record“): Bezahlung, Rechnung, Mehrwertsteuer in der EU, Widerruf. Gebühr ca. 7,9 % + 1 € pro Verkauf.</div>
+   <div><b>🎵 Patrick (SoundWhackers)</b>entwickelt die Software, bekommt von Digistore24 die Auszahlung und kümmert sich um Hilfe und Updates.</div>
+  </div>
+  <h3>Der Weg des Kunden</h3>
+  <ol>
+   <li>Verkaufsseite öffnen, Demo ansehen.</li>
+   <li>Uhr über den Werbelink bei OpenELAB kaufen.</li>
+   <li>Software über Digistore24 kaufen → E-Mail mit <b>Bestellnummer</b>.</li>
+   <li>Uhr per USB an PC/Mac, Seite „Aufspielen“ in Chrome/Edge, Bestellnummer eingeben, klicken.</li>
+   <li>Uhr per Bluetooth mit iPad oder PC koppeln – spielen.</li>
+  </ol>
+  <h3>Die Lizenz: eine Uhr = eine Lizenz</h3>
+  <ul>
+   <li>Jeder Uhren-Chip hat eine feste, einmalige <b>Chip-Nummer</b> (MAC-Adresse). Die liest der Browser beim Aufspielen aus.</li>
+   <li>Unser kleiner Helfer bei <b>Cloudflare</b> merkt sich: <i>Bestellnummer gehört zu dieser Chip-Nummer.</i> Wer 5 Lizenzen kauft, kann 5 Uhren freischalten.</li>
+   <li>Kommt dieselbe Bestellnummer an einer <b>anderen</b> Uhr an, sagt der Helfer: „schon benutzt“.</li>
+   <li>Dieselbe Uhr darf <b>immer wieder</b> neu aufgespielt werden – auch ohne Nummer. Code verloren? Egal: Die Uhr wird erkannt.</li>
+   <li>Digistore24 meldet jede Zahlung und jede Erstattung automatisch (IPN). Nach einer Erstattung geht das Freischalten nicht mehr.</li>
+   <li>Uhr kaputt? Im Admin bei der Bestellung „Uhr freigeben“ – dann kann eine neue Uhr freigeschaltet werden.</li>
+  </ul>
+  <h3>Wie die Teile zusammenspielen</h3>
+  <div class="fluss">
+   <div><b>Verkaufsseite</b>GitHub Pages · Preise und Links kommen vom Helfer</div>
+   <div><b>Digistore24</b>Kauf → meldet Bestellnummer, Menge, E-Mail an den Helfer</div>
+   <div><b>Helfer (Cloudflare)</b>speichert Bestellungen und Chip-Nummern, gibt den Software-Schlüssel nur bei passender Lizenz heraus</div>
+   <div><b>Aufspiel-Seite</b>liest die Chip-Nummer, fragt den Helfer, entschlüsselt die Software, spielt sie auf</div>
+   <div><b>Admin (hier)</b>Verkäufe, E-Mails, Einstellungen – nur mit Passwort</div>
+  </div>
+  <h3>Wie sicher ist das?</h3>
+  <p>Die Software liegt nur <b>verschlüsselt</b> im Netz. Den Schlüssel gibt der Helfer erst heraus, wenn Bestellnummer und Uhr passen. Das schützt gut gegen normales Weitergeben. Ehrlich gesagt: Ein Bastler mit Fachwissen könnte die Software von einer freigeschalteten Uhr auslesen. Dagegen hilft später die Flash-Verschlüsselung des ESP32 – das wäre ein eigener Ausbauschritt. Die Lizenzbedingungen verbieten das Kopieren.</p>
+  <h3>Haftung – das Wichtigste</h3>
+  <ul>
+   <li><b>Hardware:</b> Weil wir die Uhr nicht verkaufen, sind wir nicht Hersteller oder Händler der Uhr. CE, Akku- und Elektrogeräte-Pflichten liegen bei Waveshare/OpenELAB.</li>
+   <li><b>Software:</b> Für unsere Software haften wir. Seit dem neuen Produkthaftungsrecht (Dezember 2026) zählt Software als Produkt – ohne Verschulden und nicht vertraglich ausschließbar. Darum: sauber testen, Tests aufschreiben, Produkthaftpflicht mit Software abschließen.</li>
+   <li><b>Gewährleistung und Updates:</b> Verbraucher haben bei digitalen Produkten Anspruch auf eine mangelfreie Software und auf nötige Updates (§§ 327 ff. BGB) – für eine angemessene Zeit.</li>
+   <li><b>Funk:</b> Die Software nutzt das normale Bluetooth des Espressif-Chips und ändert keine Frequenzen oder Sendeleistung. Ob eigene Software die CE-Erklärung der Uhr berührt, ist bei OpenELAB angefragt (Mail vom 15.12.2026, Antwort steht aus).</li>
+  </ul>
+  <p class="klein">Das ist keine Rechtsberatung. Vor dem Start einmal von IHK, Händlerbund oder Anwalt prüfen lassen.</p>
+ </section>
+
+ <!-- Rechtliches -->
+ <section data-tab="recht" class="doku" hidden>
+  <h2 style="margin-top:0">⚖️ Rechtlich sauber starten – Checkliste</h2>
+  <p>Häkchen werden nur in diesem Browser gespeichert. Das ist keine Rechtsberatung – die Punkte zeigen, woran zu denken ist.</p>
+  <ul class="check" id="checkliste">
+   <li><input type="checkbox" id="c1"><label for="c1"><b>Gewerbe anmelden</b> (Gemeinde Kirkel). Wiederholter Verkauf von Software ist gewerblich.</label></li>
+   <li><input type="checkbox" id="c2"><label for="c2"><b>Finanzamt:</b> Fragebogen zur steuerlichen Erfassung; Kleinunternehmerregelung klären. Digistore24 schickt Gutschriften – die gehen in die Buchhaltung. Am besten mit Steuerberatung.</label></li>
+   <li><input type="checkbox" id="c3"><label for="c3"><b>Impressum</b> auf der Verkaufsseite ✓ (Angaben wie auf der Webinar-Seite – bitte prüfen, ob Anschrift und E-Mail für das Gewerbe so stimmen; bei Gewerbe ggf. USt-IdNr. ergänzen).</label></li>
+   <li><input type="checkbox" id="c4"><label for="c4"><b>Datenschutzerklärung</b> ✓ – eigener Abschnitt auf der Verkaufsseite + Punkt 10 in der allgemeinen Datenschutzerklärung.</label></li>
+   <li><input type="checkbox" id="c5"><label for="c5"><b>AV-Vertrag mit Cloudflare</b> (Auftragsverarbeitung nach Art. 28 DSGVO): Das „Customer Data Processing Addendum“ von Cloudflare gilt mit den Nutzungsbedingungen. Als PDF herunterladen und ablegen: <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener">cloudflare.com/cloudflare-customer-dpa</a>.</label></li>
+   <li><input type="checkbox" id="c6"><label for="c6"><b>Digistore24:</b> Verkäufer-Vertrag akzeptieren. Digistore24 ist als Wiederverkäufer selbst verantwortlich für die Kaufdaten. Im Digistore-Konto prüfen, ob dort ein AV-Vertrag angeboten wird, und ihn ggf. abschließen. Danke-Seite so einstellen, dass nur die Bestellnummer übergeben wird.</label></li>
+   <li><input type="checkbox" id="c7"><label for="c7"><b>GitHub Pages:</b> liefert nur die Seiten aus (kein Kundenkonto). Steht in der Datenschutzerklärung; GitHub-Bedingungen inkl. Datenschutz-Anhang gelten mit dem Konto.</label></li>
+   <li><input type="checkbox" id="c8"><label for="c8"><b>Verzeichnis der Verarbeitungstätigkeiten</b> (Art. 30 DSGVO) – Vorlage unten ausdrucken und ablegen.</label></li>
+   <li><input type="checkbox" id="c9"><label for="c9"><b>Werbelinks kennzeichnen</b> ✓ („Werbelink“ am Knopf). OpenELAB-Regeln: keine Darstellung als offizieller Vertreter, keine Marken-Anzeigen, keine Gutschein-Seiten ohne Freigabe.</label></li>
+   <li><input type="checkbox" id="c10"><label for="c10"><b>Lizenzbedingungen</b> ✓ kurz auf der Verkaufsseite. Widerrufsbelehrung und AGB für den Kauf kommen von Digistore24.</label></li>
+   <li><input type="checkbox" id="c11"><label for="c11"><b>Updates</b> für eine angemessene Zeit bereitstellen (§ 327f BGB) – z. B. Fehler- und Sicherheitskorrekturen über die Aufspiel-Seite.</label></li>
+   <li><input type="checkbox" id="c12"><label for="c12"><b>Produkthaftpflicht</b> abschließen, die Software ausdrücklich einschließt. Die Privathaftpflicht deckt das meist nicht.</label></li>
+   <li><input type="checkbox" id="c13"><label for="c13"><b>Testprotokoll</b> je Version aufheben (was getestet, auf welcher Uhr, Datum) – hilft bei Haftungsfragen.</label></li>
+   <li><input type="checkbox" id="c14"><label for="c14"><b>Barrierefreiheit (BFSG):</b> Kleinstunternehmen (unter 10 Beschäftigte, bis 2 Mio. € Umsatz) sind bei Dienstleistungen ausgenommen. Die Seiten sind trotzdem barrierefrei gebaut.</label></li>
+   <li><input type="checkbox" id="c15"><label for="c15"><b>Marken:</b> „Waveshare“ und „OpenELAB“ nur beschreibend nennen, keine fremden Logos oder Produktfotos ohne Erlaubnis.</label></li>
+   <li><input type="checkbox" id="c16"><label for="c16"><b>Antwort von OpenELAB</b> zur CE-Erklärung und eigener Software abwarten (Anfrage vom 15.12.2026).</label></li>
+   <li><input type="checkbox" id="c17"><label for="c17"><b>Abschluss-Check</b> durch IHK, Händlerbund oder Anwalt, bevor der Verkauf startet.</label></li>
+  </ul>
+  <h3>Verzeichnis der Verarbeitungstätigkeiten – Vorlage</h3>
+  <div class="karte tabelleBox"><table>
+   <tbody>
+    <tr><th>Verantwortlicher</th><td>Patrick Schäfer, Limbacher Weg 12, 66459 Kirkel, soundwhackers@gmail.com</td></tr>
+    <tr><th>Tätigkeit</th><td>Verkauf und Lizenzierung der Uhr-Software (Musikkompass-Uhr, SoundWhacker-Uhr)</td></tr>
+    <tr><th>Zweck</th><td>Lizenz freischalten, Neu-Installation, Hilfe bei Problemen, Erstattungen berücksichtigen</td></tr>
+    <tr><th>Rechtsgrundlage</th><td>Art. 6 Abs. 1 lit. b DSGVO (Vertrag); Bremse gegen Durchprobieren: lit. f (Schutz vor Missbrauch)</td></tr>
+    <tr><th>Betroffene</th><td>Käuferinnen und Käufer der Software</td></tr>
+    <tr><th>Daten</th><td>Bestellnummer, Produkt, Menge, Betrag, Status, E-Mail-Adresse, Chip-Nummer (MAC) der Uhr</td></tr>
+    <tr><th>Empfänger</th><td>Cloudflare, Inc. (Auftragsverarbeiter, Speicherung); Digistore24 GmbH (übermittelt die Kaufdaten, eigener Verantwortlicher)</td></tr>
+    <tr><th>Drittland</th><td>USA (Cloudflare) – EU-US Data Privacy Framework, Standardvertragsklauseln</td></tr>
+    <tr><th>Löschfrist</th><td>E-Mail automatisch 3 Jahre nach dem Kauf oder auf Wunsch; Bestellnummer + Chip-Nummer, solange die Lizenz genutzt wird</td></tr>
+    <tr><th>Schutz</th><td>Admin nur mit Passwort, Bremse gegen Durchprobieren, verschlüsselte Übertragung (HTTPS), keine IP-Speicherung, Datenminimierung (keine Namen, keine Adressen)</td></tr>
+   </tbody></table>
+   <button class="btn hell klein2" type="button" onclick="print()" style="margin-top:12px">🖨 Drucken</button></div>
+ </section>
+
+ <!-- Einrichtung -->
+ <section data-tab="einrichtung" class="doku" hidden>
+  <h2 style="margin-top:0">🛠 Einrichtung – Schritt für Schritt</h2>
+  <div class="karte" id="statusBox"><b>Stand:</b> <span id="statusText">wird geprüft …</span></div>
+  <h3>A. Cloudflare (kostenlos)</h3>
+  <ol>
+   <li>Auf <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com</a> ein Konto anlegen und die E-Mail bestätigen.</li>
+   <li>Links <b>Workers & Pages</b> (oder „Compute“) → <b>Erstellen</b> → <b>Worker</b> → Name <code>uhr-lizenz</code> → <b>Bereitstellen</b>.</li>
+   <li><b>Code bearbeiten</b> → alles löschen → hier <button class="btn hell klein2" id="codeKopie" type="button">📋 Helfer-Code kopieren</button> und dort einfügen → <b>Bereitstellen</b>.</li>
+   <li>Links <b>Speicher & Datenbanken → KV</b> → Namespace erstellen, Name <code>UHR</code>.</li>
+   <li>Zurück zum Worker → <b>Einstellungen → Bindungen → Hinzufügen → KV-Namespace</b>: Variablenname <code>DB</code>, Namespace <code>UHR</code>.</li>
+   <li>Worker → <b>Einstellungen → Variablen und Geheimnisse</b> → drei Einträge vom Typ <b>Geheimnis</b> (Secret):
+    <ul><li><code>ADMIN_PASSWORT</code> – dein Passwort für diese Seite (mind. 12 Zeichen)</li>
+     <li><code>IPN_PASSPHRASE</code> – ein langes Zufallswort; dasselbe trägst du gleich bei Digistore24 ein</li>
+     <li><code>FIRMWARE_CODE</code> – der Code, mit dem die Uhr-Software verschlüsselt ist (der Code aus der Installier-Seite)</li></ul></li>
+   <li>Die Adresse des Workers kopieren (endet auf <code>.workers.dev</code>) und Riff schicken. Riff trägt sie in <code>konfig.js</code> ein.</li>
+  </ol>
+  <h3>B. Digistore24</h3>
+  <ol>
+   <li>Verkäufer-Konto anlegen und Auszahlung/Steuerdaten ausfüllen.</li>
+   <li>Zwei Produkte anlegen (Typ: digitales Produkt / Software): <b>SoundWhacker-Uhr</b> und <b>Musikkompass-Uhr</b>, Preis festlegen, Mengenauswahl erlauben.</li>
+   <li>Danke-Seite je Produkt: <code>https://pati2018.github.io/uhr-shop/danke/?programm=sw</code> bzw. <code>…?programm=kompass</code>. Wenn möglich nur die Bestellnummer übergeben, keine E-Mail.</li>
+   <li><b>Einstellungen → Integrationen (IPN) → Neue Verbindung → Generic</b>: IPN-URL = Worker-Adresse + <code>/ipn</code>, IPN-Passwort = <code>IPN_PASSPHRASE</code>, Ereignisse: Zahlung, Erstattung, Rückbuchung. Mit „Verbindung testen“ prüfen.</li>
+   <li>Hier im Reiter <b>⚙ Einstellungen</b> je Uhr eintragen: Produkt-ID, Bestell-Link, Preis.</li>
+  </ol>
+  <h3>C. OpenELAB-Werbelink</h3>
+  <ol>
+   <li>Auf <a href="https://openelab.de/pages/affiliate-programm" target="_blank" rel="noopener">openelab.de/pages/affiliate-programm</a> bewerben (kostenlos, 5 % Provision).</li>
+   <li>Nach der Freigabe den eigenen Link zur Uhr im Partner-Portal erzeugen und hier unter <b>⚙ Einstellungen</b> eintragen.</li>
+  </ol>
+  <h3>D. Testen, dann starten</h3>
+  <ol>
+   <li>Bei Digistore24 einen Testkauf machen → Bestellung erscheint unter 📦.</li>
+   <li>Mit der Bestellnummer eine Uhr aufspielen → Uhr erscheint bei der Bestellung.</li>
+   <li>Checkliste ⚖️ abarbeiten. Erst dann den Link zur Verkaufsseite veröffentlichen.</li>
+  </ol>
+ </section>
+</div></main>
+
+<dialog id="detail"><div id="detailInhalt"></div><div class="knoepfe"><button class="btn hell klein2" type="button" onclick="this.closest('dialog').close()">Schließen</button></div></dialog>
+
+<script src="../konfig.js?v=1"></script>
+<script>
+const W = window.UHR_KONFIG.WORKER_URL;
+const $ = id => document.getElementById(id);
+const NAMEN = { sw: 'SoundWhacker-Uhr', kompass: 'Musikkompass-Uhr', '': '–' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const euro = n => (n || 0).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+const datum = d => d ? new Date(d).toLocaleDateString('de-DE') : '–';
+let PW = sessionStorage.getItem('uhr-admin') || '', LISTE = [];
+
+// ---- Reiter ----
+function reiter(t){
+  document.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  document.querySelectorAll('[data-tab]').forEach(s => s.hidden = s.dataset.tab !== t);
+  const daten = ['uebersicht','bestellungen','einstellungen'].includes(t);
+  $('ohneHelfer').hidden = !(daten && !W);
+  $('login').hidden = !(daten && W && !PW);
+  if(daten && (!W || !PW)) document.querySelector(`[data-tab=${t}]`).hidden = true;
+  if(t === 'einrichtung') statusPruefen();
+  try{ localStorage.setItem('uhr-admin-reiter', t); }catch(e){}
+}
+document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => reiter(b.dataset.t));
+
+// ---- Verbindung zum Helfer ----
+async function api(pfad, body){
+  const r = await fetch(W + '/admin/' + pfad, { method: body ? 'POST' : 'GET', headers: { 'Authorization': 'Bearer ' + PW, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({ ok: false, text: 'Keine Antwort vom Helfer.' }));
+  if(r.status === 401){ abmelden(); throw new Error(d.text || 'Passwort falsch.'); }
+  if(!d.ok) throw new Error(d.text || 'Fehler');
+  return d;
+}
+function abmelden(){ PW = ''; sessionStorage.removeItem('uhr-admin'); $('abmelden').hidden = true; reiter('uebersicht'); }
+$('abmelden').onclick = abmelden;
+$('loginForm').onsubmit = async e => {
+  e.preventDefault(); PW = $('pw').value; $('loginMeldung').textContent = 'Prüfe …'; $('loginMeldung').className = 'meldung';
+  try{ await api('status'); sessionStorage.setItem('uhr-admin', PW); $('pw').value = ''; $('loginMeldung').textContent = ''; $('abmelden').hidden = false; await laden(); reiter('uebersicht'); }
+  catch(err){ PW = ''; $('loginMeldung').textContent = err.message; $('loginMeldung').className = 'meldung fehler'; }
+};
+
+// ---- Daten laden ----
+async function laden(){
+  const d = await api('bestellungen'); LISTE = d.bestellungen;
+  const echte = LISTE.filter(x => !x.h);
+  const bez = echte.filter(x => x.s === 'bezahlt');
+  $('zVerk').textContent = bez.length;
+  $('zUms').textContent = euro(bez.reduce((s, x) => s + (x.b || 0), 0));
+  $('zUhr').innerHTML = LISTE.reduce((s, x) => s + (x.u || 0), 0) + ` <small>von ${LISTE.filter(x => x.s === 'bezahlt').reduce((s, x) => s + (x.m || 0), 0)} Lizenzen</small>`;
+  $('zErst').textContent = echte.filter(x => x.s !== 'bezahlt').length;
+  $('jeProg').innerHTML = ['sw','kompass'].map(p => { const l = bez.filter(x => x.p === p);
+    return `<tr><td>${NAMEN[p]}</td><td>${l.length}</td><td>${l.reduce((s, x) => s + (x.m || 0), 0)}</td><td>${euro(l.reduce((s, x) => s + (x.b || 0), 0))}</td></tr>`; }).join('');
+  $('letzte').innerHTML = LISTE.slice(0, 8).map(zeile).join('') || '<tr><td>Noch keine Bestellungen.</td></tr>';
+  $('stand').textContent = 'Stand: ' + new Date().toLocaleString('de-DE') + ' · Lizenzen von Hand zählen nicht zum Umsatz.';
+  liste();
+  const e = (await api('einstellungen')).einstellungen; einstZeigen(e);
+}
+function zeile(x){ return `<tr data-id="${esc(x.id)}"><td>${datum(x.d)}</td><td><b>${esc(x.id)}</b>${x.h ? ' <span class="pill">von Hand</span>' : ''}</td><td>${NAMEN[x.p || '']}</td><td><span class="pill ${esc(x.s)}">${esc(x.s)}</span></td><td style="white-space:nowrap">${x.u || 0} / ${x.m || 1}</td><td>${x.h ? '–' : euro(x.b)}</td><td>${x.e ? '✉' : '–'}</td></tr>`; }
+function liste(){ const q = $('suche').value.trim().toUpperCase(); $('liste').innerHTML = LISTE.filter(x => !q || x.id.includes(q)).map(zeile).join('') || '<tr><td colspan="7">Keine Bestellungen.</td></tr>'; }
+$('suche').oninput = liste;
+document.addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if(tr) detail(tr.dataset.id); });
+
+async function detail(id){
+  const o = (await api('bestellung', { id })).bestellung;
+  $('detailInhalt').innerHTML = `<h2>Bestellung ${esc(o.id)}</h2>
+   <p><span class="pill ${esc(o.status)}">${esc(o.status)}</span> · ${NAMEN[o.programm || '']} · ${o.menge || 1} Lizenz(en) · ${o.vonHand ? 'von Hand' + (o.notiz ? ': ' + esc(o.notiz) : '') : euro(o.betrag)} · ${datum(o.datum)}</p>
+   <p><b>E-Mail:</b> ${o.email ? `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : '–'}</p>
+   <h3>Freigeschaltete Uhren</h3>
+   ${(o.uhren || []).map(u => `<p>Chip ${esc(u.mac)} · ${datum(u.datum)} <button class="btn hell klein2" data-frei="${esc(u.mac)}">Uhr freigeben</button></p>`).join('') || '<p>Noch keine.</p>'}
+   <h3>Verlauf</h3><p class="klein">${(o.verlauf || []).map(v => datum(v.d) + ' ' + esc(v.e)).join('<br>')}</p>
+   <div class="knoepfe">${o.email ? '<button class="btn hell klein2" data-akt="mail">🗑 E-Mail löschen (DSGVO)</button>' : ''}
+    ${o.status === 'bezahlt' ? '<button class="btn hell klein2" data-akt="sperren">⛔ Sperren</button>' : o.status === 'gesperrt' ? '<button class="btn hell klein2" data-akt="frei">✓ Entsperren</button>' : ''}</div>
+   <p class="meldung" id="dMeld"></p>`;
+  $('detailInhalt').querySelectorAll('[data-frei]').forEach(b => b.onclick = async () => { if(!confirm('Diese Uhr freigeben? Dann kann mit der Bestellung eine andere Uhr freigeschaltet werden.')) return; await api('uhr-freigeben', { id, mac: b.dataset.frei }); await laden(); detail(id); });
+  $('detailInhalt').querySelectorAll('[data-akt]').forEach(b => b.onclick = async () => {
+    const a = b.dataset.akt;
+    if(a === 'mail' && confirm('E-Mail-Adresse endgültig löschen? Die Lizenz bleibt gültig.')) await api('email-loeschen', { id });
+    if(a === 'sperren' && confirm('Bestellung sperren? Dann kann keine Uhr mehr damit aufgespielt werden.')) await api('status-setzen', { id, status: 'gesperrt' });
+    if(a === 'frei') await api('status-setzen', { id, status: 'bezahlt' });
+    await laden(); detail(id);
+  });
+  $('detail').showModal();
+}
+$('neuHand').onclick = () => {
+  $('detailInhalt').innerHTML = `<h2>Lizenz von Hand</h2><p class="klein">Für Schulen, Tests oder Geschenke – ohne Kauf. Die Nummer gibst du dem Empfänger.</p>
+   <div class="feld"><label for="hP">Uhr</label><select id="hP"><option value="sw">SoundWhacker-Uhr</option><option value="kompass">Musikkompass-Uhr</option></select></div>
+   <div class="feld"><label for="hM">Anzahl Uhren</label><input id="hM" type="number" min="1" max="50" value="1"></div>
+   <div class="feld"><label for="hN">Notiz (ohne Namen)</label><input id="hN" maxlength="120" placeholder="z. B. Test, Schule A"></div>
+   <button class="btn" id="hLos" type="button">Anlegen</button><p class="meldung" id="hMeld"></p>`;
+  $('hLos').onclick = async () => { const d = await api('von-hand', { programm: $('hP').value, menge: $('hM').value, notiz: $('hN').value });
+    $('hMeld').className = 'meldung ok'; $('hMeld').textContent = 'Angelegt: ' + d.bestellung.id; await laden(); };
+  $('detail').showModal();
+};
+$('auskunft').onclick = () => {
+  $('detailInhalt').innerHTML = `<h2>Auskunft zu einer E-Mail</h2><p class="klein">Für Anfragen nach Art. 15 DSGVO: zeigt alle gespeicherten Daten zu dieser Adresse.</p>
+   <div class="feld"><label for="aE">E-Mail</label><input id="aE" type="email"></div><button class="btn" id="aLos" type="button">Suchen</button><div id="aErg"></div>`;
+  $('aLos').onclick = async () => { const d = await api('suche-email', { email: $('aE').value });
+    $('aErg').innerHTML = d.treffer.length ? `<pre class="code">${esc(JSON.stringify(d.treffer, null, 2))}</pre><button class="btn hell klein2" id="aKopie" type="button">📋 Kopieren für die Antwort</button>` : '<p>Keine Daten zu dieser Adresse.</p>';
+    if(d.treffer.length) $('aKopie').onclick = () => navigator.clipboard.writeText(JSON.stringify(d.treffer, null, 2)); };
+  $('detail').showModal();
+};
+$('csv').onclick = () => {
+  const kopf = ['Datum','Bestellnummer','Uhr','Status','Uhren','Lizenzen','Betrag','Waehrung','von Hand'];
+  const z = LISTE.map(x => [datum(x.d), x.id, NAMEN[x.p || ''], x.s, x.u || 0, x.m || 1, String(x.b || 0).replace('.', ','), x.w, x.h ? 'ja' : '']);
+  const csv = '\ufeff' + [kopf, ...z].map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'uhr-bestellungen.csv'; a.click();
+};
+
+// ---- Einstellungen ----
+const FELDER = [['name','Name'],['preis','Preis (Anzeige, z. B. „19 €“)'],['digistoreProdukt','Digistore24-Produkt-ID (Zahl)'],['digistoreLink','Digistore24-Bestell-Link (https://…)'],['openelabLink','OpenELAB-Werbelink (https://…)'],['video','Video (YouTube- oder MP4-Link)']];
+function einstZeigen(e){
+  $('kontakt').value = e.kontakt;
+  $('progFelder').innerHTML = ['sw','kompass'].map(p => `<div class="karte"><h3 style="margin-top:0">${p === 'sw' ? '👆' : '🧭'} ${esc(e.programme[p].name)}</h3>
+    ${FELDER.map(([f, t]) => `<div class="feld"><label for="${p}_${f}">${t}</label><input id="${p}_${f}" value="${esc(e.programme[p][f])}"></div>`).join('')}
+    <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="${p}_aktiv" ${e.programme[p].aktiv ? 'checked' : ''} style="width:24px;height:24px;min-height:0"> Verkauf aktiv</label></div>`).join('');
+}
+$('einstForm').onsubmit = async e => {
+  e.preventDefault();
+  const programme = {};
+  for(const p of ['sw','kompass']){ programme[p] = { aktiv: $(p + '_aktiv').checked }; for(const [f] of FELDER) programme[p][f] = $(p + '_' + f).value.trim(); }
+  try{ await api('einstellungen', { einstellungen: { kontakt: $('kontakt').value.trim(), programme } }); $('einstMeldung').className = 'meldung ok'; $('einstMeldung').textContent = '✓ Gespeichert – die Verkaufsseite zeigt es sofort.'; }
+  catch(err){ $('einstMeldung').className = 'meldung fehler'; $('einstMeldung').textContent = err.message; }
+};
+
+// ---- Einrichtung ----
+$('codeKopie').onclick = async () => { const t = await (await fetch('../worker/worker.js', { cache: 'no-cache' })).text(); await navigator.clipboard.writeText(t); $('codeKopie').textContent = '✓ Kopiert'; };
+async function statusPruefen(){
+  if(!W){ $('statusText').textContent = 'Helfer noch nicht eingerichtet (konfig.js ohne Adresse). Weiter mit Schritt A.'; return; }
+  try{ const r = await fetch(W + '/'); const d = await r.json(); let t = '✓ Helfer erreichbar.';
+    if(PW){ const s = await api('status'); t += s.ipn ? ' ✓ IPN-Passwort gesetzt.' : ' ✗ IPN_PASSPHRASE fehlt.'; t += s.firmware ? ' ✓ Firmware-Code gesetzt.' : ' ✗ FIRMWARE_CODE fehlt.'; } else t += ' (Für mehr Details anmelden.)';
+    $('statusText').textContent = t; }
+  catch(e){ $('statusText').textContent = '✗ Helfer unter ' + W + ' nicht erreichbar.'; }
+}
+
+// ---- Checkliste merken ----
+document.querySelectorAll('#checkliste input').forEach(c => { try{ c.checked = localStorage.getItem('uhr-recht-' + c.id) === '1'; }catch(e){}
+  c.onchange = () => { try{ localStorage.setItem('uhr-recht-' + c.id, c.checked ? '1' : '0'); }catch(e){} }; });
+
+// ---- Start ----
+(async () => {
+  let t = 'uebersicht'; try{ t = localStorage.getItem('uhr-admin-reiter') || t; }catch(e){}
+  if(!W && ['uebersicht','bestellungen','einstellungen'].includes(t)) t = 'konzept';
+  if(W && PW){ try{ await laden(); $('abmelden').hidden = false; }catch(e){ PW = ''; } }
+  reiter(t);
+})();
+</script>
+</body>
+</html>

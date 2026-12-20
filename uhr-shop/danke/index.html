@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Danke für deinen Kauf</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="stylesheet" href="../shop.css?v=1">
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap schmal">
+  <nav><a class="logo" href="../" style="border:0;padding:0;background:none">⌚ Musik-Uhren</a></nav>
+  <h1 style="font-size:clamp(36px,6vw,60px)">Danke für deinen Kauf! 🎉</h1>
+  <p class="lead">Gleich bekommst du eine E-Mail von Digistore24 mit Rechnung und <b>Bestellnummer</b>. Die Bestellnummer ist dein Freischalt-Code.</p>
+ </div>
+</header>
+<main class="band"><div class="wrap schmal" style="display:grid;gap:20px">
+ <section class="karte" id="nrBox" hidden>
+  <h2>Deine Bestellnummer</h2>
+  <p style="font:800 clamp(28px,6vw,44px)/1.2 ui-monospace,Consolas,monospace;letter-spacing:.06em;margin:10px 0" id="nr"></p>
+  <p class="klein">Schreib sie dir auf – sie steht auch in der E-Mail.</p>
+ </section>
+ <section class="karte">
+  <h2>So geht's weiter</h2>
+  <ol>
+   <li>Hast du die Uhr schon? Wenn nicht: <a href="../#uhren">Uhr bei OpenELAB kaufen</a>.</li>
+   <li>Uhr per USB-Kabel an einen PC oder Mac stecken (Chrome oder Edge).</li>
+   <li>Auf „Jetzt aufspielen“ klicken – die Bestellnummer ist schon eingetragen.</li>
+  </ol>
+  <a class="btn gelb" id="weiter" href="../aufspielen/" style="width:100%;margin-top:8px">⚡ Jetzt aufspielen</a>
+  <p class="klein" style="margin-top:12px">Das Freischalten kann ein bis zwei Minuten nach dem Kauf dauern. Klappt es nicht sofort, einfach kurz warten und nochmal versuchen.</p>
+ </section>
+</div></main>
+<footer class="band" style="padding-block:20px"><div class="wrap klein"><span><b>Musik-Uhren</b> · Patrick Schäfer</span><span><a href="../#impressum">Impressum</a><a href="../#datenschutz">Datenschutz</a></span></div></footer>
+<script>
+// Digistore24 hängt nach dem Kauf u. a. order_id und product_id an die Adresse.
+const q = new URLSearchParams(location.search);
+const nr = String(q.get('order_id') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
+const prog = q.get('programm') || '';
+if (nr) {
+  document.getElementById('nrBox').hidden = false;
+  document.getElementById('nr').textContent = nr;
+  try { localStorage.setItem('uhr-bestellung', nr); } catch (e) {}
+}
+const p = new URLSearchParams(); if (nr) p.set('bestellung', nr); if (prog) p.set('programm', prog);
+document.getElementById('weiter').href = '../aufspielen/' + (p.toString() ? '?' + p : '');
+// E-Mail und andere Angaben aus der Adresse nicht im Verlauf lassen
+if (location.search) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>

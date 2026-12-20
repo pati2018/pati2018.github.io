@@ -2314,7 +2314,7 @@ var PL_GEBAUT='0/0';
 function plLeer(){ const t=$('tasten'), kb=$('kopfBox'); if(t){ t.style.translate=''; t.style.scale=''; } if(kb) kb.style.translate=''; }
 function plAnwenden(){ const t=$('tasten'), kb=$('kopfBox'), z=plZ();
   { let e={l:0,r:0}; try{ if(st.modus==='mit'&&st.spielart!=='imp'&&(st.wahl==='lied'||(st.wahl==='akk'&&!blattSoll()))) e=z; }catch(_){} if(e.l+'/'+e.r!==PL_GEBAUT&&!PL.baut){ PL.baut=true; setTimeout(()=>{ try{ tastenBauen(); }finally{ PL.baut=false; } },0); } }   /* Ansicht gewechselt → Tasten-Zahl anpassen */
-  if(!plSoll()){ if(PL.an) plModus(false); plLeer(); plKnopf(); return; }
+  if(!plSoll()){ if(PL.an) plModus(false); plLeer(); plKnopf(); plGriff(); return; }
   const W=innerWidth, Hh=innerHeight;
   if(t){ t.style.scale=String(z.s); t.style.translate=Math.round(z.tx*W)+'px '+Math.round(z.ty*Hh)+'px'; }
   if(kb) kb.style.translate=Math.round(z.bx*W)+'px '+Math.round(z.by*Hh)+'px';

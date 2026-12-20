@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musik-Uhr aufspielen</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Software für die Musik-Uhr (Waveshare ESP32-S3-Touch-AMOLED-2.06) direkt im Browser aufspielen – ohne Arduino.">
+<meta name="theme-color" content="#141a33">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root{--bg:#141a33;--panel:#1f2747;--panel2:#273055;--ink:#fff;--leise:#c9d0ea;--gold:#f6c83f;
+        --rot:#e5484d;--gruen:#46b37b;--blau:#3f8ee8;
+        --f:"Atkinson Hyperlegible","Work Sans","Segoe UI",system-ui,sans-serif;--fd:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:19px;line-height:1.5}
+  body{padding:16px 16px 40px}
+  main{max-width:760px;margin:0 auto}
+  a{color:#9cc6ff}
+  :focus-visible{outline:4px solid #fff;outline-offset:3px}
+  .zurueck{display:inline-block;margin-bottom:10px;font-size:17px}
+  h1{font-family:var(--fd);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:4px 0 6px}
+  .unter{color:var(--leise);margin:0 0 18px}
+  .karte{background:var(--panel);border:1.5px solid #3a4677;border-radius:20px;padding:18px 20px;margin:16px 0}
+  .karte h2{font-family:var(--fd);font-size:24px;margin:0 0 10px}
+  ol.schritte{margin:0;padding-left:1.4em}
+  ol.schritte li{margin:8px 0}
+  .warnung{border-color:var(--rot);background:#3a1f2c}
+  .warnung h2{color:#ffb4b6}
+  #los{display:block;width:100%;min-height:96px;margin:6px 0 4px;border-radius:22px;border:3px solid var(--gold);
+       background:var(--gold);color:#141a33;font:800 clamp(24px,5vw,32px)/1.2 var(--fd);cursor:pointer;padding:12px}
+  #los:hover{filter:brightness(1.07)}
+  #los:disabled{background:var(--panel2);color:var(--leise);border-color:#3a4677;cursor:default;filter:none}
+  #status{font-size:22px;font-weight:700;margin:14px 0 6px;min-height:1.5em}
+  #status.ok{color:#8fe3b4} #status.fehler{color:#ffb4b6}
+  .balken{height:30px;border-radius:15px;background:var(--panel2);overflow:hidden;border:1.5px solid #3a4677}
+  .balken i{display:block;height:100%;width:0;background:var(--gruen);transition:width .2s}
+  #prozent{font-size:18px;color:var(--leise);margin-top:4px}
+  .fertig{border-color:var(--gruen);background:#1b3a2e}
+  .fertig h2{color:#8fe3b4}
+  .hilfe li{margin:10px 0}
+  details{margin-top:10px}
+  summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+  #log{white-space:pre-wrap;word-break:break-word;font:14px/1.4 ui-monospace,Consolas,monospace;background:#0c1024;color:#cfd6f5;
+       border-radius:12px;padding:12px;max-height:280px;overflow:auto;margin-top:8px}
+  .klein{font-size:16px;color:var(--leise)}
+  kbd{background:var(--panel2);border:1px solid #4a5688;border-radius:6px;padding:1px 6px;font-family:inherit}
+</style>
+</head>
+<body>
+<main>
+  <a class="zurueck" href="/privat/">← Mein privater Bereich</a>
+  <h1>⌚ Musik-Uhr aufspielen</h1>
+  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06) direkt hier im Browser aufspielen – ganz ohne Arduino. <span id="fwInfo"></span></p>
+
+  <section class="karte warnung" id="keinBrowser" hidden>
+    <h2>⚠ Dieser Browser kann das nicht</h2>
+    <p>Zum Aufspielen braucht man einen <b>PC oder Mac mit Chrome oder Edge</b>. Am iPad, iPhone, in Safari und Firefox geht es leider nicht – dort dürfen Webseiten nicht mit USB-Geräten sprechen.</p>
+  </section>
+
+  <section class="karte">
+    <h2>So geht es</h2>
+    <ol class="schritte">
+      <li>Die Uhr mit einem <b>USB-C-Kabel</b> an den PC anschließen. Das Kabel muss Daten übertragen – nicht jedes Ladekabel kann das.</li>
+      <li>Ist die <b>Arduino IDE</b> offen? Dann den seriellen Monitor schließen (oder Arduino ganz beenden).</li>
+      <li>Unten auf <b>„Uhr-Software aufspielen“</b> klicken.</li>
+      <li>Im Fenster des Browsers die Uhr auswählen (z. B. <b>„USB JTAG/serial debug unit“</b> oder „ESP32-S3“) und <b>„Verbinden“</b> klicken.</li>
+      <li>Warten, bis der Balken voll ist (etwa eine Minute). Die Uhr startet dann von selbst neu.</li>
+    </ol>
+    <button id="los" type="button">⚡ Uhr-Software aufspielen</button>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div class="balken" id="balkenBox" hidden aria-hidden="true"><i id="balken"></i></div>
+    <div id="prozent" hidden></div>
+  </section>
+
+  <section class="karte fertig" id="fertig" hidden>
+    <h2>✓ Fertig – die Software ist drauf!</h2>
+    <ol class="schritte">
+      <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
+      <li>Beim allerersten Start kommt das <b>Einmessen</b>: Arm locker hängen lassen → antippen, Arm hochheben → antippen.</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „Musikkompass Uhr“</b> koppeln (nur beim ersten Mal).</li>
+      <li>Den <a href="/motion-watch/">Musikkompass</a> öffnen und den Arm bewegen.</li>
+    </ol>
+    <p class="klein">Hattest du schon einmal eingemessen? Die Einmessung bleibt beim Aufspielen erhalten.</p>
+  </section>
+
+  <section class="karte hilfe" id="hilfe" hidden>
+    <h2>Es klappt nicht? Das hilft meistens:</h2>
+    <ul>
+      <li><b>Uhr erscheint nicht in der Liste:</b> anderes USB-Kabel nehmen (Datenkabel) oder einen anderen USB-Anschluss am PC.</li>
+      <li><b>„Anschluss ist belegt“:</b> Arduino IDE (seriellen Monitor) oder ein anderes Programm, das die Uhr benutzt, schließen. Dann nochmal klicken.</li>
+      <li><b>Uhr antwortet nicht:</b> Die Uhr in den Lade-Modus bringen: die Taste <b>BOOT</b> gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
+      <li><b>Windows findet kein Gerät:</b> Windows 10 und 11 brauchen keinen Treiber. Bei älteren Windows-Versionen einmal die Arduino IDE mit dem Board-Paket „esp32“ installieren.</li>
+    </ul>
+  </section>
+
+  <section class="karte">
+    <h2>Gut zu wissen</h2>
+    <ul>
+      <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert, und die Einmessung bleibt gespeichert.</li>
+      <li>Es geht nur mit dieser Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher). Andere Geräte, z. B. SoundWhacker, erkennt die Seite und bricht ab.</li>
+      <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
+    </ul>
+    <details>
+      <summary>🔧 Technische Meldungen (für die Fehlersuche)</summary>
+      <div id="log" aria-label="Technische Meldungen"></div>
+    </details>
+  </section>
+  <p class="klein">Werkzeug: <a href="https://github.com/espressif/esptool-js">esptool-js</a> 0.7.1 von Espressif (Apache-2.0, <a href="lib/esptool-js-LICENSE.txt">Lizenz</a>), enthält pako (MIT).</p>
+</main>
+
+<script type="module">
+import { ESPLoader, Transport } from './lib/esptool-js-0.7.1.js';
+
+// ===== Diese Software wird aufgespielt =====
+// Bei jeder neuen Uhr-Version: Ordner firmware/v<N>/ neu bauen (siehe privat/CLAUDE.md) und hier eintragen.
+const FW = {
+  version: 3, datum: '20.12.2026', ordner: 'firmware/v3/',
+  teile: [                                   // Adressen wie in Arduino-ESP32 3.3.11 (ESP32-S3)
+    { datei: 'bootloader.bin', adresse: 0x0 },
+    { datei: 'partitions.bin', adresse: 0x8000 },
+    { datei: 'boot_app0.bin',  adresse: 0xe000 },
+    { datei: 'app.bin',        adresse: 0x10000 },
+  ],
+};
+
+const $ = id => document.getElementById(id);
+const los = $('los'), status = $('status'), logEl = $('log');
+$('fwInfo').textContent = `Version ${FW.version} vom ${FW.datum}.`;
+
+function log(t){ logEl.textContent += t + '\n'; logEl.scrollTop = logEl.scrollHeight; }
+const terminal = { clean(){}, writeLine: log, write: t => { logEl.textContent += t; } };
+function zeige(t, art=''){ status.textContent = t; status.className = art; }
+function balken(p){
+  $('balkenBox').hidden = false; $('prozent').hidden = false;
+  $('balken').style.width = (p*100).toFixed(1) + '%';
+  $('prozent').textContent = Math.round(p*100) + ' %';
+}
+
+if(!('serial' in navigator)){
+  $('keinBrowser').hidden = false;
+  los.disabled = true; los.textContent = '⚡ Nur mit Chrome oder Edge am PC';
+}
+
+async function dateienLaden(){
+  const teile = [];
+  for(const t of FW.teile){
+    const r = await fetch(FW.ordner + t.datei, { cache: 'no-cache' });
+    if(!r.ok) throw new Error('Datei fehlt: ' + t.datei);
+    const data = new Uint8Array(await r.arrayBuffer());
+    if((t.datei === 'bootloader.bin' || t.datei === 'app.bin') && data[0] !== 0xE9)
+      throw new Error('Datei beschädigt: ' + t.datei);
+    teile.push({ data, address: t.adresse });
+    log(`${t.datei}: ${data.length} Bytes → 0x${t.adresse.toString(16)}`);
+  }
+  return teile;
+}
+
+let laeuft = false;
+los.addEventListener('click', async () => {
+  if(laeuft) return;
+  $('fertig').hidden = true; $('hilfe').hidden = true;
+  $('balkenBox').hidden = true; $('prozent').hidden = true;
+  let port, transport;
+  try{
+    port = await navigator.serial.requestPort({ filters: [
+      { usbVendorId: 0x303a },               // Espressif (eingebauter USB-Anschluss der Uhr)
+      { usbVendorId: 0x1a86 }, { usbVendorId: 0x10c4 }, { usbVendorId: 0x0403 },   // USB-Seriell-Wandler
+    ]});
+  }catch(e){
+    if(e && e.name === 'NotFoundError'){ zeige('Keine Uhr ausgewählt. Nochmal auf den Knopf klicken und die Uhr auswählen.'); }
+    else { zeige('Der Browser darf nicht auf USB zugreifen: ' + (e.message || e), 'fehler'); $('hilfe').hidden = false; }
+    return;
+  }
+  laeuft = true; los.disabled = true; los.textContent = '⏳ Bitte warten …';
+  try{
+    zeige('Software wird vorbereitet …');
+    const teile = await dateienLaden();
+
+    zeige('Verbinde mit der Uhr …');
+    transport = new Transport(port);
+    // Eingebauter USB-Anschluss: Geschwindigkeit egal – gleiche Baudrate vermeidet ein Neu-Öffnen des Anschlusses
+    const esp = new ESPLoader({ transport, baudrate: 115200, romBaudrate: 115200, terminal, debugLogging: false });
+    let chip;
+    try{ chip = await esp.main(); }
+    catch(e){
+      const t = String(e && e.message || e);
+      if(/failed to open|busy|InvalidState|NetworkError|access denied/i.test(t)) throw new Error('BELEGT: ' + t);
+      throw new Error('VERBINDUNG: ' + t);
+    }
+    log('Gefunden: ' + chip);
+    const name = esp.chip && esp.chip.CHIP_NAME;
+    if(name !== 'ESP32-S3') throw new Error('FALSCH:' + (name || chip));
+    const groesse = await esp.detectFlashSize().catch(() => undefined);
+    log('Speicher: ' + (groesse || 'unbekannt'));
+    if(groesse && groesse !== '16MB' && groesse !== '32MB') throw new Error('SPEICHER:' + groesse);
+
+    zeige('Software wird aufgespielt – bitte das Kabel nicht abziehen …');
+    const gesamt = teile.reduce((s, t) => s + t.data.length, 0);
+    const vorher = teile.map((t, i) => teile.slice(0, i).reduce((s, x) => s + x.data.length, 0));
+    balken(0);
+    await esp.writeFlash({
+      fileArray: teile, flashMode: 'keep', flashFreq: 'keep', flashSize: 'keep',
+      eraseAll: false, compress: true,
+      reportProgress: (i, geschrieben, gross) => balken((vorher[i] + geschrieben / gross * teile[i].data.length) / gesamt),
+    });
+    balken(1);
+    zeige('Uhr startet neu …');
+    await esp.after('hard_reset');
+    zeige('✓ Fertig! Die Software ist auf der Uhr.', 'ok');
+    $('fertig').hidden = false;
+    $('fertig').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }catch(e){
+    const m = String(e && e.message || e);
+    log('FEHLER: ' + m);
+    if(m.startsWith('FALSCH:')) zeige(`Das ist nicht die Musik-Uhr – gefunden wurde ein ${m.slice(7)}. Bitte die Waveshare-Uhr anschließen.`, 'fehler');
+    else if(m.startsWith('SPEICHER:')) zeige(`Dieses Gerät hat nur ${m.slice(9)} Speicher – das ist nicht die Waveshare-Uhr mit 16 MB.`, 'fehler');
+    else if(m.startsWith('BELEGT')) zeige('Der Anschluss ist belegt. Bitte Arduino (seriellen Monitor) schließen und nochmal klicken.', 'fehler');
+    else if(m.startsWith('VERBINDUNG')) zeige('Die Uhr antwortet nicht. Bitte den Lade-Modus versuchen (siehe unten) und nochmal klicken.', 'fehler');
+    else if(m.startsWith('Datei')) zeige(m + ' – bitte die Seite neu laden.', 'fehler');
+    else zeige('Das hat nicht geklappt. Bitte nochmal versuchen (Hilfe siehe unten).', 'fehler');
+    $('hilfe').hidden = false;
+  }finally{
+    try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){}
+    laeuft = false; los.disabled = false; los.textContent = '⚡ Uhr-Software aufspielen';
+  }
+});
+
+if(location.search.includes('test')) window.__INST = { FW, dateienLaden, ESPLoader, Transport };
+</script>
+</body>
+</html>

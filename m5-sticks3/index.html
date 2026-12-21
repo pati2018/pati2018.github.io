@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M5Stack StickS3</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Steckbrief zum M5Stack StickS3, einem kleinen ESP32-S3-Stick mit Display, Lautsprecher, Mikrofon und Bewegungssensor: Eckdaten, Pin-Belegung für Body-Touch, Kauflink und alle CE-, Funk-, EMV- und Akku-Prüfberichte zum Herunterladen.">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef1ff;--mute:#aab3dd;--card:#16224d;--a:#4fc1c6;--y:#f7e463}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:24px 16px 56px}
+h1,h2{line-height:1.05;margin:0 0 12px}h1{font-size:clamp(32px,7vw,48px)}h2{font-size:24px;margin-top:40px}
+a{color:var(--a)}p{color:var(--mute);max-width:68ch}
+.docs{display:grid;gap:12px}.doc{display:block;background:var(--card);padding:14px 16px;border-radius:10px;text-decoration:none;color:var(--ink);min-height:44px}.doc b{display:block;color:var(--a)}.doc span{color:var(--mute);font-size:14px}
+.note{background:var(--card);border-left:4px solid var(--y);padding:12px 16px;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stats div{background:var(--card);border-radius:10px;padding:10px 12px}.stats b{display:block;font-size:22px;color:var(--a)}.stats span{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #2a3770}th{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<p style="margin:0 0 16px"><a href="/privat/">← Meine privaten Web-Apps</a></p>
+<h1>M5Stack StickS3 (K150)</h1>
+<div class="stats">
+<div><b>ESP32-S3</b><span>WLAN + Bluetooth LE, 8 MB Flash + 8 MB PSRAM</span></div>
+<div><b>BMI270</b><span>Beschleunigung + Gyro (6 Achsen)</span></div>
+<div><b>1,14 Zoll</b><span>Farbdisplay 135 × 240</span></div>
+<div><b>250 mAh</b><span>Akku, fest eingebaut</span></div>
+<div><b>48 × 24 × 15 mm</b><span>20 g</span></div>
+<div><b>24,62 €</b><span>bei OpenELAB (Vorbestellung)</span></div>
+</div>
+<p>Kleiner Stick mit Lautsprecher (1 W), Mikrofon, Infrarot senden/empfangen, 3 Tasten, Magnet hinten, USB-C. Kein Armband – für eine Uhr selbst eines drucken. Betrieb 0 bis 40 °C.</p>
+
+<h2>Kaufen</h2>
+<div class="docs"><a class="doc" href="https://openelab.io/products/m5sticks3-esp32s3-mini-iot-dev-kit" target="_blank" rel="noopener"><b>OpenELAB – 24,62 € (statt 26,20 €)</b><span>Inkl. MwSt. Versandpause 19.12. bis 06.01., ab 07.01. wieder. Neue Ware erwartet zum 31.12.2026.</span></a></div>
+
+<h2>Prüfberichte von OpenELAB</h2>
+<p>Funk, EMV, Sicherheit und Akku – genau die Unterlagen, auf die du dich in deiner Konformitätserklärung stützen kannst.</p>
+<div class="docs" id="oe"></div>
+
+<h2>Zertifikate von M5Stack</h2>
+<div class="docs" id="m5"></div>
+
+<h2>Pins für Body-Touch</h2>
+<p>Steckleiste hinten (HAT2, 2 × 8, 2,54 mm) und Grove-Stecker. Einstecken, kein Löten.</p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Anschluss</th><th>Pins</th><th>Hinweis</th></tr></thead>
+<tbody>
+<tr><td>HAT2</td><td>G1, G2, G3, G4, G5, G6, G7, G8, G43, G44</td><td>Frei nutzbar; G1–G8 sind Touch-Pins des ESP32-S3</td></tr>
+<tr><td>HAT2</td><td>3V3, GND</td><td>Pull-up-Widerstand an 3,3 V, Masse-Kontakt</td></tr>
+<tr><td>HAT2</td><td>Boot, BAT, EXT_5V, 5V_IN</td><td>Nicht für Body-Touch verwenden</td></tr>
+<tr><td>Grove</td><td>G9, G10, 5 V, GND</td><td>z. B. LED-Ring</td></tr>
+</tbody></table></div>
+<p>Beispiel: Widerstand zwischen 3,3 V und G5, Kontakt A an G5, Kontakt B an GND. Einige Pins teilt sich der Stick mit dem Strom-Chip M5PM1 – vor dem Anschließen in der <a href="https://docs.m5stack.com/en/core/StickS3" target="_blank" rel="noopener">M5Stack-Doku</a> prüfen. Der Bewegungssensor hängt am I2C-Bus (G47/G48).</p>
+
+<h2>Wenn du ihn selbst verkaufst</h2>
+<div class="note">Wegen des eingebauten Akkus gilt das Batteriegesetz: Registrierung bei der Stiftung EAR und Teilnahme an einem Rücknahmesystem für Altbatterien. Die Akku-Berichte (IEC 62133, UN38.3) sind oben dabei. Alternative: Kunden kaufen den Stick selbst, du verkaufst nur die Software.</div>
+</main>
+<script>
+{
+const oe=[["CE-Erklärung (Gerät)", "Konformität, von OpenELAB", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/602025_CE.pdf?v=1787112144"], ["RED-Bewertung", "Funkanlagen-Richtlinie", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/EMC_EFGX25120291-IE-01_RED_Evaluation.pdf?v=1787112144"], ["CE-Prüfbericht Sicherheit", "EN 62368-1 (TRF)", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/AiTDG-251125003S-CE_NB_TRF.pdf?v=1787112144"], ["EMV-Prüfbericht", "EN 301 489", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/AiTDG-251125003E1_EN_301489_EMC.pdf?v=1787112144"], ["Funk-Prüfbericht Bluetooth", "EN 300 328 BLE", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/AiTDG-251125003W4_EN_300_328_BLE.pdf?v=1787112144"], ["Funk-Prüfbericht WLAN", "EN 300 328 2,4 GHz", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/AiTDG-251125003W5_EN_300_328__2.4g_WIFI.pdf?v=1787112144"], ["Strahlung / Gesundheit", "EN 62479", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/AiTDG-251125003H1_EN_62479_test_report.pdf?v=1787112144"], ["Akku-Sicherheit", "IEC 62133", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/602025-IEC_62133.pdf?v=1787112144"], ["Akku-Transport", "UN38.3", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/DGCTL202511250020A-_-602025-UN38.3.pdf?v=1787112144"], ["Akku-Datenblatt", "MSDS", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/DGCTL202511250020B-_-602025-965-MSDS.pdf?v=1787112144"], ["Akku-Prüfung (weitere)", "DGCTL…C", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/DGCTL202511250020C-_-602025-965-_-_-_1.pdf?v=1787112144"], ["Akku Falltest", "DGCTL…D, 1,2 m", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/DGCTL202511250020D-_-602025-965-1.2m.pdf?v=1787112144"], ["Akku-Prüfung (weitere)", "DGCTL…E", "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/DGCTL202511250020E-_-602025-965.pdf?v=1787112144"]],m5=[["CE-Zertifikat", "Stand 02.12.2025", "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/certification/K150/CE/CE-Certificate.pdf"], ["RoHS-Zertifikat", "Schadstoffe, Stand 22.12.2025", "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/certification/K150/RoHS/RoHS-Certificate.pdf"], ["WEEE-Bericht", "Elektroschrott, Stand 02.12.2025", "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/certification/K150/WEEE/WEEE-Report.pdf"], ["FCC-ID", "USA, Stand 16.12.2025", "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/certification/K150/FCC/FCC-ID.pdf"], ["FCC-SDoC", "USA, Stand 02.12.2025", "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/certification/K150/FCC/FCC-SDoC.pdf"], ["MIC-Zertifikat", "Japan, Stand 22.12.2025", "https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/certification/K150/MIC/MIC-Certificate.pdf"]];
+const k=d=>`<a class="doc" href="${d[2]}" target="_blank" rel="noopener"><b>${d[0]}</b><span>${d[1]}</span></a>`;
+document.getElementById("oe").innerHTML=oe.map(k).join("");
+document.getElementById("m5").innerHTML=m5.map(k).join("")+k(["Alle M5Stack-Zertifikate","Übersichtsseite","https://docs.m5stack.com/en/certification"]);
+}
+</script>
+</body></html>

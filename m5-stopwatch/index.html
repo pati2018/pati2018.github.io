@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M5Stack StopWatch</title>
+<meta name="claude:search" content="Steckbrief zur M5Stack StopWatch, einem runden ESP32-S3-Entwicklerboard mit Display: Maße, Akku, freie Pins für Body-Touch, Preise, Kauflinks und Download-Links zu den CE-, EMV-, Akku-, RoHS- und WEEE-Zertifikaten. Dunkelblaue Seite mit Link-Karten und Pin-Tabelle.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef1ff;--mute:#aab3dd;--card:#16224d;--a:#4fc1c6;--y:#f7e463;--r:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:24px 16px 56px}
+h1,h2{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(32px,7vw,48px)}h2{font-size:24px;margin-top:40px}
+a{color:var(--a)}p{color:var(--mute);max-width:68ch}
+.docs{display:grid;gap:12px}.doc{display:block;background:var(--card);padding:14px 16px;border-radius:10px;text-decoration:none;color:var(--ink)}.doc b{display:block;color:var(--a)}.doc span{color:var(--mute);font-size:14px}
+.note{background:var(--card);border-left:4px solid var(--y);padding:12px 16px;border-radius:8px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid #2a3770}th{color:var(--mute);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<p style="margin:0 0 16px"><a href="/privat/">← Meine privaten Web-Apps</a></p>
+<style>.hero{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:20px;align-items:center}.face{aspect-ratio:1;border-radius:50%;background:#16224d;border:10px solid #222c55;display:grid;place-items:center;font:700 28px "Atkinson Hyperlegible";color:var(--y)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stats div{background:var(--card);border-radius:10px;padding:10px 12px}.stats b{display:block;font:700 22px "Atkinson Hyperlegible";color:var(--a)}.stats span{font-size:13px;color:var(--mute)}@media(max-width:520px){.hero{grid-template-columns:1fr}.face{max-width:140px}}</style>
+<h1>M5Stack StopWatch (C152)</h1>
+<div class="hero"><div class="face">S3</div>
+<div class="stats">
+<div><b>52 mm</b><span>Durchmesser</span></div>
+<div><b>15,5 mm</b><span>Dicke</span></div>
+<div><b>1,75 Zoll</b><span>rundes Display</span></div>
+<div><b>450 mAh</b><span>Akku, fest eingebaut</span></div>
+<div><b>ESP32-S3</b><span>WLAN + Bluetooth LE</span></div>
+<div><b>46,95 €</b><span>bei OpenELAB</span></div>
+</div></div>
+<p>Frei programmierbares Entwicklerboard in runder Stoppuhr-Form. Kein Armband: Öse für ein Umhängeband und Magnete auf der Rückseite. Ein Armband müsstest du selbst drucken.</p>
+
+<h2>Kaufen</h2>
+<div class="docs">
+<a class="doc" href="https://openelab.io/products/m5stack-stopwatch-dev-kit-esp32-s3" target="_blank" rel="noopener"><b>OpenELAB (Deutschland) – 46,95 €</b><span>Inkl. MwSt., Versand aus dem deutschen Lager, kein Zoll. Versandpause 19.12. bis 06.01., ab 07.01. wieder.</span></a>
+<a class="doc" href="https://shop.m5stack.com/products/m5stack-stopwatch-dev-kit-esp32-s3" target="_blank" rel="noopener"><b>M5Stack-Shop (China) – 45 US-Dollar</b><span>Plus Versand und Einfuhrumsatzsteuer, realistisch 55 bis 60 €.</span></a>
+</div>
+
+<h2>Zertifikate zum Herunterladen</h2>
+<p>Von der Zertifikatsseite von M5Stack. Antippen lädt das PDF auf dein Gerät.</p>
+<div class="docs" id="certs"></div>
+<div class="note" style="margin-top:12px">Ein eigenes RED-Zertifikat ist für die StopWatch nicht gelistet; der Funk ist über das CE-Zertifikat abgedeckt. Deine eigene Konformitätserklärung schreibst du weiterhin selbst.</div>
+
+<h2>Pins für Body-Touch</h2>
+<p>Buchsenleiste auf der Rückseite (2,54 mm Raster), Grove-Stecker an der Seite neben USB-C. Einstecken, kein Löten.</p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Anschluss</th><th>Pins</th><th>Nutzung</th></tr></thead>
+<tbody>
+<tr><td>Leiste hinten</td><td>G3, G4, G5, G6, G7, G8, G9</td><td>Frei, auch echte Touch-Pins: Body-Touch-Kontakte, LEDs</td></tr>
+<tr><td>Leiste hinten</td><td>3,3 V, GND</td><td>Pull-up-Widerstand an 3,3 V, Masse-Kontakt</td></tr>
+<tr><td>Leiste hinten</td><td>G0, BAT</td><td>Nicht verwenden</td></tr>
+<tr><td>Grove (seitlich)</td><td>G10, G11, 5 V, GND</td><td>Zum Beispiel LED-Ring WS2812</td></tr>
+</tbody></table></div>
+<p>Beispiel: Widerstand zwischen 3,3 V und G3, Kontakt A an G3, Kontakt B an GND. Die genaue Belegung vor dem Anschließen in der <a href="https://docs.m5stack.com/en/products/sku/C152" target="_blank" rel="noopener">M5Stack-Doku</a> prüfen.</p>
+
+<h2>Wenn du sie selbst verkaufst</h2>
+<div class="note">Wegen des eingebauten Akkus gilt das Batteriegesetz: Registrierung bei der Stiftung EAR und Teilnahme an einem Rücknahmesystem für Altbatterien, beides mit Gebühren. Alternative: Kunden kaufen die StopWatch selbst, du verkaufst nur die Software.</div>
+</main>
+<script>
+{
+const M="https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/certification/C152/";
+const c=[
+["CE-Zertifikat","Funk, Stand 14.05.2026","CE/CE-Certificate.pdf"],
+["CE-EMV-Bescheinigung","Elektromagnetische Verträglichkeit, Stand 15.05.2026","CE/CE-EMC-Attestation.pdf"],
+["IEC 62133 Prüfbericht","Akku-Sicherheit, Stand 05.03.2026","IEC62133/IEC62133-Report.pdf"],
+["RoHS-Bericht","Schadstoffe, Stand 25.05.2026","RoHS/RoHS-Report.pdf"],
+["WEEE-Bericht","Elektroschrott, Stand 23.05.2026","WEEE/WEEE-Report.pdf"],
+["FCC-ID","USA, Stand 21.05.2026","FCC/FCC-ID.pdf"],
+["MIC-Zertifikat","Japan, Stand 22.05.2026","MIC/MIC-Certificate.pdf"]
+];
+document.getElementById("certs").innerHTML=c.map(d=>`<a class="doc" href="${M+d[2]}" target="_blank" rel="noopener"><b>${d[0]}</b><span>${d[1]}</span></a>`).join("")+`<a class="doc" href="https://docs.m5stack.com/en/certification" target="_blank" rel="noopener"><b>Alle M5Stack-Zertifikate</b><span>Übersichtsseite</span></a>`;
+}
+</script>
+</body></html>

@@ -21,6 +21,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 
 ## Apps
 
+### ⌚ M5Stack StopWatch (`link: /m5-stopwatch/`, 21.12.2026)
+- Steckbrief als Alternative zur Waveshare-Uhr (Wunsch Nutzer: Uhr mit europäischen Zertifikaten): Eckdaten, Kauflinks OpenELAB/M5Stack, Download-Links zu den Zertifikaten auf der M5Stack-Zertifikatsseite (C152: CE, CE-EMC, IEC 62133, RoHS, WEEE, FCC, MIC; kein eigenes RED-Zertifikat), Pin-Tabelle für Body-Touch, Hinweis Batteriegesetz. Karte in `EXTRA` in `privat/index.html`, nur versteckt (`noindex`), nicht verschlüsselt.
+
 ### 🗓️ Webinar-Ablauf (`id: webinar-ablauf`, 07.12.2026)
 - Fahrplan fürs Webinar 13.12.2026, 17:00–18:00 (Wunsch Nutzer): Begrüßung 5 · Idee 10 · Live-Vorführung 20 (Touch-Keyboard, Kopf-Keyboard, Augen, Einrichtung; vorher „Schaufenster freischalten“) · Mitmachen 10 (Link in den Chat) · Fragen 10 · Abschluss 5 (Kopfgitarre, Kaffee-Hinweis). Dazu Tipps Kamera/Hintergrund (Licht von vorne, kein virtueller Hintergrund, „Hintergrund verschwommen“). Abschnitte abhakbar (`localStorage` `webinar-ablauf`); nur am 13.12.2026 leuchtet der aktuelle Abschnitt (`data-von/-bis`).
 

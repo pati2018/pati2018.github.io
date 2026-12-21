@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soundwhacker Konformität</title>
+<meta name="claude:search" content="Checkliste mit Download-Links zu den Espressif-Unterlagen für das Funkmodul ESP32-C3-MINI-1 und den weiteren Schritten für das CE-Kennzeichen eines selbst gebauten Elektrogeräts. Dunkelblaue Seite mit abhakbaren Punkten und Link-Karten.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef1ff;--mute:#aab3dd;--card:#16224d;--a:#4fc1c6;--y:#f7e463;--r:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:24px 16px 56px}
+h1,h2{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(32px,7vw,48px)}h2{font-size:24px;margin-top:40px}
+a{color:var(--a)}p{color:var(--mute);max-width:68ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<p style="margin:0 0 16px"><a href="/privat/">← Meine privaten Web-Apps</a></p>
+<style>.bar{height:10px;border-radius:5px;background:linear-gradient(90deg,#3b4fd8,#4fc1c6,#f7e463,#e8452c);margin:16px 0 8px}.note{background:var(--card);border-left:4px solid var(--y);padding:12px 16px;border-radius:8px;color:var(--ink)}</style>
+<h1>Soundwhacker: Unterlagen fürs CE-Kennzeichen</h1>
+<p>Funkmodul: Espressif ESP32-C3-MINI-1 (statt No-Name Super Mini). Gerät läuft mit Batterien, die nicht mitgeliefert werden.</p>
+<div class="bar"></div>
+<div class="note">Links antippen – dein Gerät lädt die PDFs direkt bei Espressif bzw. M5Stack herunter.</div>
+
+<style>.docs{display:grid;gap:12px;margin-top:8px}.doc{display:block;background:var(--card);padding:14px 16px;border-radius:10px;text-decoration:none;color:var(--ink);min-height:44px}.doc b{display:block;color:var(--a)}.doc span{color:var(--mute);font-size:14px}</style>
+<h2>Von Espressif herunterladen</h2>
+<div class="docs" id="docs"></div>
+
+<h2>M5Stack StopWatch (C152): Zertifikate</h2>
+<p>Von der Zertifikatsseite von M5Stack. Kaufen zum Beispiel bei OpenELAB.</p>
+<div class="docs" id="m5"></div>
+
+<style>ul.chk{list-style:none;padding:0;margin:0;display:grid;gap:10px}.chk label{display:flex;gap:12px;align-items:flex-start;background:var(--card);padding:12px 16px;border-radius:10px;cursor:pointer}.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--a);flex:none}.chk small{display:block;color:var(--mute)}</style>
+<h2>Meine EU-Konformitätserklärung</h2>
+<div class="docs"><a class="doc" href="https://claude.ai/artifact/5NiGPJwCbeTZAEkZ6j9C1Q" target="_blank" rel="noopener"><b>EU-Konformitätserklärung Soundwhacker (Entwurf)</b><span>In Claude, nur für dich sichtbar. Nur Bluetooth LE, 7,82 dBm EIRP. Noch offen: Anschrift, Typbezeichnung, Batterietyp, Software-Version.</span></a></div>
+
+<h2>Was du selbst erledigen musst</h2>
+<ul class="chk" id="todo"></ul>
+<p style="margin-top:32px;font-size:14px">Ich bin kein Anwalt. Für eine verbindliche Auskunft lohnt ein Anruf bei der IHK, die Erstberatung ist oft kostenlos.</p>
+</main>
+<script>
+{
+const B="https://www.espressif.com/sites/default/files/certificates/";
+const docs=[
+["CE-Zertifikat ESP32-C3-MINI-1","Funkrichtlinie RED 2014/53/EU, Stand 18.12.2025",B+"ESP32-C3-MINI-1-CE%20Certification.pdf"],
+["EU-Konformitätserklärung von Espressif","Für Espressif-Module und Entwicklerboards, Stand 07.09.2026",B+"EU%20Declaration%20of%20Conformity%20for%20Espressif%20Modules%20and%20Development%20Boards.pdf"],
+["Umwelt-Konformitätserklärung (RoHS, REACH)","Gilt für alle Espressif-Produkte, Stand 07.09.2026",B+"Environmental_Compliance_Declaration_for_Espressif_Products.pdf"],
+["Alle Espressif-Zertifikate","Übersichtsseite, falls du die Prüfberichte (RF, EMV, Sicherheit) brauchst: auf ESP32-C3-MINI-1 filtern","https://www.espressif.com/en/support/documents/certificates"]
+];
+document.getElementById("docs").innerHTML=docs.map(d=>`<a class="doc" href="${d[2]}" target="_blank" rel="noopener"><b>${d[0]}</b><span>${d[1]}</span></a>`).join("");
+const M="https://m5stack.oss-cn-shenzhen.aliyuncs.com/resource/certification/C152/";
+const m5=[
+["CE-Zertifikat","Funk, Stand 14.05.2026",M+"CE/CE-Certificate.pdf"],
+["CE-EMV-Bescheinigung","Elektromagnetische Verträglichkeit, Stand 15.05.2026",M+"CE/CE-EMC-Attestation.pdf"],
+["IEC 62133 Prüfbericht","Akku-Sicherheit, Stand 05.03.2026",M+"IEC62133/IEC62133-Report.pdf"],
+["RoHS-Bericht","Schadstoffe, Stand 25.05.2026",M+"RoHS/RoHS-Report.pdf"],
+["WEEE-Bericht","Elektroschrott, Stand 23.05.2026",M+"WEEE/WEEE-Report.pdf"],
+["Kaufen bei OpenELAB","M5Stack StopWatch Dev Kit, Versand aus Deutschland","https://openelab.io/products/m5stack-stopwatch-dev-kit-esp32-s3"],
+["Alle M5Stack-Zertifikate","Übersichtsseite","https://docs.m5stack.com/en/certification"]
+];
+document.getElementById("m5").innerHTML=m5.map(d=>`<a class="doc" href="${d[2]}" target="_blank" rel="noopener"><b>${d[0]}</b><span>${d[1]}</span></a>`).join("");
+const todo=[
+["Espressif-Unterlagen ablegen","Die PDFs oben in deine technische Dokumentation legen."],
+["Eigene EU-Konformitätserklärung schreiben","Für das fertige Soundwhacker-Gerät, mit Verweis auf die Espressif-Unterlagen."],
+["Technische Dokumentation","Schaltplan, Stückliste, Fotos, Gehäuse, Risikobewertung, Bedienungsanleitung."],
+["EMV und elektrische Sicherheit","Selbstprüfung des ganzen Geräts dokumentieren."],
+["CE-Kennzeichen und Herstellerangaben","Auf Gerät oder Verpackung: CE, Name, Anschrift, Typbezeichnung."],
+["Anleitung mit Batteriehinweis","Welche Batterien rein müssen und wie man sie entsorgt."],
+["Registrierung bei der Stiftung EAR","Vor dem ersten Verkauf. Kostet ab ca. 185 Euro, Antrag auf Gebührenermäßigung möglich."],
+["Verpackungsregister LUCID","Pflicht, sobald du Ware verpackt an Privatkunden verschickst."]
+];
+let s={};try{s=JSON.parse(localStorage.getItem("sw-chk")||"{}")}catch(e){}
+const ul=document.getElementById("todo");
+ul.innerHTML=todo.map((t,i)=>`<li><label><input type="checkbox" id="t${i}" ${s["t"+i]?"checked":""}><span>${t[0]}<small>${t[1]}</small></span></label></li>`).join("");
+ul.addEventListener("change",e=>{s[e.target.id]=e.target.checked;try{localStorage.setItem("sw-chk",JSON.stringify(s))}catch(x){}});
+}
+</script>
+</body></html>

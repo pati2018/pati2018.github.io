@@ -18,6 +18,7 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
   Apps mit `link` sind nur versteckt, nicht geschützt. Bei neuem `daten.js` die `?v=`-Nummer in **`index.html`, `app.html` und `riff/index.html`** erhöhen.
 - Der **Quelltext** jeder privaten App steckt nur im verschlüsselten Inhalt (Feld `html`) – zum Bearbeiten erst entschlüsseln.
 - „Auf diesem Gerät angemeldet bleiben“ speichert das Kennwort im Browser (`localStorage` `privat-kennwort`), „🔒 Abmelden“ löscht es.
+- **✋ Kacheln sortieren** (21.12.2026, Wunsch Nutzer): Kachel mit gedrückter Maustaste bzw. am iPad/iPhone Finger kurz halten (0,38 s) und ziehen → an jede Stelle schieben; kurzes Wischen rollt normal. Schwebende Kopie (`.geist`) folgt dem Zeiger, Platzhalter gestrichelt, andere Kacheln gleiten weich nach, am Bildschirmrand rollt die Seite mit, Esc bricht ab. Reihenfolge = Liste der Schlüssel (`link` bzw. `id`/`titel`) in `localStorage` `privat-reihenfolge` – **nur auf diesem Gerät** (PC und iPad getrennt); neue Kacheln erscheinen vorn. Knopf „↺ Reihenfolge zurücksetzen“ in der Hinweiszeile. Test (mit Test-`daten.js`, Kennwort „test“): Scratchpad `sort/t.js`.
 
 ## Apps
 

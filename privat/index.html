@@ -26,6 +26,15 @@
     .fehler{color:#d33;font-weight:700;margin-top:12px;min-height:1.4em}
     .leerkarte{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
     .zu{margin-left:auto}
+    /* ✋ Kacheln verschieben (21.12.2026): Maus gedrückt halten bzw. Finger kurz halten und ziehen */
+    #liste .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+    #liste .card img{-webkit-user-drag:none;pointer-events:none}
+    #liste .card.platzhalter{opacity:.35;outline:3px dashed var(--accent);outline-offset:-3px}
+    .geist{position:fixed;z-index:9999;pointer-events:none;margin:0;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(1.5deg) scale(1.03);opacity:.96;cursor:grabbing}
+    html.zieht, html.zieht *{cursor:grabbing!important}
+    .sortTipp{color:var(--muted);font-size:14px;margin:0 0 12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .sortTipp button{font:inherit;font-size:14px;background:none;border:1.5px solid var(--line);color:var(--text);border-radius:99px;padding:4px 12px;cursor:pointer}
+    @media (hover:none){ #liste .card.halten{transform:scale(.98);transition:transform .35s} }
   </style>
 </head>
 <body>
@@ -53,6 +62,7 @@
       </p>
     </header>
     <main class="wrap">
+      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen).</span><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
       <div class="grid" id="liste"></div>
     </main>
   </div>
@@ -99,12 +109,23 @@
         { titel:'Kopf-Keyboard mit Improvisation', kurz:'Kopf-Keyboard mit allen Improvisations-Funktionen: 🎲 Improvisieren, Backing-Track, Live Kopf und Live Augen. Lieder und Akkorde gehen auch.', symbol:'🎲', kategorie:'Musik', update:'2026-12-08', link:'/kopf-impro/' },
         { titel:'Touch-Keyboard', kurz:'Schwarz-weiße Klaviatur nur mit dem Finger: Lied, Akkorde oder Improvisieren, Touchpad und Live Touch. Gleiche Liederliste wie das Kopf-Keyboard.', symbol:'👆', kategorie:'Musik', update:'2026-12-07', link:'/touch-piano/' },
       ].filter(e => !(INHALT.apps || []).some(a => a.link === e.link));
-      const apps = [...EXTRA, ...(INHALT.apps || [])].map(a => {
+      let apps = [...EXTRA, ...(INHALT.apps || [])].map(a => {
         const o = a.link && (window.APPS || []).find(x => x.link && pfad(x.link) === pfad(a.link));
         return o ? Object.assign({}, a, { bild: o.bild && '../' + o.bild, version: o.version || a.version, update: o.update || a.update, zaehler: o.zaehler || a.zaehler }) : a;
       });
+      // Eigene Reihenfolge (nur auf diesem Gerät gespeichert); neue Kacheln kommen nach vorn
+      const reihe = sortLesen();
+      if (reihe.length){
+        const pos = k => { const i = reihe.indexOf(k); return i < 0 ? -1 : i; };
+        apps = apps.map((a, i) => ({ a, i })).sort((x, y) => {
+          const px = pos(kachelKey(x.a)), py = pos(kachelKey(y.a));
+          if (px < 0 || py < 0) return px < 0 && py < 0 ? x.i - y.i : (px < 0 ? -1 : 1);
+          return px - py;
+        }).map(o => o.a);
+      }
+      document.getElementById('sortReset').hidden = !reihe.length;
       document.getElementById('liste').innerHTML = apps.length ? apps.map((a, i) => `
-        <section class="card">
+        <section class="card" data-k="${esc(kachelKey(a))}">
           <div class="top">${a.bild ? `<div class="icon" aria-hidden="true" style="background:none;overflow:hidden"><img src="${esc(a.bild)}" alt="" style="width:100%;height:100%;border-radius:inherit"></div>` : `<div class="icon" aria-hidden="true">${esc(a.symbol || '🧩')}</div>`}
             <div><h2>${esc(a.titel)}</h2><div class="meta">${esc(a.kategorie || 'Alltag')}${a.update ? ' · Update ' + esc(new Date(a.update).toLocaleDateString('de-DE')) : ''}${a.version ? ' · Version ' + esc(a.version) : ''}${a.zaehler ? `<span class="zaehler" data-pfad="${esc(a.zaehler)}" hidden> · 👁 <b></b> Aufrufe</span>` : ''}</div></div></div>
           <p>${esc(a.kurz || '')}</p>
@@ -120,6 +141,103 @@
           .catch(() => {});
       });
     }
+    // ===== ✋ Kacheln sortieren =====
+    const SORT = 'privat-reihenfolge';
+    const kachelKey = a => a.link || a.id || a.titel;
+    function sortLesen(){ try{ const j = JSON.parse(localStorage.getItem(SORT) || '[]'); return Array.isArray(j) ? j : []; }catch(e){ return []; } }
+    function sortSpeichern(){
+      const k = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k);
+      try{ localStorage.setItem(SORT, JSON.stringify(k)); }catch(e){}
+      document.getElementById('sortReset').hidden = false;
+    }
+    document.getElementById('sortReset').addEventListener('click', () => {
+      try{ localStorage.removeItem(SORT); }catch(e){}
+      zeigen();
+    });
+    (function sortieren(){
+      const liste = document.getElementById('liste');
+      let Z = null;                 // laufender Griff
+      let klickWeg = false;         // nach dem Ziehen keinen Link öffnen
+      const HALTEN = 380, SCHWELLE = 7;
+      function positionen(){ const m = new Map(); liste.querySelectorAll('.card').forEach(c => m.set(c, c.getBoundingClientRect())); return m; }
+      function gleiten(vorher){     // die anderen Kacheln rutschen weich an ihren neuen Platz
+        liste.querySelectorAll('.card').forEach(c => {
+          const a = vorher.get(c); if (!a || c === Z.karte) return;
+          const b = c.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+          if (dx || dy) c.animate([{ transform:`translate(${dx}px,${dy}px)` }, { transform:'none' }], { duration:220, easing:'ease-out' });
+        });
+      }
+      function start(){
+        const c = Z.karte, r = c.getBoundingClientRect();
+        Z.aktiv = true; c.classList.remove('halten');
+        Z.dx = Z.x - r.left; Z.dy = Z.y - r.top;
+        const g = c.cloneNode(true); g.classList.add('geist'); g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
+        document.body.appendChild(g); Z.geist = g;
+        c.classList.add('platzhalter'); document.documentElement.classList.add('zieht');
+        if (navigator.vibrate) try{ navigator.vibrate(15); }catch(e){}
+        bewegen();
+      }
+      function bewegen(){
+        Z.geist.style.left = (Z.x - Z.dx) + 'px'; Z.geist.style.top = (Z.y - Z.dy) + 'px';
+        const unter = document.elementFromPoint(Z.x, Z.y), ziel = unter && unter.closest && unter.closest('#liste .card');
+        if (!ziel || ziel === Z.karte) return;
+        const karten = [...liste.querySelectorAll('.card')];
+        const nachher = karten.indexOf(ziel) > karten.indexOf(Z.karte);   // Kachel nimmt den Platz der Zielkachel ein
+        const vorher = positionen();
+        liste.insertBefore(Z.karte, nachher ? ziel.nextSibling : ziel);
+        gleiten(vorher);
+      }
+      function rollen(){            // am oberen/unteren Rand rollt die Seite mit
+        if (!Z || !Z.aktiv) return;
+        const h = innerHeight, rand = 70;
+        const v = Z.y < rand ? -(rand - Z.y) / 4 : (Z.y > h - rand ? (Z.y - (h - rand)) / 4 : 0);
+        if (v){ scrollBy(0, v); bewegen(); }
+        Z.rollen = requestAnimationFrame(rollen);
+      }
+      function ende(abbruch){
+        if (!Z) return;
+        clearTimeout(Z.timer); cancelAnimationFrame(Z.rollen);
+        Z.karte.classList.remove('halten');
+        if (Z.aktiv){
+          const g = Z.geist, c = Z.karte, r = c.getBoundingClientRect();
+          klickWeg = true; setTimeout(() => klickWeg = false, 400);
+          document.documentElement.classList.remove('zieht');
+          const fertig = () => { g.remove(); c.classList.remove('platzhalter'); };
+          const a = g.animate([{ left:g.style.left, top:g.style.top }, { left:r.left + 'px', top:r.top + 'px', transform:'none' }], { duration:180, easing:'ease-out' });
+          a.onfinish = fertig; setTimeout(fertig, 260);
+          if (!abbruch) sortSpeichern();
+        }
+        Z = null;
+      }
+      liste.addEventListener('pointerdown', e => {
+        const c = e.target.closest('.card'); if (!c || Z || e.button > 0) return;
+        Z = { karte:c, id:e.pointerId, x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, aktiv:false, maus:e.pointerType === 'mouse' };
+        if (!Z.maus){             // Finger: erst kurz halten, sonst ist es normales Rollen
+          c.classList.add('halten');
+          Z.timer = setTimeout(() => { if (Z && !Z.aktiv){ start(); Z.rollen = requestAnimationFrame(rollen); } }, HALTEN);
+        }
+      });
+      addEventListener('pointermove', e => {
+        if (!Z || e.pointerId !== Z.id) return;
+        Z.x = e.clientX; Z.y = e.clientY;
+        if (!Z.aktiv){
+          const weg = Math.hypot(Z.x - Z.x0, Z.y - Z.y0);
+          if (Z.maus && weg > SCHWELLE){ start(); Z.rollen = requestAnimationFrame(rollen); }
+          else if (!Z.maus && weg > 10){ clearTimeout(Z.timer); Z.karte.classList.remove('halten'); Z = null; }   // Finger rollt die Seite
+          return;
+        }
+        e.preventDefault(); bewegen();
+      }, { passive:false });
+      addEventListener('pointerup', e => { if (Z && e.pointerId === Z.id) ende(false); });
+      addEventListener('pointercancel', e => { if (Z && e.pointerId === Z.id){ if (Z.aktiv) ende(false); else ende(true); } });
+      // Während des Ziehens darf die Seite nicht rollen (iPad)
+      addEventListener('touchmove', e => { if (Z && Z.aktiv) e.preventDefault(); }, { passive:false });
+      liste.addEventListener('click', e => { if (klickWeg){ e.preventDefault(); e.stopPropagation(); } }, true);
+      liste.addEventListener('dragstart', e => e.preventDefault());
+      liste.addEventListener('contextmenu', e => { if (Z || klickWeg) e.preventDefault(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && Z && Z.aktiv){ ende(true); zeigen(); } });
+    })();
+
     async function versuch(pw, merken){
       const knopf = document.getElementById('los'), fehler = document.getElementById('fehler');
       knopf.disabled = true; knopf.textContent = '⏳ Öffne …'; fehler.textContent = '';

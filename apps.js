@@ -118,6 +118,20 @@ window.APPS = [
     datum: "2026-12-07"
   },
   {
+    id: "kopf-augenmaus",
+    privat: 1,   // Wunsch Nutzer 21.12.2026: Kopie des Kopf-Keyboards zum Ausprobieren der Maussteuerung mit den Augen
+    version: 1, update: "2026-12-21", neu: "Erste Version – Kopie des Kopf-Keyboards mit 👀 Augen-Maus (Zeiger folgt dem Blick, Einmessen mit 9 Punkten).",
+    zaehler: "/kopf-augenmaus/",
+    titel: "Kopf-Keyboard – Augen-Maus",
+    kurz: "Private Kopie des Kopf-Keyboards: die Maus lässt sich zusätzlich mit den Augen steuern. Ohne Freischaltung.",
+    link: "https://pati2018.github.io/kopf-augenmaus/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/kopf-augenmaus",
+    kategorie: "Musik",
+    symbol: "👀",
+    bild: "kopf-augenmaus/icons/kk-icon-192.png",
+    datum: "2026-12-21"
+  },
+  {
     id: "kopf-webinar1",
     privat: 1,   // Wunsch Nutzer 13.12.2026: Kopie des Kopf-Keyboards, um die Verbesserungsvorschläge aus Webinar 1 erst privat auszuprobieren
     version: 8, update: "2026-12-20", neu: "⏳ Beim Start von Kopf oder Augen zeigt ein großes rotes Feld: bitte kurz warten, die Gesichtserkennung lädt.",

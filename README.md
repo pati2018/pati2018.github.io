@@ -39,6 +39,7 @@ Speichern, committen – nach ca. einer Minute ist die App auf der Seite.
 |---|---|
 | `whacker-band/` | SoundWhacker Band – fünf animierte Figuren mit SoundWhackern (Vorspielen, Mitspielen, Lieder einspielen); Klänge aus `../tischharfe/klaenge/`, Lieder aus `../tischharfe/lieder.js` |
 | `band-kopf/` | Kopf-Keyboard (früher „SoundWhacker Band Kopfsteuerung“) – schwarz-weiße Klaviatur statt Figuren, Einstell-Hauptseite (Lied/Akkorde – seit 08.12.2026 ohne Improvisieren), Spielen per Kopfbewegung; nutzt Klänge/Lieder der Tischharfe |
+| `kopf-augenmaus/` | Kopf-Keyboard – Augen-Maus – private Kopie des Kopf-Keyboards mit Maussteuerung auch per Blick (👀 Augen-Maus, Einmessen mit 9 Punkten), ohne Freischaltung; Backing-Tracks aus `band-kopf/backing/` |
 | `kopf-webinar1/` | Kopf-Keyboard – Kopie 13.12.2026 Webinar 1 – private Kopie des Kopf-Keyboards zum Ausprobieren der Webinar-Vorschläge, ohne Freischaltung; Backing-Tracks aus `band-kopf/backing/` |
 | `kopf-einstellungen/` | Kopf-Keyboard mit Einstellungen – private Kopie des Kopf-Keyboards (12.12.2026) mit Lied/Akkorde einspielen und Meine Lieder, ohne Freischaltung; Backing-Tracks aus `band-kopf/backing/` |
 | `kopf-steuerung/` | Kopf-Keyboard – mit Kopfsteuerung – Kopie des Kopf-Keyboards (09.12.2026), hier entsteht die Bedienung ganz ohne Hände (Menüs per Kopf-Zeiger); Backing-Tracks aus `band-kopf/backing/` |

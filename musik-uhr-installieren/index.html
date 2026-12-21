@@ -74,7 +74,7 @@
 <main>
   <a class="zurueck" href="/privat/">← Mein privater Bereich</a>
   <h1>⌚ Musik-Uhr aufspielen</h1>
-  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06) direkt hier im Browser aufspielen – ganz ohne Arduino. Zwei Programme stehen zur Wahl.</p>
+  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06) direkt hier im Browser aufspielen – ganz ohne Arduino. Drei Programme stehen zur Wahl.</p>
 
   <section class="karte warnung" id="keinBrowser" hidden>
     <h2>⚠ Dieser Browser kann das nicht</h2>
@@ -100,6 +100,8 @@
         <div><b>🧭 Musikkompass-Uhr</b><span>Arm heben und senken = Töne. Für die App Musikkompass.</span><span class="klein" id="v-kompass"></span></div></label>
       <label><input type="radio" name="prog" value="sw">
         <div><b>👆 SoundWhacker-Uhr</b><span>Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
+      <label><input type="radio" name="prog" value="maus">
+        <div><b>🖱 Uhr-Maus</b><span>Arm bewegen = Mauszeiger (hoch, runter, links, rechts, schräg). Stillhalten = Klick. Dazu Ziffernblatt mit Wecker und Diktieren für Windows.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
   </section>
 
@@ -135,7 +137,17 @@
             <li><b>„Alle 5“</b>: 5 runde Knöpfe wie die 5 auf einem Würfel (oben links SW 1, oben rechts SW 2, Mitte SW 3, unten links SW 4, unten rechts SW 5). Zwei Finger gleichzeitig gehen.</li></ul>
         Dann „Fertig“. Das gilt sofort – kein Neustart und kein neues Koppeln.</li>
     </ol>
-    <p class="klein">Einmessung (Musikkompass) und Nummer/Farbe (SoundWhacker) bleiben beim Aufspielen gespeichert. Du kannst jederzeit zwischen den beiden Programmen wechseln.</p>
+    <ol class="schritte" data-prog="maus" hidden>
+      <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
+      <li>Beim allerersten Start kommt das <b>Einrichten</b>: Arm nach vorne strecken und ruhig halten (3 – 2 – 1), dann den Arm nach oben heben und ruhig halten. Fertig.</li>
+      <li><b>Koppeln</b> (nur beim ersten Mal): am PC unter Bluetooth, am iPad unter <b>Einstellungen → Bluetooth</b> die <b>„Uhr-Maus-…“</b> wählen. Am iPhone zusätzlich <b>Bedienungshilfen → Tippen → AssistiveTouch</b> einschalten.</li>
+      <li><b>Arm bewegen</b> = Zeiger bewegen. <b>Stillhalten</b>, bis der gelbe Ring voll ist = Klick.</li>
+      <li><b>Kurz tippen</b> = zwischen Ziffernblatt (Maus aus) und Maus wechseln. <b>Lange tippen</b> (1 Sekunde) = Diktieren bei Windows ein/aus.</li>
+      <li><b>Einstellungen</b>: im Maus-Bildschirm das Zahnrad oben rechts 2 Sekunden halten (Verweilzeit, Tempo, Ruhe, Klick an/aus, Uhrzeit, Einrichten).<br>
+        <b>Wecker</b>: auf dem Ziffernblatt die Glocke oben rechts 2 Sekunden halten.</li>
+      <li><b>Uhrzeit</b>: stellt sich mit iPad/iPhone von selbst. Mit Windows einmal in den Einstellungen unter „Uhrzeit“ stellen.</li>
+    </ol>
+    <p class="klein">Einmessung (Musikkompass) und Nummer/Farbe (SoundWhacker) bleiben beim Aufspielen gespeichert. Du kannst jederzeit zwischen den Programmen wechseln.</p>
     <p class="klein"><b>Uhr verbindet sich nicht mehr?</b> Das kann nach einem Wechsel passieren. Am iPad unter Bluetooth beim Namen der Uhr auf ⓘ tippen → „Dieses Gerät ignorieren“ und dann neu koppeln.</p>
   </section>
 
@@ -153,7 +165,7 @@
     <h2>Gut zu wissen</h2>
     <ul>
       <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert. Einmessung und Nummer bleiben gespeichert.</li>
-      <li>Am iPad erscheint jedes Programm als eigenes Gerät: „Musikkompass Uhr“ bzw. „SoundWhacker Uhr-…“.</li>
+      <li>Am iPad erscheint jedes Programm als eigenes Gerät: „Musikkompass Uhr“, „SoundWhacker Uhr-…“ bzw. „Uhr-Maus-…“.</li>
       <li>Es geht nur mit dieser Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher). Andere Geräte, z. B. SoundWhacker, erkennt die Seite und bricht ab.</li>
       <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
       <li>Der Code wird nur in diesem Browser gespeichert. Beim nächsten Besuch muss man ihn nicht neu eingeben.</li>
@@ -180,6 +192,7 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
 const PROGRAMME = {
   kompass: { name: 'Musikkompass-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/musikkompass-v3.enc' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
+  maus:    { name: 'Uhr-Maus', version: 1, datum: '21.12.2026', datei: 'firmware/uhrmaus-v1.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.
 // Ohne den richtigen Code kann der Browser sie nicht lesen. Der Code steht nirgends im Quelltext.

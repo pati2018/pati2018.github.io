@@ -101,7 +101,7 @@
       <label><input type="radio" name="prog" value="sw">
         <div><b>👆 SoundWhacker-Uhr</b><span>Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
-        <div><b>🖱 Uhr-Maus</b><span>Arm bewegen = Mauszeiger (hoch, runter, links, rechts, schräg). Stillhalten = Klick. Dazu Ziffernblatt mit Wecker und Diktieren für Windows.</span><span class="klein" id="v-maus"></span></div></label>
+        <div><b>🖱 Uhr-Maus</b><span>Arm bewegen = Mauszeiger (hoch, runter, links, rechts, schräg). Stillhalten = Klick. Dazu große Digitaluhr mit Wecker und Diktieren für Windows.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
   </section>
 
@@ -142,9 +142,9 @@
       <li>Beim allerersten Start kommt das <b>Einrichten</b>: Arm nach vorne strecken und ruhig halten (3 – 2 – 1), dann den Arm nach oben heben und ruhig halten. Fertig.</li>
       <li><b>Koppeln</b> (nur beim ersten Mal): am PC unter Bluetooth, am iPad unter <b>Einstellungen → Bluetooth</b> die <b>„Uhr-Maus-…“</b> wählen. Am iPhone zusätzlich <b>Bedienungshilfen → Tippen → AssistiveTouch</b> einschalten.</li>
       <li><b>Arm bewegen</b> = Zeiger bewegen. <b>Stillhalten</b>, bis der gelbe Ring voll ist = Klick.</li>
-      <li><b>Kurz tippen</b> = zwischen Ziffernblatt (Maus aus) und Maus wechseln. <b>Lange tippen</b> (1 Sekunde) = Diktieren bei Windows ein/aus.</li>
+      <li><b>Kurz tippen</b> = zwischen großer Uhrzeit (Maus aus) und Maus wechseln. <b>Lange tippen</b> (1 Sekunde) = Diktieren bei Windows ein/aus.</li>
       <li><b>Einstellungen</b>: im Maus-Bildschirm das Zahnrad oben rechts 2 Sekunden halten (Verweilzeit, Tempo, Ruhe, Klick an/aus, Uhrzeit, Einrichten).<br>
-        <b>Wecker</b>: auf dem Ziffernblatt die Glocke oben rechts 2 Sekunden halten.</li>
+        <b>Wecker</b>: auf der Uhr-Anzeige die Glocke oben rechts 2 Sekunden halten.</li>
       <li><b>Uhrzeit</b>: stellt sich mit iPad/iPhone von selbst. Mit Windows einmal in den Einstellungen unter „Uhrzeit“ stellen.</li>
     </ol>
     <p class="klein">Einmessung (Musikkompass) und Nummer/Farbe (SoundWhacker) bleiben beim Aufspielen gespeichert. Du kannst jederzeit zwischen den Programmen wechseln.</p>
@@ -192,7 +192,7 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
 const PROGRAMME = {
   kompass: { name: 'Musikkompass-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/musikkompass-v3.enc' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
-  maus:    { name: 'Uhr-Maus', version: 1, datum: '21.12.2026', datei: 'firmware/uhrmaus-v1.enc' },
+  maus:    { name: 'Uhr-Maus', version: 2, datum: '21.12.2026', datei: 'firmware/uhrmaus-v2.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.
 // Ohne den richtigen Code kann der Browser sie nicht lesen. Der Code steht nirgends im Quelltext.

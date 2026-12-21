@@ -21,6 +21,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 
 ## Apps
 
+### 📟 M5Stack StickS3 (`link: /m5-sticks3/`, 21.12.2026)
+- Steckbrief (Wunsch Nutzer): Eckdaten (BMI270 Beschleunigung+Gyro, 250 mAh), Kauflink OpenELAB, 13 Prüfberichte von OpenELAB (CE, RED, EN 62368, EN 301 489, EN 300 328 BLE/WLAN, EN 62479, IEC 62133, UN38.3, MSDS …) + M5Stack-Zertifikate K150 (CE, RoHS, WEEE, FCC, MIC), HAT2-Pins für Body-Touch, Hinweis Batteriegesetz. Karte in `EXTRA`, `noindex`.
+
 ### 📋 Soundwhacker: CE und Konformität (`link: /soundwhacker-konformitaet/`, 21.12.2026)
 - Wunsch Nutzer: Unterlagen fürs CE-Kennzeichen der SoundWhacker (Funkmodul jetzt Original Espressif ESP32-C3-MINI-1 statt Super Mini; SoundWhacker melden sich je einzeln als BLE-Tastatur, kein WLAN). Links zu Espressif-PDFs, Abschnitt M5Stack StopWatch, Link zum Claude-Doc „EU-Konformitätserklärung Soundwhacker“ (Normen EN IEC 62368-1, EN 62479, EN 301 489-1/-17, EN 300 328, EN IEC 63000; BLE 7,82 dBm EIRP), Abhak-Liste (localStorage `sw-chk`). Karte in `EXTRA`, `noindex`, nicht verschlüsselt.
 

@@ -97,9 +97,11 @@
     <h2>1. Welche Software?</h2>
     <div class="wahl" role="radiogroup" aria-label="Welche Software soll auf die Uhr?">
       <label><input type="radio" name="prog" value="kompass" checked>
-        <div><b>🧭 MotionWatch</b><span>Arm heben und senken = Töne. Für die App Musikkompass.</span><span class="klein" id="v-kompass"></span></div></label>
+        <div><b>🧭 MotionWatch-waveshare</b><span>Für die Waveshare-Uhr: Arm heben und senken = Töne. Für die App Musikkompass. (Hieß früher „Musikkompass-Uhr“.)</span><span class="klein" id="v-kompass"></span></div></label>
+      <label><input type="radio" name="prog" value="mwtw">
+        <div><b>🧭 MotionWatch-twatch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Arm heben und senken = Töne. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-mwtw"></span></div></label>
       <label><input type="radio" name="prog" value="sw">
-        <div><b>👆 SoundWhacker-Uhr</b><span>Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
+        <div><b>👆 SoundWhacker-Uhr</b><span>Für die Waveshare-Uhr: Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
       <label><input type="radio" name="prog" value="swtw">
         <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
@@ -127,8 +129,15 @@
     <ol class="schritte" data-prog="kompass">
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
       <li>Beim allerersten Start kommt das <b>Einmessen</b>: Arm locker hängen lassen → antippen, Arm hochheben → antippen.</li>
-      <li>Am iPad: <b>Einstellungen → Bluetooth → „Musikkompass Uhr“</b> koppeln (nur beim ersten Mal).</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „MotionWatch-waveshare“</b> koppeln (nur beim ersten Mal). Bis Version 3 hieß die Uhr „Musikkompass Uhr“ – klappt die alte Kopplung nicht mehr: dort auf ⓘ → „Dieses Gerät ignorieren“ und neu koppeln.</li>
       <li>Den <a href="/motion-watch/">Musikkompass</a> öffnen und den Arm bewegen.</li>
+    </ol>
+    <ol class="schritte" data-prog="mwtw" hidden>
+      <li>Die T-Watch startet neu. Ist der Bildschirm schwarz: die <b>Taste an der Seite</b> kurz drücken.</li>
+      <li>Beim allerersten Start kommt das <b>Einmessen</b>: Arm locker hängen lassen → antippen, Arm hochheben → antippen.</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „MotionWatch-twatch“</b> koppeln (nur beim ersten Mal).</li>
+      <li>Den <a href="/motion-watch/">Musikkompass</a> öffnen und den Arm bewegen.</li>
+      <li>Bitte sag Bescheid, ob Bild, Farben, Touch und Armbewegung stimmen – diese Fassung ist noch nicht an einer echten T-Watch getestet.</li>
     </ol>
     <ol class="schritte" data-prog="sw" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
@@ -175,7 +184,7 @@
     <h2>Gut zu wissen</h2>
     <ul>
       <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert. Einmessung und Nummer bleiben gespeichert.</li>
-      <li>Am iPad erscheint jedes Programm als eigenes Gerät: „Musikkompass Uhr“, „SoundWhacker Uhr-…“ bzw. „Uhr-Maus-…“.</li>
+      <li>Am iPad erscheint jedes Programm als eigenes Gerät: „MotionWatch-waveshare“ bzw. „MotionWatch-twatch“, „SoundWhacker Uhr-…“ und „Uhr-Maus-…“.</li>
       <li>Es geht nur mit diesen Uhren: Waveshare-Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher) und LILYGO T-Watch 2020 V3 (Chip <b>ESP32</b>). Passt die Uhr nicht zum gewählten Programm, erkennt die Seite das und bricht ab.</li>
       <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
       <li>Der Code wird nur in diesem Browser gespeichert. Beim nächsten Besuch muss man ihn nicht neu eingeben.</li>
@@ -201,7 +210,8 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
   { datei: 'app.bin',        adresse: 0x10000 },
 ];
 const PROGRAMME = {
-  kompass: { name: 'MotionWatch', version: 3, datum: '20.12.2026', datei: 'firmware/musikkompass-v3.enc' },
+  kompass: { name: 'MotionWatch-waveshare', version: 4, datum: '23.12.2026', datei: 'firmware/motionwatch-waveshare-v4.enc' },
+  mwtw:    { name: 'MotionWatch-twatch', version: 1, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v1.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 1, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v1.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },

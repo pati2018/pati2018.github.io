@@ -194,7 +194,7 @@ pre.code{white-space:pre-wrap;background:#0c1024;color:#e6e9ff;padding:12px;bord
   <div class="karte tabelleBox"><table>
    <tbody>
     <tr><th>Verantwortlicher</th><td>Patrick Schäfer, Limbacher Weg 12, 66459 Kirkel, soundwhackers@gmail.com</td></tr>
-    <tr><th>Tätigkeit</th><td>Verkauf und Lizenzierung der Uhr-Software (Musikkompass-Uhr, SoundWhacker-Uhr)</td></tr>
+    <tr><th>Tätigkeit</th><td>Verkauf und Lizenzierung der Uhr-Software (MotionWatch-waveshare, SoundWhacker-Uhr)</td></tr>
     <tr><th>Zweck</th><td>Lizenz freischalten, Neu-Installation, Hilfe bei Problemen, Erstattungen berücksichtigen</td></tr>
     <tr><th>Rechtsgrundlage</th><td>Art. 6 Abs. 1 lit. b DSGVO (Vertrag); Bremse gegen Durchprobieren: lit. f (Schutz vor Missbrauch)</td></tr>
     <tr><th>Betroffene</th><td>Käuferinnen und Käufer der Software</td></tr>
@@ -227,7 +227,7 @@ pre.code{white-space:pre-wrap;background:#0c1024;color:#e6e9ff;padding:12px;bord
   <h3>B. Digistore24</h3>
   <ol>
    <li>Verkäufer-Konto anlegen und Auszahlung/Steuerdaten ausfüllen.</li>
-   <li>Zwei Produkte anlegen (Typ: digitales Produkt / Software): <b>SoundWhacker-Uhr</b> und <b>Musikkompass-Uhr</b>, Preis festlegen, Mengenauswahl erlauben.</li>
+   <li>Zwei Produkte anlegen (Typ: digitales Produkt / Software): <b>SoundWhacker-Uhr</b> und <b>MotionWatch-waveshare</b>, Preis festlegen, Mengenauswahl erlauben.</li>
    <li>Danke-Seite je Produkt: <code>https://pati2018.github.io/uhr-shop/danke/?programm=sw</code> bzw. <code>…?programm=kompass</code>. Wenn möglich nur die Bestellnummer übergeben, keine E-Mail.</li>
    <li><b>Einstellungen → Integrationen (IPN) → Neue Verbindung → Generic</b>: IPN-URL = Worker-Adresse + <code>/ipn</code>, IPN-Passwort = <code>IPN_PASSPHRASE</code>, Ereignisse: Zahlung, Erstattung, Rückbuchung. Mit „Verbindung testen“ prüfen.</li>
    <li>Hier im Reiter <b>⚙ Einstellungen</b> je Uhr eintragen: Produkt-ID, Bestell-Link, Preis.</li>
@@ -252,7 +252,7 @@ pre.code{white-space:pre-wrap;background:#0c1024;color:#e6e9ff;padding:12px;bord
 <script>
 const W = window.UHR_KONFIG.WORKER_URL;
 const $ = id => document.getElementById(id);
-const NAMEN = { sw: 'SoundWhacker-Uhr', kompass: 'Musikkompass-Uhr', '': '–' };
+const NAMEN = { sw: 'SoundWhacker-Uhr', kompass: 'MotionWatch-waveshare', '': '–' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const euro = n => (n || 0).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 const datum = d => d ? new Date(d).toLocaleDateString('de-DE') : '–';
@@ -331,7 +331,7 @@ async function detail(id){
 }
 $('neuHand').onclick = () => {
   $('detailInhalt').innerHTML = `<h2>Lizenz von Hand</h2><p class="klein">Für Schulen, Tests oder Geschenke – ohne Kauf. Die Nummer gibst du dem Empfänger.</p>
-   <div class="feld"><label for="hP">Uhr</label><select id="hP"><option value="sw">SoundWhacker-Uhr</option><option value="kompass">Musikkompass-Uhr</option></select></div>
+   <div class="feld"><label for="hP">Uhr</label><select id="hP"><option value="sw">SoundWhacker-Uhr</option><option value="kompass">MotionWatch-waveshare</option></select></div>
    <div class="feld"><label for="hM">Anzahl Uhren</label><input id="hM" type="number" min="1" max="50" value="1"></div>
    <div class="feld"><label for="hN">Notiz (ohne Namen)</label><input id="hN" maxlength="120" placeholder="z. B. Test, Schule A"></div>
    <button class="btn" id="hLos" type="button">Anlegen</button><p class="meldung" id="hMeld"></p>`;

@@ -7,7 +7,7 @@ window.UHR_KONFIG = {
   standard: {
     kontakt: 'soundwhackers@gmail.com',
     programme: {
-      kompass: { name: 'Musikkompass-Uhr', preis: '', digistoreLink: '', openelabLink: 'https://openelab.de/search?q=ESP32-S3-Touch-AMOLED-2.06', video: '', aktiv: true },
+      kompass: { name: 'MotionWatch-waveshare', preis: '', digistoreLink: '', openelabLink: 'https://openelab.de/search?q=ESP32-S3-Touch-AMOLED-2.06', video: '', aktiv: true },
       sw:      { name: 'SoundWhacker-Uhr', preis: '', digistoreLink: '', openelabLink: 'https://openelab.de/search?q=ESP32-S3-Touch-AMOLED-2.06', video: '', aktiv: true },
     },
   },

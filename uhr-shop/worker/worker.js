@@ -1,6 +1,6 @@
 // ============================================================
 //  Uhr-Lizenz – kleiner Helfer bei Cloudflare (Worker)
-//  für den Verkauf der Uhr-Software (Musikkompass-Uhr, SoundWhacker-Uhr)
+//  für den Verkauf der Uhr-Software (MotionWatch-waveshare, SoundWhacker-Uhr)
 // ------------------------------------------------------------
 //  Aufgaben:
 //   1. Digistore24 meldet jede Zahlung / Erstattung   → POST /ipn
@@ -28,7 +28,7 @@ const PROGRAMME = ['kompass', 'sw'];
 const STANDARD = {
   kontakt: 'soundwhackers@gmail.com',
   programme: {
-    kompass: { name: 'Musikkompass-Uhr', preis: '', digistoreLink: '', digistoreProdukt: '', openelabLink: '', video: '', aktiv: true },
+    kompass: { name: 'MotionWatch-waveshare', preis: '', digistoreLink: '', digistoreProdukt: '', openelabLink: '', video: '', aktiv: true },
     sw:      { name: 'SoundWhacker-Uhr', preis: '', digistoreLink: '', digistoreProdukt: '', openelabLink: '', video: '', aktiv: true },
   },
 };

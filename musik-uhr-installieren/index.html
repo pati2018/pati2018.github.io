@@ -137,6 +137,7 @@
       <li>Beim allerersten Start kommt das <b>Einmessen</b>: Arm locker hängen lassen → antippen, Arm hochheben → antippen.</li>
       <li>Am iPad: <b>Einstellungen → Bluetooth → „MotionWatch-twatch“</b> koppeln (nur beim ersten Mal).</li>
       <li>Den <a href="/motion-watch/">Musikkompass</a> öffnen und den Arm bewegen.</li>
+      <li><b>Laden:</b> Am USB-Kabel zeigt die Uhr oben einen grünen Blitz ⚡ und die Prozentzahl in Grün. Sie lädt schonend mit etwa 300 mA – ein leerer Akku braucht rund 2 Stunden.</li>
       <li>Bitte sag Bescheid, ob Bild, Farben, Touch und Armbewegung stimmen – diese Fassung ist noch nicht an einer echten T-Watch getestet.</li>
     </ol>
     <ol class="schritte" data-prog="sw" hidden>
@@ -153,6 +154,7 @@
       <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker Uhr-…“</b> koppeln (nur beim ersten Mal). Die zwei Zeichen am Ende sind die Kennung dieser Uhr – sie steht auch in den Einstellungen der Uhr.</li>
       <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt.</li>
       <li><b>Einstellen:</b> das <b>Zahnrad oben rechts 2 Sekunden halten</b> → „1 SW“ (Nummer, Farbe) oder „Alle 5“ (5 Knöpfe wie auf einem Würfel) → „Fertig“.</li>
+      <li><b>Laden:</b> Am USB-Kabel zeigt die Uhr oben einen grünen Blitz ⚡ und die Prozentzahl in Grün. Sie lädt schonend mit etwa 300 mA – ein leerer Akku braucht rund 2 Stunden.</li>
       <li>Bitte sag Bescheid, ob Bild, Farben und Touch stimmen – diese Fassung ist noch nicht an einer echten T-Watch getestet.</li>
     </ol>
     <ol class="schritte" data-prog="maus" hidden>
@@ -211,9 +213,9 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
 ];
 const PROGRAMME = {
   kompass: { name: 'MotionWatch-waveshare', version: 4, datum: '23.12.2026', datei: 'firmware/motionwatch-waveshare-v4.enc' },
-  mwtw:    { name: 'MotionWatch-twatch', version: 1, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v1.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
+  mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
-  swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 1, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v1.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
+  swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Musik-Uhr aufspielen</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Software für die Musik-Uhr (Waveshare ESP32-S3-Touch-AMOLED-2.06) direkt im Browser aufspielen – ohne Arduino.">
+<meta name="description" content="Software für die Musik-Uhr (Waveshare ESP32-S3-Touch-AMOLED-2.06 oder LILYGO T-Watch 2020 V3) direkt im Browser aufspielen – ohne Arduino.">
 <meta name="theme-color" content="#141a33">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -74,7 +74,7 @@
 <main>
   <a class="zurueck" href="/privat/">← Mein privater Bereich</a>
   <h1>⌚ Musik-Uhr aufspielen</h1>
-  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06) direkt hier im Browser aufspielen – ganz ohne Arduino. Drei Programme stehen zur Wahl.</p>
+  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06) und die LILYGO T-Watch 2020 V3 direkt hier im Browser aufspielen – ganz ohne Arduino. Vier Programme stehen zur Wahl.</p>
 
   <section class="karte warnung" id="keinBrowser" hidden>
     <h2>⚠ Dieser Browser kann das nicht</h2>
@@ -97,9 +97,11 @@
     <h2>1. Welche Software?</h2>
     <div class="wahl" role="radiogroup" aria-label="Welche Software soll auf die Uhr?">
       <label><input type="radio" name="prog" value="kompass" checked>
-        <div><b>🧭 Musikkompass-Uhr</b><span>Arm heben und senken = Töne. Für die App Musikkompass.</span><span class="klein" id="v-kompass"></span></div></label>
+        <div><b>🧭 MotionWatch</b><span>Arm heben und senken = Töne. Für die App Musikkompass.</span><span class="klein" id="v-kompass"></span></div></label>
       <label><input type="radio" name="prog" value="sw">
         <div><b>👆 SoundWhacker-Uhr</b><span>Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
+      <label><input type="radio" name="prog" value="swtw">
+        <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
         <div><b>🖱 Uhr-Maus</b><span>Das Display ist ein Touchpad: mit dem Finger streichen = Mauszeiger, kurz tippen = Klick, rechts scrollen. Dazu große Digitaluhr mit Datum und Wecker.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
@@ -111,7 +113,7 @@
       <li>Die Uhr mit einem <b>USB-C-Kabel</b> an den PC anschließen. Das Kabel muss Daten übertragen – nicht jedes Ladekabel kann das.</li>
       <li>Ist die <b>Arduino IDE</b> offen? Dann den seriellen Monitor schließen (oder Arduino ganz beenden).</li>
       <li>Unten auf den gelben Knopf <b>„… aufspielen“</b> klicken.</li>
-      <li>Im Fenster des Browsers die Uhr auswählen (z. B. <b>„USB JTAG/serial debug unit“</b> oder „ESP32-S3“) und <b>„Verbinden“</b> klicken.</li>
+      <li>Im Fenster des Browsers die Uhr auswählen (Waveshare z. B. <b>„USB JTAG/serial debug unit“</b> oder „ESP32-S3“, T-Watch z. B. <b>„CP2104 USB to UART“</b> oder „USB Single Serial“) und <b>„Verbinden“</b> klicken.</li>
       <li>Warten, bis der Balken voll ist (etwa eine Minute). Die Uhr startet dann von selbst neu.</li>
     </ol>
     <button id="los" type="button">⚡ Uhr-Software aufspielen</button>
@@ -137,6 +139,13 @@
             <li><b>„Alle 5“</b>: 5 runde Knöpfe wie die 5 auf einem Würfel (oben links SW 1, oben rechts SW 2, Mitte SW 3, unten links SW 4, unten rechts SW 5). Zwei Finger gleichzeitig gehen.</li></ul>
         Dann „Fertig“. Das gilt sofort – kein Neustart und kein neues Koppeln.</li>
     </ol>
+    <ol class="schritte" data-prog="swtw" hidden>
+      <li>Die T-Watch startet neu. Ist der Bildschirm schwarz: die <b>Taste an der Seite</b> kurz drücken.</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker Uhr-…“</b> koppeln (nur beim ersten Mal). Die zwei Zeichen am Ende sind die Kennung dieser Uhr – sie steht auch in den Einstellungen der Uhr.</li>
+      <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt.</li>
+      <li><b>Einstellen:</b> das <b>Zahnrad oben rechts 2 Sekunden halten</b> → „1 SW“ (Nummer, Farbe) oder „Alle 5“ (5 Knöpfe wie auf einem Würfel) → „Fertig“.</li>
+      <li>Bitte sag Bescheid, ob Bild, Farben und Touch stimmen – diese Fassung ist noch nicht an einer echten T-Watch getestet.</li>
+    </ol>
     <ol class="schritte" data-prog="maus" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
       <li><b>Koppeln</b> (nur beim ersten Mal): am PC unter Bluetooth, am iPad unter <b>Einstellungen → Bluetooth</b> die <b>„Uhr-Maus-…“</b> wählen. Am iPhone zusätzlich <b>Bedienungshilfen → Tippen → AssistiveTouch</b> einschalten.</li>
@@ -147,7 +156,7 @@
         <b>Wecker</b>: auf der Uhr-Anzeige die Glocke oben rechts 2 Sekunden halten.</li>
       <li><b>Uhrzeit und Datum</b>: stellen sich mit iPad/iPhone von selbst. Mit Windows einmal in den Einstellungen unter „Uhrzeit“ Stunde, Minute, Tag, Monat und Jahr stellen.</li>
     </ol>
-    <p class="klein">Einmessung (Musikkompass) und Nummer/Farbe (SoundWhacker) bleiben beim Aufspielen gespeichert. Du kannst jederzeit zwischen den Programmen wechseln.</p>
+    <p class="klein">Einmessung (MotionWatch) und Nummer/Farbe (SoundWhacker) bleiben beim Aufspielen gespeichert. Du kannst jederzeit zwischen den Programmen wechseln.</p>
     <p class="klein"><b>Uhr verbindet sich nicht mehr?</b> Das kann nach einem Wechsel passieren. Am iPad unter Bluetooth beim Namen der Uhr auf ⓘ tippen → „Dieses Gerät ignorieren“ und dann neu koppeln.</p>
   </section>
 
@@ -156,8 +165,9 @@
     <ul>
       <li><b>Uhr erscheint nicht in der Liste:</b> anderes USB-Kabel nehmen (Datenkabel) oder einen anderen USB-Anschluss am PC.</li>
       <li><b>„Anschluss ist belegt“:</b> Arduino IDE (seriellen Monitor) oder ein anderes Programm, das die Uhr benutzt, schließen. Dann nochmal klicken.</li>
-      <li><b>Uhr antwortet nicht:</b> Die Uhr in den Lade-Modus bringen: die Taste <b>BOOT</b> gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
-      <li><b>Windows findet kein Gerät:</b> Windows 10 und 11 brauchen keinen Treiber. Bei älteren Windows-Versionen einmal die Arduino IDE mit dem Board-Paket „esp32“ installieren.</li>
+      <li><b>T-Watch antwortet nicht:</b> Die Uhr mit der Taste an der Seite einschalten – ausgeschaltet kann sie keine Software bekommen. Dann nochmal klicken.</li>
+      <li><b>Waveshare-Uhr antwortet nicht:</b> Die Uhr in den Lade-Modus bringen: die Taste <b>BOOT</b> gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
+      <li><b>Windows findet kein Gerät:</b> Die Waveshare-Uhr braucht unter Windows 10 und 11 keinen Treiber. Die T-Watch hat einen USB-Wandler (CP2104 oder CH9102) – den Treiber holt Windows meist von selbst; sonst beim Hersteller Silicon Labs bzw. WCH laden. Bei älteren Windows-Versionen einmal die Arduino IDE mit dem Board-Paket „esp32“ installieren.</li>
     </ul>
   </section>
 
@@ -166,7 +176,7 @@
     <ul>
       <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert. Einmessung und Nummer bleiben gespeichert.</li>
       <li>Am iPad erscheint jedes Programm als eigenes Gerät: „Musikkompass Uhr“, „SoundWhacker Uhr-…“ bzw. „Uhr-Maus-…“.</li>
-      <li>Es geht nur mit dieser Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher). Andere Geräte, z. B. SoundWhacker, erkennt die Seite und bricht ab.</li>
+      <li>Es geht nur mit diesen Uhren: Waveshare-Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher) und LILYGO T-Watch 2020 V3 (Chip <b>ESP32</b>). Passt die Uhr nicht zum gewählten Programm, erkennt die Seite das und bricht ab.</li>
       <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
       <li>Der Code wird nur in diesem Browser gespeichert. Beim nächsten Besuch muss man ihn nicht neu eingeben.</li>
     </ul>
@@ -182,6 +192,7 @@
 import { ESPLoader, Transport } from './lib/esptool-js-0.7.1.js';
 
 // ===== Diese Software wird aufgespielt =====
+// chip/uhr: welche Uhr zum Programm gehört (Standard: Waveshare-Uhr mit ESP32-S3).
 // Bei jeder neuen Uhr-Version: Ordner firmware/<…>/ neu bauen (siehe privat/CLAUDE.md) und hier eintragen.
 const TEILE = [                              // Adressen wie in Arduino-ESP32 3.3.11 (ESP32-S3)
   { datei: 'bootloader.bin', adresse: 0x0 },
@@ -190,8 +201,9 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
   { datei: 'app.bin',        adresse: 0x10000 },
 ];
 const PROGRAMME = {
-  kompass: { name: 'Musikkompass-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/musikkompass-v3.enc' },
+  kompass: { name: 'MotionWatch', version: 3, datum: '20.12.2026', datei: 'firmware/musikkompass-v3.enc' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
+  swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 1, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v1.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.
@@ -314,7 +326,9 @@ los.addEventListener('click', async () => {
     zeige('Verbinde mit der Uhr …');
     transport = new Transport(port);
     // Eingebauter USB-Anschluss: Geschwindigkeit egal – gleiche Baudrate vermeidet ein Neu-Öffnen des Anschlusses
-    const esp = new ESPLoader({ transport, baudrate: 115200, romBaudrate: 115200, terminal, debugLogging: false });
+    // T-Watch (ESP32 mit USB-Seriell-Wandler): schneller übertragen, sonst dauert es mehrere Minuten
+    const tempo = FW.chip === 'ESP32' ? 460800 : 115200;
+    const esp = new ESPLoader({ transport, baudrate: tempo, romBaudrate: 115200, terminal, debugLogging: false });
     let chip;
     try{ chip = await esp.main(); }
     catch(e){
@@ -324,10 +338,10 @@ los.addEventListener('click', async () => {
     }
     log('Gefunden: ' + chip);
     const name = esp.chip && esp.chip.CHIP_NAME;
-    if(name !== 'ESP32-S3') throw new Error('FALSCH:' + (name || chip));
+    if(name !== (FW.chip || 'ESP32-S3')) throw new Error('FALSCH:' + (name || chip));
     const groesse = await esp.detectFlashSize().catch(() => undefined);
     log('Speicher: ' + (groesse || 'unbekannt'));
-    if(groesse && groesse !== '16MB' && groesse !== '32MB') throw new Error('SPEICHER:' + groesse);
+    if(!FW.chip && groesse && groesse !== '16MB' && groesse !== '32MB') throw new Error('SPEICHER:' + groesse);
 
     zeige('Software wird aufgespielt – bitte das Kabel nicht abziehen …');
     const gesamt = teile.reduce((s, t) => s + t.data.length, 0);
@@ -347,7 +361,7 @@ los.addEventListener('click', async () => {
   }catch(e){
     const m = String(e && e.message || e);
     log('FEHLER: ' + m);
-    if(m.startsWith('FALSCH:')) zeige(`Das ist nicht die Waveshare-Uhr – gefunden wurde ein ${m.slice(7)}. Bitte die Uhr anschließen.`, 'fehler');
+    if(m.startsWith('FALSCH:')) zeige(`Das ist nicht die ${FW.uhr || 'Waveshare-Uhr'} – gefunden wurde ein ${m.slice(7)}. Bitte die passende Uhr anschließen oder oben das richtige Programm wählen.`, 'fehler');
     else if(m.startsWith('SPEICHER:')) zeige(`Dieses Gerät hat nur ${m.slice(9)} Speicher – das ist nicht die Waveshare-Uhr mit 16 MB.`, 'fehler');
     else if(m.startsWith('BELEGT')) zeige('Der Anschluss ist belegt. Bitte Arduino (seriellen Monitor) schließen und nochmal klicken.', 'fehler');
     else if(m.startsWith('VERBINDUNG')) zeige('Die Uhr antwortet nicht. Bitte den Lade-Modus versuchen (siehe unten) und nochmal klicken.', 'fehler');

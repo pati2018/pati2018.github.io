@@ -1,10 +1,11 @@
 // Uhr-Software für die Installier-Seite verschlüsseln.
 // Aufruf:  CODE=<Code> node verschluesseln.js <Ordner mit bootloader.bin, partitions.bin, boot_app0.bin, app.bin> <Ziel.enc>
+// Für den älteren ESP32 (T-Watch 2020) liegt der Bootloader bei 0x1000: BOOT_ADR=0x1000 davor setzen.
 // Der Code steht NIE in einer Datei – nur in der Umgebungsvariable beim Aufruf.
 // Verfahren wie im privaten Bereich: PBKDF2-SHA256 (600 000 Runden) → AES-GCM 256.
 // Datei: "MUH1" | Salz (16) | IV (12) | verschlüsselt( Länge der Liste (4, LE) | Liste als JSON | alle Teile hintereinander )
 const fs = require('fs'), path = require('path'), c = require('crypto').webcrypto;
-const TEILE = [['bootloader.bin', 0x0], ['partitions.bin', 0x8000], ['boot_app0.bin', 0xe000], ['app.bin', 0x10000]];
+const TEILE = [['bootloader.bin', Number(process.env.BOOT_ADR || 0)], ['partitions.bin', 0x8000], ['boot_app0.bin', 0xe000], ['app.bin', 0x10000]];
 const code = String(process.env.CODE || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const [ordner, ziel] = process.argv.slice(2);
 if (!code || !ordner || !ziel) { console.error('CODE=… node verschluesseln.js <ordner> <ziel.enc>'); process.exit(1); }

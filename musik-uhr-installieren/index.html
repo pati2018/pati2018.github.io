@@ -105,7 +105,7 @@
       <label><input type="radio" name="prog" value="swtw">
         <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="swsw">
-        <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Bildschirm antippen = Ton, ein SW oder alle 5. Dazu spielen der blaue Seitenknopf (KEY B) und Body-Touch (beide Kontakte anfassen); der gelbe Knopf (KEY A) schaltet Body-Touch an und aus. Noch nicht an einer echten StopWatch getestet.</span><span class="klein" id="v-swsw"></span></div></label>
+        <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Bildschirm antippen = Ton, ein SW oder alle 5. Dazu spielen der blaue Seitenknopf (KEY B) und Body-Touch, eine Farb-LED leuchtet mit (beide Kontakte anfassen); der gelbe Knopf (KEY A) schaltet Body-Touch an und aus. Noch nicht an einer echten StopWatch getestet.</span><span class="klein" id="v-swsw"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
         <div><b>🖱 Uhr-Maus</b><span>Das Display ist ein Touchpad: mit dem Finger streichen = Mauszeiger, kurz tippen = Klick, rechts scrollen. Dazu große Digitaluhr mit Datum und Wecker.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
@@ -169,6 +169,9 @@
             <li>Kontakt 2 an <b>GND</b> (linke Leiste, unterste Buchse)</li>
             <li>Widerstand <b>10 MΩ</b> von <b>G4</b> nach <b>3V3</b> (linke Leiste, oberste Buchse)</li></ul>
         Dann den <b>gelben Knopf an der Seite (KEY A)</b> einmal drücken: großes blaues Schild „Body-Touch AN“ mit Messwert (frei ≈ 4095, beim Anfassen unter 3500). Nochmal drücken = AUS. Ohne Widerstand Body-Touch bitte <b>aus</b> lassen – sonst klingt die Uhr von selbst.</li>
+      <li><b>Farb-LED</b> (wie im SoundWhacker-Rohr – leuchtet in der SW-Farbe, solange gespielt wird): RGB-LED mit gemeinsamem Minus-Pol hinten anschließen, jede Farbe über einen Widerstand (z. B. 220 Ω):
+        <ul><li>Rot an <b>G5</b>, Grün an <b>G6</b>, Blau an <b>G7</b> (rechte Leiste, 3., 4. und 5. Buchse von oben)</li>
+            <li>Minus-Pol an <b>GND</b> (linke Leiste, unterste Buchse – zusammen mit dem Body-Touch-Kontakt)</li></ul></li>
       <li><b>Ausschalten:</b> roten Knopf <b>zweimal schnell</b> drücken. (Lange halten = Lade-Modus für neue Software, grünes Licht blinkt – dann einmal kurz drücken.)</li>
     </ol>
     <ol class="schritte" data-prog="maus" hidden>
@@ -231,7 +234,7 @@ const PROGRAMME = {
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
-  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 2, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v2.enc', uhr: 'M5Stack StopWatch' },
+  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 3, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v3.enc', uhr: 'M5Stack StopWatch' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

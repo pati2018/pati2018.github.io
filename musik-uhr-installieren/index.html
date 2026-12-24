@@ -163,7 +163,7 @@
       <li>Die StopWatch startet neu. Ist der Bildschirm schwarz: die <b>Ein-/Aus-Taste</b> kurz drücken.</li>
       <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker Uhr-…“</b> koppeln (nur beim ersten Mal). Die zwei Zeichen am Ende sind die Kennung dieser Uhr – sie steht auch in den Einstellungen der Uhr.</li>
       <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt. Der <b>blaue Knopf an der Seite</b> (KEY B) spielt dieselbe Taste.</li>
-      <li><b>Bildschirm:</b> bei „1 SW“ ein großer Kreis mit der Nummer über den ganzen Bildschirm, bei „Alle 5“ fünf Kreise im Kreis (SW 1 oben, dann im Uhrzeigersinn). „verbunden“ und Akku stehen klein oben bzw. in der Mitte.</li>
+      <li><b>Bildschirm:</b> bei „1 SW“ ein großer Kreis mit der Nummer über den ganzen Bildschirm, bei „Alle 5“ fünf Kreise im Kreis (SW 1 oben, dann im Uhrzeigersinn). „verbunden“ und Akku stehen klein oben bzw. in der Mitte. Jedes Antippen eines Kreises = <b>kurze Vibration</b>.</li>
       <li><b>Einstellen:</b> das <b>Zahnrad 2 Sekunden halten</b> (bei „1 SW“ unten, bei „Alle 5“ in der Mitte) → „1 SW“ (Nummer, Farbe) oder „Alle 5“ → „Fertig“.</li>
       <li><b>Body-Touch</b> (wie beim SoundWhacker – beide Kontakte anfassen = Ton, auch im Kreis mit mehreren Menschen): hinten an den Buchsenleisten anschließen:
         <ul><li>Kontakt 1 an <b>G4</b> (rechte Leiste, 2. Buchse von oben)</li>
@@ -235,7 +235,7 @@ const PROGRAMME = {
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
-  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 4, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v4.enc', uhr: 'M5Stack StopWatch' },
+  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 5, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v5.enc', uhr: 'M5Stack StopWatch' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Musik-Uhr aufspielen</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Software für die Musik-Uhr (Waveshare ESP32-S3-Touch-AMOLED-2.06 oder LILYGO T-Watch 2020 V3) direkt im Browser aufspielen – ohne Arduino.">
+<meta name="description" content="Software für die Musik-Uhr (Waveshare ESP32-S3-Touch-AMOLED-2.06 oder LILYGO T-Watch 2020 V3 oder M5Stack StopWatch) direkt im Browser aufspielen – ohne Arduino.">
 <meta name="theme-color" content="#141a33">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -74,7 +74,7 @@
 <main>
   <a class="zurueck" href="/privat/">← Mein privater Bereich</a>
   <h1>⌚ Musik-Uhr aufspielen</h1>
-  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06) und die LILYGO T-Watch 2020 V3 direkt hier im Browser aufspielen – ganz ohne Arduino. Vier Programme stehen zur Wahl.</p>
+  <p class="unter">Software für die Waveshare-Uhr (ESP32-S3-Touch-AMOLED-2.06), die LILYGO T-Watch 2020 V3 und die M5Stack StopWatch direkt hier im Browser aufspielen – ganz ohne Arduino.</p>
 
   <section class="karte warnung" id="keinBrowser" hidden>
     <h2>⚠ Dieser Browser kann das nicht</h2>
@@ -104,6 +104,8 @@
         <div><b>👆 SoundWhacker-Uhr</b><span>Für die Waveshare-Uhr: Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
       <label><input type="radio" name="prog" value="swtw">
         <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
+      <label><input type="radio" name="prog" value="swsw">
+        <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Bildschirm antippen = Ton, ein SW oder alle 5. Dazu spielen die beiden Seitenknöpfe und Body-Touch (beide Kontakte anfassen). Noch nicht an einer echten StopWatch getestet.</span><span class="klein" id="v-swsw"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
         <div><b>🖱 Uhr-Maus</b><span>Das Display ist ein Touchpad: mit dem Finger streichen = Mauszeiger, kurz tippen = Klick, rechts scrollen. Dazu große Digitaluhr mit Datum und Wecker.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
@@ -157,6 +159,18 @@
       <li><b>Laden:</b> Am USB-Kabel zeigt die Uhr oben einen grünen Blitz ⚡ und die Prozentzahl in Grün. Sie lädt schonend mit etwa 300 mA – ein leerer Akku braucht rund 2 Stunden.</li>
       <li>Bitte sag Bescheid, ob Bild, Farben und Touch stimmen – diese Fassung ist noch nicht an einer echten T-Watch getestet.</li>
     </ol>
+    <ol class="schritte" data-prog="swsw" hidden>
+      <li>Die StopWatch startet neu. Ist der Bildschirm schwarz: die <b>Ein-/Aus-Taste</b> kurz drücken.</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker Uhr-…“</b> koppeln (nur beim ersten Mal). Die zwei Zeichen am Ende sind die Kennung dieser Uhr – sie steht auch in den Einstellungen der Uhr.</li>
+      <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt. Die beiden <b>Knöpfe an der Seite</b> (KEY A, KEY B) spielen dieselbe Taste.</li>
+      <li><b>Einstellen:</b> das <b>Zahnrad unten 2 Sekunden halten</b> → „1 SW“ (Nummer, Farbe) oder „Alle 5“ (5 Knöpfe wie auf einem Würfel), Body-Touch an/aus → „Fertig“.</li>
+      <li><b>Body-Touch</b> (wie beim SoundWhacker – beide Kontakte anfassen = Ton, auch im Kreis mit mehreren Menschen): hinten an den Buchsenleisten anschließen:
+        <ul><li>Kontakt 1 an <b>G4</b> (rechte Leiste, 2. Buchse von oben)</li>
+            <li>Kontakt 2 an <b>GND</b> (linke Leiste, unterste Buchse)</li>
+            <li>Widerstand <b>10 MΩ</b> von <b>G4</b> nach <b>3V3</b> (linke Leiste, oberste Buchse)</li></ul>
+        Dann in den Einstellungen „Body-Touch: an“. Dort steht der Messwert: frei ≈ 4095, beim Anfassen unter 3500. Ohne Widerstand Body-Touch bitte <b>aus</b> lassen – sonst klingt die Uhr von selbst.</li>
+      <li>Bitte sag Bescheid, ob Bild, Touch, Knöpfe und Body-Touch stimmen – diese Fassung ist noch nicht an einer echten StopWatch getestet.</li>
+    </ol>
     <ol class="schritte" data-prog="maus" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
       <li><b>Koppeln</b> (nur beim ersten Mal): am PC unter Bluetooth, am iPad unter <b>Einstellungen → Bluetooth</b> die <b>„Uhr-Maus-…“</b> wählen. Am iPhone zusätzlich <b>Bedienungshilfen → Tippen → AssistiveTouch</b> einschalten.</li>
@@ -177,6 +191,7 @@
       <li><b>Uhr erscheint nicht in der Liste:</b> anderes USB-Kabel nehmen (Datenkabel) oder einen anderen USB-Anschluss am PC.</li>
       <li><b>„Anschluss ist belegt“:</b> Arduino IDE (seriellen Monitor) oder ein anderes Programm, das die Uhr benutzt, schließen. Dann nochmal klicken.</li>
       <li><b>T-Watch antwortet nicht:</b> Die Uhr mit der Taste an der Seite einschalten – ausgeschaltet kann sie keine Software bekommen. Dann nochmal klicken.</li>
+      <li><b>StopWatch antwortet nicht:</b> Die Ein-/Aus-Taste <b>gedrückt halten</b> (laut Aufkleber „HOLD: BOOT“), dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Waveshare-Uhr antwortet nicht:</b> Die Uhr in den Lade-Modus bringen: die Taste <b>BOOT</b> gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Windows findet kein Gerät:</b> Die Waveshare-Uhr braucht unter Windows 10 und 11 keinen Treiber. Die T-Watch hat einen USB-Wandler (CP2104 oder CH9102) – den Treiber holt Windows meist von selbst; sonst beim Hersteller Silicon Labs bzw. WCH laden. Bei älteren Windows-Versionen einmal die Arduino IDE mit dem Board-Paket „esp32“ installieren.</li>
     </ul>
@@ -187,7 +202,7 @@
     <ul>
       <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert. Einmessung und Nummer bleiben gespeichert.</li>
       <li>Am iPad erscheint jedes Programm als eigenes Gerät: „MotionWatch-waveshare“ bzw. „MotionWatch-twatch“, „SoundWhacker Uhr-…“ und „Uhr-Maus-…“.</li>
-      <li>Es geht nur mit diesen Uhren: Waveshare-Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher) und LILYGO T-Watch 2020 V3 (Chip <b>ESP32</b>). Passt die Uhr nicht zum gewählten Programm, erkennt die Seite das und bricht ab.</li>
+      <li>Es geht nur mit diesen Uhren: Waveshare-Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher), LILYGO T-Watch 2020 V3 (Chip <b>ESP32</b>) und M5Stack StopWatch (Chip <b>ESP32-S3</b> mit 16 MB Speicher). Passt die Uhr nicht zum gewählten Programm, erkennt die Seite das und bricht ab.</li>
       <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
       <li>Der Code wird nur in diesem Browser gespeichert. Beim nächsten Besuch muss man ihn nicht neu eingeben.</li>
     </ul>
@@ -216,6 +231,7 @@ const PROGRAMME = {
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
+  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 1, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v1.enc', uhr: 'M5Stack StopWatch' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

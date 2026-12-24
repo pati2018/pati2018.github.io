@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StopWatch-Radio aufspielen</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Webradio mit Radio Salü und SR 1 für die M5Stack StopWatch direkt im Browser aufspielen.">
+<meta name="theme-color" content="#141a33">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root{--bg:#141a33;--panel:#1f2747;--panel2:#273055;--ink:#fff;--leise:#c9d0ea;--gold:#f6c83f;
+        --rot:#e5484d;--gruen:#46b37b;--blau:#3f8ee8;
+        --f:"Atkinson Hyperlegible","Work Sans","Segoe UI",system-ui,sans-serif;--fd:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:19px;line-height:1.5}
+  body{padding:16px 16px 40px}
+  main{max-width:760px;margin:0 auto}
+  a{color:#9cc6ff}
+  :focus-visible{outline:4px solid #fff;outline-offset:3px}
+  .zurueck{display:inline-block;margin-bottom:10px;font-size:17px}
+  h1{font-family:var(--fd);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:4px 0 6px}
+  .unter{color:var(--leise);margin:0 0 18px}
+  .karte{background:var(--panel);border:1.5px solid #3a4677;border-radius:20px;padding:18px 20px;margin:16px 0}
+  .karte h2{font-family:var(--fd);font-size:24px;margin:0 0 10px}
+  ol.schritte{margin:0;padding-left:1.4em}
+  ol.schritte li{margin:8px 0}
+  .warnung{border-color:var(--rot);background:#3a1f2c}
+  .warnung h2{color:#ffb4b6}
+  #los{display:block;width:100%;min-height:96px;margin:6px 0 4px;border-radius:22px;border:3px solid var(--gold);
+       background:var(--gold);color:#141a33;font:800 clamp(24px,5vw,32px)/1.2 var(--fd);cursor:pointer;padding:12px}
+  #los:hover{filter:brightness(1.07)}
+  #los:disabled{background:var(--panel2);color:var(--leise);border-color:#3a4677;cursor:default;filter:none}
+  #status{font-size:22px;font-weight:700;margin:14px 0 6px;min-height:1.5em}
+  #status.ok{color:#8fe3b4} #status.fehler{color:#ffb4b6}
+  .balken{height:30px;border-radius:15px;background:var(--panel2);overflow:hidden;border:1.5px solid #3a4677}
+  .balken i{display:block;height:100%;width:0;background:var(--gruen);transition:width .2s}
+  #prozent{font-size:18px;color:var(--leise);margin-top:4px}
+  .fertig{border-color:var(--gruen);background:#1b3a2e}
+  .fertig h2{color:#8fe3b4}
+  .hilfe li{margin:10px 0}
+  details{margin-top:10px}
+  summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+  #log{white-space:pre-wrap;word-break:break-word;font:14px/1.4 ui-monospace,Consolas,monospace;background:#0c1024;color:#cfd6f5;
+       border-radius:12px;padding:12px;max-height:280px;overflow:auto;margin-top:8px}
+  .klein{font-size:16px;color:var(--leise)}
+  .wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.wahl{grid-template-columns:1fr}}
+  .wahl label{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:2px solid #3a4677;border-radius:18px;
+       padding:14px 16px;cursor:pointer;min-height:96px}
+  .wahl label:has(input:checked){border-color:var(--gold);background:#3a3520}
+  .wahl input{width:26px;height:26px;margin:4px 0 0;accent-color:var(--gold);flex:none}
+  .wahl b{display:block;font-family:var(--fd);font-size:22px;line-height:1.2}
+  .wahl span{display:block;color:var(--leise);font-size:17px;line-height:1.35;margin-top:4px}
+  .wahl label:focus-within{outline:4px solid #fff;outline-offset:3px}
+  .sperre{border-color:var(--gold)}
+  .sperre form{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .sperre input{flex:1 1 220px;min-height:60px;border-radius:14px;border:2px solid #4a5688;background:#0c1024;color:#fff;
+       font:700 24px/1 var(--f);padding:0 16px;letter-spacing:.06em;text-transform:uppercase}
+  .sperre button{min-height:60px;border-radius:14px;border:2px solid var(--gold);background:var(--gold);color:#141a33;
+       font:800 21px/1 var(--fd);padding:0 22px;cursor:pointer}
+  .sperre button:disabled{opacity:.6;cursor:default}
+  #codeMeldung{min-height:1.4em;margin:8px 0 0;font-weight:700}
+  #codeMeldung.fehler{color:#ffb4b6}
+  .mailKnopf{display:inline-flex;align-items:center;min-height:48px;margin-top:6px;padding:6px 16px;border-radius:14px;
+       border:2px solid #9cc6ff;color:#cfe3ff;text-decoration:none;font-weight:700}
+  body:not(.frei) .nachCode{opacity:.45}
+  body:not(.frei) .nachCode input{pointer-events:none}
+  kbd{background:var(--panel2);border:1px solid #4a5688;border-radius:6px;padding:1px 6px;font-family:inherit}
+</style>
+</head>
+<body class="frei">
+<main>
+  <a class="zurueck" href="/privat/">← Mein privater Bereich</a>
+  <h1>📻 StopWatch-Radio</h1>
+  <p class="unter">Radio Salü und SR 1 auf der M5Stack StopWatch. Direkt hier aufspielen, ohne Arduino.</p>
+  <img src="vorschau.png" alt="Drei runde Bildschirme: Radio Salü, SR 1 und WLAN einrichten" width="1400" height="486" style="width:100%;height:auto;border-radius:16px">
+
+  <section class="karte warnung" id="keinBrowser" hidden>
+    <h2>⚠ Dieser Browser kann das nicht</h2>
+    <p>Zum Aufspielen brauchst du einen <b>PC oder Mac mit Chrome oder Edge</b>. Mit iPad und iPhone geht es nicht.</p>
+  </section>
+
+  <section class="karte">
+    <h2>1. Aufspielen</h2>
+    <ol class="schritte">
+      <li>Die StopWatch mit einem <b>USB-C-Datenkabel</b> an den PC anschließen.</li>
+      <li><b>Einschalt-Taste halten</b>, bis die grüne LED blinkt. Dann loslassen.</li>
+      <li>Auf den gelben Knopf klicken, die Uhr auswählen (z. B. „USB JTAG/serial debug unit“) und <b>„Verbinden“</b> klicken.</li>
+    </ol>
+    <button id="los" type="button">⚡ Radio aufspielen</button>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div class="balken" id="balkenBox" hidden aria-hidden="true"><i id="balken"></i></div>
+    <div id="prozent" hidden></div>
+    <p class="klein">Version 1 vom 24.12.2026. Noch nicht an einer echten StopWatch getestet. Das Programm von M5Stack wird dabei ersetzt; es lässt sich mit <a href="https://docs.m5stack.com/en/core/StopWatch" target="_blank" rel="noopener">M5Stack-Werkzeug</a> („StopWatch User Demo“) wieder aufspielen.</p>
+  </section>
+
+  <section class="karte" id="danach">
+    <h2>2. WLAN einrichten (nur beim ersten Mal)</h2>
+    <ol class="schritte">
+      <li>Startet die Uhr nicht von selbst: Einschalt-Taste einmal drücken.</li>
+      <li>Den QR-Code auf der Uhr mit dem Handy scannen und mit „StopWatch-Radio“ verbinden.</li>
+      <li>Im Browser <b>192.168.4.1</b> öffnen, falls die Seite nicht von selbst kommt.</li>
+      <li>WLAN und Passwort eingeben, speichern. Es muss ein <b>2,4-GHz-WLAN</b> sein. Die Daten bleiben auf der Uhr.</li>
+    </ol>
+  </section>
+
+  <section class="karte">
+    <h2>3. Bedienen</h2>
+    <ul>
+      <li><b>Taste A</b> oder Mitte antippen: Start und Pause</li>
+      <li><b>Taste B</b> oder wischen: anderer Sender</li>
+      <li><b>Finger am Rand entlang</b>: Lautstärke</li>
+      <li><b>A und B zusammen 3 Sekunden halten</b>: anderes WLAN einrichten</li>
+      <li><b>Einschalt-Taste zweimal drücken</b>: Uhr aus</li>
+    </ul>
+  </section>
+
+  <section class="karte hilfe" id="hilfe" hidden>
+    <h2>Es klappt nicht?</h2>
+    <ul>
+      <li><b>Uhr nicht in der Liste:</b> anderes Datenkabel oder anderen USB-Anschluss nehmen.</li>
+      <li><b>Anschluss belegt:</b> Arduino oder andere Programme schließen, die die Uhr benutzen.</li>
+      <li><b>Uhr antwortet nicht:</b> Einschalt-Taste halten, bis die grüne LED blinkt, und nochmal klicken.</li>
+    </ul>
+  </section>
+
+  <section class="karte">
+    <details>
+      <summary>🔧 Technische Meldungen</summary>
+      <div id="log" aria-label="Technische Meldungen"></div>
+    </details>
+    <p class="klein"><a href="Webradio-Quelltext.zip" download>Quelltext herunterladen</a>. Das Radio nutzt ESP8266Audio (GPL v3), M5Unified und M5GFX (MIT). Aufspiel-Werkzeug: esptool-js von Espressif (Apache-2.0).</p>
+  </section>
+</main>
+<script type="module">
+import { ESPLoader, Transport } from '../musik-uhr-installieren/lib/esptool-js-0.7.1.js';
+const TEILE = [['bootloader.bin', 0x0], ['partitions.bin', 0x8000], ['boot_app0.bin', 0xe000], ['app.bin', 0x10000]];
+const $ = id => document.getElementById(id);
+const los = $('los'), logEl = $('log');
+const log = t => { logEl.textContent += t + '\n'; };
+const terminal = { clean(){}, writeLine: log, write: t => { logEl.textContent += t; } };
+const zeige = (t, art = '') => { $('status').textContent = t; $('status').className = art; };
+const balken = p => { $('balkenBox').hidden = $('prozent').hidden = false; $('balken').style.width = (p*100).toFixed(1) + '%'; $('prozent').textContent = Math.round(p*100) + ' %'; };
+if(!('serial' in navigator)){ $('keinBrowser').hidden = false; los.disabled = true; los.textContent = '⚡ Nur mit Chrome oder Edge am PC'; }
+los.addEventListener('click', async () => {
+  $('hilfe').hidden = true;
+  let port, transport;
+  try{ port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] }); }
+  catch(e){ zeige('Keine Uhr ausgewählt. Bitte nochmal klicken.'); $('hilfe').hidden = false; return; }
+  los.disabled = true; los.textContent = '⏳ Bitte warten …';
+  try{
+    zeige('Radio wird geladen …');
+    const teile = await Promise.all(TEILE.map(async ([n, address]) => {
+      const r = await fetch('firmware/' + n, { cache: 'no-cache' });
+      if(!r.ok) throw new Error('Datei fehlt: ' + n);
+      return { data: new Uint8Array(await r.arrayBuffer()), address };
+    }));
+    zeige('Verbinde mit der Uhr …');
+    transport = new Transport(port);
+    const esp = new ESPLoader({ transport, baudrate: 115200, romBaudrate: 115200, terminal, debugLogging: false });
+    log('Gefunden: ' + await esp.main());
+    if(esp.chip.CHIP_NAME !== 'ESP32-S3') throw new Error('Das ist keine StopWatch, gefunden wurde ' + esp.chip.CHIP_NAME);
+    const g = await esp.detectFlashSize().catch(() => undefined);
+    if(g && g !== '16MB') throw new Error('Das ist keine StopWatch, der Speicher ist ' + g);
+    zeige('Radio wird aufgespielt. Bitte das Kabel nicht abziehen …');
+    const sum = teile.reduce((s, t) => s + t.data.length, 0);
+    const vor = teile.map((t, i) => teile.slice(0, i).reduce((s, x) => s + x.data.length, 0));
+    await esp.writeFlash({ fileArray: teile, flashMode: 'keep', flashFreq: 'keep', flashSize: 'keep', eraseAll: false, compress: true,
+      reportProgress: (i, w, n) => balken((vor[i] + w / n * teile[i].data.length) / sum) });
+    balken(1);
+    await esp.after('hard_reset');
+    zeige('✓ Fertig! Weiter mit Schritt 2.', 'ok');
+    $('danach').classList.add('fertig'); $('danach').scrollIntoView({ behavior: 'smooth' });
+  }catch(e){
+    const m = String(e && e.message || e); log('FEHLER: ' + m);
+    zeige(/^(Das ist|Datei)/.test(m) ? m : 'Das hat nicht geklappt. Tipps stehen weiter unten.', 'fehler'); $('hilfe').hidden = false;
+  }finally{
+    try{ await transport?.disconnect(); }catch(e){}
+    los.disabled = false; los.textContent = '⚡ Radio aufspielen';
+  }
+});
+</script>
+</body>
+</html>

@@ -174,7 +174,7 @@
         <ul><li>Kontakt 1 an <b>G4</b> (rechte Leiste, 2. Buchse von oben)</li>
             <li>Kontakt 2 an <b>GND</b> (linke Leiste, unterste Buchse)</li>
             <li>Widerstand <b>10 MΩ</b> von <b>G4</b> nach <b>3V3</b> (linke Leiste, oberste Buchse)</li></ul>
-        Dann den <b>gelben Knopf an der Seite (KEY A)</b> einmal drücken: großes blaues Schild „Body-Touch AN“ mit Messwert (frei ≈ 4095, beim Anfassen unter 3500 – auch als Menschenkette). Nochmal drücken = AUS. Ohne Widerstand Body-Touch bitte <b>aus</b> lassen – sonst klingt die Uhr von selbst.</li>
+        Dann den <b>gelben Knopf an der Seite (KEY A)</b> einmal drücken: großes blaues Schild „Body-Touch AN“ mit Messwert (frei ≈ 4095, beim Anfassen unter 3500 – auch als Menschenkette). Solange Body-Touch AN ist, spielt Antippen des Bildschirms nicht – nur die Ringe (mit kurzer Vibration beim Anfassen). Nochmal drücken = AUS, dann spielt wieder der Bildschirm. Ohne Widerstand Body-Touch bitte <b>aus</b> lassen – sonst klingt die Uhr von selbst.</li>
       <li><b>Farb-LED</b> (wie im SoundWhacker-Rohr – leuchtet in der SW-Farbe, solange gespielt wird): RGB-LED mit gemeinsamem Minus-Pol hinten anschließen, jede Farbe über einen Widerstand (z. B. 220 Ω):
         <ul><li>Rot an <b>G5</b>, Grün an <b>G6</b>, Blau an <b>G7</b> (rechte Leiste, 3., 4. und 5. Buchse von oben)</li>
             <li>Minus-Pol an <b>GND</b> (linke Leiste, unterste Buchse – zusammen mit dem Body-Touch-Kontakt)</li></ul></li>
@@ -252,7 +252,7 @@ const PROGRAMME = {
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
-  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 14, datum: '25.12.2026', datei: 'firmware/soundwhacker-stopwatch-v14.enc', uhr: 'M5Stack StopWatch' },
+  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 15, datum: '25.12.2026', datei: 'firmware/soundwhacker-stopwatch-v15.enc', uhr: 'M5Stack StopWatch' },
   swsw14:  { name: 'SoundWhacker-Uhr für die StopWatch (Sicherung Version 14)', version: 14, datum: '25.12.2026', datei: 'firmware/soundwhacker-stopwatch-sicherung-v14.enc', uhr: 'M5Stack StopWatch' },
   swsw6:   { name: 'SoundWhacker-Uhr für die StopWatch (Sicherung Version 6)', version: 6, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v6.enc', uhr: 'M5Stack StopWatch' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },

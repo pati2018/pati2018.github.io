@@ -103,9 +103,11 @@
       <label><input type="radio" name="prog" value="sw">
         <div><b>👆 SoundWhacker-Uhr</b><span>Für die Waveshare-Uhr: Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
       <label><input type="radio" name="prog" value="swtw">
-        <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
+        <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW (Nummer 1–5). Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="swsw">
-        <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Bildschirm antippen = Ton, ein SW oder alle 5. Dazu spielt Body-Touch, eine Farb-LED leuchtet mit (beide Kontakte anfassen); der gelbe Knopf (KEY A) schaltet Body-Touch an und aus, der blaue (KEY B) stellt die Vibration ein. Noch nicht an einer echten StopWatch getestet.</span><span class="klein" id="v-swsw"></span></div></label>
+        <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Bildschirm antippen = Ton, ein SW (Nummer 1–5). Dazu spielt Body-Touch, eine Farb-LED leuchtet mit (beide Kontakte anfassen); der gelbe Knopf (KEY A) schaltet Body-Touch an und aus, der blaue (KEY B) stellt die Vibration ein.</span><span class="klein" id="v-swsw"></span></div></label>
+      <label><input type="radio" name="prog" value="swsw6">
+        <div><b>🗄 StopWatch – Sicherung Version 6</b><span>Die vorige Fassung mit „Alle 5“ (fünf Kreise im Kreis), Bildschirm erst nach 30 s dunkler. Nur falls die neue Version Probleme macht.</span><span class="klein" id="v-swsw6"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
         <div><b>🖱 Uhr-Maus</b><span>Das Display ist ein Touchpad: mit dem Finger streichen = Mauszeiger, kurz tippen = Klick, rechts scrollen. Dazu große Digitaluhr mit Datum und Wecker.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
@@ -163,9 +165,9 @@
       <li>Die StopWatch startet neu. Ist der Bildschirm schwarz: die <b>Ein-/Aus-Taste</b> kurz drücken.</li>
       <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker Uhr-…“</b> koppeln (nur beim ersten Mal). Die zwei Zeichen am Ende sind die Kennung dieser Uhr – sie steht auch in den Einstellungen der Uhr.</li>
       <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt.</li>
-      <li><b>Bildschirm:</b> bei „1 SW“ ein großer Kreis mit der Nummer über den ganzen Bildschirm, bei „Alle 5“ fünf Kreise im Kreis (SW 1 oben, dann im Uhrzeigersinn). „verbunden“ und Akku stehen klein oben bzw. in der Mitte. Jedes Antippen eines Kreises = <b>kurze Vibration</b>.</li>
+      <li><b>Bildschirm:</b> ein großer Kreis mit der Nummer über den ganzen Bildschirm, „verbunden“ und Akku klein oben. Nach 10 s ohne Berührung wird er dunkler (spart Akku), Antippen macht ihn wieder hell. Jedes Antippen eines Kreises = <b>kurze Vibration</b>.</li>
       <li><b>Vibration einstellen:</b> den <b>blauen Knopf an der Seite (KEY B)</b> drücken – jedes Drücken eine Stufe weiter: Aus · Leicht · Mittel · Stark · Sehr stark. Großes Schild und gleich ein Probe-Brummen; wird gespeichert.</li>
-      <li><b>Einstellen:</b> das <b>Zahnrad 2 Sekunden halten</b> (bei „1 SW“ unten, bei „Alle 5“ in der Mitte) → „1 SW“ (Nummer, Farbe) oder „Alle 5“ → „Fertig“.</li>
+      <li><b>Einstellen:</b> das <b>Zahnrad unten 2 Sekunden halten</b> → Nummer 1–5 mit − / +, Farbe antippen → „Fertig“.</li>
       <li><b>Body-Touch</b> (wie beim SoundWhacker – beide Kontakte anfassen = Ton, auch im Kreis mit mehreren Menschen): hinten an den Buchsenleisten anschließen:
         <ul><li>Kontakt 1 an <b>G4</b> (rechte Leiste, 2. Buchse von oben)</li>
             <li>Kontakt 2 an <b>GND</b> (linke Leiste, unterste Buchse)</li>
@@ -175,6 +177,10 @@
         <ul><li>Rot an <b>G5</b>, Grün an <b>G6</b>, Blau an <b>G7</b> (rechte Leiste, 3., 4. und 5. Buchse von oben)</li>
             <li>Minus-Pol an <b>GND</b> (linke Leiste, unterste Buchse – zusammen mit dem Body-Touch-Kontakt)</li></ul></li>
       <li><b>Ausschalten:</b> roten Knopf <b>zweimal schnell</b> drücken. (Lange halten = Lade-Modus für neue Software, grünes Licht blinkt – dann einmal kurz drücken.)</li>
+    </ol>
+    <ol class="schritte" data-prog="swsw6" hidden>
+      <li>Die StopWatch startet neu – mit der vorigen Fassung (Version 6, mit „Alle 5“). Bedienung wie bisher; Nummer, Farbe, Body-Touch und Vibration bleiben gespeichert.</li>
+      <li>Zurück zur neuen Fassung: oben wieder „👆 SoundWhacker-Uhr für die M5Stack StopWatch“ wählen und aufspielen.</li>
     </ol>
     <ol class="schritte" data-prog="maus" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
@@ -236,7 +242,8 @@ const PROGRAMME = {
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
-  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 6, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v6.enc', uhr: 'M5Stack StopWatch' },
+  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 7, datum: '25.12.2026', datei: 'firmware/soundwhacker-stopwatch-v7.enc', uhr: 'M5Stack StopWatch' },
+  swsw6:   { name: 'SoundWhacker-Uhr für die StopWatch (Sicherung Version 6)', version: 6, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v6.enc', uhr: 'M5Stack StopWatch' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

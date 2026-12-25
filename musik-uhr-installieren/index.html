@@ -167,7 +167,7 @@
       <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und auf den Bildschirm tippen. Die Uhr spielt Taste 1, solange der Finger draufliegt.</li>
       <li><b>Bildschirm:</b> ein großer Kreis mit der Nummer über den ganzen Bildschirm, „verbunden“ und Akku klein oben. Nach 10 s ohne Berührung wird er dunkler (spart Akku), Antippen macht ihn wieder hell. Jedes Antippen eines Kreises = <b>kurze Vibration</b>.</li>
       <li><b>Vibration einstellen:</b> den <b>blauen Knopf an der Seite (KEY B)</b> drücken – jedes Drücken eine Stufe weiter: Aus · Leicht · Mittel · Stark · Sehr stark. Großes Schild und gleich ein Probe-Brummen; wird gespeichert.</li>
-      <li><b>Einstellen:</b> das <b>Zahnrad unten 2 Sekunden halten</b> → Nummer 1–5 mit − / +, Farbe antippen → „Fertig“.</li>
+      <li><b>Einstellen:</b> den <b>gelben und den blauen Knopf zusammen drücken</b> → oben Tippen | Neigen | Drehen, bei Tippen Nummer 1–5 mit − / + und Farbe → „Fertig“. (Beide Knöpfe nochmal zusammen = Einstellungen schließen ohne Speichern.) Der ganze Bildschirm spielt – es gibt kein Zahnrad mehr.</li>
       <li><b>Body-Touch</b> (wie beim SoundWhacker – beide Kontakte anfassen = Ton, auch im Kreis mit mehreren Menschen): hinten an den Buchsenleisten anschließen:
         <ul><li>Kontakt 1 an <b>G4</b> (rechte Leiste, 2. Buchse von oben)</li>
             <li>Kontakt 2 an <b>GND</b> (linke Leiste, unterste Buchse)</li>
@@ -177,10 +177,10 @@
         <ul><li>Rot an <b>G5</b>, Grün an <b>G6</b>, Blau an <b>G7</b> (rechte Leiste, 3., 4. und 5. Buchse von oben)</li>
             <li>Minus-Pol an <b>GND</b> (linke Leiste, unterste Buchse – zusammen mit dem Body-Touch-Kontakt)</li></ul></li>
       <li><b>Ausschalten:</b> roten Knopf <b>zweimal schnell</b> drücken. (Lange halten = Lade-Modus für neue Software, grünes Licht blinkt – dann einmal kurz drücken.)</li>
-      <li><b>Neigen und Drehen</b> (Einstellungen → oben „Neigen“ oder „Drehen“ → „Fertig“): die Uhr schickt dann wie die MotionWatch die Buchstaben a … z. In der App <a href="/motion-watch/">Musikkompass</a> Tonart, Skala, Anzahl Töne und Instrument wählen – die App schaltet beim ersten Buchstaben von selbst auf „⌚ Uhr“.
+      <li><b>Neigen und Drehen</b> (gelb + blau zusammen → oben „Neigen“ oder „Drehen“ → „Fertig“): die Uhr schickt dann wie die MotionWatch die Buchstaben a … z. In der App <a href="/motion-watch/">Musikkompass</a> Tonart, Skala, Anzahl Töne und Instrument wählen – die App schaltet beim ersten Buchstaben von selbst auf „⌚ Uhr“.
         <ul><li><b>Neigen:</b> StopWatch oben auf ein Rohr (wie ein Hammerkopf). Senkrecht nach oben = tiefster Ton, nach vorne kippen (90°) bis hängend (180°) = höchster Ton. Hammer senkrecht halten und Bildschirm <b>antippen</b> = Ausgangsstellung setzen (wird gespeichert).</li>
             <li><b>Drehen:</b> Rohr senkrecht halten und sich (z. B. auf dem Drehstuhl) einmal im Kreis drehen = alle Töne, danach geht es wieder von vorn los. Beim Start 1 Sekunde still halten. <b>Antippen</b> = hier ist der Anfang. Nach längerem Drehen kann der Anfang etwas wandern – dann einfach neu antippen.</li>
-            <li>Der bunte Ring zeigt die Stufe 1–26, die Farb-LED leuchtet mit, das Zahnrad (2 s halten) öffnet wieder die Einstellungen.</li></ul></li>
+            <li>Der bunte Ring zeigt die Stufe 1–26, die Farb-LED leuchtet mit, gelb + blau zusammen öffnen wieder die Einstellungen.</li></ul></li>
     </ol>
     <ol class="schritte" data-prog="swsw6" hidden>
       <li>Die StopWatch startet neu – mit der vorigen Fassung (Version 6, mit „Alle 5“). Bedienung wie bisher; Nummer, Farbe, Body-Touch und Vibration bleiben gespeichert.</li>
@@ -246,7 +246,7 @@ const PROGRAMME = {
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
-  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 8, datum: '25.12.2026', datei: 'firmware/soundwhacker-stopwatch-v8.enc', uhr: 'M5Stack StopWatch' },
+  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 9, datum: '25.12.2026', datei: 'firmware/soundwhacker-stopwatch-v9.enc', uhr: 'M5Stack StopWatch' },
   swsw6:   { name: 'SoundWhacker-Uhr für die StopWatch (Sicherung Version 6)', version: 6, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v6.enc', uhr: 'M5Stack StopWatch' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };

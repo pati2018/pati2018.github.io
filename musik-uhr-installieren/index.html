@@ -106,6 +106,8 @@
         <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="swsw">
         <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Drei Arten: <b>Tippen</b> (Bildschirm antippen = Ton, ein SW 1–5), <b>Neigen</b> (auf einem Rohr wie ein Hammer kippen) und <b>Drehen</b> (Rohr senkrecht, im Kreis drehen) – Neigen und Drehen spielen die Töne der App Musikkompass. Drei Touch-Arten, mit dem gelben Knopf (KEY A) umschalten: <b>Display Touch</b> (Bildschirm antippen), <b>Body Touch</b> (oberen und unteren Ring anfassen, auch als Menschenkette) und <b>One Touch</b> (ein Kontakt, Hand drauf). Eine Farb-LED leuchtet mit; der blaue Knopf (KEY B) stellt die Vibration ein.</span><span class="klein" id="v-swsw"></span></div></label>
+      <label><input type="radio" name="prog" value="swsw20">
+        <div><b>🧪 StopWatch – Test Version 20</b><span>Zum Vergleichen: wie die neue Version, aber ohne 3,3 V an G8 bei Body Touch. Nur zum Ausprobieren der Menschenkette.</span><span class="klein" id="v-swsw20"></span></div></label>
       <label><input type="radio" name="prog" value="swsw15">
         <div><b>🗄 StopWatch – Sicherung Version 15</b><span>Gesicherter Stand vom 26.12.2026: wie Version 14, dazu: bei Body-Touch AN spielt der Bildschirm nicht, Body-Touch vibriert. Nur falls eine neuere Version Probleme macht.</span><span class="klein" id="v-swsw15"></span></div></label>
       <label><input type="radio" name="prog" value="swsw14">
@@ -188,6 +190,10 @@
             <li><b>Drehen:</b> Rohr senkrecht halten und sich (z. B. auf dem Drehstuhl) einmal im Kreis drehen = alle Töne, danach geht es wieder von vorn los. Beim Start 1 Sekunde still halten. <b>Antippen</b> = hier ist der Anfang. Nach längerem Drehen kann der Anfang etwas wandern – dann einfach neu antippen.</li>
             <li>Der bunte Ring zeigt die Stufe 1–26, die Farb-LED leuchtet mit, gelb + blau zusammen öffnen wieder die Einstellungen.</li></ul></li>
     </ol>
+    <ol class="schritte" data-prog="swsw20" hidden>
+      <li>Die StopWatch startet neu – mit der Test-Version 20. Auf BODY TOUCH schalten und die Menschenkette ausprobieren.</li>
+      <li>Zurück zur neuesten Fassung: oben wieder „👆 SoundWhacker-Uhr für die M5Stack StopWatch“ wählen und aufspielen.</li>
+    </ol>
     <ol class="schritte" data-prog="swsw15" hidden>
       <li>Die StopWatch startet neu – mit der gesicherten Version 15. Nummer, Art, Body-Touch und Vibration bleiben gespeichert.</li>
       <li>Zurück zur neuesten Fassung: oben wieder „👆 SoundWhacker-Uhr für die M5Stack StopWatch“ wählen und aufspielen.</li>
@@ -261,6 +267,7 @@ const PROGRAMME = {
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 21, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v21.enc', uhr: 'M5Stack StopWatch' },
+  swsw20:  { name: 'SoundWhacker-Uhr für die StopWatch (Test Version 20)', version: 20, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-test-v20.enc', uhr: 'M5Stack StopWatch' },
   swsw15:  { name: 'SoundWhacker-Uhr für die StopWatch (Sicherung Version 15)', version: 15, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-sicherung-v15.enc', uhr: 'M5Stack StopWatch' },
   swsw14:  { name: 'SoundWhacker-Uhr für die StopWatch (Sicherung Version 14)', version: 14, datum: '25.12.2026', datei: 'firmware/soundwhacker-stopwatch-sicherung-v14.enc', uhr: 'M5Stack StopWatch' },
   swsw6:   { name: 'SoundWhacker-Uhr für die StopWatch (Sicherung Version 6)', version: 6, datum: '24.12.2026', datei: 'firmware/soundwhacker-stopwatch-v6.enc', uhr: 'M5Stack StopWatch' },

@@ -106,8 +106,6 @@
         <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="swsw">
         <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Drei Arten: <b>Tippen</b> (Bildschirm antippen = Ton, ein SW 1–5), <b>Neigen</b> (auf einem Rohr wie ein Hammer kippen) und <b>Drehen</b> (Rohr senkrecht, im Kreis drehen) – Neigen und Drehen spielen die Töne der App Musikkompass. Zwei Touch-Arten, mit dem gelben Knopf (KEY A) umschalten: <b>Display Touch</b> (Bildschirm antippen) und <b>Body Touch</b> (oberen und unteren Ring anfassen, auch als Menschenkette). Eine Farb-LED leuchtet mit; der blaue Knopf (KEY B) stellt die Vibration ein.</span><span class="klein" id="v-swsw"></span></div></label>
-      <label><input type="radio" name="prog" value="swsw23">
-        <div><b>🗄 StopWatch – Sicherung Version 23</b><span>Gesicherter Stand vom 26.12.2026: Display Touch, Body Touch mit Brumm-Filter, dazu noch One Touch (kapazitiv an G8). Nur falls die neue Version Probleme macht.</span><span class="klein" id="v-swsw23"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
         <div><b>🖱 Uhr-Maus</b><span>Das Display ist ein Touchpad: mit dem Finger streichen = Mauszeiger, kurz tippen = Klick, rechts scrollen. Dazu große Digitaluhr mit Datum und Wecker.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
@@ -184,10 +182,6 @@
             <li><b>Drehen:</b> Rohr senkrecht halten und sich (z. B. auf dem Drehstuhl) einmal im Kreis drehen = alle Töne, danach geht es wieder von vorn los. Beim Start 1 Sekunde still halten. <b>Antippen</b> = hier ist der Anfang. Nach längerem Drehen kann der Anfang etwas wandern – dann einfach neu antippen.</li>
             <li>Der bunte Ring zeigt die Stufe 1–26, die Farb-LED leuchtet mit, gelb + blau zusammen öffnen wieder die Einstellungen.</li></ul></li>
     </ol>
-    <ol class="schritte" data-prog="swsw23" hidden>
-      <li>Die StopWatch startet neu – mit der gesicherten Version 23 (mit One Touch an G8). Einstellungen bleiben gespeichert.</li>
-      <li>Zurück zur neuesten Fassung: oben wieder „👆 SoundWhacker-Uhr für die M5Stack StopWatch“ wählen und aufspielen.</li>
-    </ol>
     <ol class="schritte" data-prog="maus" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
       <li><b>Koppeln</b> (nur beim ersten Mal): am PC unter Bluetooth, am iPad unter <b>Einstellungen → Bluetooth</b> die <b>„Uhr-Maus-…“</b> wählen. Am iPhone zusätzlich <b>Bedienungshilfen → Tippen → AssistiveTouch</b> einschalten.</li>
@@ -249,7 +243,6 @@ const PROGRAMME = {
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 24, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v24.enc', uhr: 'M5Stack StopWatch' },
-  swsw23:  { name: 'SoundWhacker-Uhr für die StopWatch (Sicherung Version 23)', version: 23, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-sicherung-v23.enc', uhr: 'M5Stack StopWatch' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

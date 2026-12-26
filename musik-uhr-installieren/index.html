@@ -105,7 +105,7 @@
       <label><input type="radio" name="prog" value="swtw">
         <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="swsw">
-        <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Drei Arten: <b>Tippen</b> (Bildschirm antippen = Ton, ein SW 1–5), <b>Neigen</b> (auf einem Rohr wie ein Hammer kippen) und <b>Drehen</b> (Rohr senkrecht, im Kreis drehen) – Neigen und Drehen spielen die Töne der App Musikkompass. Zwei Touch-Arten, mit dem gelben Knopf (KEY A) umschalten: <b>Display Touch</b> (Bildschirm antippen) und <b>Body Touch</b> (oberen und unteren Ring anfassen, auch als Menschenkette). Eine Farb-LED leuchtet mit; der blaue Knopf (KEY B) stellt die Vibration ein.</span><span class="klein" id="v-swsw"></span></div></label>
+        <div><b>👆 SoundWhacker-Uhr für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Drei Arten: <b>Tippen</b> (Bildschirm antippen = Ton, ein SW 1–5), <b>Neigen</b> (auf einem Rohr wie ein Hammer anheben – eigener Winkel) und <b>Drehen</b> (Rohr senkrecht, im Kreis drehen) – Neigen und Drehen spielen die Töne der App Musikkompass. Zwei Touch-Arten, mit dem gelben Knopf (KEY A) umschalten: <b>Display Touch</b> (Bildschirm antippen) und <b>Body Touch</b> (oberen und unteren Ring anfassen, auch als Menschenkette). Eine Farb-LED leuchtet mit; der blaue Knopf (KEY B) stellt die Vibration ein.</span><span class="klein" id="v-swsw"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
         <div><b>🖱 Uhr-Maus</b><span>Das Display ist ein Touchpad: mit dem Finger streichen = Mauszeiger, kurz tippen = Klick, rechts scrollen. Dazu große Digitaluhr mit Datum und Wecker.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
@@ -178,7 +178,7 @@
             <li>Minus-Pol an <b>GND</b> (linke Leiste, unterste Buchse – zusammen mit dem Body-Touch-Kontakt)</li></ul></li>
       <li><b>Ausschalten:</b> roten Knopf <b>zweimal schnell</b> drücken. (Lange halten = Lade-Modus für neue Software, grünes Licht blinkt – dann einmal kurz drücken.)</li>
       <li><b>Neigen und Drehen</b> (gelb + blau zusammen → oben „Neigen“ oder „Drehen“ → „Fertig“): die Uhr schickt dann wie die MotionWatch die Buchstaben a … z. In der App <a href="/motion-watch/">Musikkompass</a> Tonart, Skala, Anzahl Töne und Instrument wählen – die App schaltet beim ersten Buchstaben von selbst auf „⌚ Uhr“.
-        <ul><li><b>Neigen:</b> StopWatch oben auf ein Rohr (wie ein Hammerkopf). Senkrecht nach oben = tiefster Ton, nach vorne kippen (90°) bis hängend (180°) = höchster Ton. Hammer senkrecht halten und Bildschirm <b>antippen</b> = Ausgangsstellung setzen (wird gespeichert).</li>
+        <ul><li><b>Neigen:</b> StopWatch oben auf ein Rohr (wie ein Hammerkopf). Jeder stellt <b>seinen eigenen Winkel</b> ein: in der Startstellung Bildschirm <b>antippen</b> (Position 1), dann so weit hochheben, wie es gut geht, und nochmal <b>antippen</b> (Position 2). Das kann 40°, 90°, 150° oder 180° sein – die Uhr zeigt „Neigen … Grad“. In diesem Winkel liegen dann <b>alle Töne</b>, die im Musikkompass eingestellt sind (5, 10, 15 …): Position 1 = tiefster, Position 2 = höchster Ton. Seitliches Kippen zählt nicht. Wird gespeichert; neuer Winkel = wieder antippen (Position 1, Position 2).</li>
             <li><b>Drehen:</b> Rohr senkrecht halten und sich (z. B. auf dem Drehstuhl) einmal im Kreis drehen = alle Töne, danach geht es wieder von vorn los. Beim Start 1 Sekunde still halten. <b>Antippen</b> = hier ist der Anfang. Nach längerem Drehen kann der Anfang etwas wandern – dann einfach neu antippen.</li>
             <li>Der bunte Ring zeigt die Stufe 1–26, die Farb-LED leuchtet mit, gelb + blau zusammen öffnen wieder die Einstellungen.</li></ul></li>
     </ol>
@@ -242,7 +242,7 @@ const PROGRAMME = {
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
-  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 24, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v24.enc', uhr: 'M5Stack StopWatch' },
+  swsw:    { name: 'SoundWhacker-Uhr für die StopWatch', version: 25, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v25.enc', uhr: 'M5Stack StopWatch' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

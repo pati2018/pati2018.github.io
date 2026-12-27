@@ -108,7 +108,7 @@
       <label><input type="radio" name="prog" value="swsw">
         <div><b>👆 SoundWhacker für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Vier Arten: <b>Tippen</b> (Bildschirm antippen = Ton, ein SW 1–5), <b>Pusten</b> (ins Mikrofon pusten = Ton), <b>Neigen</b> (auf einem Rohr wie ein Hammer anheben – eigener Winkel) und <b>Drehen</b> (Rohr senkrecht, drehen – eigener Winkel) – Neigen und Drehen spielen die Töne der App Musikkompass. Zwei Touch-Arten, mit dem gelben Knopf (KEY A) umschalten: <b>Display Touch</b> (Bildschirm antippen) und <b>Body Touch</b> (oberen und unteren Ring anfassen, auch als Menschenkette). Eine Farb-LED leuchtet mit; der blaue Knopf (KEY B) stellt die Vibration ein.</span><span class="klein" id="v-swsw"></span></div></label>
       <label><input type="radio" name="prog" value="swt">
-        <div><b>🎵 SoundWhacker-Röhre (ESP32-C3)</b><span>Die Tastatur-Software für den echten SoundWhacker: jeder SW ist eine eigene Bluetooth-Tastatur (SW 1 = Taste 1 …), Touch-Sensor oder Body-Touch, Farb-LED, nach 30 min von selbst aus. Für den ESP32-C3 im Rohr.</span>
+        <div><b>🎵 SoundWhacker-Röhre (ESP32-C3)</b><span>Die Tastatur-Software für den echten SoundWhacker: jeder SW ist eine eigene Bluetooth-Tastatur (SW 1 = Taste 1 …), Farb-LED, nach 30 min von selbst aus. Für den ESP32-C3 im Rohr. Nach dem Aufspielen gilt immer: <b>Farbe der Nummer</b> (SW 1 rot, 2 lila, 3 gelb, 4 grün, 5 blau) und <b>Body-Touch</b>.</span>
           <span class="swtNr">Nummer: <select id="swtNr" aria-label="Nummer des SoundWhackers"><option value="1">SW 1</option><option value="2">SW 2</option><option value="3">SW 3</option><option value="4">SW 4</option><option value="5">SW 5</option></select></span>
           <span class="klein" id="v-swt"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
@@ -193,7 +193,7 @@
       <li>Der SoundWhacker startet neu (sonst kurz aus- und wieder einschalten).</li>
       <li>Am iPad: <b>Einstellungen → Bluetooth → „<span class="swtName">SoundWhacker 1</span>“</b> koppeln (war er schon gekoppelt, bleibt die Kopplung meist erhalten).</li>
       <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und den SoundWhacker berühren.</li>
-      <li><b>Farbe und Sensor</b> bleiben beim Aufspielen gespeichert. Ändern: <b>erst einschalten</b>, dann in den ersten 10 Sekunden den Touch-Sensor <b>3 Sekunden halten</b> → rot · lila · gelb · grün · blau (Farbe), dann weiß = Touch-Sensor / türkis = Body-Touch – beim Gewünschten antippen.</li>
+      <li><b>Farbe und Sensor:</b> Nach jedem Aufspielen leuchtet er in der Farbe seiner Nummer (SW 1 rot, 2 lila, 3 gelb, 4 grün, 5 blau) und spielt mit <b>Body-Touch</b>. Umstellen (bleibt gespeichert bis zum nächsten Aufspielen): <b>erst einschalten</b>, dann in den ersten 10 Sekunden den Touch-Sensor <b>3 Sekunden halten</b> → rot · lila · gelb · grün · blau (Farbe), dann weiß = Touch-Sensor / türkis = Body-Touch – beim Gewünschten antippen.</li>
       <li>Status-LED: blinkt langsam = noch nicht verbunden, kurzes Aufblitzen alle 5 s = verbunden. Nach 30 Minuten ohne Berührung schläft er, antippen weckt ihn.</li>
     </ol>
     <ol class="schritte" data-prog="maus" hidden>
@@ -258,11 +258,11 @@ const PROGRAMME = {
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   swsw:    { name: 'SoundWhacker für die M5Stack StopWatch', version: 34, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v34.enc', uhr: 'M5Stack StopWatch' },
-  swt1:    { name: 'SoundWhacker 1 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-1-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt2:    { name: 'SoundWhacker 2 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-2-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt3:    { name: 'SoundWhacker 3 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt4:    { name: 'SoundWhacker 4 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt5:    { name: 'SoundWhacker 5 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt1:    { name: 'SoundWhacker 1 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-1-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt2:    { name: 'SoundWhacker 2 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-2-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt3:    { name: 'SoundWhacker 3 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt4:    { name: 'SoundWhacker 4 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt5:    { name: 'SoundWhacker 5 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

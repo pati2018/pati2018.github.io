@@ -194,7 +194,7 @@
       <li>Am iPad: <b>Einstellungen → Bluetooth → „<span class="swtName">SoundWhacker 1</span>“</b> koppeln (war er schon gekoppelt, bleibt die Kopplung meist erhalten).</li>
       <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und den SoundWhacker berühren.</li>
       <li><b>Farbe und Sensor:</b> Nach jedem Aufspielen leuchtet er in der Farbe seiner Nummer (SW 1 rot, 2 lila, 3 gelb, 4 grün, 5 blau) und spielt mit <b>Body-Touch</b>. Umstellen (bleibt gespeichert bis zum nächsten Aufspielen): <b>erst einschalten</b>, dann in den ersten 10 Sekunden den Touch-Sensor <b>3 Sekunden halten</b> → rot · lila · gelb · grün · blau (Farbe), dann weiß = Touch-Sensor / türkis = Body-Touch – beim Gewünschten antippen.</li>
-      <li>Status-LED: blinkt langsam = noch nicht verbunden, kurzes Aufblitzen alle 5 s = verbunden. Nach 30 Minuten ohne Berührung schläft er, antippen weckt ihn.</li>
+      <li><b>Rote LED oben:</b> leuchtet dauerhaft, solange er mit Bluetooth verbunden ist – aus = nicht verbunden (oder ausgeschaltet). Nach 30 Minuten ohne Berührung schläft er, antippen weckt ihn.</li>
     </ol>
     <ol class="schritte" data-prog="maus" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
@@ -258,11 +258,11 @@ const PROGRAMME = {
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   swsw:    { name: 'SoundWhacker für die M5Stack StopWatch', version: 34, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v34.enc', uhr: 'M5Stack StopWatch' },
-  swt1:    { name: 'SoundWhacker 1 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-1-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt2:    { name: 'SoundWhacker 2 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-2-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt3:    { name: 'SoundWhacker 3 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt4:    { name: 'SoundWhacker 4 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt5:    { name: 'SoundWhacker 5 (Röhre)', version: 6, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v6.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt1:    { name: 'SoundWhacker 1 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-1-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt2:    { name: 'SoundWhacker 2 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-2-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt3:    { name: 'SoundWhacker 3 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt4:    { name: 'SoundWhacker 4 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt5:    { name: 'SoundWhacker 5 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

@@ -53,6 +53,7 @@
   .wahl input{width:26px;height:26px;margin:4px 0 0;accent-color:var(--gold);flex:none}
   .wahl b{display:block;font-family:var(--fd);font-size:22px;line-height:1.2}
   .wahl span{display:block;color:var(--leise);font-size:17px;line-height:1.35;margin-top:4px}
+  .swtNr select{font:inherit;font-size:18px;padding:6px 10px;border-radius:10px;margin-left:6px;min-height:44px}
   .wahl label:focus-within{outline:4px solid #fff;outline-offset:3px}
   .sperre{border-color:var(--gold)}
   .sperre form{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -106,6 +107,10 @@
         <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="swsw">
         <div><b>👆 SoundWhacker für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Vier Arten: <b>Tippen</b> (Bildschirm antippen = Ton, ein SW 1–5), <b>Pusten</b> (ins Mikrofon pusten = Ton), <b>Neigen</b> (auf einem Rohr wie ein Hammer anheben – eigener Winkel) und <b>Drehen</b> (Rohr senkrecht, drehen – eigener Winkel) – Neigen und Drehen spielen die Töne der App Musikkompass. Zwei Touch-Arten, mit dem gelben Knopf (KEY A) umschalten: <b>Display Touch</b> (Bildschirm antippen) und <b>Body Touch</b> (oberen und unteren Ring anfassen, auch als Menschenkette). Eine Farb-LED leuchtet mit; der blaue Knopf (KEY B) stellt die Vibration ein.</span><span class="klein" id="v-swsw"></span></div></label>
+      <label><input type="radio" name="prog" value="swt">
+        <div><b>🎵 SoundWhacker-Röhre (ESP32-C3)</b><span>Die Tastatur-Software für den echten SoundWhacker: jeder SW ist eine eigene Bluetooth-Tastatur (SW 1 = Taste 1 …), Touch-Sensor oder Body-Touch, Farb-LED, nach 30 min von selbst aus. Für den ESP32-C3 im Rohr.</span>
+          <span class="swtNr">Nummer: <select id="swtNr" aria-label="Nummer des SoundWhackers"><option value="1">SW 1</option><option value="2">SW 2</option><option value="3">SW 3</option><option value="4">SW 4</option><option value="5">SW 5</option></select></span>
+          <span class="klein" id="v-swt"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
         <div><b>🖱 Uhr-Maus</b><span>Das Display ist ein Touchpad: mit dem Finger streichen = Mauszeiger, kurz tippen = Klick, rechts scrollen. Dazu große Digitaluhr mit Datum und Wecker.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
@@ -184,6 +189,13 @@
             <li><b>Drehen:</b> Wie beim Neigen mit <b>eigenem Winkel</b>: Rohr senkrecht halten, am <b>Anfangspunkt antippen</b> und 1 Sekunde still halten, dann (z. B. auf dem Drehstuhl) bis zum <b>Endpunkt drehen</b> und nochmal <b>antippen</b> – links oder rechts herum, bis 360°. Die Uhr zeigt „Drehen … Grad“; Anfangspunkt = tiefster, Endpunkt = höchster Ton, dazwischen alle Töne aus dem Musikkompass. Weiterdrehen geht im Kreis: nach einer ganzen Umdrehung ist man wieder am Anfangspunkt und spielt von vorn (hinter dem Endpunkt bleibt erst der höchste, kurz vor dem Anfang schon der tiefste Ton). Der Winkel wird gespeichert (auch beim Moduswechsel und Aus/Ein). Weil der Drehsensor keine Himmelsrichtung kennt, ist nach dem Einschalten bzw. Wechsel auf „Drehen“ die <b>Stellung in diesem Moment der Anfangspunkt</b> – also am Anfangspunkt einschalten und 1 Sekunde still halten. Neuer Winkel oder Anfang verrutscht: antippen (Anfangspunkt, Endpunkt).</li>
             <li>Nur der bunte Ring zeigt, wo man gerade ist (keine Zahl), die Farb-LED leuchtet mit, gelb + blau zusammen öffnen wieder die Einstellungen.</li></ul></li>
     </ol>
+    <ol class="schritte" data-prog="swt" hidden>
+      <li>Der SoundWhacker startet neu (sonst kurz aus- und wieder einschalten).</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „<span class="swtName">SoundWhacker 1</span>“</b> koppeln (war er schon gekoppelt, bleibt die Kopplung meist erhalten).</li>
+      <li>Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>, und den SoundWhacker berühren.</li>
+      <li><b>Farbe und Sensor</b> bleiben beim Aufspielen gespeichert. Ändern: <b>erst einschalten</b>, dann in den ersten 10 Sekunden den Touch-Sensor <b>3 Sekunden halten</b> → rot · lila · gelb · grün · blau (Farbe), dann weiß = Touch-Sensor / türkis = Body-Touch – beim Gewünschten antippen.</li>
+      <li>Status-LED: blinkt langsam = noch nicht verbunden, kurzes Aufblitzen alle 5 s = verbunden. Nach 30 Minuten ohne Berührung schläft er, antippen weckt ihn.</li>
+    </ol>
     <ol class="schritte" data-prog="maus" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
       <li><b>Koppeln</b> (nur beim ersten Mal): am PC unter Bluetooth, am iPad unter <b>Einstellungen → Bluetooth</b> die <b>„Uhr-Maus-…“</b> wählen. Am iPhone zusätzlich <b>Bedienungshilfen → Tippen → AssistiveTouch</b> einschalten.</li>
@@ -204,6 +216,7 @@
       <li><b>Uhr erscheint nicht in der Liste:</b> anderes USB-Kabel nehmen (Datenkabel) oder einen anderen USB-Anschluss am PC.</li>
       <li><b>„Anschluss ist belegt“:</b> Arduino IDE (seriellen Monitor) oder ein anderes Programm, das die Uhr benutzt, schließen. Dann nochmal klicken.</li>
       <li><b>T-Watch antwortet nicht:</b> Die Uhr mit der Taste an der Seite einschalten – ausgeschaltet kann sie keine Software bekommen. Dann nochmal klicken.</li>
+      <li><b>SoundWhacker-Röhre erscheint nicht oder antwortet nicht:</b> Den ESP32-C3 in den Lade-Modus bringen: die Taste <b>BOOT</b> (beim ESP32-C3 Super Mini „B“, beim ESP32-C3-MINI-1 an GPIO 9) gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken. Im Fenster heißt er meist <b>„USB JTAG/serial debug unit“</b>.</li>
       <li><b>StopWatch antwortet nicht:</b> Die Ein-/Aus-Taste <b>gedrückt halten</b> (laut Aufkleber „HOLD: BOOT“), dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Waveshare-Uhr antwortet nicht:</b> Die Uhr in den Lade-Modus bringen: die Taste <b>BOOT</b> gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Windows findet kein Gerät:</b> Die Waveshare-Uhr braucht unter Windows 10 und 11 keinen Treiber. Die T-Watch hat einen USB-Wandler (CP2104 oder CH9102) – den Treiber holt Windows meist von selbst; sonst beim Hersteller Silicon Labs bzw. WCH laden. Bei älteren Windows-Versionen einmal die Arduino IDE mit dem Board-Paket „esp32“ installieren.</li>
@@ -215,7 +228,7 @@
     <ul>
       <li>Aufgespielt wird nur die Software. Die Uhr wird dabei nicht verändert. Einmessung und Nummer bleiben gespeichert.</li>
       <li>Am iPad erscheint jedes Programm als eigenes Gerät: „MotionWatch-waveshare“ bzw. „MotionWatch-twatch“, „SoundWhacker Uhr-…“ und „Uhr-Maus-…“.</li>
-      <li>Es geht nur mit diesen Uhren: Waveshare-Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher), LILYGO T-Watch 2020 V3 (Chip <b>ESP32</b>) und M5Stack StopWatch (Chip <b>ESP32-S3</b> mit 16 MB Speicher). Passt die Uhr nicht zum gewählten Programm, erkennt die Seite das und bricht ab.</li>
+      <li>Es geht nur mit diesen Uhren: Waveshare-Uhr (Chip <b>ESP32-S3</b> mit 16 MB Speicher), LILYGO T-Watch 2020 V3 (Chip <b>ESP32</b>) und M5Stack StopWatch (Chip <b>ESP32-S3</b> mit 16 MB Speicher), dazu die SoundWhacker-Röhre (Chip <b>ESP32-C3</b>). Passt die Uhr nicht zum gewählten Programm, erkennt die Seite das und bricht ab.</li>
       <li>Die Software kommt von dieser Seite. Nichts wird ins Internet geschickt – der Browser spricht nur über das USB-Kabel mit der Uhr.</li>
       <li>Der Code wird nur in diesem Browser gespeichert. Beim nächsten Besuch muss man ihn nicht neu eingeben.</li>
     </ul>
@@ -245,6 +258,11 @@ const PROGRAMME = {
   sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   swsw:    { name: 'SoundWhacker für die M5Stack StopWatch', version: 34, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v34.enc', uhr: 'M5Stack StopWatch' },
+  swt1:    { name: 'SoundWhacker 1 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-1-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt2:    { name: 'SoundWhacker 2 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-2-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt3:    { name: 'SoundWhacker 3 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt4:    { name: 'SoundWhacker 4 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt5:    { name: 'SoundWhacker 5 (Röhre)', version: 5, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v5.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.
@@ -273,13 +291,19 @@ let FW = PROGRAMME.kompass;
 
 const $ = id => document.getElementById(id);
 const los = $('los'), status = $('status'), logEl = $('log');
-for(const [k, p] of Object.entries(PROGRAMME)) $('v-' + k).textContent = `Version ${p.version} vom ${p.datum}`;
+for(const [k, p] of Object.entries(PROGRAMME)){ const el = $('v-' + (p.gruppe || k)); if(el) el.textContent = `Version ${p.version} vom ${p.datum}` + (p.gruppe ? ' (esp32 2.0.14, NimBLE 2.3.4)' : ''); }
 function knopfText(){ return `⚡ ${FW.name} aufspielen`; }
 function programmWaehlen(k, merken){
+  if(k === 'swt' || /^swt[1-5]$/.test(k || '')){      // SoundWhacker-Röhre: eine Wahl, Nummer 1–5 im Auswahlfeld
+    if(/^swt[1-5]$/.test(k)) $('swtNr').value = k.slice(3);
+    k = 'swt' + $('swtNr').value;
+  }
   if(!PROGRAMME[k]) k = 'kompass';
   FW = PROGRAMME[k];
-  document.querySelector(`input[name=prog][value=${k}]`).checked = true;
-  document.querySelectorAll('#fertig ol[data-prog]').forEach(ol => ol.hidden = ol.dataset.prog !== k);
+  const gruppe = FW.gruppe || k;
+  document.querySelector(`input[name=prog][value=${gruppe}]`).checked = true;
+  if(FW.gruppe) document.querySelectorAll('.swtName').forEach(e => e.textContent = 'SoundWhacker ' + k.slice(3));
+  document.querySelectorAll('#fertig ol[data-prog]').forEach(ol => ol.hidden = ol.dataset.prog !== gruppe);
   if(!laeuft && 'serial' in navigator && CODE) los.textContent = knopfText();
   if(merken){ try{ localStorage.setItem('musik-uhr-programm', k); }catch(e){} }
 }
@@ -340,6 +364,7 @@ let laeuft = false;
 frei(false);
 { let c = ''; try{ c = localStorage.getItem(CODE_KEY) || ''; }catch(e){}
   if(c) codePruefen(c, true); }          // schon einmal freigeschaltet: still prüfen
+$('swtNr').addEventListener('change', () => { programmWaehlen('swt' + $('swtNr').value, true); $('fertig').hidden = true; $('swtNr').blur(); });
 document.querySelectorAll('input[name=prog]').forEach(i => i.addEventListener('change', () => {
   if(i.checked){ programmWaehlen(i.value, true); $('fertig').hidden = true; }
 }));
@@ -359,7 +384,7 @@ los.addEventListener('click', async () => {
     return;
   }
   laeuft = true; los.disabled = true; los.textContent = '⏳ Bitte warten …';
-  document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = true);
+  document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = true); $('swtNr').disabled = true;
   try{
     zeige('Software wird vorbereitet …');
     const teile = await dateienLaden();
@@ -413,7 +438,7 @@ los.addEventListener('click', async () => {
   }finally{
     try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){}
     laeuft = false; los.disabled = !CODE; los.textContent = CODE ? knopfText() : '🔒 Erst oben den Code eingeben';
-    document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false);
+    document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false); $('swtNr').disabled = false;
   }
 });
 

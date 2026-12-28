@@ -56,6 +56,7 @@
     html.bearbeiten #liste .card:nth-child(2n){animation-delay:-.16s}
     @keyframes wackeln{from{rotate:-.6deg}to{rotate:.6deg}}
     @media (prefers-reduced-motion:reduce){ html.bearbeiten #liste .card{animation:none} }
+    html.bearbeiten #liste .card{touch-action:none}
     #bearbKnopf.an{background:#e5484d;border-color:#e5484d;color:#fff}
     #korb .kZeile{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
     #korb .kZeile b{flex:1}
@@ -98,7 +99,7 @@
       </p>
     </header>
     <main class="wrap">
-      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel (oder Gruppe) ziehen, Finger kurz still halten, bis sie einen Rahmen bekommt, dann loslassen = Gruppe.</span><button type="button" id="bearbKnopf" aria-pressed="false">✏ Bearbeiten</button><button type="button" id="korbKnopf" hidden>🗑 Papierkorb</button><button type="button" id="syncKnopf">☁ Alle Geräte: aus</button><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
+      <p class="sortTipp" id="sortTipp"><span>✏ Am einfachsten: „Bearbeiten“ antippen – dann Karten direkt ziehen (ohne Halten). Sonst: ✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel (oder Gruppe) ziehen, Finger kurz still halten, bis sie einen Rahmen bekommt, dann loslassen = Gruppe.</span><button type="button" id="bearbKnopf" aria-pressed="false">✏ Bearbeiten</button><button type="button" id="korbKnopf" hidden>🗑 Papierkorb</button><button type="button" id="syncKnopf">☁ Alle Geräte: aus</button><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
       <div class="grid" id="liste"></div>
     </main>
   </div>
@@ -408,7 +409,7 @@
       ORDNER_OFFEN = id;
       document.getElementById('oName').textContent = '📁 ' + g.name;
       document.getElementById('oListe').innerHTML = g.k.map(k => ALLE.find(a => kachelKey(a) === k)).filter(Boolean)
-        .map(a => karteHtml(a).replace('</div>\n        </section>', `<button class="btn aus" type="button" data-raus="${esc(kachelKey(a))}">⤴ Aus der Gruppe</button></div>\n        </section>`)).join('');
+        .map(a => karteHtml(a).replace('</div>\n        </section>', `<button class="btn aus" type="button" data-raus="${esc(kachelKey(a))}">⤴ Aus der Gruppe</button><button class="btn aus" type="button" data-weg="${esc(kachelKey(a))}">🗑 Löschen</button></div>\n        </section>`)).join('');
       O.hidden = false; document.documentElement.style.overflow = 'hidden';
       if (!still) document.getElementById('oZu').focus();
     }
@@ -546,7 +547,8 @@
       }
       liste.addEventListener('pointerdown', e => {
         const c = e.target.closest('.card'); if (!c || Z || e.button > 0) return;
-        Z = { karte:c, id:e.pointerId, x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, aktiv:false, maus:e.pointerType === 'mouse' };
+        if (e.target.closest('.weg')) return;   // ✕ ist kein Ziehen
+        Z = { karte:c, id:e.pointerId, x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, aktiv:false, maus:e.pointerType === 'mouse' || document.documentElement.classList.contains('bearbeiten') };   // ✏ Bearbeiten: wie mit der Maus sofort ziehen
         if (!Z.maus){             // Finger: erst kurz halten, sonst ist es normales Rollen
           c.classList.add('halten');
           Z.timer = setTimeout(() => { if (Z && !Z.aktiv){ start(); Z.rollen = requestAnimationFrame(rollen); } }, HALTEN);

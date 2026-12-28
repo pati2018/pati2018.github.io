@@ -34,6 +34,20 @@
     html.zieht, html.zieht *{cursor:grabbing!important}
     .sortTipp{color:var(--muted);font-size:14px;margin:0 0 12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
     .sortTipp button{font:inherit;font-size:14px;background:none;border:1.5px solid var(--line);color:var(--text);border-radius:99px;padding:4px 12px;cursor:pointer}
+    /* 📁 Gruppen */
+    .gIcon{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+    .gIcon span{width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:32px;border-radius:14px;background:var(--line);overflow:hidden}
+    .gIcon img{width:100%;height:100%;object-fit:cover}
+    .card.gruppe p{font-size:14px;color:var(--muted)}
+    .card.gruppe{cursor:pointer}
+    #liste .card.ablegen{outline:4px solid var(--accent);outline-offset:3px;transform:scale(1.04);transition:transform .15s}
+    .geist.inOrdner{transform:scale(.6);opacity:.8;transition:transform .15s}
+    #ordner{position:fixed;inset:0;z-index:9000;background:rgba(10,14,30,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:auto;padding:24px 12px}
+    #ordner .oBox{max-width:1100px;margin:0 auto;background:var(--bg,#fff);border-radius:22px;padding:18px 18px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    #ordner .oKopf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+    #ordner .oKopf h2{margin:0;font-size:26px;flex:1 1 200px}
+    #ordner .oKopf button{min-height:48px}
+    #ordner .aus{background:none;border:1.5px solid var(--line);color:var(--text)}
     @media (hover:none){ #liste .card.halten{transform:scale(.98);transition:transform .35s} }
   </style>
 </head>
@@ -62,9 +76,19 @@
       </p>
     </header>
     <main class="wrap">
-      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen).</span><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
+      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel ziehen und kurz warten = Gruppe.</span><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
       <div class="grid" id="liste"></div>
     </main>
+  </div>
+
+  <div id="ordner" hidden role="dialog" aria-modal="true" aria-labelledby="oName">
+    <div class="oBox">
+      <div class="oKopf"><h2 id="oName"></h2>
+        <button class="btn" type="button" id="oUmbenennen">✏ Umbenennen</button>
+        <button class="btn" type="button" id="oAufloesen">🗂 Gruppe auflösen</button>
+        <button class="btn primary" type="button" id="oZu">✕ Schließen</button></div>
+      <div class="grid" id="oListe"></div>
+    </div>
   </div>
 
   <script src="daten.js?v=70"></script>
@@ -126,14 +150,43 @@
         }).map(o => o.a);
       }
       document.getElementById('sortReset').hidden = !reihe.length;
-      document.getElementById('liste').innerHTML = apps.length ? apps.map((a, i) => `
+      // 📁 Gruppen (28.12.2026, Wunsch Nutzer: wie Ordner am iPhone – Kachel auf eine andere ziehen)
+      const G = gruppenLesen().map(g => Object.assign({}, g, { k: g.k.filter(k => apps.some(a => kachelKey(a) === k)) })).filter(g => g.k.length);
+      ALLE = apps; GRUPPEN = G;
+      const inGruppe = new Set(G.flatMap(g => g.k));
+      let eintraege = apps.filter(a => !inGruppe.has(kachelKey(a))).map(a => ({ a }));
+      G.forEach(g => {   // Gruppe steht dort, wo ihre erste Kachel stand (oder laut gespeicherter Reihenfolge)
+        const p = reihe.indexOf('gruppe:' + g.id);
+        let i;
+        if (p >= 0){ i = eintraege.findIndex(e => { const q = reihe.indexOf(e.g ? 'gruppe:' + e.g.id : kachelKey(e.a)); return q > p; }); }
+        else { const erste = apps.findIndex(a => g.k.includes(kachelKey(a))); i = eintraege.findIndex(e => !e.g && apps.indexOf(e.a) > erste); }
+        eintraege.splice(i < 0 ? eintraege.length : i, 0, { g });
+      });
+      document.getElementById('liste').innerHTML = apps.length ? eintraege.map(e => e.g ? gruppeHtml(e.g) : karteHtml(e.a)).join('')
+        : `<div class="leerkarte"><div style="font-size:42px">🧪</div><p style="margin:8px 0 0"><b>Noch keine privaten Apps.</b><br>Sag Riff, welche Alltags-App du dir wünschst – sie landet dann verschlüsselt hier.</p></div>`;
+      if (ORDNER_OFFEN) ordnerAuf(ORDNER_OFFEN, true);
+      zaehlerHolen(apps);
+    }
+    let ALLE = [], GRUPPEN = [], ORDNER_OFFEN = null;
+    const iconHtml = a => a.bild ? `<div class="icon" aria-hidden="true" style="background:none;overflow:hidden"><img src="${esc(a.bild)}" alt="" style="width:100%;height:100%;border-radius:inherit"></div>` : `<div class="icon" aria-hidden="true">${esc(a.symbol || '🧩')}</div>`;
+    function gruppeHtml(g){
+      const k = g.k.map(x => ALLE.find(a => kachelKey(a) === x)).filter(Boolean);
+      return `<section class="card gruppe" data-k="gruppe:${esc(g.id)}" data-g="${esc(g.id)}" role="button" tabindex="0" aria-label="Gruppe ${esc(g.name)} öffnen">
+          <div class="top"><div class="icon" aria-hidden="true">📁</div>
+            <div><h2>${esc(g.name)}</h2><div class="meta">Gruppe · ${k.length} Apps</div></div></div>
+          <div class="gIcon" aria-hidden="true">${k.slice(0, 8).map(a => `<span title="${esc(a.titel)}">${a.bild ? `<img src="${esc(a.bild)}" alt="">` : esc(a.symbol || '🧩')}</span>`).join('')}</div>
+          <p>${k.map(a => esc(a.titel)).join(' · ')}</p>
+          <div class="actions"><button class="btn primary gAuf" type="button">📂 Öffnen</button></div>
+        </section>`;
+    }
+    function karteHtml(a){ return `
         <section class="card" data-k="${esc(kachelKey(a))}">
           <div class="top">${a.bild ? `<div class="icon" aria-hidden="true" style="background:none;overflow:hidden"><img src="${esc(a.bild)}" alt="" style="width:100%;height:100%;border-radius:inherit"></div>` : `<div class="icon" aria-hidden="true">${esc(a.symbol || '🧩')}</div>`}
             <div><h2>${esc(a.titel)}</h2><div class="meta">${esc(a.kategorie || 'Alltag')}${a.update ? ' · Update ' + esc(new Date(a.update).toLocaleDateString('de-DE')) : ''}${a.version ? ' · Version ' + esc(a.version) : ''}${a.zaehler ? `<span class="zaehler" data-pfad="${esc(a.zaehler)}" hidden> · 👁 <b></b> Aufrufe</span>` : ''}</div></div></div>
           <p>${esc(a.kurz || '')}</p>
           <div class="actions">${a.html ? `<a class="btn primary" href="${a.id==='riff'?'riff/':'app.html?id='+encodeURIComponent(a.id)}">App öffnen →</a>` : a.link ? `<a class="btn primary" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">App öffnen ↗</a>` : ''}</div>
-        </section>`).join('')
-        : `<div class="leerkarte"><div style="font-size:42px">🧪</div><p style="margin:8px 0 0"><b>Noch keine privaten Apps.</b><br>Sag Riff, welche Alltags-App du dir wünschst – sie landet dann verschlüsselt hier.</p></div>`;
+        </section>`; }
+    function zaehlerHolen(apps){
       // 👁 Aufrufe wie auf der Übersicht (GoatCounter, öffentliche Zähler; Wunsch Nutzer 07.12.2026). Klappt die Abfrage nicht, bleibt die Anzeige weg.
       apps.filter(a => a.zaehler).forEach(a => {
         fetch('https://pati2018.goatcounter.com/counter/' + encodeURIComponent(a.zaehler) + '.json')
@@ -143,6 +196,72 @@
           .catch(() => {});
       });
     }
+    // ===== 📁 Gruppen =====
+    const GKEY = 'privat-gruppen';
+    function gruppenLesen(){ try{ const j = JSON.parse(localStorage.getItem(GKEY) || '[]'); return Array.isArray(j) ? j.filter(g => g && g.id && Array.isArray(g.k)) : []; }catch(e){ return []; } }
+    function gruppenSchreiben(G){ G = G.filter(g => g.k.length > 1); try{ localStorage.setItem(GKEY, JSON.stringify(G)); }catch(e){} }
+    function inGruppeLegen(karteK, zielK){            // Kachel auf Kachel oder Gruppe gezogen
+      let G = gruppenLesen();
+      G.forEach(g => g.k = g.k.filter(k => k !== karteK));
+      if (zielK.startsWith('gruppe:')){ const g = G.find(x => 'gruppe:' + x.id === zielK); if (g) g.k.push(karteK); }
+      else {
+        const id = 'g' + Date.now().toString(36), n = G.length + 1;
+        G.push({ id, name: 'Gruppe ' + n, k: [zielK, karteK] });
+        // neue Gruppe steht an der Stelle der Zielkachel
+        const reihe = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k).map(k => k === zielK ? 'gruppe:' + id : k).filter(k => k !== karteK);
+        try{ localStorage.setItem(SORT, JSON.stringify(reihe)); }catch(e){}
+        G = G.filter(g => g.k.length > 1); gruppenSchreiben(G); zeigen(); return;
+      }
+      gruppenSchreiben(G);
+      const reihe = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k).filter(k => k !== karteK);
+      try{ localStorage.setItem(SORT, JSON.stringify(reihe)); }catch(e){}
+      zeigen();
+    }
+    function ordnerAuf(id, still){
+      const g = GRUPPEN.find(x => x.id === id), O = document.getElementById('ordner');
+      if (!g){ ORDNER_OFFEN = null; O.hidden = true; return; }
+      ORDNER_OFFEN = id;
+      document.getElementById('oName').textContent = '📁 ' + g.name;
+      document.getElementById('oListe').innerHTML = g.k.map(k => ALLE.find(a => kachelKey(a) === k)).filter(Boolean)
+        .map(a => karteHtml(a).replace('</div>\n        </section>', `<button class="btn aus" type="button" data-raus="${esc(kachelKey(a))}">⤴ Aus der Gruppe</button></div>\n        </section>`)).join('');
+      O.hidden = false; document.documentElement.style.overflow = 'hidden';
+      if (!still) document.getElementById('oZu').focus();
+    }
+    function ordnerZu(){ ORDNER_OFFEN = null; document.getElementById('ordner').hidden = true; document.documentElement.style.overflow = ''; }
+    document.getElementById('oZu').addEventListener('click', ordnerZu);
+    document.getElementById('ordner').addEventListener('click', e => {
+      if (e.target.id === 'ordner') return ordnerZu();
+      const b = e.target.closest('[data-raus]'); if (!b) return;
+      const G = gruppenLesen(), g = G.find(x => x.id === ORDNER_OFFEN); if (!g) return;
+      g.k = g.k.filter(k => k !== b.dataset.raus);
+      // herausgenommene Kachel steht direkt nach der Gruppe
+      const reihe = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k), p = reihe.indexOf('gruppe:' + g.id);
+      reihe.splice(p + 1, 0, b.dataset.raus); if (g.k.length < 2){ reihe.splice(p, 1, ...g.k); ordnerZu(); }
+      try{ localStorage.setItem(SORT, JSON.stringify(reihe)); }catch(e){}
+      gruppenSchreiben(G); zeigen();
+    });
+    document.getElementById('oUmbenennen').addEventListener('click', () => {
+      const G = gruppenLesen(), g = G.find(x => x.id === ORDNER_OFFEN); if (!g) return;
+      const n = prompt('Name der Gruppe:', g.name); if (!n || !n.trim()) return;
+      g.name = n.trim().slice(0, 40); gruppenSchreiben(G); zeigen();
+    });
+    document.getElementById('oAufloesen').addEventListener('click', () => {
+      const G = gruppenLesen(), g = G.find(x => x.id === ORDNER_OFFEN); if (!g) return;
+      if (!confirm('Gruppe „' + g.name + '“ auflösen? Die Apps bleiben erhalten.')) return;
+      const reihe = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k), p = reihe.indexOf('gruppe:' + g.id);
+      if (p >= 0) reihe.splice(p, 1, ...g.k);
+      try{ localStorage.setItem(SORT, JSON.stringify(reihe)); }catch(e){}
+      gruppenSchreiben(G.filter(x => x !== g)); ordnerZu(); zeigen();
+    });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && ORDNER_OFFEN) ordnerZu(); });
+    document.getElementById('liste').addEventListener('click', e => {
+      const c = e.target.closest('.card.gruppe'); if (c && !e.defaultPrevented) ordnerAuf(c.dataset.g);
+    });
+    document.getElementById('liste').addEventListener('keydown', e => {
+      const c = e.target.closest && e.target.closest('.card.gruppe');
+      if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); ordnerAuf(c.dataset.g); }
+    });
+
     // ===== ✋ Kacheln sortieren =====
     const SORT = 'privat-reihenfolge';
     const kachelKey = a => a.link || a.id || a.titel;
@@ -182,7 +301,21 @@
       function bewegen(){
         Z.geist.style.left = (Z.x - Z.dx) + 'px'; Z.geist.style.top = (Z.y - Z.dy) + 'px';
         const unter = document.elementFromPoint(Z.x, Z.y), ziel = unter && unter.closest && unter.closest('#liste .card');
-        if (!ziel || ziel === Z.karte) return;
+        // 📁 Mitte einer anderen Kachel (innere 60 %) und kurz verweilen = zum Gruppieren vormerken
+        const mitte = ziel && ziel !== Z.karte && !Z.karte.classList.contains('gruppe') && (() => { const r = ziel.getBoundingClientRect();
+          return Math.abs(Z.x - (r.left + r.width / 2)) < r.width * .3 && Math.abs(Z.y - (r.top + r.height / 2)) < r.height * .3; })();
+        if (mitte){
+          clearTimeout(Z.rTimer); Z.rZiel = null;   // in der Mitte nicht verschieben
+          if (Z.gZiel !== ziel){ if (Z.gZiel) Z.gZiel.classList.remove('ablegen'); Z.gZiel = ziel; Z.gBereit = false; clearTimeout(Z.gTimer);
+            Z.gTimer = setTimeout(() => { if (Z && Z.gZiel === ziel){ Z.gBereit = true; ziel.classList.add('ablegen'); Z.geist.classList.add('inOrdner'); if (navigator.vibrate) try{ navigator.vibrate(10); }catch(e){} } }, 450); }
+          return;
+        }
+        if (Z.gZiel){ Z.gZiel.classList.remove('ablegen'); Z.geist.classList.remove('inOrdner'); Z.gZiel = null; Z.gBereit = false; clearTimeout(Z.gTimer); }
+        if (!ziel || ziel === Z.karte){ clearTimeout(Z.rTimer); Z.rZiel = null; return; }
+        // Verschieben erst, wenn der Finger kurz am Rand der Kachel bleibt – sonst rutscht sie weg, bevor man die Mitte erreicht
+        if (Z.rZiel !== ziel){ Z.rZiel = ziel; clearTimeout(Z.rTimer); Z.rTimer = setTimeout(() => { if (Z && Z.rZiel === ziel){ Z.rZiel = null; tauschen(ziel); } }, 220); }
+      }
+      function tauschen(ziel){
         const karten = [...liste.querySelectorAll('.card')];
         const nachher = karten.indexOf(ziel) > karten.indexOf(Z.karte);   // Kachel nimmt den Platz der Zielkachel ein
         const vorher = positionen();
@@ -200,6 +333,14 @@
         if (!Z) return;
         clearTimeout(Z.timer); cancelAnimationFrame(Z.rollen);
         Z.karte.classList.remove('halten');
+        clearTimeout(Z.gTimer); clearTimeout(Z.rTimer);
+        if (Z.aktiv && !abbruch && Z.gBereit && Z.gZiel){          // 📁 in Gruppe legen
+          const zk = Z.gZiel.dataset.k, kk = Z.karte.dataset.k;
+          klickWeg = true; setTimeout(() => klickWeg = false, 400);
+          document.documentElement.classList.remove('zieht'); Z.geist.remove(); Z = null;
+          inGruppeLegen(kk, zk); return;
+        }
+        if (Z.gZiel) Z.gZiel.classList.remove('ablegen');
         if (Z.aktiv){
           const g = Z.geist, c = Z.karte, r = c.getBoundingClientRect();
           klickWeg = true; setTimeout(() => klickWeg = false, 400);

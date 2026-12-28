@@ -522,6 +522,14 @@
         if (v){ scrollBy(0, v); bewegen(); }
         Z.rollen = requestAnimationFrame(rollen);
       }
+      function aufraeumen(){       // alten Griff ohne Spuren beenden
+        if (!Z) return;
+        clearTimeout(Z.timer); clearTimeout(Z.rTimer); clearTimeout(Z.gTimer); cancelAnimationFrame(Z.rollen);
+        if (Z.geist) Z.geist.remove(); if (Z.gZiel) Z.gZiel.classList.remove('ablegen');
+        Z.karte.classList.remove('halten', 'platzhalter'); document.documentElement.classList.remove('zieht');
+        const warAktiv = Z.aktiv; Z = null; if (warAktiv) sortSpeichern();
+      }
+      addEventListener('blur', aufraeumen); document.addEventListener('visibilitychange', () => { if (document.hidden) aufraeumen(); });
       function ende(abbruch){
         if (!Z) return;
         clearTimeout(Z.timer); cancelAnimationFrame(Z.rollen);
@@ -546,7 +554,8 @@
         Z = null;
       }
       liste.addEventListener('pointerdown', e => {
-        const c = e.target.closest('.card'); if (!c || Z || e.button > 0) return;
+        const c = e.target.closest('.card'); if (!c || e.button > 0) return;
+        if (Z){ if (Z.aktiv && Z.id === e.pointerId) return; aufraeumen(); }   // hängengebliebener alter Griff (z. B. nach Rückfrage oder neuem Tab) darf nichts blockieren
         if (e.target.closest('.weg')) return;   // ✕ ist kein Ziehen
         Z = { karte:c, id:e.pointerId, x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, aktiv:false, maus:e.pointerType === 'mouse' || document.documentElement.classList.contains('bearbeiten') };   // ✏ Bearbeiten: wie mit der Maus sofort ziehen
         if (!Z.maus){             // Finger: erst kurz halten, sonst ist es normales Rollen

@@ -20,22 +20,30 @@
   const EN = () => (window.MidiAus && MidiAus.sprache === 'en') || /^en/.test(document.documentElement.lang || '');
   const T = (de, en) => EN() ? en : de;
 
-  let zugang = null, holen = null, fehler = '';
+  let zugang = null, holen = null, fehler = '', fehlerText = '';
   const kannMidi = !!navigator.requestMIDIAccess;
   function zugriff() {
     if (zugang) return Promise.resolve(zugang);
     if (!kannMidi) return Promise.resolve(null);
     if (!holen) holen = navigator.requestMIDIAccess({ sysex: false }).then(a => {
       zugang = a; fehler = '';
-      a.onstatechange = () => { panelFuellen(); knoepfe(); };
+      try { a.onstatechange = () => { panelFuellen(); knoepfe(); }; } catch (e) {}
       return a;
-    }).catch(e => { holen = null; fehler = T('MIDI-Zugriff wurde nicht erlaubt.', 'MIDI access was not allowed.'); return null; });
+    }).catch(e => { holen = null; fehlerText = String(e && (e.message || e.name) || e); fehler = T('MIDI-Zugriff wurde nicht erlaubt.', 'MIDI access was not allowed.'); return null; });
     return holen;
   }
-  const ausgaenge = () => zugang ? [...zugang.outputs.values()] : [];
+  // Ziele einsammeln – der „Web MIDI Browser“ (iPad) liefert die Liste anders als Chrome, darum mehrere Wege
+  function ausgaenge() {
+    const l = []; if (!zugang) return l; const o = zugang.outputs; if (!o) return l;
+    try { if (typeof o.forEach === 'function') o.forEach(x => l.push(x)); } catch (e) {}
+    if (!l.length) try { if (typeof o.values === 'function') { const it = o.values(); let n; while (!(n = it.next()).done) l.push(n.value); } } catch (e) {}
+    if (!l.length) try { Object.keys(o).forEach(k => { const x = o[k]; if (x && typeof x.send === 'function') l.push(x); }); } catch (e) {}
+    return l.filter(x => x && typeof x.send === 'function');
+  }
+  const zielId = x => String(x.id != null && x.id !== '' ? x.id : x.name);
   function ziel() {
     const l = ausgaenge(); if (!l.length) return null;
-    return l.find(o => o.id === E.ziel) || l.find(o => o.name === E.zielName) || l[0];
+    return l.find(o => zielId(o) === E.ziel) || l.find(o => o.name === E.zielName) || l[0];
   }
   const kanalVon = sw => E.kanal === 'je' && sw >= 1 && sw <= 16 ? sw - 1 : 0;
 
@@ -43,7 +51,8 @@
   const zaehl = new Map();
   function senden(daten, verz) {
     const o = ziel(); if (!o) return;
-    try { o.send(daten, verz > 0 ? performance.now() + verz : undefined); } catch (e) {}
+    const los = () => { try { o.send(daten); } catch (e) {} };   // ohne Zeitstempel – manche Web-MIDI-Apps können keinen
+    if (verz > 4) setTimeout(los, verz); else los();
   }
   function an(noten, sw, vel, verz) {
     if (!E.an || !zugang) return null;
@@ -103,7 +112,8 @@
       b.onclick = () => { setzen(w); save(); panelFuellen(); knoepfe(); }; z.lastChild.appendChild(b); });
     return z;
   }
-  function panelFuellen() {
+  function panelFuellen() { try { panelFuellen0(); } catch (e) { if (P) { const q = document.createElement('p'); q.className = 'mHinweis'; q.textContent = 'MIDI-Fehler: ' + (e && e.message || e); const b = P.querySelector('.mBox'); if (b) b.appendChild(q); } } }
+  function panelFuellen0() {
     if (!P) return;
     const box = P.querySelector('.mBox'); box.innerHTML = '';
     const h = document.createElement('h2'); h.textContent = '🎹 ' + T('MIDI-Ausgang', 'MIDI out'); box.appendChild(h);
@@ -119,12 +129,12 @@
       if (E.an) {
         const l = ausgaenge();
         const z = document.createElement('div'); z.innerHTML = '<div class="mZeile"></div>'; z.firstChild.textContent = T('Ziel', 'Destination');
-        if (!zugang) { const q = document.createElement('p'); q.textContent = fehler || T('MIDI wird gestartet …', 'Starting MIDI …'); z.appendChild(q); }
+        if (!zugang) { const q = document.createElement('p'); q.textContent = fehler ? fehler + (fehlerText ? ' (' + fehlerText + ')' : '') : T('MIDI wird gestartet …', 'Starting MIDI …'); z.appendChild(q); }
         else if (!l.length) { const q = document.createElement('p'); q.className = 'mHinweis';
           q.textContent = T('Kein MIDI-Ziel gefunden. Bluetooth-MIDI-Gerät koppeln oder GarageBand öffnen, dann hier „↻ Neu suchen“.', 'No MIDI destination found. Pair a Bluetooth MIDI device or open GarageBand, then tap "↻ Search again".'); z.appendChild(q); }
         else { const s = document.createElement('select'); const o = ziel();
-          l.forEach(x => { const op = document.createElement('option'); op.value = x.id; op.textContent = x.name + (x.manufacturer ? ' (' + x.manufacturer + ')' : ''); if (o && x.id === o.id) op.selected = true; s.appendChild(op); });
-          s.onchange = () => { allesAus(); const x = l.find(y => y.id === s.value); E.ziel = s.value; E.zielName = x ? x.name : ''; save(); };
+          l.forEach(x => { const op = document.createElement('option'); op.value = zielId(x); op.textContent = x.name + (x.manufacturer ? ' (' + x.manufacturer + ')' : ''); if (o && zielId(x) === zielId(o)) op.selected = true; s.appendChild(op); });
+          s.onchange = () => { allesAus(); const x = l.find(y => zielId(y) === s.value); E.ziel = s.value; E.zielName = x ? x.name : ''; save(); };
           z.appendChild(s); }
         const n = document.createElement('button'); n.type = 'button'; n.className = 'mKn'; n.style.marginTop = '8px'; n.textContent = T('↻ Neu suchen', '↻ Search again');
         n.onclick = () => { zugang = null; holen = null; zugriff().then(panelFuellen); }; z.appendChild(n);

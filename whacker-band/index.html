@@ -270,6 +270,7 @@
 </div>
 
 <script src="../tischharfe/lieder.js?v=41"></script>
+<script src="../midi-ausgang.js?v=1"></script>
 <script src="../riff-steuerung.js?v=3"></script>
 <script>
 (function(){
@@ -287,6 +288,7 @@ try{ Object.assign(st, JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
 /* Beim Öffnen immer: Mitspielen → Feste SW-Töne / Akkorde → Alle jederzeit (Wunsch Nutzer). Lied, Klang usw. bleiben wie zuletzt. */
 Object.assign(st,{modus:'mit',spielart:'fest',festFrei:true});
 const EN=st.sprache==='en', L=(de,en)=>EN?en:de;   /* Sprache: Deutsch / English (Schalter oben, Seite lädt neu) */
+if(window.MidiAus){ MidiAus.sprache=EN?'en':''; const mb=MidiAus.knopf('knopf'); mb.id='midiKnopf'; const sp=document.getElementById('sprache'); if(sp) sp.before(mb); }   /* 🎹 MIDI-Ausgang (28.12.2026) */
 // ---------- Akkorde ----------
 // Akkord-Nummer: 1000 + Grundton·3 + Art (0 = Dur, 1 = Moll, 2 = Septim)
 const WURZEL=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'], ART=['','m','7'], ARTNAME=['Dur','Moll','Septim (7)'];
@@ -389,7 +391,7 @@ function ton(fig, midi, wann, dauer, frei, kid){   // kid = eigenes Instrument (
   if(dr){ if(!frei&&!(LIED&&LIED.schlag)) midi=setVon().sw[fig]||55; while(midi<55) midi+=12; while(midi>84) midi-=12; }
   const naechster=m=>{ let best=null; for(const k in B){ const v=+k; if(best===null||Math.abs(v-m)<Math.abs(best-m)) best=v; } return best; };
   const t=Math.max(ctx.currentTime+.005, wann||0), g=ctx.createGain();
-  const p=(KLAENGE[kl]||KLAENGE.marimba).pegel*.8;
+  const p=(KLAENGE[kl]||KLAENGE.marimba).pegel*.8*(!dr&&window.MidiAus&&MidiAus.stumm()?0:1);   // 🎹 nur MIDI → App stumm (Schlagzeug/Geräusche klingen weiter)
   let src;
   if(!dr&&istAkk(midi)){   // Akkord: alle Töne leicht gestaffelt (wie angeschlagen), Bass etwas leiser
     const quellen=akkToene(midi).map((m,j)=>{ const b=naechster(m), q=ctx.createBufferSource(), gj=ctx.createGain();
@@ -407,12 +409,14 @@ function ton(fig, midi, wann, dauer, frei, kid){   // kid = eigenes Instrument (
     if(setVon()===SETS.fx){ const fx=frei?'k':fig, alt=fxStimme[fx]; if(alt){ try{ alt.g.gain.setTargetAtTime(0,t,.05); alt.s.stop(t+.4); }catch(e){} } fxStimme[fx]=v; }   // lange Geräusche nicht übereinander stapeln
     return v; }
   // alte Stimme dieser Figur sanft beenden
-  const alt=stimmen[fig]; if(alt){ try{ alt.g.gain.setTargetAtTime(0,t,.06); alt.s.stop(t+.5); }catch(e){} }
-  const v={s:src,g,t0:t}; stimmen[fig]=v; if(!src.akk){ try{ src.stop(t+src.buffer.duration/src.playbackRate.value+.05); }catch(e){} }
+  const alt=stimmen[fig]; if(alt){ try{ alt.g.gain.setTargetAtTime(0,t,.06); alt.s.stop(t+.5); }catch(e){} if(alt.midi&&window.MidiAus) MidiAus.aus(alt.midi,(t-ctx.currentTime)*1000); }
+  const v={s:src,g,t0:t};
+  if(window.MidiAus) v.midi=MidiAus.an(istAkk(midi)?akkToene(midi):[midi], typeof fig==='number'?fig+1:1, 100, (t-ctx.currentTime)*1000);   /* 🎹 MIDI-Ausgang */ stimmen[fig]=v; if(!src.akk){ try{ src.stop(t+src.buffer.duration/src.playbackRate.value+.05); }catch(e){} }
   if(dauer) aus(v,t+Math.max(.12,dauer));
   return v;
 }
 function aus(v,wann){ if(!v||v.los) return; v.los=true; const t=Math.max(wann||0,ctx.currentTime);
+  if(v.midi&&window.MidiAus) MidiAus.aus(v.midi,(t-ctx.currentTime)*1000);
   try{ v.g.gain.setTargetAtTime(0,t,.07); v.s.stop(t+.6); }catch(e){} }
 // Loslassen: mindestens 0,25 s klingen lassen, damit kurze Berührungen hörbar bleiben
 function loslassen(fig){ impStop(fig); const v=stimmen[fig]; if(v&&ctx) aus(v,Math.max(ctx.currentTime,v.t0+.25)); if(typeof recLos==='function'){ recLos(recIdx[fig]); recIdx[fig]=null; } }
@@ -620,7 +624,7 @@ function start(){
     p.to2=setTimeout(()=>{ pos=p.k; bandZeigen(); },(VOR+p.at)*1000); });
   timer=setTimeout(()=>{ laeuft=false; $('start').textContent='▶ Start'; pos=LIED.noten.length; bandZeigen(); if(typeof nachVorspielen==='function') nachVorspielen(); },(VOR+t)*1000+600);
 }
-function stopp(){ impStop(); plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); plan=[]; if(ctx) stimmen.forEach((v,i)=>{ if(v){ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,.05); v.s.stop(ctx.currentTime+.3); }catch(e){} stimmen[i]=null; } }); clearTimeout(timer); laeuft=false; $('start').textContent=st.modus==='mit'?'↺ Von vorne':'▶ Start'; }
+function stopp(){ if(window.MidiAus) MidiAus.allesAus(); impStop(); plan.forEach(p=>{ clearTimeout(p.to); clearTimeout(p.to2); }); plan=[]; if(ctx) stimmen.forEach((v,i)=>{ if(v){ try{ v.g.gain.setTargetAtTime(0,ctx.currentTime,.05); v.s.stop(ctx.currentTime+.3); }catch(e){} stimmen[i]=null; } }); clearTimeout(timer); laeuft=false; $('start').textContent=st.modus==='mit'?'↺ Von vorne':'▶ Start'; }
 
 // ---------- Mitspielen / Spieler ----------
 function liedRundeFertig(){ pos=0; zug=0; spieler=[]; bandBauen(); }

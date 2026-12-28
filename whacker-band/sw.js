@@ -1,7 +1,7 @@
 // SoundWhacker Band – Offline-Speicher (Service Worker)
 // Beim ersten Öffnen mit Internet werden App, Lieder und alle Klänge gespeichert.
 // Danach läuft die App auch ohne Internet. Bei Änderungen VERSION erhöhen.
-const VERSION='sw-band-v73';
+const VERSION='sw-band-v74';
 const DATEIEN=[
 "./",
 "index.html",
@@ -13,6 +13,7 @@ const DATEIEN=[
 "icons/icon-512.png",
 "../tischharfe/lieder.js?v=41",
 "../riff-steuerung.js?v=3",
+"../midi-ausgang.js?v=1",
 "../tischharfe/klaenge/marimba/54.mp3",
 "../tischharfe/klaenge/marimba/57.mp3",
 "../tischharfe/klaenge/marimba/60.mp3",

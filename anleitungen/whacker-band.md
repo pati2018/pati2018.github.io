@@ -171,6 +171,18 @@ Die App funktioniert auch **offline**:
 
 Mit Internet holt sich die App automatisch die neueste Fassung.
 
+## 🎹 MIDI-Ausgang (an GarageBand oder ein Keyboard)
+
+Die App kann ihre Töne zusätzlich als **MIDI-Noten** weitergeben – an GarageBand, ein Keyboard oder ein Musikprogramm. Die SoundWhacker bleiben ganz normal als Tastatur verbunden, die Töne stellst du wie immer in der App ein.
+
+1. Am **iPad/iPhone** die App in der kostenlosen App **„Web MIDI Browser“** öffnen (Safari kann kein MIDI). Am **PC** Chrome oder Edge nehmen.
+2. Auf **„🎹 MIDI“** tippen → **An** → Ziel wählen (z. B. GarageBand oder ein Bluetooth-Keyboard).
+3. **Kanal:** alle auf Kanal 1 oder jeder SoundWhacker auf seinem eigenen Kanal (SW1 = Kanal 1 … SW5 = Kanal 5) – dann kann jeder SW ein anderes Instrument spielen.
+4. **Klang der App:** weiter hören oder **„Stumm – nur MIDI“**, dann klingt nur noch das Ziel.
+5. Mit **„🎵 Testton“** prüfen, ob es ankommt.
+
+Taucht kein Ziel auf: Bluetooth-MIDI-Gerät koppeln oder GarageBand öffnen, dann „↻ Neu suchen“.
+
 ## Tipps & Probleme
 
 - **„Eingabe im Vollbildmodus“-Warnung am iPad?** Kommt nicht mehr: Am iPad schaltet die App kein echtes Safari-Vollbild mehr ein, weil Safari dort jeden SoundWhacker-Druck (= Tastatur) als verdächtig meldet.

@@ -112,6 +112,18 @@ Auf der Startseite steht neben „❓ Hilfe“ der Knopf **🌐 English**. Ein T
 
 Einstellungen werden in diesem Browser gespeichert. Unter **💾 Presets** kannst du verschiedene Einstellungen unter einem Namen **speichern** und **laden**. Mit **⇓ Export / ⇑ Import** sicherst du sie oder bringst sie auf ein anderes Gerät – auch Preset-Dateien vom SW-HUB lassen sich einspielen.
 
+## 🎹 MIDI-Ausgang (an GarageBand oder ein Keyboard)
+
+Die App kann ihre Töne zusätzlich als **MIDI-Noten** weitergeben – an GarageBand, ein Keyboard oder ein Musikprogramm. Die SoundWhacker bleiben ganz normal als Tastatur verbunden, die Töne stellst du wie immer in der App ein.
+
+1. Am **iPad/iPhone** die App in der kostenlosen App **„Web MIDI Browser“** öffnen (Safari kann kein MIDI). Am **PC** Chrome oder Edge nehmen.
+2. Auf **„🎹 MIDI“** tippen → **An** → Ziel wählen (z. B. GarageBand oder ein Bluetooth-Keyboard).
+3. **Kanal:** alle auf Kanal 1 oder jeder SoundWhacker auf seinem eigenen Kanal (SW1 = Kanal 1 … SW5 = Kanal 5) – dann kann jeder SW ein anderes Instrument spielen.
+4. **Klang der App:** weiter hören oder **„Stumm – nur MIDI“**, dann klingt nur noch das Ziel.
+5. Mit **„🎵 Testton“** prüfen, ob es ankommt.
+
+Taucht kein Ziel auf: Bluetooth-MIDI-Gerät koppeln oder GarageBand öffnen, dann „↻ Neu suchen“.
+
 ## Tipps & Probleme
 
 - **Kein Ton?** Einmal auf den Bildschirm tippen. Am iPad den Stummschalter und die Lautstärke prüfen.

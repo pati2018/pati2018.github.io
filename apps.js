@@ -203,7 +203,7 @@ window.APPS = [
   },
   {
     id: "whacker-band",
-    version: 93, update: "2026-12-28", neu: "🎷 Neuer Klang „Tenorsaxophon (Vibrato)“ – echtes Tenorsax mit Vibrato (VCSL, frei), unter 🎺 Blasinstrumente.", neu: "Liederliste aufgeräumt: 23 Lieder entfernt (u. a. englische Weihnachtslieder, Tonleiter-Übung)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 94, update: "2026-12-28", neu: "🎹 MIDI-Ausgang – die Töne gehen auf Wunsch an GarageBand oder ein Keyboard (z. B. im „Web MIDI Browser“ am iPad).", neu: "Liederliste aufgeräumt: 23 Lieder entfernt (u. a. englische Weihnachtslieder, Tonleiter-Übung)",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Band", kurz: "Five animated figures with SoundWhackers play a song for you – then everyone plays along live: melody, chords, fixed notes or improvisation. With full screen, 30+ sounds, drums and noises, your own songs, English and German." },   // englische Anleitung: anleitungen/whacker-band-en.md
     zaehler: "/whacker-band/",
     titel: "SoundWhacker Band",
@@ -282,7 +282,7 @@ window.APPS = [
   },
   {
     id: "soundwhacker-spielen",
-    version: 111, update: "2026-12-28", neu: "🎷 Neues Instrument „Tenor Sax Vibrato“ – echtes Tenorsax mit Vibrato (VCSL, frei), steht in der Instrumentenliste nach dem Altsax.",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
+    version: 112, update: "2026-12-28", neu: "🎹 MIDI-Ausgang auf der Startseite – die Töne gehen auf Wunsch an GarageBand oder ein Keyboard (z. B. im „Web MIDI Browser“ am iPad).",   // bei jedem Update: version +1, update = Datum, neu = kurz was neu ist
     en: { titel: "SoundWhacker Smart Control", kurz: "Turns the SoundWhackers into a musical instrument: chords, notes, melodies, arpeggios, improvisation, shared melody, looper and arpeggio maker – for inclusive music making on iPad and PC. English and German." },   // englische Anleitung: anleitungen/soundwhacker-spielen-en.md
     video: [
       { src: "videos/soundwhacker-smart-control.mp4", bild: "videos/soundwhacker-smart-control.jpg", titel: "Die App: SoundWhacker Smart Control", datei: "SoundWhacker-Smart-Control.mp4" },

@@ -165,6 +165,16 @@ The app also works **offline**:
 
 With internet the app automatically fetches the newest version and completes its offline storage if something is missing.
 
+## 🎹 MIDI out (to GarageBand or a keyboard)
+
+The app can also send its notes as **MIDI notes** to GarageBand, a keyboard or a music app. The SoundWhackers stay connected as a keyboard, and you set the notes in the app as usual.
+
+1. On **iPad/iPhone** open the app in the free app **"Web MIDI Browser"** (Safari cannot do MIDI). On a **PC** use Chrome or Edge.
+2. Tap **"🎹 MIDI"** → **On** → choose the destination (e.g. GarageBand or a Bluetooth keyboard).
+3. **Channel:** all on channel 1, or each SoundWhacker on its own channel (SW1 = channel 1 … SW5 = channel 5).
+4. **Sound of the app:** keep playing or **"Mute – MIDI only"**.
+5. Check with **"🎵 Test notes"**.
+
 ## Tips & problems
 
 - **No sound?** Tap the screen once. Check the bell in Control Center / the silent switch and the volume.

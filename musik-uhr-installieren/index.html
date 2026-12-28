@@ -108,7 +108,7 @@
       <label><input type="radio" name="prog" value="swsw">
         <div><b>👆 SoundWhacker für die M5Stack StopWatch</b><span>Das gleiche Programm für die runde M5Stack StopWatch: Vier Arten: <b>Tippen</b> (Bildschirm antippen = Ton, ein SW 1–5), <b>Pusten</b> (ins Mikrofon pusten = Ton), <b>Neigen</b> (auf einem Rohr wie ein Hammer anheben – eigener Winkel) und <b>Drehen</b> (Rohr senkrecht, drehen – eigener Winkel) – Neigen und Drehen spielen die Töne der App Musikkompass. Zwei Touch-Arten, mit dem gelben Knopf (KEY A) umschalten: <b>Display Touch</b> (Bildschirm antippen) und <b>Body Touch</b> (oberen und unteren Ring anfassen, auch als Menschenkette). Eine Farb-LED leuchtet mit; der blaue Knopf (KEY B) stellt die Vibration ein.</span><span class="klein" id="v-swsw"></span></div></label>
       <label><input type="radio" name="prog" value="swt">
-        <div><b>🎵 SoundWhacker-Röhre (ESP32-C3)</b><span>Die Tastatur-Software für den echten SoundWhacker: jeder SW ist eine eigene Bluetooth-Tastatur (SW 1 = Taste 1 …), Farb-LED, nach 30 min von selbst aus. Für den ESP32-C3 im Rohr. Nach dem Aufspielen gilt immer: <b>Farbe der Nummer</b> (SW 1 rot, 2 lila, 3 gelb, 4 grün, 5 blau) und <b>Body-Touch</b>.</span>
+        <div><b>🎵 SoundWhacker Selbstbau</b><span>Die Tastatur-Software für den echten SoundWhacker: jeder SW ist eine eigene Bluetooth-Tastatur (SW 1 = Taste 1 …), Farb-LED, nach 30 min von selbst aus. Für den ESP32-C3 im Rohr. Nach dem Aufspielen gilt immer: <b>Farbe der Nummer</b> (SW 1 rot, 2 lila, 3 gelb, 4 grün, 5 blau) und <b>Body-Touch</b>.</span>
           <span class="swtNr">Nummer: <select id="swtNr" aria-label="Nummer des SoundWhackers"><option value="1">SW 1</option><option value="2">SW 2</option><option value="3">SW 3</option><option value="4">SW 4</option><option value="5">SW 5</option></select></span>
           <span class="klein" id="v-swt"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
@@ -217,7 +217,7 @@
       <li><b>Uhr erscheint nicht in der Liste:</b> anderes USB-Kabel nehmen (Datenkabel) oder einen anderen USB-Anschluss am PC.</li>
       <li><b>„Anschluss ist belegt“:</b> Arduino IDE (seriellen Monitor) oder ein anderes Programm, das die Uhr benutzt, schließen. Dann nochmal klicken.</li>
       <li><b>T-Watch antwortet nicht:</b> Die Uhr mit der Taste an der Seite einschalten – ausgeschaltet kann sie keine Software bekommen. Dann nochmal klicken.</li>
-      <li><b>SoundWhacker-Röhre erscheint nicht oder antwortet nicht:</b> Den ESP32-C3 in den Lade-Modus bringen: die Taste <b>BOOT</b> (beim ESP32-C3 Super Mini „B“, beim ESP32-C3-MINI-1 an GPIO 9) gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken. Im Fenster heißt er meist <b>„USB JTAG/serial debug unit“</b>.</li>
+      <li><b>SoundWhacker Selbstbau erscheint nicht oder antwortet nicht:</b> Den ESP32-C3 in den Lade-Modus bringen: die Taste <b>BOOT</b> (beim ESP32-C3 Super Mini „B“, beim ESP32-C3-MINI-1 an GPIO 9) gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken. Im Fenster heißt er meist <b>„USB JTAG/serial debug unit“</b>.</li>
       <li><b>StopWatch antwortet nicht:</b> Die Ein-/Aus-Taste <b>gedrückt halten</b> (laut Aufkleber „HOLD: BOOT“), dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Waveshare-Uhr antwortet nicht:</b> Die Uhr in den Lade-Modus bringen: die Taste <b>BOOT</b> gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Windows findet kein Gerät:</b> Die Waveshare-Uhr braucht unter Windows 10 und 11 keinen Treiber. Die T-Watch hat einen USB-Wandler (CP2104 oder CH9102) – den Treiber holt Windows meist von selbst; sonst beim Hersteller Silicon Labs bzw. WCH laden. Bei älteren Windows-Versionen einmal die Arduino IDE mit dem Board-Paket „esp32“ installieren.</li>
@@ -259,11 +259,11 @@ const PROGRAMME = {
   sw:      { name: 'SoundWhacker-Uhr für die Waveshare-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   swsw:    { name: 'SoundWhacker für die M5Stack StopWatch', version: 34, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v34.enc', uhr: 'M5Stack StopWatch' },
-  swt1:    { name: 'SoundWhacker 1 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-1-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt2:    { name: 'SoundWhacker 2 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-2-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt3:    { name: 'SoundWhacker 3 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt4:    { name: 'SoundWhacker 4 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
-  swt5:    { name: 'SoundWhacker 5 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },
+  swt1:    { name: 'SoundWhacker 1 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-1-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
+  swt2:    { name: 'SoundWhacker 2 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-2-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
+  swt3:    { name: 'SoundWhacker 3 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
+  swt4:    { name: 'SoundWhacker 4 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
+  swt5:    { name: 'SoundWhacker 5 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

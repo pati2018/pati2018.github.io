@@ -48,6 +48,17 @@
     #ordner .oKopf h2{margin:0;font-size:26px;flex:1 1 200px}
     #ordner .oKopf button{min-height:48px}
     #ordner .aus{background:none;border:1.5px solid var(--line);color:var(--text)}
+    /* 🗑 Löschen (Bearbeiten-Modus wie am iPhone) */
+    .card{position:relative}
+    .weg{display:none;position:absolute;top:-12px;left:-12px;z-index:5;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#e5484d;color:#fff;font-size:22px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+    html.bearbeiten .card:not(.gruppe) .weg{display:block}
+    html.bearbeiten #liste .card{animation:wackeln .32s ease-in-out infinite alternate}
+    html.bearbeiten #liste .card:nth-child(2n){animation-delay:-.16s}
+    @keyframes wackeln{from{rotate:-.6deg}to{rotate:.6deg}}
+    @media (prefers-reduced-motion:reduce){ html.bearbeiten #liste .card{animation:none} }
+    #bearbKnopf.an{background:#e5484d;border-color:#e5484d;color:#fff}
+    #korb .kZeile{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+    #korb .kZeile b{flex:1}
     /* ☁ Abgleich über GitHub */
     #syncKnopf.an{border-color:#46b37b;color:#46b37b}
     #syncKnopf.fehler{border-color:#d33;color:#d33}
@@ -87,7 +98,7 @@
       </p>
     </header>
     <main class="wrap">
-      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel (oder Gruppe) ziehen, Finger kurz still halten, bis sie einen Rahmen bekommt, dann loslassen = Gruppe.</span><button type="button" id="syncKnopf">☁ Alle Geräte: aus</button><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
+      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel (oder Gruppe) ziehen, Finger kurz still halten, bis sie einen Rahmen bekommt, dann loslassen = Gruppe.</span><button type="button" id="bearbKnopf" aria-pressed="false">✏ Bearbeiten</button><button type="button" id="korbKnopf" hidden>🗑 Papierkorb</button><button type="button" id="syncKnopf">☁ Alle Geräte: aus</button><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
       <div class="grid" id="liste"></div>
     </main>
   </div>
@@ -99,6 +110,15 @@
         <button class="btn" type="button" id="oAufloesen">🗂 Gruppe auflösen</button>
         <button class="btn primary" type="button" id="oZu">✕ Schließen</button></div>
       <div class="grid" id="oListe"></div>
+    </div>
+  </div>
+
+  <div id="korb" class="ebeneK" hidden role="dialog" aria-modal="true" aria-labelledby="korbTitel" style="position:fixed;inset:0;z-index:9500;background:rgba(10,14,30,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:5vh 12px">
+    <div class="sBox" style="max-width:620px;width:100%;background:var(--bg,#fff);border-radius:20px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+      <h2 id="korbTitel" style="margin:0 0 8px">🗑 Papierkorb</h2>
+      <p style="color:var(--muted);margin:0 0 8px">Gelöschte Karten. „↩ Zurückholen“ stellt sie wieder auf die Übersicht.</p>
+      <div id="korbListe"></div>
+      <div style="margin-top:14px"><button class="btn primary" type="button" id="korbZu" style="min-height:50px">✕ Schließen</button></div>
     </div>
   </div>
 
@@ -185,7 +205,9 @@
       }
       document.getElementById('sortReset').hidden = !reihe.length;
       // 📁 Gruppen (28.12.2026, Wunsch Nutzer: wie Ordner am iPhone – Kachel auf eine andere ziehen)
-      const G = gruppenLesen().map(g => Object.assign({}, g, { k: g.k.filter(k => apps.some(a => kachelKey(a) === k)) })).filter(g => g.k.length);
+      const WEG = new Set(wegLesen()); KORB = apps.filter(a => WEG.has(kachelKey(a))); apps = apps.filter(a => !WEG.has(kachelKey(a)));
+      document.getElementById('korbKnopf').hidden = !KORB.length; document.getElementById('korbKnopf').textContent = '🗑 Papierkorb (' + KORB.length + ')';
+      const G = gruppenLesen().map(g => Object.assign({}, g, { k: g.k.filter(k => apps.some(a => kachelKey(a) === k)) })).filter(g => g.k.length > 1);
       ALLE = apps; GRUPPEN = G;
       const inGruppe = new Set(G.flatMap(g => g.k));
       let eintraege = apps.filter(a => !inGruppe.has(kachelKey(a))).map(a => ({ a }));
@@ -201,7 +223,34 @@
       if (ORDNER_OFFEN) ordnerAuf(ORDNER_OFFEN, true);
       zaehlerHolen(apps);
     }
-    let ALLE = [], GRUPPEN = [], ORDNER_OFFEN = null;
+    let ALLE = [], GRUPPEN = [], ORDNER_OFFEN = null, KORB = [];
+    // ===== 🗑 Karten löschen (28.12.2026, Wunsch Nutzer) – nur ausgeblendet, im Papierkorb zurückholbar, über ☁ abgeglichen =====
+    const WKEY = 'privat-geloescht';
+    function wegLesen(){ try{ const j = JSON.parse(localStorage.getItem(WKEY) || '[]'); return Array.isArray(j) ? j : []; }catch(e){ return []; } }
+    document.getElementById('bearbKnopf').addEventListener('click', e => {
+      const an = document.documentElement.classList.toggle('bearbeiten');
+      e.currentTarget.classList.toggle('an', an); e.currentTarget.setAttribute('aria-pressed', an); e.currentTarget.textContent = an ? '✓ Fertig' : '✏ Bearbeiten';
+    });
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('[data-weg]'); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      const a = ALLE.find(x => kachelKey(x) === b.dataset.weg);
+      if (!confirm('Karte „' + (a ? a.titel : '') + '“ löschen?\n\nSie kommt in den Papierkorb und lässt sich dort zurückholen.')) return;
+      const w = wegLesen(); if (!w.includes(b.dataset.weg)) w.push(b.dataset.weg);
+      lsSetzen(WKEY, JSON.stringify(w)); zeigen();
+    }, true);
+    function korbZeigen(){
+      const L = document.getElementById('korbListe');
+      L.innerHTML = KORB.length ? KORB.map(a => `<div class="kZeile"><span style="font-size:28px">${esc(a.symbol || '🧩')}</span><b>${esc(a.titel)}</b><button class="btn" type="button" data-zurueck="${esc(kachelKey(a))}">↩ Zurückholen</button></div>`).join('') : '<p>Der Papierkorb ist leer.</p>';
+    }
+    document.getElementById('korbKnopf').addEventListener('click', () => { korbZeigen(); document.getElementById('korb').hidden = false; });
+    document.getElementById('korbZu').addEventListener('click', () => document.getElementById('korb').hidden = true);
+    document.getElementById('korb').addEventListener('click', e => {
+      if (e.target.id === 'korb') return document.getElementById('korb').hidden = true;
+      const b = e.target.closest('[data-zurueck]'); if (!b) return;
+      lsSetzen(WKEY, JSON.stringify(wegLesen().filter(k => k !== b.dataset.zurueck))); zeigen(); korbZeigen();
+      if (!KORB.length) document.getElementById('korb').hidden = true;
+    });
     const iconHtml = a => a.bild ? `<div class="icon" aria-hidden="true" style="background:none;overflow:hidden"><img src="${esc(a.bild)}" alt="" style="width:100%;height:100%;border-radius:inherit"></div>` : `<div class="icon" aria-hidden="true">${esc(a.symbol || '🧩')}</div>`;
     function gruppeHtml(g){
       const k = g.k.map(x => ALLE.find(a => kachelKey(a) === x)).filter(Boolean);
@@ -214,7 +263,7 @@
         </section>`;
     }
     function karteHtml(a){ return `
-        <section class="card" data-k="${esc(kachelKey(a))}">
+        <section class="card" data-k="${esc(kachelKey(a))}"><button class="weg" type="button" data-weg="${esc(kachelKey(a))}" aria-label="${esc(a.titel)} löschen">✕</button>
           <div class="top">${a.bild ? `<div class="icon" aria-hidden="true" style="background:none;overflow:hidden"><img src="${esc(a.bild)}" alt="" style="width:100%;height:100%;border-radius:inherit"></div>` : `<div class="icon" aria-hidden="true">${esc(a.symbol || '🧩')}</div>`}
             <div><h2>${esc(a.titel)}</h2><div class="meta">${esc(a.kategorie || 'Alltag')}${a.update ? ' · Update ' + esc(new Date(a.update).toLocaleDateString('de-DE')) : ''}${a.version ? ' · Version ' + esc(a.version) : ''}${a.zaehler ? `<span class="zaehler" data-pfad="${esc(a.zaehler)}" hidden> · 👁 <b></b> Aufrufe</span>` : ''}</div></div></div>
           <p>${esc(a.kurz || '')}</p>
@@ -277,6 +326,7 @@
           SY.laedt = true;
           lsSetzen(SORT, a.reihe && a.reihe.length ? JSON.stringify(a.reihe) : null);
           lsSetzen(GKEY, JSON.stringify(a.gruppen || []));
+          lsSetzen(WKEY, JSON.stringify(a.weg || []));
           SY.laedt = false;
           try{ localStorage.setItem(STAND, String(a.stand)); }catch(e){}
           zeigen();
@@ -289,7 +339,7 @@
       try{
         syncStatus('☁ Speichert …', 'an');
         if (SY.sha === null || nochmal) await syncHolen().catch(() => {});
-        const obj = { stand: +(localStorage.getItem(STAND) || Date.now()), reihe: sortLesen(), gruppen: gruppenLesen() };
+        const obj = { stand: +(localStorage.getItem(STAND) || Date.now()), reihe: sortLesen(), gruppen: gruppenLesen(), weg: wegLesen() };
         const inhalt = btoa(JSON.stringify(await anordZu(obj)));
         const body = { message:'Privat: Anordnung der Kacheln', content:inhalt, branch:'main' }; if (SY.sha) body.sha = SY.sha;
         const r = await fetch(REPO_API, { method:'PUT', headers:Object.assign({ 'Content-Type':'application/json' }, ghKopf()), body:JSON.stringify(body) });

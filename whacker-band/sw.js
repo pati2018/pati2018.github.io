@@ -1,7 +1,7 @@
 // SoundWhacker Band – Offline-Speicher (Service Worker)
 // Beim ersten Öffnen mit Internet werden App, Lieder und alle Klänge gespeichert.
 // Danach läuft die App auch ohne Internet. Bei Änderungen VERSION erhöhen.
-const VERSION='sw-band-v72';
+const VERSION='sw-band-v73';
 const DATEIEN=[
 "./",
 "index.html",
@@ -243,6 +243,16 @@ const DATEIEN=[
 "../tischharfe/klaenge/tenorsax/75.mp3",
 "../tischharfe/klaenge/tenorsax/78.mp3",
 "../tischharfe/klaenge/tenorsax/81.mp3",
+"../tischharfe/klaenge/tenorsaxvib/54.mp3",
+"../tischharfe/klaenge/tenorsaxvib/57.mp3",
+"../tischharfe/klaenge/tenorsaxvib/60.mp3",
+"../tischharfe/klaenge/tenorsaxvib/63.mp3",
+"../tischharfe/klaenge/tenorsaxvib/66.mp3",
+"../tischharfe/klaenge/tenorsaxvib/69.mp3",
+"../tischharfe/klaenge/tenorsaxvib/72.mp3",
+"../tischharfe/klaenge/tenorsaxvib/75.mp3",
+"../tischharfe/klaenge/tenorsaxvib/78.mp3",
+"../tischharfe/klaenge/tenorsaxvib/81.mp3",
 "../tischharfe/klaenge/violine/54.mp3",
 "../tischharfe/klaenge/violine/57.mp3",
 "../tischharfe/klaenge/violine/60.mp3",

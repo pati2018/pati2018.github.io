@@ -326,7 +326,7 @@ const KLAENGE={
   overdrive:{n:'Verzerrte Gitarre (Overdrive)',pegel:.46}, distortion:{n:'Verzerrte Gitarre (Distortion)',pegel:.46},
   feedback:{n:'Verzerrte Gitarre (Feedback)',pegel:.45}, wah:{n:'Wah-Wah-Gitarre',pegel:.52},
   floete:{n:'Querflöte',pegel:.37}, blockfloete:{n:'Blockflöte',pegel:.2}, panfloete:{n:'Panflöte',pegel:.26}, piccolo:{n:'Piccoloflöte',pegel:.18}, okarina:{n:'Okarina',pegel:.19},
-  klarinette:{n:'Klarinette',pegel:.24}, sopransax:{n:'Sopransaxophon',pegel:.31}, altsax:{n:'Altsaxophon',pegel:.48}, tenorsax:{n:'Tenorsaxophon',pegel:.5},
+  klarinette:{n:'Klarinette',pegel:.24}, sopransax:{n:'Sopransaxophon',pegel:.31}, altsax:{n:'Altsaxophon',pegel:.48}, tenorsax:{n:'Tenorsaxophon',pegel:.5}, tenorsaxvib:{n:'Tenorsaxophon (Vibrato)',pegel:.5},
   violine:{n:'Violine (Geige)',pegel:.44}, viola:{n:'Bratsche (Viola)',pegel:.58}, cello:{n:'Cello',pegel:.44}, kontrabass:{n:'Kontrabass',pegel:.39},
   streicher:{n:'Streichorchester',pegel:.64}, streicherlangsam:{n:'Streicher sanft (langsamer Einsatz)',pegel:.66}, pizzicato:{n:'Streicher gezupft (Pizzicato)',pegel:1.6}, synthstreicher:{n:'Synth-Streicher',pegel:.53},
   effekte:{n:'Geräusche & Effekte',schlag:'fx',pegel:.55},
@@ -341,7 +341,7 @@ if(EN){   /* Namen auf Englisch – die Kennungen (ids) bleiben deutsch */
   FX_NAME.splice(0,30,'Phone','Phone 2','Car brakes','Car passing','Car engine','Horn','Car crash','Siren','Train','Helicopter','Jet','Spaceship','Applause','Laughter','Heartbeat','Footsteps','Dog','Horse','Birds','Bicycle bell','Sea','Rain','Thunder','Wind','Bubbles','Creaking door','Door slam','Wind chimes','Laser','Explosion');
   const KN={klavier:'Piano',vibraphon:'Vibraphone',xylophon:'Xylophone',spieluhr:'Music box',steeldrums:'Steel drums',epiano:'Electric piano',gitarre:'Guitar',
     overdrive:'Distorted guitar (Overdrive)',distortion:'Distorted guitar (Distortion)',feedback:'Distorted guitar (Feedback)',wah:'Wah-wah guitar',floete:'Flute',blockfloete:'Recorder',
-    panfloete:'Pan flute',piccolo:'Piccolo',okarina:'Ocarina',klarinette:'Clarinet',sopransax:'Soprano saxophone',altsax:'Alto saxophone',tenorsax:'Tenor saxophone',
+    panfloete:'Pan flute',piccolo:'Piccolo',okarina:'Ocarina',klarinette:'Clarinet',sopransax:'Soprano saxophone',altsax:'Alto saxophone',tenorsax:'Tenor saxophone',tenorsaxvib:'Tenor saxophone (vibrato)',
     violine:'Violin',viola:'Viola',cello:'Cello',kontrabass:'Double bass',streicher:'String orchestra',streicherlangsam:'Soft strings (slow attack)',pizzicato:'Plucked strings (pizzicato)',synthstreicher:'Synth strings',
     effekte:'Noises & effects','schlag-standard':'Drums Standard','schlag-rock':'Drums Rock','schlag-elektro':'Drums Electronic','schlag-808':'Drums 808','schlag-jazz':'Drums Jazz','schlag-besen':'Drums Brushes',harfe:'Harp'};
   for(const id in KN) if(KLAENGE[id]) KLAENGE[id].n=KN[id];
@@ -856,7 +856,7 @@ $('aufstellung').value=st.aufstellung; $('aufstellung').onchange=()=>{ const alt
 const RUBRIKEN=[['🎹 Tasteninstrumente',['klavier','epiano']],
   ['🎶 Schlaginstrumente (Xylophon & Co.)',['marimba','xylophon','vibraphon','spieluhr','kalimba','steeldrums']],
   ['🎸 Gitarren & Zupfinstrumente',['gitarre','harfe','koto','overdrive','distortion','feedback','wah']],
-  ['🎺 Blasinstrumente',['floete','blockfloete','panfloete','piccolo','okarina','klarinette','sopransax','altsax','tenorsax']],
+  ['🎺 Blasinstrumente',['floete','blockfloete','panfloete','piccolo','okarina','klarinette','sopransax','altsax','tenorsax','tenorsaxvib']],
   ['🎻 Streichinstrumente',['violine','viola','cello','kontrabass','streicher','streicherlangsam','pizzicato','synthstreicher']],
   ['🥁 Schlagzeug',Object.keys(KLAENGE).filter(id=>KLAENGE[id].schlag==='schlag')],
   ['✨ Geräusche & Effekte',['effekte']]];

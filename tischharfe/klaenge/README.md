@@ -36,3 +36,5 @@ mit fluidsynth (ohne Hall/Chorus) gerendert, gleiche Töne (54–81) und Aufbere
 
 **Chor & Stimmen (Kopf-Keyboard, 11.12.2026):** `chor/` (Concert Choir, 0:52), `choruuh/` (Voice Oohs, 0:53), `synthchor/` (Synth Voice, 0:54),
 `sphaerenchor/` (Space Voice, 0:91), `solostimme/` (Solo Vox, 0:85) – aus **GeneralUser GS v2.0** mit fluidsynth, gleiche Aufbereitung, ca. 5–7 s lang.
+
+`tenorsaxvib/` (28.12.2026) – Tenorsaxophon mit echtem Vibrato aus der **Versilian Community Sample Library (VCSL)** von Versilian Studios, Spieler Brett, Lizenz **CC0 1.0** (gemeinfrei) – https://github.com/sgossner/VCSL. Gleiche Töne (54–81, Abstand 3), Lautstärke an `tenorsax/` angeglichen.

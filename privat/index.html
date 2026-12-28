@@ -48,6 +48,17 @@
     #ordner .oKopf h2{margin:0;font-size:26px;flex:1 1 200px}
     #ordner .oKopf button{min-height:48px}
     #ordner .aus{background:none;border:1.5px solid var(--line);color:var(--text)}
+    /* ☁ Abgleich über GitHub */
+    #syncKnopf.an{border-color:#46b37b;color:#46b37b}
+    #syncKnopf.fehler{border-color:#d33;color:#d33}
+    #syncEbene{position:fixed;inset:0;z-index:9500;background:rgba(10,14,30,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:5vh 12px}
+    #syncEbene .sBox{max-width:620px;width:100%;background:var(--bg,#fff);border-radius:20px;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    #syncEbene h2{margin:0 0 8px}
+    #syncEbene ol{padding-left:22px;line-height:1.5}
+    #syncEbene input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--text);margin:6px 0}
+    #syncEbene .sKnoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    #syncEbene .sKnoepfe .btn{min-height:50px}
+    #syncMeldung{min-height:1.4em;font-weight:700;margin-top:8px}
     @media (hover:none){ #liste .card.halten{transform:scale(.98);transition:transform .35s} }
   </style>
 </head>
@@ -76,7 +87,7 @@
       </p>
     </header>
     <main class="wrap">
-      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel ziehen und kurz warten = Gruppe.</span><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
+      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel ziehen und kurz warten = Gruppe.</span><button type="button" id="syncKnopf">☁ Alle Geräte: aus</button><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
       <div class="grid" id="liste"></div>
     </main>
   </div>
@@ -88,6 +99,29 @@
         <button class="btn" type="button" id="oAufloesen">🗂 Gruppe auflösen</button>
         <button class="btn primary" type="button" id="oZu">✕ Schließen</button></div>
       <div class="grid" id="oListe"></div>
+    </div>
+  </div>
+
+  <div id="syncEbene" hidden role="dialog" aria-modal="true" aria-labelledby="syncTitel">
+    <div class="sBox">
+      <h2 id="syncTitel">☁ Auf allen Geräten gleich</h2>
+      <p>Reihenfolge und Gruppen werden verschlüsselt (mit deinem privaten Kennwort) im Repo gespeichert. Jedes Gerät mit Kennwort sieht dann dieselbe Anordnung. Ändern dürfen nur Geräte mit GitHub-Schlüssel.</p>
+      <p><b>Einmal je Gerät einen GitHub-Schlüssel eintragen:</b></p>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Neuer Schlüssel (fine-grained token)</a> öffnen.</li>
+        <li>Name z. B. „Privat-Anordnung“, Ablauf z. B. 1 Jahr.</li>
+        <li><b>Repository access:</b> „Only select repositories“ → nur <b>pati2018.github.io</b>.</li>
+        <li><b>Permissions → Repository → Contents:</b> „Read and write“. Sonst nichts.</li>
+        <li>„Generate token“ → Schlüssel kopieren und hier einfügen.</li>
+      </ol>
+      <input id="syncToken" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub-Schlüssel">
+      <div class="sKnoepfe">
+        <button class="btn primary" type="button" id="syncSpeichern">✓ Speichern und einschalten</button>
+        <button class="btn" type="button" id="syncAus" hidden>🗑 Schlüssel auf diesem Gerät löschen</button>
+        <button class="btn" type="button" id="syncZu">✕ Schließen</button>
+      </div>
+      <div id="syncMeldung" role="status"></div>
+      <p style="color:var(--muted);font-size:14px">Der Schlüssel bleibt nur auf diesem Gerät, verschlüsselt mit deinem Kennwort. Er kann nur in diesem einen Repo Dateien ändern. Bei GitHub jederzeit löschbar (Settings → Developer settings → Personal access tokens).</p>
     </div>
   </div>
 
@@ -196,10 +230,111 @@
           .catch(() => {});
       });
     }
+    // ===== ☁ Abgleich über GitHub (28.12.2026, Wunsch Nutzer: Gruppen/Reihenfolge auf allen Geräten gleich) =====
+    // Datei privat/anordnung.json = {s,i,d} AES-GCM mit dem privaten Kennwort (PBKDF2 600 000) → {stand, reihe, gruppen}
+    const SY = { pw:null, salz:null, key:null, sha:null, timer:null, token:null, laedt:false };
+    const REPO_API = 'https://api.github.com/repos/pati2018/pati2018.github.io/contents/privat/anordnung.json';
+    const TKEY = 'privat-github', STAND = 'privat-anordnung-stand';
+    const b64 = u => { let t = ''; new Uint8Array(u).forEach(x => t += String.fromCharCode(x)); return btoa(t); };
+    async function schl(pw, salz){
+      const k0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name:'PBKDF2', salt:salz, iterations:600000, hash:'SHA-256' }, k0, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+    }
+    async function zu(obj, pw){ const salz = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const d = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, await schl(pw, salz), new TextEncoder().encode(JSON.stringify(obj)));
+      return { s:b64(salz), i:b64(iv), d:b64(d) }; }
+    async function auf(bl, pw){ const d = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b(bl.i) }, await schl(pw, b(bl.s)), b(bl.d)); return JSON.parse(new TextDecoder().decode(d)); }
+    // Anordnung: eigener Schlüssel je Sitzung (Ableiten dauert am iPad ~1 s, darum nur einmal)
+    async function anordZu(obj){ if (!SY.key){ SY.salz = crypto.getRandomValues(new Uint8Array(16)); SY.key = await schl(SY.pw, SY.salz); }
+      const iv = crypto.getRandomValues(new Uint8Array(12)), d = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, SY.key, new TextEncoder().encode(JSON.stringify(obj)));
+      return { s:b64(SY.salz), i:b64(iv), d:b64(d) }; }
+    async function anordAuf(bl){ const salz = b(bl.s);
+      if (!SY.key || b64(SY.salz) !== bl.s){ SY.key = await schl(SY.pw, salz); SY.salz = salz; }
+      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:b(bl.i) }, SY.key, b(bl.d)))); }
+    function lsSetzen(k, v){
+      try{ v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){}
+      if (SY.laedt) return;
+      try{ localStorage.setItem(STAND, String(Date.now())); }catch(e){}
+      clearTimeout(SY.timer); if (SY.token) SY.timer = setTimeout(syncSchreiben, 2000);
+    }
+    function syncStatus(t, art){ const k = document.getElementById('syncKnopf'); k.textContent = t; k.classList.toggle('an', art === 'an'); k.classList.toggle('fehler', art === 'fehler'); }
+    const ghKopf = () => ({ 'Authorization':'Bearer ' + SY.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' });
+    async function syncHolen(){       // neueste Datei: mit Schlüssel über die GitHub-API (sofort aktuell), sonst über die Seite
+      if (SY.token){
+        const r = await fetch(REPO_API + '?ref=main&x=' + Date.now(), { headers:ghKopf(), cache:'no-store' });
+        if (r.status === 404){ SY.sha = null; return null; }
+        if (!r.ok) throw new Error('GitHub ' + r.status);
+        const j = await r.json(); SY.sha = j.sha; return JSON.parse(atob(j.content.replace(/\s/g, '')));
+      }
+      const r = await fetch('anordnung.json?x=' + Date.now(), { cache:'no-store' });
+      return r.ok ? r.json() : null;
+    }
+    async function syncLaden(){
+      try{
+        const bl = await syncHolen(); if (!bl) return;
+        const a = await anordAuf(bl), lokal = +(localStorage.getItem(STAND) || 0);
+        if (a.stand > lokal){
+          SY.laedt = true;
+          lsSetzen(SORT, a.reihe && a.reihe.length ? JSON.stringify(a.reihe) : null);
+          lsSetzen(GKEY, JSON.stringify(a.gruppen || []));
+          SY.laedt = false;
+          try{ localStorage.setItem(STAND, String(a.stand)); }catch(e){}
+          zeigen();
+        } else if (a.stand < lokal && SY.token) syncSchreiben();
+        if (SY.token) syncStatus('☁ Alle Geräte: an', 'an');
+      }catch(e){ SY.laedt = false; if (SY.token) syncStatus('☁ Abgleich gestört', 'fehler'); }
+    }
+    async function syncSchreiben(nochmal){
+      if (!SY.token) return;
+      try{
+        syncStatus('☁ Speichert …', 'an');
+        if (SY.sha === null || nochmal) await syncHolen().catch(() => {});
+        const obj = { stand: +(localStorage.getItem(STAND) || Date.now()), reihe: sortLesen(), gruppen: gruppenLesen() };
+        const inhalt = btoa(JSON.stringify(await anordZu(obj)));
+        const body = { message:'Privat: Anordnung der Kacheln', content:inhalt, branch:'main' }; if (SY.sha) body.sha = SY.sha;
+        const r = await fetch(REPO_API, { method:'PUT', headers:Object.assign({ 'Content-Type':'application/json' }, ghKopf()), body:JSON.stringify(body) });
+        if ((r.status === 409 || r.status === 422) && !nochmal) return syncSchreiben(true);
+        if (!r.ok) throw new Error('GitHub ' + r.status);
+        SY.sha = (await r.json()).content.sha;
+        syncStatus('☁ Alle Geräte: an ✓', 'an');
+      }catch(e){ console.warn('Abgleich:', e); syncStatus('☁ Speichern fehlgeschlagen', 'fehler'); }
+    }
+    async function syncStart(pw){
+      SY.pw = pw;
+      try{ const t = localStorage.getItem(TKEY); if (t) SY.token = await auf(JSON.parse(t), pw); }catch(e){ SY.token = null; }
+      syncStatus(SY.token ? '☁ Alle Geräte: an' : '☁ Alle Geräte: aus', SY.token ? 'an' : '');
+      await syncLaden();
+    }
+    (function syncFenster(){
+      const E = document.getElementById('syncEbene'), M = document.getElementById('syncMeldung');
+      const zeige = () => { E.hidden = false; M.textContent = ''; document.getElementById('syncAus').hidden = !SY.token; document.getElementById('syncToken').value = ''; };
+      document.getElementById('syncKnopf').addEventListener('click', zeige);
+      document.getElementById('syncZu').addEventListener('click', () => E.hidden = true);
+      E.addEventListener('click', e => { if (e.target === E) E.hidden = true; });
+      document.getElementById('syncSpeichern').addEventListener('click', async () => {
+        const t = document.getElementById('syncToken').value.trim(); if (!t){ M.textContent = 'Bitte den Schlüssel einfügen.'; return; }
+        M.textContent = '⏳ Prüfe den Schlüssel …';
+        try{
+          const r = await fetch('https://api.github.com/repos/pati2018/pati2018.github.io', { headers:{ 'Authorization':'Bearer ' + t, 'Accept':'application/vnd.github+json' } });
+          const j = r.ok ? await r.json() : null;
+          if (!j || !j.permissions || !j.permissions.push){ M.textContent = '✗ Der Schlüssel passt nicht oder darf nicht schreiben (Contents: Read and write?).'; return; }
+          localStorage.setItem(TKEY, JSON.stringify(await zu(t, SY.pw))); SY.token = t; SY.sha = null;
+          M.textContent = '✓ Eingeschaltet – Anordnung wird gespeichert.';
+          await syncLaden(); await syncSchreiben();
+          setTimeout(() => E.hidden = true, 1200);
+        }catch(e){ M.textContent = '✗ Keine Verbindung zu GitHub.'; }
+      });
+      document.getElementById('syncAus').addEventListener('click', () => {
+        try{ localStorage.removeItem(TKEY); }catch(e){} SY.token = null; syncStatus('☁ Alle Geräte: aus', ''); E.hidden = true;
+      });
+    })();
+    // Zurück zur Seite (z. B. nach Änderung am anderen Gerät) → neu abgleichen
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && SY.pw) syncLaden(); });
+
     // ===== 📁 Gruppen =====
     const GKEY = 'privat-gruppen';
     function gruppenLesen(){ try{ const j = JSON.parse(localStorage.getItem(GKEY) || '[]'); return Array.isArray(j) ? j.filter(g => g && g.id && Array.isArray(g.k)) : []; }catch(e){ return []; } }
-    function gruppenSchreiben(G){ G = G.filter(g => g.k.length > 1); try{ localStorage.setItem(GKEY, JSON.stringify(G)); }catch(e){} }
+    function gruppenSchreiben(G){ G = G.filter(g => g.k.length > 1); lsSetzen(GKEY, JSON.stringify(G)); }
     function inGruppeLegen(karteK, zielK){            // Kachel auf Kachel oder Gruppe gezogen
       let G = gruppenLesen();
       G.forEach(g => g.k = g.k.filter(k => k !== karteK));
@@ -209,12 +344,12 @@
         G.push({ id, name: 'Gruppe ' + n, k: [zielK, karteK] });
         // neue Gruppe steht an der Stelle der Zielkachel
         const reihe = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k).map(k => k === zielK ? 'gruppe:' + id : k).filter(k => k !== karteK);
-        try{ localStorage.setItem(SORT, JSON.stringify(reihe)); }catch(e){}
+        lsSetzen(SORT, JSON.stringify(reihe));
         G = G.filter(g => g.k.length > 1); gruppenSchreiben(G); zeigen(); return;
       }
       gruppenSchreiben(G);
       const reihe = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k).filter(k => k !== karteK);
-      try{ localStorage.setItem(SORT, JSON.stringify(reihe)); }catch(e){}
+      lsSetzen(SORT, JSON.stringify(reihe));
       zeigen();
     }
     function ordnerAuf(id, still){
@@ -237,7 +372,7 @@
       // herausgenommene Kachel steht direkt nach der Gruppe
       const reihe = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k), p = reihe.indexOf('gruppe:' + g.id);
       reihe.splice(p + 1, 0, b.dataset.raus); if (g.k.length < 2){ reihe.splice(p, 1, ...g.k); ordnerZu(); }
-      try{ localStorage.setItem(SORT, JSON.stringify(reihe)); }catch(e){}
+      lsSetzen(SORT, JSON.stringify(reihe));
       gruppenSchreiben(G); zeigen();
     });
     document.getElementById('oUmbenennen').addEventListener('click', () => {
@@ -250,7 +385,7 @@
       if (!confirm('Gruppe „' + g.name + '“ auflösen? Die Apps bleiben erhalten.')) return;
       const reihe = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k), p = reihe.indexOf('gruppe:' + g.id);
       if (p >= 0) reihe.splice(p, 1, ...g.k);
-      try{ localStorage.setItem(SORT, JSON.stringify(reihe)); }catch(e){}
+      lsSetzen(SORT, JSON.stringify(reihe));
       gruppenSchreiben(G.filter(x => x !== g)); ordnerZu(); zeigen();
     });
     addEventListener('keydown', e => { if (e.key === 'Escape' && ORDNER_OFFEN) ordnerZu(); });
@@ -268,11 +403,11 @@
     function sortLesen(){ try{ const j = JSON.parse(localStorage.getItem(SORT) || '[]'); return Array.isArray(j) ? j : []; }catch(e){ return []; } }
     function sortSpeichern(){
       const k = [...document.querySelectorAll('#liste .card')].map(c => c.dataset.k);
-      try{ localStorage.setItem(SORT, JSON.stringify(k)); }catch(e){}
+      lsSetzen(SORT, JSON.stringify(k));
       document.getElementById('sortReset').hidden = false;
     }
     document.getElementById('sortReset').addEventListener('click', () => {
-      try{ localStorage.removeItem(SORT); }catch(e){}
+      lsSetzen(SORT, null);
       zeigen();
     });
     (function sortieren(){
@@ -391,7 +526,7 @@
       try{ if (merken) localStorage.setItem(MERK, pw); }catch(e){}
       try{ sessionStorage.setItem(MERK, pw); }catch(e){}
       document.getElementById('schloss').hidden = true; document.getElementById('inhalt').hidden = false;
-      zeigen();
+      zeigen(); syncStart(pw);
       const weiter=new URLSearchParams(location.search).get('weiter');   // kam von einer privaten App → direkt dorthin zurück
       if(weiter) location.replace(weiter==='riff'?'riff/':'app.html?id='+encodeURIComponent(weiter));   // Riff hat eine eigene Adresse (installierbar)
       return true;

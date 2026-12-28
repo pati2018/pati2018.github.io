@@ -16,7 +16,7 @@
   .paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
   .klang{background:#151c33;border-radius:14px;padding:12px;border:2px solid #2f3a5e}
   .klang.alt{border-color:#5b6480} .klang.neu{border-color:var(--gruen)}
-  .klang b{display:block;font-size:19px} .klang span{display:block;color:var(--leise);font-size:15px;margin:2px 0 8px}
+  .klang b{display:block;font-size:19px} .klang small{display:block;color:var(--leise);font-size:14px;margin-top:6px} .klang span{display:block;color:var(--leise);font-size:15px;margin:2px 0 8px}
   audio{width:100%}
   table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 10px} td,th{border-bottom:1px solid #2f3a5e;padding:6px 8px;text-align:left;vertical-align:top} th{color:var(--gold)}
   .tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:14px;margin-left:6px;background:#2f3a5e}
@@ -28,7 +28,48 @@
 <main>
   <a href="/privat/">← Privat</a>
   <h1>🎻🎷 Klangvergleich</h1>
-  <p class="unter">Unsere Klänge (GeneralUser GS, so wie sie jetzt in den Apps sind) gegen freie Klänge, die man auch in Apps verwenden darf. Alle spielen dieselbe Melodie (Ode an die Freude) und danach einen langen Ton. Lautstärke ist angeglichen. Am besten mit Kopfhörer anhören. Stand 28.12.2026.</p>
+  <p class="unter">Unsere Klänge (GeneralUser GS, so wie sie jetzt in den Apps sind) gegen freie Klänge, die man auch in Apps verwenden darf. Alle spielen dieselbe Melodie (Ode an die Freude) und danach einen langen Ton. Lautstärke ist angeglichen. Am besten mit Kopfhörer anhören. Stand 28.12.2026. Ganz oben: die neue Runde Saxophone.</p>
+
+  <section class="karte" style="border-color:var(--gold)">
+    <h2>🎷 Neue Runde: Saxophone mit Ausdruck</h2>
+    <p class="klein">Hier wird der Ton nicht mehr nur abgespielt, sondern so gespielt, wie es gute Keyboards machen: weicher Ansatz, gebundene Töne ohne neuen Anstoß, langsam einsetzendes Vibrato, leichtes Anschwellen und ein wenig Hall. Dazu ein kurzer Blues-Lauf, weil das Saxophon dort zu Hause ist. Tenor und Alt spielen tief und warm.</p>
+    <h2 style="font-size:20px;margin-top:14px">Tenorsaxophon</h2>
+    <div class="paar">
+      <div class="klang neu"><b>Neu: VSCO Tenor mit echtem Vibrato</b><span>Versilian Community Sample Library · CC0</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-tenor-vcsl-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-tenor-vcsl-blues.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: VSCO Tenor ohne Vibrato + Ausdruck</b><span>gleiche Aufnahmen, Vibrato von uns</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-tenor-vcsl-nv-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-tenor-vcsl-nv-blues.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: MTG Tenor + Ausdruck</b><span>CC-BY 4.0</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-tenor-mtg-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-tenor-mtg-blues.mp3"></audio></div>
+      <div class="klang alt"><b>Jetzt: GeneralUser GS + Ausdruck</b><span>unser Tenorsax, gleich gespielt</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-tenor-gs-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-tenor-gs-blues.mp3"></audio></div>
+    </div>
+    <h2 style="font-size:20px;margin-top:14px">Altsaxophon</h2>
+    <div class="paar">
+      <div class="klang neu"><b>Neu: Weresax + Ausdruck</b><span>Karoryfer · CC0</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-alt-weresax-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-alt-weresax-blues.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: MTG Alt + Ausdruck</b><span>CC-BY 4.0</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-alt-mtg-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-alt-mtg-blues.mp3"></audio></div>
+      <div class="klang alt"><b>Jetzt: GeneralUser GS + Ausdruck</b><span>unser Altsax, gleich gespielt</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-alt-gs-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-alt-gs-blues.mp3"></audio></div>
+    </div>
+    <h2 style="font-size:20px;margin-top:14px">Sopransaxophon</h2>
+    <div class="paar">
+      <div class="klang neu"><b>Neu: VSCO Saxello mit echtem Vibrato</b><span>gebogenes Sopransax · CC0</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-sopran-saxello-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-sopran-saxello-blues.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: MTG Sopran + Ausdruck</b><span>CC-BY 4.0</span>
+        <small>Ode an die Freude</small><audio controls preload="none" src="ton/aus-sopran-mtg-ode.mp3"></audio>
+        <small>Blues-Lauf</small><audio controls preload="none" src="ton/aus-sopran-mtg-blues.mp3"></audio></div>
+    </div>
+  </section>
 
   <section class="karte">
     <h2>🎻 Violine (Solo)</h2>
@@ -91,7 +132,7 @@
       <tr><td>Karoryfer Weresax (Alt)</td><td>jeder Halbton einzeln, laut/leise, 2 Mikrofone</td><td>≈ 6 s</td><td>CC0 – ganz frei<span class="tag ok">✓</span></td></tr>
     </table>
     <p class="klein">Gespielt wie in unseren Apps: der nächste aufgenommene Ton wird höher oder tiefer gerechnet. Bei den neuen Klängen wurden die Töne, die man spielt, oft echt aufgenommen – darum klingen sie meist natürlicher. Gefällt dir einer, baue ich ihn wie gewohnt als MP3-Töne in <code>tischharfe/klaenge/</code> ein (alle Apps haben ihn dann).</p>
-    <p class="klein">Quellen: VSCO 2 Community Edition von Versilian Studios (CC0), MTG Solo Saxophones vom Music Technology Group, Universitat Pompeu Fabra (CC-BY 4.0, SFZ von kinwie), Weresax von Karoryfer Samples (CC0), GeneralUser GS von S. Christian Collins.</p>
+    <p class="klein">Quellen: VSCO 2 Community Edition und Versilian Community Sample Library (Tenorsax, Saxello) von Versilian Studios (CC0), MTG Solo Saxophones vom Music Technology Group, Universitat Pompeu Fabra (CC-BY 4.0, SFZ von kinwie), Weresax von Karoryfer Samples (CC0), GeneralUser GS von S. Christian Collins.</p>
   </section>
 </main>
 </body>

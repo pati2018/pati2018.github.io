@@ -102,7 +102,7 @@
       <label><input type="radio" name="prog" value="mwtw">
         <div><b>🧭 MotionWatch-twatch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Arm heben und senken = Töne. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-mwtw"></span></div></label>
       <label><input type="radio" name="prog" value="sw">
-        <div><b>👆 SoundWhacker-Uhr</b><span>Für die Waveshare-Uhr: Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
+        <div><b>👆 SoundWhacker-Uhr für die Waveshare-Uhr</b><span>Bildschirm antippen = Ton – genau wie ein SoundWhacker. Wahlweise ein SW oder alle 5 auf einer Uhr. Für die Band, Smart Control und alle SoundWhacker-Apps.</span><span class="klein" id="v-sw"></span></div></label>
       <label><input type="radio" name="prog" value="swtw">
         <div><b>👆 SoundWhacker-Uhr für die T-Watch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Bildschirm antippen = Ton, ein SW oder alle 5. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-swtw"></span></div></label>
       <label><input type="radio" name="prog" value="swsw">
@@ -256,7 +256,7 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
 const PROGRAMME = {
   kompass: { name: 'MotionWatch-waveshare', version: 4, datum: '23.12.2026', datei: 'firmware/motionwatch-waveshare-v4.enc' },
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
-  sw:      { name: 'SoundWhacker-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
+  sw:      { name: 'SoundWhacker-Uhr für die Waveshare-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   swsw:    { name: 'SoundWhacker für die M5Stack StopWatch', version: 34, datum: '26.12.2026', datei: 'firmware/soundwhacker-stopwatch-v34.enc', uhr: 'M5Stack StopWatch' },
   swt1:    { name: 'SoundWhacker 1 (Röhre)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-1-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker-Röhre (ESP32-C3)', gruppe: 'swt' },

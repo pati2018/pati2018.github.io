@@ -87,7 +87,7 @@
       </p>
     </header>
     <main class="wrap">
-      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel ziehen und kurz warten = Gruppe.</span><button type="button" id="syncKnopf">☁ Alle Geräte: aus</button><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
+      <p class="sortTipp" id="sortTipp"><span>✋ Zum Sortieren eine Kachel festhalten und an eine andere Stelle ziehen (iPad: Finger kurz halten, dann ziehen). 📁 Auf die Mitte einer anderen Kachel (oder Gruppe) ziehen, Finger kurz still halten, bis sie einen Rahmen bekommt, dann loslassen = Gruppe.</span><button type="button" id="syncKnopf">☁ Alle Geräte: aus</button><button type="button" id="sortReset" hidden>↺ Reihenfolge zurücksetzen</button></p>
       <div class="grid" id="liste"></div>
     </main>
   </div>
@@ -435,20 +435,26 @@
       }
       function bewegen(){
         Z.geist.style.left = (Z.x - Z.dx) + 'px'; Z.geist.style.top = (Z.y - Z.dy) + 'px';
+        // Erst wenn der Finger ruhig steht, wird entschieden (wie am iPhone): Mitte = Gruppe, Rand = Platz tauschen
+        if (Z.rx == null || Math.hypot(Z.x - Z.rx, Z.y - Z.ry) > 12){
+          Z.rx = Z.x; Z.ry = Z.y; clearTimeout(Z.rTimer);
+          if (Z.gZiel && !imZiel(Z.gZiel)){ Z.gZiel.classList.remove('ablegen'); Z.geist.classList.remove('inOrdner'); Z.gZiel = null; Z.gBereit = false; }
+          Z.rTimer = setTimeout(ruhig, 300);
+        }
+      }
+      function imZiel(ziel){ const r = ziel.getBoundingClientRect();
+        return Math.abs(Z.x - (r.left + r.width / 2)) < r.width * .32 && Math.abs(Z.y - (r.top + r.height / 2)) < r.height * .32; }
+      function ruhig(){
+        if (!Z || !Z.aktiv) return;
         const unter = document.elementFromPoint(Z.x, Z.y), ziel = unter && unter.closest && unter.closest('#liste .card');
-        // 📁 Mitte einer anderen Kachel (innere 60 %) und kurz verweilen = zum Gruppieren vormerken
-        const mitte = ziel && ziel !== Z.karte && !Z.karte.classList.contains('gruppe') && (() => { const r = ziel.getBoundingClientRect();
-          return Math.abs(Z.x - (r.left + r.width / 2)) < r.width * .3 && Math.abs(Z.y - (r.top + r.height / 2)) < r.height * .3; })();
-        if (mitte){
-          clearTimeout(Z.rTimer); Z.rZiel = null;   // in der Mitte nicht verschieben
-          if (Z.gZiel !== ziel){ if (Z.gZiel) Z.gZiel.classList.remove('ablegen'); Z.gZiel = ziel; Z.gBereit = false; clearTimeout(Z.gTimer);
-            Z.gTimer = setTimeout(() => { if (Z && Z.gZiel === ziel){ Z.gBereit = true; ziel.classList.add('ablegen'); Z.geist.classList.add('inOrdner'); if (navigator.vibrate) try{ navigator.vibrate(10); }catch(e){} } }, 450); }
+        if (!ziel || ziel === Z.karte) return;
+        if (!Z.karte.classList.contains('gruppe') && imZiel(ziel)){       // 📁 Mitte → zum Gruppieren bereit
+          if (Z.gZiel && Z.gZiel !== ziel) Z.gZiel.classList.remove('ablegen');
+          Z.gZiel = ziel; Z.gBereit = true; ziel.classList.add('ablegen'); Z.geist.classList.add('inOrdner');
+          if (navigator.vibrate) try{ navigator.vibrate(10); }catch(e){}
           return;
         }
-        if (Z.gZiel){ Z.gZiel.classList.remove('ablegen'); Z.geist.classList.remove('inOrdner'); Z.gZiel = null; Z.gBereit = false; clearTimeout(Z.gTimer); }
-        if (!ziel || ziel === Z.karte){ clearTimeout(Z.rTimer); Z.rZiel = null; return; }
-        // Verschieben erst, wenn der Finger kurz am Rand der Kachel bleibt – sonst rutscht sie weg, bevor man die Mitte erreicht
-        if (Z.rZiel !== ziel){ Z.rZiel = ziel; clearTimeout(Z.rTimer); Z.rTimer = setTimeout(() => { if (Z && Z.rZiel === ziel){ Z.rZiel = null; tauschen(ziel); } }, 220); }
+        tauschen(ziel);
       }
       function tauschen(ziel){
         const karten = [...liste.querySelectorAll('.card')];
@@ -460,6 +466,7 @@
       function rollen(){            // am oberen/unteren Rand rollt die Seite mit
         if (!Z || !Z.aktiv) return;
         const h = innerHeight, rand = 70;
+        if (!Z.weg){ if (Math.hypot(Z.x - Z.x0, Z.y - Z.y0) < 40){ Z.rollen = requestAnimationFrame(rollen); return; } Z.weg = true; }   // erst rollen, wenn der Finger wirklich gezogen wurde
         const v = Z.y < rand ? -(rand - Z.y) / 4 : (Z.y > h - rand ? (Z.y - (h - rand)) / 4 : 0);
         if (v){ scrollBy(0, v); bewegen(); }
         Z.rollen = requestAnimationFrame(rollen);

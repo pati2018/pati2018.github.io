@@ -30,7 +30,7 @@
     #liste .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
     #liste .card img{-webkit-user-drag:none;pointer-events:none}
     #liste .card.platzhalter{opacity:.35;outline:3px dashed var(--accent);outline-offset:-3px}
-    .geist{position:fixed;z-index:9999;pointer-events:none;margin:0;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(1.5deg) scale(1.03);opacity:.96;cursor:grabbing}
+    .geist{position:fixed!important;z-index:9999;pointer-events:none;margin:0;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(1.5deg) scale(1.03);opacity:.96;cursor:grabbing}
     html.zieht, html.zieht *{cursor:grabbing!important}
     .sortTipp{color:var(--muted);font-size:14px;margin:0 0 12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
     .sortTipp button{font:inherit;font-size:14px;background:none;border:1.5px solid var(--line);color:var(--text);border-radius:99px;padding:4px 12px;cursor:pointer}
@@ -49,7 +49,7 @@
     #ordner .oKopf button{min-height:48px}
     #ordner .aus{background:none;border:1.5px solid var(--line);color:var(--text)}
     /* 🗑 Löschen (Bearbeiten-Modus wie am iPhone) */
-    .card{position:relative}
+    #liste .card:not(.geist), #oListe .card{position:relative}
     .weg{display:none;position:absolute;top:-12px;left:-12px;z-index:5;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#e5484d;color:#fff;font-size:22px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
     html.bearbeiten .card:not(.gruppe) .weg{display:block}
     html.bearbeiten #liste .card{animation:wackeln .32s ease-in-out infinite alternate}

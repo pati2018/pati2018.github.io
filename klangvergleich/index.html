@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Klangvergleich: Streicher und Saxophon</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root{--hg:#141a2e;--karte:#1f2742;--text:#f3f5fb;--leise:#b9c1d9;--gold:#f2cf3a;--gruen:#46b37b;--blau:#3f8ee8}
+  body{margin:0;background:var(--hg);color:var(--text);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:30px;margin:0 0 6px} h2{font-size:24px;margin:0 0 4px}
+  .unter{color:var(--leise);margin:0 0 20px}
+  .karte{background:var(--karte);border-radius:18px;padding:18px 18px 10px;margin:18px 0;border:1.5px solid #2f3a5e}
+  .paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+  .klang{background:#151c33;border-radius:14px;padding:12px;border:2px solid #2f3a5e}
+  .klang.alt{border-color:#5b6480} .klang.neu{border-color:var(--gruen)}
+  .klang b{display:block;font-size:19px} .klang span{display:block;color:var(--leise);font-size:15px;margin:2px 0 8px}
+  audio{width:100%}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 10px} td,th{border-bottom:1px solid #2f3a5e;padding:6px 8px;text-align:left;vertical-align:top} th{color:var(--gold)}
+  .tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:14px;margin-left:6px;background:#2f3a5e}
+  .tag.ok{background:#1f5b3c} a{color:#9cc7ff}
+  .klein{color:var(--leise);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <a href="/privat/">← Privat</a>
+  <h1>🎻🎷 Klangvergleich</h1>
+  <p class="unter">Unsere Klänge (GeneralUser GS, so wie sie jetzt in den Apps sind) gegen freie Klänge, die man auch in Apps verwenden darf. Alle spielen dieselbe Melodie (Ode an die Freude) und danach einen langen Ton. Lautstärke ist angeglichen. Am besten mit Kopfhörer anhören. Stand 28.12.2026.</p>
+
+  <section class="karte">
+    <h2>🎻 Violine (Solo)</h2>
+    <div class="paar">
+      <div class="klang alt"><b>Jetzt: GeneralUser GS</b><span>„Violine“ in unseren Apps</span><audio controls preload="none" src="ton/violine-gs.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: VSCO 2 Community Edition</b><span>Solo-Violine, echtes Vibrato · CC0</span><audio controls preload="none" src="ton/violine-vsco.mp3"></audio></div>
+    </div>
+  </section>
+
+  <section class="karte">
+    <h2>🎻 Streicher (Gruppe)</h2>
+    <div class="paar">
+      <div class="klang alt"><b>Jetzt: GeneralUser GS</b><span>„Streicher“ in unseren Apps</span><audio controls preload="none" src="ton/streicher-gs.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: VSCO 2 Community Edition</b><span>Violinen-Gruppe mit Vibrato · CC0</span><audio controls preload="none" src="ton/streicher-vsco.mp3"></audio></div>
+    </div>
+  </section>
+
+  <section class="karte">
+    <h2>🎻 Cello</h2>
+    <div class="paar">
+      <div class="klang alt"><b>Jetzt: GeneralUser GS</b><span>„Cello“ in unseren Apps</span><audio controls preload="none" src="ton/cello-gs.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: VSCO 2 Community Edition</b><span>Cello-Gruppe mit Vibrato · CC0</span><audio controls preload="none" src="ton/cello-vsco.mp3"></audio></div>
+    </div>
+  </section>
+
+  <section class="karte">
+    <h2>🎷 Altsaxophon</h2>
+    <div class="paar">
+      <div class="klang alt"><b>Jetzt: GeneralUser GS</b><span>„Altsax“ in unseren Apps</span><audio controls preload="none" src="ton/altsax-gs.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: MTG Solo Sax</b><span>echtes Altsax, jeder Ton einzeln aufgenommen · CC-BY 4.0</span><audio controls preload="none" src="ton/altsax-mtg.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: Karoryfer Weresax</b><span>echtes Altsax, jeder Ton einzeln aufgenommen · CC0</span><audio controls preload="none" src="ton/altsax-weresax.mp3"></audio></div>
+    </div>
+  </section>
+
+  <section class="karte">
+    <h2>🎷 Tenorsaxophon</h2>
+    <div class="paar">
+      <div class="klang alt"><b>Jetzt: GeneralUser GS</b><span>„Tenorsax“ in unseren Apps</span><audio controls preload="none" src="ton/tenorsax-gs.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: MTG Solo Sax</b><span>echtes Tenorsax · CC-BY 4.0</span><audio controls preload="none" src="ton/tenorsax-mtg.mp3"></audio></div>
+    </div>
+  </section>
+
+  <section class="karte">
+    <h2>🎷 Sopransaxophon</h2>
+    <div class="paar">
+      <div class="klang alt"><b>Jetzt: GeneralUser GS</b><span>„Sopransax“ in unseren Apps</span><audio controls preload="none" src="ton/sopransax-gs.mp3"></audio></div>
+      <div class="klang neu"><b>Neu: MTG Solo Sax</b><span>echtes Sopransax · CC-BY 4.0</span><audio controls preload="none" src="ton/sopransax-mtg.mp3"></audio></div>
+    </div>
+  </section>
+
+  <section class="karte">
+    <h2>📋 Was dahintersteckt</h2>
+    <table>
+      <tr><th>Klang</th><th>Aufnahmen</th><th>Länge je Ton</th><th>Lizenz</th></tr>
+      <tr><td>GeneralUser GS (jetzt)</td><td>in den Apps: 10 Töne, alle 3 Halbtöne (dazwischen umgerechnet)</td><td>≈ 6 s</td><td>frei, auch in Apps<span class="tag ok">✓</span></td></tr>
+      <tr><td>VSCO 2 CE – Violine</td><td>15 Töne, laut und leise, echtes Vibrato</td><td>≈ 13 s</td><td>CC0 – ganz frei<span class="tag ok">✓</span></td></tr>
+      <tr><td>VSCO 2 CE – Streicher, Cello</td><td>11 bzw. 13 Töne (alle 3–4 Halbtöne), 2 Lautstärken</td><td>≈ 11 s</td><td>CC0 – ganz frei<span class="tag ok">✓</span></td></tr>
+      <tr><td>MTG Solo Sax (Sopran, Alt, Tenor, Bariton)</td><td>jeder Halbton einzeln, laut/leise, je 3 Wiederholungen</td><td>≈ 4 s</td><td>CC-BY 4.0 – frei, Name nennen<span class="tag ok">✓</span></td></tr>
+      <tr><td>Karoryfer Weresax (Alt)</td><td>jeder Halbton einzeln, laut/leise, 2 Mikrofone</td><td>≈ 6 s</td><td>CC0 – ganz frei<span class="tag ok">✓</span></td></tr>
+    </table>
+    <p class="klein">Gespielt wie in unseren Apps: der nächste aufgenommene Ton wird höher oder tiefer gerechnet. Bei den neuen Klängen wurden die Töne, die man spielt, oft echt aufgenommen – darum klingen sie meist natürlicher. Gefällt dir einer, baue ich ihn wie gewohnt als MP3-Töne in <code>tischharfe/klaenge/</code> ein (alle Apps haben ihn dann).</p>
+    <p class="klein">Quellen: VSCO 2 Community Edition von Versilian Studios (CC0), MTG Solo Saxophones vom Music Technology Group, Universitat Pompeu Fabra (CC-BY 4.0, SFZ von kinwie), Weresax von Karoryfer Samples (CC0), GeneralUser GS von S. Christian Collins.</p>
+  </section>
+</main>
+</body>
+</html>

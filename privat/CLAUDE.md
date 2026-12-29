@@ -22,6 +22,13 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 
 ## Apps
 
+### 🏄 Raceboard – Windsurfen vor der Kamera (`link: /windsurfen/`, 29.12.2026)
+- Wunsch Nutzer: „vor der Kamera windsurfen als Simulation, ähnlich wie Flugsimulator“, erst mal für ein **Raceboard**, Schwerpunkt **Regatta**. Keine Musik-App → `apps.js` `privat: 1`, Karte in `EXTRA`, `noindex`, nicht verschlüsselt. Anleitung `anleitungen/windsurfen.md`.
+- **Technik:** `spiel.js` (three.js 0.170 lokal in `lib/`, MIT), Körper-Erkennung MediaPipe Pose lite (`modell/`, Programmteile aus `../tischharfe/kopf/`). Alle Figuren/Inseln im Code gebaut, keine Fremdbilder. Wellenformel `WELLEN` gilt für Bild (Shader) und Physik (`wellenHoehe`) – nur gemeinsam ändern. Wind kommt fest aus Norden (h = 0).
+- **Steuerung:** Lehnen (Mitte aus Schultern + Nase, geteilt durch Schulterbreite) = lenken, geht auch im Sitzen; „Echt“: Ellbogenwinkel = Segel dicht/auf; schnelle Hände = Pumpen; nach dem Ziel beide Hände hoch = nochmal. Ohne Kamera: Pfeile/Leertaste, Finger, SW1/SW5 lenken, SW2/SW4 Segel, SW3 pumpen.
+- **Physik** `Surfer.schritt`: Tabelle Tempo nach Windwinkel (Echt: unter ca. 40° geht nichts → kreuzen, nach 4 s Stehen fällt das Segel; Einfach: überall mind. 55 %), Schwert klappt vor dem Wind hoch, Gleiten ab ca. 22 km/h. Gegner Lena/Jonas/Mia fahren mit derselben Physik und warten etwas, wenn sie vorn liegen (`grund`).
+- **Test:** `?test` → `window.__W` (`halt`, `takt(dt)`, `male()`). Geprüft: ganze Regatten in allen Stufen/Windstärken, Erkennung und Lenkrichtung mit einem Foto als Kamerabild. Noch nicht geprüft: echte Bewegung vor der Kamera, Tempo auf iPad/iPhone. Speicher `windsurfen`. Noch ohne Offline-Speicher und ohne Englisch.
+
 ### 📟 M5Stack StickS3 (`link: /m5-sticks3/`, 21.12.2026)
 - Steckbrief (Wunsch Nutzer): Eckdaten (BMI270 Beschleunigung+Gyro, 250 mAh), Kauflink OpenELAB, 13 Prüfberichte von OpenELAB (CE, RED, EN 62368, EN 301 489, EN 300 328 BLE/WLAN, EN 62479, IEC 62133, UN38.3, MSDS …) + M5Stack-Zertifikate K150 (CE, RoHS, WEEE, FCC, MIC), HAT2-Pins für Body-Touch, Hinweis Batteriegesetz. Karte in `EXTRA`, `noindex`.
 

@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+html,body{margin:0;position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:#0b6d8c;color:#fff;
+  font:17px/1.4 'Atkinson Hyperlegible',system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+[hidden]{display:none!important}
+#bild{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;font-weight:700;color:#fff;background:#062f3fd9;border:2px solid #ffffff66;border-radius:14px;min-height:52px;padding:8px 18px;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #f2cf3a;outline-offset:2px}
+/* Startseite */
+#menue{position:fixed;left:0;top:0;bottom:0;width:min(470px,100%);overflow-y:auto;padding:max(26px,env(safe-area-inset-top)) 30px 24px max(34px,env(safe-area-inset-left));
+  background:linear-gradient(90deg,#04303fe6 0 72%,#04303f00);display:flex;flex-direction:column;gap:12px;justify-content:safe center}
+#menue>*{flex:none;max-width:350px}
+h1{font-size:clamp(46px,8vw,64px);line-height:1;margin:0;font-weight:900;font-style:italic;letter-spacing:-.02em}
+.unter{margin:0 0 6px;font-size:18px}
+.wahl{display:grid;grid-template-columns:1fr 1fr;border:2px solid #ffffff66;border-radius:14px;overflow:hidden;width:100%}
+.wahl.drei{grid-template-columns:1.35fr 1fr 1.2fr}
+.wahl button{border:0;border-radius:0;background:#04303f99;padding:6px 4px;font-size:16px}
+.wahl button[aria-pressed=true]{background:#fff;color:#04303f}
+.wahl button:focus-visible{outline-offset:-5px}
+#wahlInfo{margin:0;font-size:15px;min-height:4.2em}
+#startKam{background:#e5484d;border-color:#fff;min-height:72px;font-size:22px}
+.regler{font-size:15px;margin-top:2px}.regler span{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;height:36px;accent-color:#f2cf3a;min-width:0}
+.links{margin:0;font-size:15px;display:flex;gap:22px}.links a{color:#fff;padding:8px 0}
+body:not(.menue) #menue,.menue #hud,.menue #leiste,.menue #tasten,.menue #meldung{display:none}
+/* Anzeigen */
+#hud{pointer-events:none;position:fixed;inset:0;text-shadow:0 2px 6px #00334499}
+#tempo{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;align-items:baseline;gap:8px;font-size:20px;font-weight:700}
+#tempo b{font-size:68px;line-height:1;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums;min-width:1.1em;text-align:right}
+#tempo small{background:#f2cf3a;color:#04303f;border-radius:8px;padding:2px 9px;font-size:15px;text-shadow:none;opacity:0;transition:opacity .3s}#tempo small.an{opacity:1}
+#ziel{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);text-align:center;font-weight:700;font-size:19px;white-space:nowrap}
+#ziel b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+#kompass{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:clamp(92px,15vmin,138px)}
+#segelMesser{position:absolute;right:max(20px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:92px;text-align:center;font-weight:700;font-size:15px}
+.bahn{position:relative;height:min(190px,30vh);width:26px;margin:6px auto;border-radius:13px;background:#062f3fcc;border:2px solid #ffffff77}
+#smGut{position:absolute;left:0;right:0;height:26%;background:#46b37b;border-radius:10px}
+#smIst{position:absolute;left:-9px;right:-9px;height:8px;margin-top:-4px;background:#fff;border-radius:4px;box-shadow:0 0 0 2px #062f3f}
+#lehne{position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));width:min(300px,46vw);height:10px;transform:translateX(-50%);background:#062f3fbb;border-radius:5px}
+#lehne::after{content:"";position:absolute;left:50%;top:-5px;width:3px;height:20px;margin-left:-1px;background:#fff}
+#lehnePunkt{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:#f2cf3a;border:3px solid #062f3f}
+#meldung{position:fixed;left:50%;top:21%;transform:translateX(-50%);font-size:clamp(22px,4vmin,34px);font-weight:800;text-align:center;width:max-content;max-width:min(92vw,720px);background:#04303fd9;border-radius:16px;padding:8px 20px;pointer-events:none;opacity:0;transition:opacity .25s}
+#meldung.an{opacity:1}
+/* Kamera */
+#kamKasten{position:fixed;display:none;overflow:hidden;border-radius:16px;border:3px solid #fff;background:#04303f;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:clamp(132px,19vw,220px);aspect-ratio:4/3;transition:width .5s,left .5s,bottom .5s}
+.kam #kamKasten{display:block}
+.einmessen #kamKasten{width:min(640px,80vw,72vh);left:50%;bottom:50%;transform:translate(-50%,46%)}
+#video{position:absolute;width:2px;height:2px;opacity:0}#kamBild{width:100%;height:100%;display:block}
+#kamInfo{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;background:#04303fd9;font-weight:700;font-size:15px;text-align:center}#kamInfo:empty{display:none}
+.einmessen #kamInfo{font-size:clamp(18px,3vmin,24px);padding:12px}
+.einmessen #hud,.einmessen #tasten,.einmessen #bSicht,.einmessen #bMitte,.einmessen #bTon{display:none}
+#zaehler{position:fixed;inset:0;display:grid;place-items:center;font-size:min(46vmin,340px);font-weight:900;font-style:italic;text-shadow:0 8px 30px #003344;pointer-events:none}
+#leiste{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#bEnde{background:#e5484d;border-color:#fff}
+body:not(.kam) #bMitte,.kam #tasten{display:none}
+#tasten{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;touch-action:none}
+#tasten button{min-width:76px;min-height:76px;touch-action:none}#tL,#tR{font-size:28px}
+#tasten button.an{background:#46b37b}
+#ergebnis{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);background:#04303ff2;border:3px solid #fff;border-radius:22px;padding:24px;display:grid;gap:12px}
+#ergebnis h2{margin:0;font-size:34px;line-height:1.05;font-style:italic;font-weight:900}#ergebnis p{margin:0}
+#eListe{margin:0;padding-left:1.4em;font-size:19px}#eListe .ich{color:#f2cf3a;font-weight:800}
+#eNochmal{background:#46b37b;color:#04261a;border-color:#fff;min-height:64px;font-size:20px}
+@media(max-width:760px){
+  #menue{width:100%;background:#04303fcc;align-items:center;text-align:center;padding-inline:20px}#menue .wahl,#startKam,#startOhne,.regler{width:100%}.links{justify-content:center}
+  #tempo b{font-size:46px}#ziel{top:calc(max(12px,env(safe-area-inset-top)) + 100px);font-size:17px}#ziel b{font-size:26px}
+  #leiste{left:12px;right:12px;justify-content:flex-end}#leiste button{padding:6px 11px;font-size:15px}
+  #tasten{bottom:calc(80px + env(safe-area-inset-bottom));left:12px;right:12px;justify-content:space-between}
+  .kam:not(.einmessen) #kamKasten{bottom:calc(80px + env(safe-area-inset-bottom))}
+  #lehne{bottom:calc(196px + env(safe-area-inset-bottom))}#meldung{top:30%}
+}
+@media(max-height:480px){#menue{justify-content:flex-start;gap:8px}.unter{display:none}#menue h1{order:-2}#startKam{order:-1;min-height:58px}.wahl button{min-height:46px}h1{font-size:40px}#wahlInfo{min-height:0}#lehne{bottom:22px;width:22vw;left:38%}#tasten button{min-width:62px;min-height:62px}#leiste button{min-height:46px;padding:4px 10px;font-size:14px}
+  #tempo b{font-size:46px}#meldung{top:26%}.bahn{height:26vh}#segelMesser{top:54%}#ziel b{font-size:26px}}

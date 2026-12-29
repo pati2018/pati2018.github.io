@@ -118,6 +118,20 @@ window.APPS = [
     datum: "2026-12-07"
   },
   {
+    id: "windsurfen",
+    privat: 1,   // keine Musik-App → nur im privaten Bereich
+    version: 1, update: "2026-12-29", neu: "Erste Version",
+    zaehler: "/windsurfen/",
+    titel: "Raceboard – Windsurfen vor der Kamera",
+    kurz: "Windsurf-Simulator: Du stehst oder sitzt vor der Kamera und steuerst ein Raceboard mit dem Oberkörper. Regatta um drei Tonnen gegen drei andere oder freie Fahrt.",
+    link: "https://pati2018.github.io/windsurfen/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/windsurfen",
+    kategorie: "Spiel",
+    symbol: "🏄",
+    bild: "windsurfen/icons/icon-192.png",
+    datum: "2026-12-29"
+  },
+  {
     id: "kopf-augenmaus",
     privat: 1,   // Wunsch Nutzer 21.12.2026: Kopie des Kopf-Keyboards zum Ausprobieren der Maussteuerung mit den Augen
     version: 1, update: "2026-12-21", neu: "Erste Version – Kopie des Kopf-Keyboards mit 👀 Augen-Maus (Zeiger folgt dem Blick, Einmessen mit 9 Punkten).",

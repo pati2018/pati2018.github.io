@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Raceboard – Windsurfen vor der Kamera</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Windsurf-Simulator: Du stehst oder sitzt vor der Kamera und steuerst ein Raceboard mit dem Oberkörper.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a5f7c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script data-goatcounter="https://pati2018.goatcounter.com/count" data-goatcounter-settings='{"path":"/windsurfen/"}' async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="menue">
+<canvas id="bild" aria-label="3D-Ansicht: Raceboard auf dem Meer"></canvas>
+
+<!-- Anzeigen beim Surfen -->
+<div id="hud" aria-hidden="true">
+  <div id="tempo"><b id="kmh">0</b><span>km/h</span><small id="gleiten">gleitet</small></div>
+  <div id="ziel"><span id="zielText"></span><b id="uhr">0:00</b></div>
+  <svg id="kompass" viewBox="-60 -60 120 120">
+    <circle r="56" fill="#062f3fcc" stroke="#ffffff55" stroke-width="2"/>
+    <g id="kWind"><path d="M0 0 L-34 -40.5 A53 53 0 0 1 34 -40.5 Z" fill="#e5484d" opacity=".55"/><path d="M0 -30 L-9 -52 L0 -46 L9 -52 Z" fill="#fff"/></g>
+    <g id="kZiel"><circle cy="-46" r="8" fill="#f2cf3a" stroke="#062f3f" stroke-width="2"/></g>
+    <path d="M0 -24 C7 -10 7 10 5 22 L-5 22 C-7 10 -7 -10 0 -24 Z" fill="#fff"/>
+  </svg>
+  <div id="segelMesser"><span>Segel</span><div class="bahn"><i id="smGut"></i><i id="smIst"></i></div><small id="smText">gut</small></div>
+  <div id="lehne"><i id="lehnePunkt"></i></div>
+</div>
+<div id="meldung" role="status" aria-live="polite"></div>
+<div id="kamKasten"><video id="video" playsinline muted></video><canvas id="kamBild" width="320" height="240"></canvas><div id="kamInfo"></div></div>
+<div id="zaehler" hidden></div>
+
+<!-- Knöpfe beim Surfen -->
+<div id="leiste">
+  <button id="bSicht">Ansicht</button>
+  <button id="bMitte">Mitte neu</button>
+  <button id="bTon">Ton aus</button>
+  <button id="bEnde">Beenden</button>
+</div>
+<div id="tasten">
+  <button id="tL" aria-label="Nach links steuern">◀</button>
+  <button id="tP" aria-label="Pumpen">Pumpen</button>
+  <button id="tR" aria-label="Nach rechts steuern">▶</button>
+</div>
+
+<!-- Startseite -->
+<main id="menue">
+  <h1>Raceboard</h1>
+  <p class="unter">Windsurfen vor der Kamera. Dein Oberkörper steuert – im Stehen oder im Sitzen.</p>
+  <div class="wahl" role="group" aria-label="Fahrt"><button data-w="art" data-v="frei">Freie Fahrt</button><button data-w="art" data-v="regatta">Regatta</button></div>
+  <div class="wahl" role="group" aria-label="Schwierigkeit"><button data-w="stufe" data-v="leicht">Einfach</button><button data-w="stufe" data-v="echt">Echt</button></div>
+  <div class="wahl drei" role="group" aria-label="Wind"><button data-w="wind" data-v="0">Wenig Wind</button><button data-w="wind" data-v="1">Mittel</button><button data-w="wind" data-v="2">Viel Wind</button></div>
+  <p id="wahlInfo"></p>
+  <button id="startKam">Mit Kamera surfen</button>
+  <button id="startOhne">Ohne Kamera (Tasten, Finger)</button>
+  <label class="regler">Wie weit musst du dich lehnen?<span><small>wenig</small><input type="range" id="weite" min="20" max="90" step="5"><small>weit</small></span></label>
+  <p class="links"><a href="../app.html?id=windsurfen">Anleitung</a> <a href="../datenschutz/">Datenschutz</a></p>
+</main>
+
+<!-- Ergebnis -->
+<section id="ergebnis" hidden><h2 id="eTitel"></h2><ol id="eListe"></ol><p id="eTipp"></p><button id="eNochmal">Nochmal</button><button id="eMenue">Zur Startseite</button></section>
+<script type="module" src="spiel.js?v=1"></script>
+</body>
+</html>

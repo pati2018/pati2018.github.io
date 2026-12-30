@@ -5,7 +5,12 @@ const A=['C','G','Am','F'], mal=(a,n)=>Array.from({length:n},()=>a).flat();
 const B=['F','G','Em','Am','F','G','C','C Gsus4','F','G','Em','Am','Dm','Gsus4 G','C','C Gsus4'];
 const GA=['G','D','Em','C'], GB=['C','D','Em','Hm','C','G','Am','Dsus4 D','C','D','Em','Hm','C','D','G','G Dsus4'];
 const LA=['G','C','D','C'], LB=['Em','C','G','D','Em','C','Am','D'];
+const PA=['C','G','Am','F','C','G','Am','F G'], PB=['Am','F','C','G'];
 const TRACKS=[
+ {id:'pop-rock-c-dur-70', titel:'Slow Pop-Rock in C-Dur', datei:'pop-rock-c-dur-70.mp3', bpm:70, vor:1, spuren:['schlagzeug','bass','keyboard','cleangitarre','rockgitarre'],
+  info:'70 bpm · 3:49 Minuten · Schlagzeug, Bass, Keyboard, cleane Gitarre, Rockgitarre',
+  skala:'C-Dur-Pentatonik (C D E G A), gleiche Töne wie a-Moll-Pentatonik',
+  teile:[['Intro',PA.slice(0,4)],['Strophe 1',PA],['Refrain 1',mal(PB,2)],['Strophe 2',PA],['Refrain 2',mal(PB,2)],['Ruhiger Teil',mal(PB,2)],['Solo-Teil',[...PA,...mal(PB,2)]],['Schluss',[...PA.slice(0,4),'C']]]},
  {id:'latin-g-dur-108', titel:'Latin Cha-Cha-Cha in G-Dur', datei:'latin-g-dur-108.mp3', bpm:108, vor:1, spuren:['percussion','bass','klavier','blaeser','gitarre'],
   info:'108 bpm · 3:57 Minuten · Percussion, Bass, Latin-Piano, Bläser, Nylongitarre',
   skala:'G-Dur-Pentatonik (G A H D E), passt über alle Akkorde',
@@ -19,6 +24,6 @@ const TRACKS=[
   skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',
   teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}
 ];
-const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],percussion:['Percussion','🪘','#ff6b70'],blaeser:['Bläser','🎺','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
+const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],keyboard:['Keyboard','🎹','#f2cf3a'],cleangitarre:['Cleane Gitarre','🎸','#46b37b'],rockgitarre:['Rockgitarre','🎸','#3f8ee8'],percussion:['Percussion','🪘','#ff6b70'],blaeser:['Bläser','🎺','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
 // Akkordplan: Startzeit, Akkord und Teil je Akkord; Startzeiten der Teile
 function planen(t){const takt=240/t.bpm,plan=[];let p=t.vor*takt;const starts=t.teile.map(([name,ak])=>{const s=p;ak.forEach(x=>{const c=x.split(' ');c.forEach((k,i)=>plan.push({t:p+i*takt/c.length,k,name}));p+=takt});return[name,s]});return{plan,starts}}

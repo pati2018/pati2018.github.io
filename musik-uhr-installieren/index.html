@@ -122,6 +122,12 @@
 
   <section class="karte nachCode">
     <h2>2. So geht es</h2>
+    <ol class="schritte" id="mbUsbSchritte" hidden>
+      <li>Den micro:bit mit einem <b>USB-Kabel</b> (Datenkabel) an den PC oder Mac anschließen.</li>
+      <li>Unten auf den gelben Knopf <b>„⚡ … aufspielen“</b> klicken.</li>
+      <li>Im Fenster des Browsers <b>„BBC micro:bit CMSIS-DAP“</b> auswählen und <b>„Verbinden“</b> klicken.</li>
+      <li>Warten, bis der Balken voll ist (etwa eine Minute). Der micro:bit startet dann von selbst und zeigt die Nummer <b class="mbNrT">1</b>.</li>
+    </ol>
     <ol class="schritte" id="mbSchritte" hidden>
       <li>Unten auf den gelben Knopf <b>„⬇ … herunterladen“</b> klicken. Die Datei <b>„SW<span class="mbNrT">1</span>-microbit-v1.hex“</b> landet im Ordner „Downloads“.</li>
       <li>Den micro:bit mit einem <b>USB-Kabel</b> (Datenkabel) an den PC oder Mac anschließen. Es erscheint ein Laufwerk <b>„MICROBIT“</b> – wie ein USB-Stick.</li>
@@ -136,6 +142,7 @@
       <li>Warten, bis der Balken voll ist (etwa eine Minute). Die Uhr startet dann von selbst neu.</li>
     </ol>
     <button id="los" type="button">⚡ Uhr-Software aufspielen</button>
+    <p id="mbDateiZeile" class="klein" hidden>Klappt es nicht? <a href="#" id="mbDatei">⬇ Stattdessen die Datei herunterladen</a> und selbst auf das Laufwerk MICROBIT ziehen.</p>
     <div id="status" role="status" aria-live="polite"></div>
     <div class="balken" id="balkenBox" hidden aria-hidden="true"><i id="balken"></i></div>
     <div id="prozent" hidden></div>
@@ -208,7 +215,7 @@
       <li><b>Rote LED oben:</b> leuchtet dauerhaft, solange er mit Bluetooth verbunden ist – aus = nicht verbunden (oder ausgeschaltet). Nach 30 Minuten ohne Berührung schläft er, antippen weckt ihn.</li>
     </ol>
     <ol class="schritte" data-prog="mbv1" hidden>
-      <li>Nach dem Ziehen auf MICROBIT blinkt die gelbe Lampe hinten, dann startet er neu. Die Nummer <b class="mbNrT">1</b> blinkt = noch nicht verbunden.</li>
+      <li>Nach dem Aufspielen startet der micro:bit von selbst neu. Die Nummer <b class="mbNrT">1</b> blinkt = noch nicht verbunden.</li>
       <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker <span class="mbNrT">1</span>“</b> koppeln. Verbunden = die Nummer leuchtet fest.</li>
       <li><b>Body-Touch:</b> eine Hand an <b>Anschluss 0</b>, die andere an <b>GND</b> – solange beide berührt werden, spielt er (alle 25 LEDs an). Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>.</li>
       <li><b>Farb-LED</b> an Anschluss 1 (Rot) und 2 (Grün): leuchtet beim Spielen – SW 1 rot, 2 orange, 3 gelb, 4 grün, 5 hellgrün (ohne Blau).</li>
@@ -237,6 +244,7 @@
       <li><b>„Anschluss ist belegt“:</b> Arduino IDE (seriellen Monitor) oder ein anderes Programm, das die Uhr benutzt, schließen. Dann nochmal klicken.</li>
       <li><b>T-Watch antwortet nicht:</b> Die Uhr mit der Taste an der Seite einschalten – ausgeschaltet kann sie keine Software bekommen. Dann nochmal klicken.</li>
       <li><b>SoundWhacker Selbstbau erscheint nicht oder antwortet nicht:</b> Den ESP32-C3 in den Lade-Modus bringen: die Taste <b>BOOT</b> (beim ESP32-C3 Super Mini „B“, beim ESP32-C3-MINI-1 an GPIO 9) gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken. Im Fenster heißt er meist <b>„USB JTAG/serial debug unit“</b>.</li>
+      <li><b>micro:bit steht nicht in der Liste:</b> Datenkabel nehmen. Ist die Software im micro:bit (DAPLink) sehr alt, kann der Browser ihn nicht direkt bespielen – dann „⬇ Stattdessen die Datei herunterladen“ und die Datei auf das Laufwerk MICROBIT ziehen (oder auf microbit.org die micro:bit-Firmware erneuern). Unter Windows 7/8 braucht der micro:bit einen Treiber.</li>
       <li><b>StopWatch antwortet nicht:</b> Die Ein-/Aus-Taste <b>gedrückt halten</b> (laut Aufkleber „HOLD: BOOT“), dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Waveshare-Uhr antwortet nicht:</b> Die Uhr in den Lade-Modus bringen: die Taste <b>BOOT</b> gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Windows findet kein Gerät:</b> Die Waveshare-Uhr braucht unter Windows 10 und 11 keinen Treiber. Die T-Watch hat einen USB-Wandler (CP2104 oder CH9102) – den Treiber holt Windows meist von selbst; sonst beim Hersteller Silicon Labs bzw. WCH laden. Bei älteren Windows-Versionen einmal die Arduino IDE mit dem Board-Paket „esp32“ installieren.</li>
@@ -257,9 +265,10 @@
       <div id="log" aria-label="Technische Meldungen"></div>
     </details>
   </section>
-  <p class="klein">Werkzeug: <a href="https://github.com/espressif/esptool-js">esptool-js</a> 0.7.1 von Espressif (Apache-2.0, <a href="lib/esptool-js-LICENSE.txt">Lizenz</a>), enthält pako (MIT).</p>
+  <p class="klein">Werkzeug: <a href="https://github.com/espressif/esptool-js">esptool-js</a> 0.7.1 von Espressif (Apache-2.0, <a href="lib/esptool-js-LICENSE.txt">Lizenz</a>), enthält pako (MIT). micro:bit: <a href="https://github.com/ARMmbed/dapjs">DAPjs</a> 2.3.0 von Arm (MIT, <a href="lib/dapjs-LICENSE.txt">Lizenz</a>).</p>
 </main>
 
+<script src="lib/dapjs-2.3.0.umd.js"></script>
 <script type="module">
 import { ESPLoader, Transport } from './lib/esptool-js-0.7.1.js';
 
@@ -317,7 +326,8 @@ let FW = PROGRAMME.kompass;
 const $ = id => document.getElementById(id);
 const los = $('los'), status = $('status'), logEl = $('log');
 for(const [k, p] of Object.entries(PROGRAMME)){ const el = $('v-' + (p.gruppe || k)); if(el) el.textContent = `Version ${p.version} vom ${p.datum}` + (p.gruppe === 'swt' ? ' (esp32 2.0.14, NimBLE 2.3.4)' : p.gruppe === 'mbv1' ? ' (nRF5 0.8.0, Softdevice S110, BLEPeripheral 0.4.0)' : ''); }
-function knopfText(){ return FW.hex ? `⬇ ${FW.name} herunterladen` : `⚡ ${FW.name} aufspielen`; }
+const MB_USB = 'usb' in navigator && !!window.DAPjs;   // micro:bit direkt über USB (Chrome/Edge), sonst Datei
+function knopfText(){ return FW.hex && !MB_USB ? `⬇ ${FW.name} herunterladen` : `⚡ ${FW.name} aufspielen`; }
 // Knopf je nach Programm: micro:bit = Datei herunterladen (geht in jedem Browser), sonst Web Serial (Chrome/Edge)
 function knopfStand(){
   if(laeuft) return;
@@ -325,6 +335,7 @@ function knopfStand(){
   $('keinBrowser').hidden = geht;
   if(!geht){ los.disabled = true; los.textContent = '⚡ Nur mit Chrome oder Edge am PC'; return; }
   los.disabled = !CODE; los.textContent = CODE ? knopfText() : '🔒 Erst oben den Code eingeben';
+  $('mbDateiZeile').hidden = !(FW.hex && MB_USB && CODE);
 }
 function programmWaehlen(k, merken){
   if(k === 'mbv1' || /^mbv1-[1-5]$/.test(k || '')){  // alter micro:bit: eine Wahl, Nummer 1–5 im Auswahlfeld
@@ -341,7 +352,7 @@ function programmWaehlen(k, merken){
   document.querySelector(`input[name=prog][value=${gruppe}]`).checked = true;
   if(FW.gruppe === 'swt') document.querySelectorAll('.swtName').forEach(e => e.textContent = 'SoundWhacker ' + k.slice(3));
   if(FW.gruppe === 'mbv1') document.querySelectorAll('.mbNrT').forEach(e => e.textContent = k.slice(5));
-  $('mbSchritte').hidden = !FW.hex; $('espSchritte').hidden = !!FW.hex;
+  $('mbUsbSchritte').hidden = !(FW.hex && MB_USB); $('mbSchritte').hidden = !(FW.hex && !MB_USB); $('espSchritte').hidden = !!FW.hex;
   document.querySelectorAll('#fertig ol[data-prog]').forEach(ol => ol.hidden = ol.dataset.prog !== gruppe);
   knopfStand();
   if(merken){ try{ localStorage.setItem('musik-uhr-programm', k); }catch(e){} }
@@ -404,6 +415,49 @@ $('swtNr').addEventListener('change', () => { programmWaehlen('swt' + $('swtNr')
 document.querySelectorAll('input[name=prog]').forEach(i => i.addEventListener('change', () => {
   if(i.checked){ programmWaehlen(i.value, true); $('fertig').hidden = true; }
 }));
+// ===== micro:bit direkt über USB aufspielen (DAPLink, wie MakeCode) =====
+async function mbAufspielen(){
+  let dev;
+  try{ dev = await navigator.usb.requestDevice({ filters: [{ vendorId: 0x0d28 }] }); }
+  catch(e){
+    if(e && e.name === 'NotFoundError') zeige('Kein micro:bit ausgewählt. Nochmal klicken und „BBC micro:bit CMSIS-DAP“ auswählen. Steht er nicht in der Liste: siehe Hilfe unten.');
+    else zeige('Der Browser darf nicht auf USB zugreifen: ' + (e.message || e), 'fehler');
+    $('hilfe').hidden = false; return;
+  }
+  laeuft = true; los.disabled = true; los.textContent = '⏳ Bitte warten …'; $('mbDateiZeile').hidden = true;
+  document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = true); $('mbNr').disabled = true;
+  try{
+    zeige('Software wird vorbereitet …');
+    const teile = klarCache[FW.datei] || (klarCache[FW.datei] = await entschluesseln(FW.datei, CODE));
+    const t = teile[0];
+    if(!t || String.fromCharCode(t.data[0]) !== ':') throw new Error('Datei beschädigt: ' + FW.datei);
+    log(`${t.datei}: ${t.data.length} Bytes → micro:bit (${dev.productName || 'DAPLink'})`);
+    const dl = new window.DAPjs.DAPLink(new window.DAPjs.WebUSB(dev));
+    dl.on(window.DAPjs.DAPLink.EVENT_PROGRESS, p => balken(p));
+    zeige('Verbinde mit dem micro:bit …');
+    try{ await dl.connect(); }
+    catch(e){ const m = String(e && e.message || e); if(/claim|access|busy|InvalidState|NetworkError/i.test(m)) throw new Error('BELEGT: ' + m); throw new Error('VERBINDUNG: ' + m); }
+    zeige('Software wird aufgespielt – bitte das Kabel nicht abziehen …'); balken(0);
+    await dl.flash(t.data.buffer.byteLength === t.data.length ? t.data.buffer : t.data.slice().buffer);
+    balken(1);
+    try{ await dl.disconnect(); }catch(e){}
+    zeige(`✓ Fertig! Die ${FW.name} ist drauf.`, 'ok');
+    $('fertig').hidden = false; $('fertig').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }catch(e){
+    const m = String(e && e.message || e); log('FEHLER: ' + m);
+    if(m === 'CODE'){ zeige('Der Code passt nicht zu dieser Software. Bitte den Code neu eingeben.', 'fehler'); CODE = ''; frei(false); }
+    else if(m.startsWith('BELEGT')) zeige('Der micro:bit ist belegt. Bitte andere Fenster mit micro:bit (MakeCode, Python-Editor) schließen und nochmal klicken.', 'fehler');
+    else if(m.startsWith('Datei')) zeige(m + ' – bitte die Seite neu laden.', 'fehler');
+    else zeige('Das hat nicht geklappt. USB-Kabel kurz abziehen, wieder einstecken und nochmal klicken – oder unten die Datei herunterladen.', 'fehler');
+    $('hilfe').hidden = false;
+  }finally{
+    try{ if(dev.opened) await dev.close(); }catch(e){}
+    laeuft = false; knopfStand();
+    document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false); $('mbNr').disabled = false;
+  }
+}
+$('mbDatei').addEventListener('click', e => { e.preventDefault(); if(!laeuft && CODE) hexLaden(); });
+
 // ===== micro:bit: entschlüsselte .hex als Datei herunterladen =====
 async function hexLaden(){
   laeuft = true; los.disabled = true; los.textContent = '⏳ Bitte warten …';
@@ -428,7 +482,7 @@ async function hexLaden(){
 los.addEventListener('click', async () => {
   if(laeuft) return;
   $('fertig').hidden = true; $('hilfe').hidden = true;
-  if(FW.hex){ await hexLaden(); return; }
+  if(FW.hex){ if(MB_USB) await mbAufspielen(); else await hexLaden(); return; }
   $('balkenBox').hidden = true; $('prozent').hidden = true;
   let port, transport;
   try{

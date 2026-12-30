@@ -54,17 +54,22 @@
     h1{flex:0;font-size:22px}
     .knopf{font-size:16px;min-height:48px;padding:6px 10px}
     #uhr{width:min(calc(100dvh - 24px),calc(68vw - 24px))}
-    /* Handy quer: Knöpfe in zwei Spalten, damit nichts in den Kompass ragt */
-    header{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:6px;width:min(46vw,400px)}
-    header h1{grid-column:1/-1}
-    header .knopf,header .laut{min-height:44px;font-size:15px;padding:4px 8px;min-width:0}
+    /* Handy quer: Gruppen untereinander links, damit nichts in den Kompass ragt */
+    header{width:min(50vw,430px);gap:5px;justify-content:flex-start;overflow-y:auto}
+    .gruppe{flex-wrap:wrap;padding:4px;gap:4px}
+    .gruppe>*{flex:1 1 40%}
+    header .knopf,header .laut{min-height:40px;font-size:14px;padding:3px 7px;min-width:0}
     header .laut input{width:auto;flex:1;min-width:0}
-    #uhr{width:min(calc(100dvh - 24px),calc(54vw - 24px))}
+    #uhr{width:min(calc(100dvh - 24px),calc(50vw - 24px))}
   }
 
   #tonKnopf.aus{background:var(--sw1);border-color:var(--sw1);color:#fff}
   .laut{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;border-radius:16px;border:1.5px solid var(--gold);background:var(--panel);font-weight:700;font-size:18px}
   .laut input{width:130px;height:40px;accent-color:var(--gold);touch-action:pan-y}
+  .gruppe{display:flex;align-items:center;gap:6px;padding:5px;border-radius:20px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12)}
+  .btGruppe{border-color:var(--sw4);background:rgba(70,179,123,.12)}
+  .knopf:disabled{opacity:.4;cursor:default}
+  @media (max-width:760px) and (orientation:portrait){ .gruppe{flex:1 1 100%;flex-wrap:wrap} .gruppe>*{flex:1 1 auto} .gruppe .laut{flex:1 1 100%} .gruppe .laut input{width:auto;flex:1} }
   #btKnopf.an{background:var(--sw4);border-color:var(--sw4);color:#0b1a10}
   .btListe{display:flex;flex-direction:column;gap:8px;margin:8px 0}
   .btZeile{display:flex;gap:8px;align-items:stretch}
@@ -98,14 +103,24 @@
 <body>
 <header>
   <h1><img src="icon.svg" alt="" width="34" height="34" style="vertical-align:-6px;border-radius:9px;margin-right:8px">Musikkompass Plus</h1>
-  <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
-  <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
-  <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
-  <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
-  <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
-  <label class="laut" id="btLautBox" title="Lautstärke des Backing-Tracks">🥁<input type="range" id="btLautOben" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks"></label>
-  <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
-  <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
+  <div class="gruppe" role="group" aria-label="Bewegung">
+    <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
+    <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
+  </div>
+  <div class="gruppe" role="group" aria-label="Töne">
+    <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
+    <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
+  </div>
+  <div class="gruppe btGruppe" role="group" aria-label="Backing-Track">
+    <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
+    <button class="knopf" id="btPause" type="button" disabled>■ Stopp</button>
+    <button class="knopf" id="btVorne" type="button" disabled>↺ Von vorne</button>
+    <label class="laut" id="btLautBox" title="Lautstärke des Backing-Tracks">🔊<input type="range" id="btLautOben" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks"></label>
+  </div>
+  <div class="gruppe" role="group" aria-label="App">
+    <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
+    <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
+  </div>
 </header>
 
 <main>
@@ -146,7 +161,8 @@
     <div class="zeile"><span>Bewegung</span><select id="wModus" aria-label="Welche Bewegung spielt?">
       <option value="dreh">🔄 Kreise fahren / drehen (flach)</option>
       <option value="vh">↕ Neigen vorne/hinten</option>
-      <option value="uhr">⌚ Musik-Uhr (Arm heben)</option></select></div>
+      <option value="uhr">⌚ Musik-Uhr (Arm heben)</option>
+      <option value="tipp">👆 Tippen (Ton klingt, solange du drückst)</option></select></div>
     <div class="zeile" id="zRicht"><span>Hohe Töne</span><select id="wRicht" aria-label="Wo sind die hohen Töne?">
       <option value="1">im Uhrzeigersinn</option><option value="-1">gegen den Uhrzeigersinn</option></select></div>
     <div class="zeile" id="zWeit"><span>Wie weit?</span><select id="wWeit" aria-label="Wie weit neigen?">
@@ -155,6 +171,7 @@
       <option value="fein">🎯 feinfühlig</option><option value="mittel">⚖ mittel</option><option value="ruhig">🧘 ruhig</option></select></div>
     <p class="tipp" id="handyTipp">„📱 Bewegung“ einschalten. 🔄 Kreise fahren: iPad/Handy liegt flach (z. B. auf dem Tisch am E-Rolli) und dreht sich mit – eine Runde = alle Töne. Neigen: Handy wie eine Uhr ans Handgelenk. Jeder neue Ton auf der Uhr erklingt.
       Ohne Bewegung: Töne antippen, Tasten/SoundWhacker 1–9 oder Pfeiltasten ↑ ↓.</p>
+    <p class="tipp" id="tippTipp">👆 <b>Tippen</b>: Ton antippen – er klingt genau so lange, wie du den Finger draufhältst (kurz tippen = kurzer Ton). Gleiten zum nächsten Ton geht, mehrere Finger auch. Tasten/SoundWhacker 1–9 genauso: halten = Ton hält.</p>
     <p class="tipp" id="uhrTipp">⌚ <b>Musik-Uhr</b> (Waveshare-Uhr mit Bewegungssensor): einmal per Bluetooth koppeln („Musikkompass Uhr“), auf der Uhr „Einmessen“ – dann spielt Arm heben und senken die Töne dieser Skala. Grundton, Skala, Anzahl Töne und Instrument stellst du hier ein. Weniger Töne = jeder Ton hat mehr Platz am Arm. Reaktion: <b>feinfühlig</b> = schon eine kleine Bewegung wechselt den Ton, <b>ruhig</b> = der Ton bleibt, wenn der Arm zittert.</p>
     <button class="knopf" id="fertig" type="button">✓ Fertig</button>
   </div>
@@ -187,7 +204,7 @@ let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', ric
 try{Object.assign(st,JSON.parse(localStorage.getItem(SPEICHER)||'{}'))}catch(e){}
 if(!(st.v>=3)){ st.modus='dreh'; st.v=3; }
 if(!['fein','mittel','ruhig'].includes(st.reakt)) st.reakt='mittel';
-if(!['dreh','vh','uhr'].includes(st.modus)) st.modus='dreh';   // „Im Kreis schieben“ und „Neigen links/rechts“ wurden entfernt   // neuer Standard: Kreise fahren = drehen (z. B. E-Rolli)
+if(!['dreh','vh','uhr','tipp'].includes(st.modus)) st.modus='dreh';   // „Im Kreis schieben“ und „Neigen links/rechts“ wurden entfernt   // neuer Standard: Kreise fahren = drehen (z. B. E-Rolli)
 st.stumm=false;   // beim Öffnen klingt es immer
 const tonGain=()=>st.stumm?0:0.9*Math.pow((+st.laut||0)/100,1.5);
 const sichern=()=>{try{localStorage.setItem(SPEICHER,JSON.stringify(st))}catch(e){}};
@@ -222,6 +239,20 @@ function laden(inst,b){
 function vorladen(){ if(SYNTHS[st.inst]) return; const s=new Set(TOENE.map(naechste)); s.forEach(b=>laden(st.inst,b).catch(()=>{})); }
 function abklingen(){ if(!letzte) return; const t=ctx.currentTime;
   try{ letzte.g.gain.cancelScheduledValues(t); letzte.g.gain.setValueAtTime(letzte.g.gain.value,t); letzte.g.gain.linearRampToValueAtTime(0,t+.12); letzte.stop(t+.15);}catch(e){} }
+// 👆 Tippen: Ton klingt, solange der Finger/die Taste unten ist. Gibt eine Stimme zurück, die loslassen() beendet.
+function halteTon(m){
+  audio(); const v={aus:false,g:null,stop:null}; if(st.stumm) return v; const inst=st.inst;
+  if(SYNTHS[inst]){ const s=synth(inst,m,true); v.g=s.g; v.stop=s.stop; return v; }
+  const b=naechste(m);
+  laden(inst,b).then(buf=>{ if(v.aus) return;
+    const t=ctx.currentTime, q=ctx.createBufferSource(); q.buffer=buf; q.playbackRate.value=Math.pow(2,(m-b)/12);
+    const g=ctx.createGain(); g.gain.setValueAtTime(KLAENGE[inst][1],t);
+    q.connect(g); g.connect(haupt); q.start(t); v.g=g; v.stop=x=>q.stop(x);
+  }).catch(()=>{});
+  return v;
+}
+function loslassen(v){ if(!v||v.aus) return; v.aus=true; if(!v.g) return; const t=ctx.currentTime;
+  try{ v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value,t); v.g.gain.linearRampToValueAtTime(0,t+.08); v.stop(t+.1); }catch(e){} }
 function spiele(m){
   audio(); if(st.stumm) return; const inst=st.inst;
   if(SYNTHS[inst]){ abklingen(); letzte=synth(inst,m); return; }
@@ -234,12 +265,12 @@ function spiele(m){
   }).catch(()=>{});
 }
 // Ein Synth-Ton: Oszillatoren → Filter → Lautstärke-Hüllkurve. Gibt {g, stop} zurück.
-function synth(art,m){
+function synth(art,m,halten){
   const t=ctx.currentTime, f=440*Math.pow(2,(m-69)/12), out=ctx.createGain(), oscs=[];
   out.connect(haupt); out.gain.setValueAtTime(0,t);
   const osc=(typ,fr,ziel,cent)=>{ const o=ctx.createOscillator(); o.type=typ; o.frequency.value=fr; if(cent) o.detune.value=cent; o.connect(ziel); o.start(t); oscs.push(o); return o; };
   const filter=(fr,q)=>{ const b=ctx.createBiquadFilter(); b.type='lowpass'; b.frequency.value=fr; b.Q.value=q||1; b.connect(out); return b; };
-  const huelle=(a,peak,halt,ende)=>{ const g=out.gain; g.linearRampToValueAtTime(peak,t+a); g.setValueAtTime(peak,t+halt); g.exponentialRampToValueAtTime(.0005,t+ende); return ende; };
+  const huelle=(a,peak,halt,ende)=>{ if(halten){ halt=60; ende=61; } const g=out.gain; g.linearRampToValueAtTime(peak,t+a); g.setValueAtTime(peak,t+halt); g.exponentialRampToValueAtTime(.0005,t+ende); return ende; };
   let ende;
   switch(art){
     case 'syn-lead': { const lp=filter(2400,6); lp.frequency.setValueAtTime(6000,t); lp.frequency.exponentialRampToValueAtTime(1800,t+.4);
@@ -276,7 +307,8 @@ const uhr=document.getElementById('uhr'), NS='http://www.w3.org/2000/svg';
 const el=(n,a)=>{const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e};
 const pt=(w,r)=>[Math.sin(w*Math.PI/180)*r, -Math.cos(w*Math.PI/180)*r];   // 0° = oben, im Uhrzeigersinn
 let A0=0, A1=360; const R1=238, R0=150;    // rund (Kreise/Drehen) oder Bogen unten links → oben → unten rechts (Neigen)
-const rund=()=>st.modus==='dreh';
+const rund=()=>st.modus==='dreh'||st.modus==='tipp';
+const tipp=()=>st.modus==='tipp';
 let segs=[], zeiger, gTon, gSkala, gZeit, aktiv=-1;
 function zeichnen(){
   uhr.innerHTML=''; if(rund()){A0=0;A1=360;}else{A0=-135;A1=135;}
@@ -309,21 +341,27 @@ function zeigerAuf(pos){ const n=TOENE.length; if(!rund()) pos=Math.max(0,Math.m
 function uhrzeit(){ if(gZeit){ const d=new Date(); gZeit.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); } }
 setInterval(uhrzeit,10000);
 
-function spieleIndex(i,ohneZeiger){
+function spieleIndex(i,ohneZeiger,halten){
   if(i<0||i>=TOENE.length) return;
-  aktiv=i; spiele(TOENE[i]); gTon.textContent=tonName(TOENE[i]);
+  let v=null; aktiv=i; if(halten) v=halteTon(TOENE[i]); else spiele(TOENE[i]); gTon.textContent=tonName(TOENE[i]);
   if(!ohneZeiger) zeigerAuf(i+.5);
   const g=segs[i]; g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit');
-  clearTimeout(g._t); g._t=setTimeout(()=>g.classList.remove('hit'),160);
+  clearTimeout(g._t); if(halten){ g._n=(g._n||0)+1; return v; } g._t=setTimeout(()=>g.classList.remove('hit'),160);
 }
+function tippAus(i,v){ loslassen(v); const g=segs[i]; if(g&&!--g._n){ g._n=0; g.classList.remove('hit'); } }
 
 // Antippen / über die Töne streichen
 const finger=new Map();
 function segAn(x,y){ const e=document.elementFromPoint(x,y); const g=e&&e.closest&&e.closest('.seg'); return g?+g.dataset.i:-1; }
-uhr.addEventListener('pointerdown',e=>{ e.preventDefault(); const i=segAn(e.clientX,e.clientY); finger.set(e.pointerId,i); if(i>=0) spieleIndex(i); });
+const stimmen=new Map();   // 👆 Tippen: Finger → {i, v}
+function fingerAus(id){ const s=stimmen.get(id); if(s){ tippAus(s.i,s.v); stimmen.delete(id); } }
+uhr.addEventListener('pointerdown',e=>{ e.preventDefault(); const i=segAn(e.clientX,e.clientY); finger.set(e.pointerId,i);
+  if(i<0) return; if(tipp()){ try{ uhr.setPointerCapture(e.pointerId); }catch(x){} stimmen.set(e.pointerId,{i,v:spieleIndex(i,false,true)}); } else spieleIndex(i); });
 uhr.addEventListener('pointermove',e=>{ if(!finger.has(e.pointerId)) return; const i=segAn(e.clientX,e.clientY);
-  if(i!==finger.get(e.pointerId)){ finger.set(e.pointerId,i); if(i>=0) spieleIndex(i); } });
-['pointerup','pointercancel','pointerleave'].forEach(t=>uhr.addEventListener(t,e=>finger.delete(e.pointerId)));
+  if(i!==finger.get(e.pointerId)){ finger.set(e.pointerId,i);
+    if(tipp()){ fingerAus(e.pointerId); if(i>=0) stimmen.set(e.pointerId,{i,v:spieleIndex(i,false,true)}); } else if(i>=0) spieleIndex(i); } });
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>uhr.addEventListener(t,e=>{ finger.delete(e.pointerId); fingerAus(e.pointerId); }));
+uhr.addEventListener('pointerleave',e=>{ if(!tipp()) finger.delete(e.pointerId); });
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('dblclick',e=>e.preventDefault());
@@ -343,9 +381,11 @@ document.addEventListener('keydown',e=>{
   else if((e.key===' '||e.key==='Enter') && e.target.classList && e.target.classList.contains('seg')) i=+e.target.dataset.i;
   if(i<0) return;
   e.preventDefault(); if(/^[1-9 ]$|Enter/.test(e.key)){ if(gedrueckt.has(e.code)) return; gedrueckt.add(e.code); }
+  if(tipp()&&/^[1-9 ]$|Enter/.test(e.key)){ tastStimmen.set(e.code,{i,v:spieleIndex(i,false,true)}); return; }
   spieleIndex(i);
 });
-document.addEventListener('keyup',e=>gedrueckt.delete(e.code));
+const tastStimmen=new Map();   // 👆 Tippen: Taste/SoundWhacker hält den Ton bis zum Loslassen
+document.addEventListener('keyup',e=>{ gedrueckt.delete(e.code); const s=tastStimmen.get(e.code); if(s){ tippAus(s.i,s.v); tastStimmen.delete(e.code); } });
 const UHR_STUFEN=26;
 function uhrTaste(k){
   audio();
@@ -387,7 +427,7 @@ function zuFeld(pos){
   },ms);
 }
 function aufOrientierung(e){
-  if(e.beta==null||e.gamma==null||st.modus==='uhr') return;
+  if(e.beta==null||e.gamma==null||st.modus==='uhr'||tipp()) return;
   bekommen=true; roh=[e.beta,e.gamma,e.alpha];
   if(!bewAn) return;
   if(!mitte){ mitte=roh.slice(); }
@@ -410,7 +450,7 @@ async function wachHalten(an){
 }
 document.addEventListener('visibilitychange',()=>{ if(bewAn && document.visibilityState==='visible') wachHalten(true); });
 function bewZeigen(){ bewKnopf.textContent='📱 Bewegung: '+(bewAn?'an':'aus'); bewKnopf.classList.toggle('an',bewAn);
-  bewKnopf.setAttribute('aria-pressed',bewAn); mitteKnopf.hidden=!bewAn; bewKnopf.hidden=st.modus==='uhr'; }
+  bewKnopf.setAttribute('aria-pressed',bewAn); mitteKnopf.hidden=!bewAn; bewKnopf.hidden=st.modus==='uhr'||tipp(); }
 async function bewegungEin(){
   audio();
   const DOE=window.DeviceOrientationEvent;
@@ -448,14 +488,14 @@ const ZAHL=['grund','anzahl','richt','weit'];
 for(const k in W) W[k].addEventListener('change',()=>{
   st[k]=ZAHL.includes(k)?+W[k].value:W[k].value; sichern(); neu();
   if(['grund','skala','anzahl','inst'].includes(k)) spieleIndex(0);
-  if(['modus','richt','weit'].includes(k)){ mitte=null; aktiv=-1; if(st.modus==='uhr'&&bewAn){ bewAn=false; wachHalten(false); } zeilenZeigen(); bewZeigen(); }
+  if(['modus','richt','weit'].includes(k)){ mitte=null; aktiv=-1; if((st.modus==='uhr'||tipp())&&bewAn){ bewAn=false; wachHalten(false); } zeilenZeigen(); bewZeigen(); }
 });
 function zeilenZeigen(){
   const r=rund(), u=st.modus==='uhr';
   document.getElementById('zWeit').hidden=r||u;
-  document.getElementById('zRicht').hidden=u;
+  document.getElementById('zRicht').hidden=u||tipp();
   document.getElementById('zReakt').hidden=!u;
-  document.getElementById('uhrTipp').hidden=!u; document.getElementById('handyTipp').hidden=u;
+  document.getElementById('uhrTipp').hidden=!u; document.getElementById('handyTipp').hidden=u||tipp(); document.getElementById('tippTipp').hidden=!tipp();
   W.richt.options[0].text=r?'im Uhrzeigersinn':'vorne';
   W.richt.options[1].text=r?'gegen den Uhrzeigersinn':'hinten';
 }
@@ -492,16 +532,19 @@ function btStart(key,titel,src,trackId){
   let url=null; if(src instanceof Blob){ url=URL.createObjectURL(src); el.src=url; } else el.src=src;
   const g=ctx.createGain(); g.gain.value=btGain(); g.connect(ctx.destination);   // am Kompressor vorbei
   try{ ctx.createMediaElementSource(el).connect(g); }catch(e){}
-  bt={el,g,key,titel,url};
+  bt={el,g,key,titel,url}; el.addEventListener('play',btZeigen); el.addEventListener('pause',btZeigen);
   if(+st.btPassend && PASSEND[trackId]){ const [gr,sk]=PASSEND[trackId]; if(st.grund!==gr||st.skala!==sk){ st.grund=gr; st.skala=sk; sichern(); neu(); zeige('Skala passend eingestellt: '+TONNAME[gr]+' '+SKALEN[sk].n,3000); } }
   el.play().catch(()=>{ zeige('Backing-Track startet nicht – bitte nochmal tippen.',3000); btStopp(); });
   el.addEventListener('error',()=>{ if(bt&&bt.el===el){ zeige('Backing-Track konnte nicht geladen werden (Internet?).',3500); btStopp(); } });
   btZeigen();
 }
 function btZeigen(){
-  btKnopf.textContent=bt?'■ Backing-Track':'🥁 Backing-Track'; btKnopf.classList.toggle('an',!!bt);
-  btKnopf.setAttribute('aria-label',bt?'Backing-Track stoppen: '+bt.titel:'Backing-Track auswählen');
+  btKnopf.textContent='🥁 Backing-Track'; btKnopf.classList.toggle('an',!!bt);
+  btKnopf.setAttribute('aria-label',bt?'Backing-Track wechseln, läuft: '+bt.titel:'Backing-Track auswählen');
   document.getElementById('btStopp').hidden=!bt;
+  const pz=document.getElementById('btPause'), vv=document.getElementById('btVorne');
+  pz.disabled=vv.disabled=!bt; const pausiert=!!bt&&bt.el.paused;
+  pz.textContent=pausiert?'▶ Weiter':'■ Stopp'; pz.setAttribute('aria-label',pausiert?'Backing-Track weiterspielen':'Backing-Track anhalten');
   btFenster.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('an',!!bt&&b.dataset.k===bt.key));
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -533,14 +576,18 @@ btPassR.addEventListener('change',()=>{ st.btPassend=+btPassR.value; sichern(); 
 document.getElementById('btStopp').addEventListener('click',btStopp);
 function btAuf(){ btLautR.value=st.btLaut; btPassR.value=st.btPassend; btListe(); btFenster.hidden=false; document.getElementById('btFertig').focus(); }
 function btZu(){ btFenster.hidden=true; btKnopf.focus(); }
-btKnopf.addEventListener('click',()=>{ if(bt) btStopp(); else btAuf(); });
+btKnopf.addEventListener('click',btAuf);   // Liste öffnen (Stopp hat jetzt einen eigenen Knopf)
+document.getElementById('btPause').addEventListener('click',()=>{ if(!bt) return; audio();
+  if(bt.el.paused) bt.el.play().catch(()=>{}); else bt.el.pause(); setTimeout(btZeigen,30); });
+document.getElementById('btVorne').addEventListener('click',()=>{ if(!bt) return; audio();
+  bt.el.currentTime=0; bt.el.play().catch(()=>{}); setTimeout(btZeigen,30); });
 document.getElementById('btFertig').addEventListener('click',btZu);
 btFenster.addEventListener('pointerdown',e=>{ if(e.target===btFenster) btZu(); });
 if(new URLSearchParams(location.search).has('mix')) setTimeout(btAuf,300);   // kommt vom Mischpult
 
 function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
 neu(); bewZeigen(); tonZeigen();
-if(location.search.includes('test')) window.__MK={st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
+if(location.search.includes('test')) window.__MK={stimmen,tastStimmen,st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
 })();
 </script>
 </body>

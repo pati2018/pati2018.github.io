@@ -244,7 +244,6 @@
       <li><b>„Anschluss ist belegt“:</b> Arduino IDE (seriellen Monitor) oder ein anderes Programm, das die Uhr benutzt, schließen. Dann nochmal klicken.</li>
       <li><b>T-Watch antwortet nicht:</b> Die Uhr mit der Taste an der Seite einschalten – ausgeschaltet kann sie keine Software bekommen. Dann nochmal klicken.</li>
       <li><b>SoundWhacker Selbstbau erscheint nicht oder antwortet nicht:</b> Den ESP32-C3 in den Lade-Modus bringen: die Taste <b>BOOT</b> (beim ESP32-C3 Super Mini „B“, beim ESP32-C3-MINI-1 an GPIO 9) gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken. Im Fenster heißt er meist <b>„USB JTAG/serial debug unit“</b>.</li>
-      <li><b>micro:bit: „Der Browser kommt nicht an den micro:bit heran“</b> (Chrome/Edge, vor allem unter Windows): Auf dem Laufwerk MICROBIT die Datei <b>DETAILS.TXT</b> öffnen. Steht dort bei „Interface Version“ eine Zahl <b>unter 0249</b> (beim alten micro:bit oft 0234), ist die USB-Software zu alt für das direkte Aufspielen. Erneuern (einmalig, die SoundWhacker-Software bleibt davon unberührt): auf <b>microbit.org → „Firmware“</b> die Datei für den micro:bit V1 laden, USB abziehen, den <b>Reset-Knopf hinten gedrückt halten</b> und dabei das Kabel einstecken → Laufwerk <b>MAINTENANCE</b> erscheint → Datei daraufziehen. Danach klappt das direkte Aufspielen. Ohne Erneuern: einfach die Datei herunterladen und auf MICROBIT ziehen.</li>
       <li><b>micro:bit steht nicht in der Liste:</b> Datenkabel nehmen. Ist die Software im micro:bit (DAPLink) sehr alt, kann der Browser ihn nicht direkt bespielen – dann „⬇ Stattdessen die Datei herunterladen“ und die Datei auf das Laufwerk MICROBIT ziehen (oder auf microbit.org die micro:bit-Firmware erneuern). Unter Windows 7/8 braucht der micro:bit einen Treiber.</li>
       <li><b>StopWatch antwortet nicht:</b> Die Ein-/Aus-Taste <b>gedrückt halten</b> (laut Aufkleber „HOLD: BOOT“), dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
       <li><b>Waveshare-Uhr antwortet nicht:</b> Die Uhr in den Lade-Modus bringen: die Taste <b>BOOT</b> gedrückt halten, dabei das USB-Kabel einstecken, dann loslassen. Danach nochmal klicken.</li>
@@ -447,7 +446,7 @@ async function mbAufspielen(){
   }catch(e){
     const m = String(e && e.message || e); log('FEHLER: ' + m);
     if(m === 'CODE'){ zeige('Der Code passt nicht zu dieser Software. Bitte den Code neu eingeben.', 'fehler'); CODE = ''; frei(false); }
-    else if(m.startsWith('BELEGT')) zeige('Der Browser kommt nicht an den micro:bit heran. Meist ist die eingebaute USB-Software des micro:bit (DAPLink) zu alt – oder ein anderes Fenster mit MakeCode/Python-Editor ist offen. Am einfachsten: unten „⬇ Stattdessen die Datei herunterladen“ und auf MICROBIT ziehen. Oder einmal die micro:bit-Firmware erneuern (siehe Hilfe unten).', 'fehler');
+    else if(m.startsWith('BELEGT')) zeige('Der micro:bit ist belegt. Bitte andere Fenster mit micro:bit (MakeCode, Python-Editor) schließen und nochmal klicken.', 'fehler');
     else if(m.startsWith('Datei')) zeige(m + ' – bitte die Seite neu laden.', 'fehler');
     else zeige('Das hat nicht geklappt. USB-Kabel kurz abziehen, wieder einstecken und nochmal klicken – oder unten die Datei herunterladen.', 'fehler');
     $('hilfe').hidden = false;

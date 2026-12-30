@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backing Tracks</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef1ff;--mute:#aab3dd;--card:#16224d;--feld:#22306a;--a:#4fc1c6;--y:#f7e463;--g:#46b37b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:24px 16px 56px}
+h1,h2{line-height:1.1;margin:0}h1{font-size:clamp(32px,7vw,48px);margin-bottom:24px}h2{font-size:26px}
+a{color:var(--a)}
+.track{background:var(--card);border-radius:14px;padding:18px;margin-bottom:20px}
+.info{color:var(--mute);margin:4px 0 16px}
+.akk{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;background:var(--bg);border-radius:10px;padding:10px 16px;margin-bottom:14px;min-height:92px}
+.akk b{font-size:52px;line-height:1.2;color:var(--y);min-width:2.2em}
+.akk .next{font-size:22px}.akk .teil{margin-left:auto;color:var(--mute)}
+.reihe{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.btn{font:inherit;font-weight:700;min-height:52px;padding:10px 18px;border-radius:12px;border:2px solid var(--feld);background:var(--feld);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+.play{background:var(--g);border-color:var(--g);color:#06140c;font-size:21px;min-height:64px;flex:1 1 200px}
+button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.zeit{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;height:44px;accent-color:var(--a);margin:0}
+h3{font-size:16px;margin:18px 0 0;color:var(--mute)}.teile{margin-top:8px}.teile button{min-height:46px;padding:8px 14px}
+.meld{color:var(--y);margin:10px 0 0}.meld:empty{display:none}
+</style></head><body><main>
+<p style="margin:0 0 16px"><a href="/privat/">← Meine privaten Web-Apps</a></p>
+<h1>🎸 Backing Tracks</h1>
+<div id="liste"></div>
+</main>
+<script>
+// Neuer Track: MP3 in diesen Ordner legen und hier vorn einen Block ergänzen.
+// teile = [Name, [Akkorde je Takt, "C Gsus" = zwei Akkorde im Takt]]; vor = Takte Einzähler
+const A=['C','G','Am','F'], mal=(a,n)=>Array.from({length:n},()=>a).flat();
+const B=['F','G','Em','Am','F','G','C','C Gsus4','F','G','Em','Am','Dm','Gsus4 G','C','C Gsus4'];
+const TRACKS=[
+ {titel:'C-Dur Pop-Ballade', datei:'c-dur-90.mp3', bpm:90, vor:1,
+  info:'90 bpm · 4:34 Minuten · Schlagzeug, Bass, Klavier, Streicher',
+  skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',
+  teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}
+];
+const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const alle=[];
+TRACKS.forEach(t=>{
+  const takt=240/t.bpm, plan=[]; let p=t.vor*takt;
+  const starts=t.teile.map(([name,ak])=>{const s=p;ak.forEach(x=>{const c=x.split(' ');c.forEach((k,i)=>plan.push({t:p+i*takt/c.length,k,name}));p+=takt});return[name,s]});
+  const el=document.createElement('section');el.className='track';
+  el.innerHTML=`<h2>${t.titel}</h2><p class="info">${t.info}<br>Zum Improvisieren: ${t.skala}</p>
+  <div class="akk"><b class="jetzt">${plan[0].k}</b><span class="next"></span><span class="teil"></span></div>
+  <div class="zeit"><span class="ist">0:00</span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Track"><span class="ges">–:––</span></div>
+  <div class="reihe"><button class="play" type="button">▶ Abspielen</button><button class="vorne" type="button">↺ Von vorne</button><button class="loop" type="button" aria-pressed="false">🔁 Wiederholen: aus</button><a class="btn" href="${t.datei}" download="Backing Track ${t.titel} ${t.bpm} bpm.mp3">⬇ MP3</a></div>
+  <p class="meld" role="status"></p><h3>Springen zu</h3><div class="reihe teile">${starts.map(([n,s])=>`<button type="button" data-s="${s}">${n}</button>`).join('')}</div>`;
+  document.getElementById('liste').append(el);
+  const q=s=>el.querySelector(s), au=new Audio(); au.preload='metadata'; au.src=t.datei; alle.push(au);
+  const r=q('input'), play=q('.play'); let zieht=false;
+  const zeige=()=>{const s=au.currentTime; if(!zieht)r.value=s; q('.ist').textContent=min(zieht?r.value:s);
+    let i=-1; while(i+1<plan.length&&plan[i+1].t<=s+.03)i++;
+    q('.jetzt').textContent=i<0?plan[0].k:plan[i].k; const n=plan[i+1];
+    q('.next').textContent=i<0?(au.paused?'erster Akkord':'Einzähler …'):n?'→ '+n.k:'Ende'; q('.teil').textContent=i<0?'':plan[i].name;};
+  const lauf=()=>{zeige(); if(!au.paused)requestAnimationFrame(lauf)};
+  const start=()=>{alle.forEach(x=>x!==au&&x.pause()); q('.meld').textContent=''; const v=au.play(); if(v)v.catch(e=>{if(e.name!=='AbortError')q('.meld').textContent='Der Track lässt sich gerade nicht abspielen. Bitte Internet prüfen und noch einmal tippen.'})};
+  au.onloadedmetadata=()=>{r.max=au.duration;q('.ges').textContent=min(au.duration)};
+  au.onplay=()=>{play.textContent='⏸ Pause';lauf()}; au.onpause=()=>{play.textContent='▶ Abspielen';zeige()}; au.onseeked=zeige;
+  play.onclick=()=>au.paused?start():au.pause();
+  q('.vorne').onclick=()=>{au.currentTime=0;start()};
+  q('.loop').onclick=e=>{au.loop=!au.loop;e.currentTarget.setAttribute('aria-pressed',au.loop);e.currentTarget.textContent='🔁 Wiederholen: '+(au.loop?'an':'aus')};
+  r.oninput=()=>{zieht=true;q('.ist').textContent=min(r.value)}; r.onchange=()=>{zieht=false;au.currentTime=+r.value};
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{au.currentTime=+b.dataset.s;start()});
+  zeige();
+});
+</script></body></html>

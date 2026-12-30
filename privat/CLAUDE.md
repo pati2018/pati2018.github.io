@@ -22,6 +22,11 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den privaten Web-Apps
 
 ## Apps
 
+### 🎸 Backing Tracks (`link: /backing-tracks/`, 30.12.2026)
+- Wunsch Nutzer: Sammlung der gemeinsam produzierten Backing-Tracks (richtige Band: Schlagzeug, Bass, Klavier, Streicher – keine Melodie, Platz zum Improvisieren). Karte in `EXTRA`, `noindex`, nicht verschlüsselt (MP3 öffentlich abrufbar). **Neue Tracks immer hier einstellen.**
+- **Neuer Track:** MP3 nach `backing-tracks/` + Block in `TRACKS` in `backing-tracks/index.html` (Akkorde je Takt → Akkord-Anzeige und Sprungknöpfe), Kartentext und `update` in `EXTRA` anpassen.
+- `c-dur-90.mp3`: 90 bpm, 1 Takt Einzähler + 101 Takte, Strophe C G Am F, Refrain F G Em Am F G C. Gebaut mit Python (mido → fluidsynth mit FluidR3 GM (MIT-Lizenz) → EQ/Kompressor/Hall mit pedalboard, ca. −14,5 LUFS), Bauskript `backing-tracks/bau/c-dur-90.py`.
+
 ### 🏄 Raceboard – Windsurfen vor der Kamera (`link: /windsurfen/`, 29.12.2026)
 - Wunsch Nutzer: „vor der Kamera windsurfen als Simulation, ähnlich wie Flugsimulator“, erst mal für ein **Raceboard**, Schwerpunkt **Regatta**. Keine Musik-App → `apps.js` `privat: 1`, Karte in `EXTRA`, `noindex`, nicht verschlüsselt. Anleitung `anleitungen/windsurfen.md`.
 - **Technik:** `spiel.js` (three.js 0.170 lokal in `lib/`, MIT), Körper-Erkennung MediaPipe Pose lite (`modell/`, Programmteile aus `../tischharfe/kopf/`). Alle Figuren/Inseln im Code gebaut, keine Fremdbilder. Wellenformel `WELLEN` gilt für Bild (Shader) und Physik (`wellenHoehe`) – nur gemeinsam ändern. Wind kommt fest aus Norden (h = 0).

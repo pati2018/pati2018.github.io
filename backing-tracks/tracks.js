@@ -28,8 +28,8 @@ const TRACKS=[
   info:'76 bpm · 3:44 Minuten · Schlagzeug, Bass, Klavier, Streicher, cleane Gitarre',
   skala:'G-Dur-Pentatonik (G A H D E), gleiche Töne wie e-Moll-Pentatonik',
   teile:[['Intro',GA],['Teil 1',mal(GA,2)],['Teil 2',mal(GA,2)],['Höhepunkt',mal(GA,2)],['Teil 3',mal(GA,2)],['Ruhiger Teil',mal(GA,2)],['Solo-Teil',mal(GA,4)],['Schluss',[...mal(GA,2),'G']]]},
- {id:'pop-rock-c-dur-70', titel:'Slow Pop-Rock in C-Dur', datei:'pop-rock-c-dur-70.mp3', bpm:70, vor:1, spuren:['schlagzeug','bass','keyboard','cleangitarre','rockgitarre'],
-  info:'70 bpm · 3:49 Minuten · Schlagzeug, Bass, Keyboard, cleane Gitarre, Rockgitarre',
+ {id:'pop-rock-c-dur-70', titel:'Slow Pop-Rock in C-Dur', datei:'pop-rock-c-dur-70.mp3', bpm:70, vor:1, spuren:['schlagzeug','bass','epiano','orgel','cleangitarre','rockgitarre'],
+  info:'70 bpm · 3:49 Minuten · Schlagzeug, Bass, E-Piano, Orgel, cleane Gitarre, Rockgitarre',
   skala:'C-Dur-Pentatonik (C D E G A), gleiche Töne wie a-Moll-Pentatonik',
   teile:[['Intro',PA.slice(0,4)],['Strophe 1',PA],['Refrain 1',mal(PB,2)],['Strophe 2',PA],['Refrain 2',mal(PB,2)],['Ruhiger Teil',mal(PB,2)],['Solo-Teil',[...PA,...mal(PB,2)]],['Schluss',[...PA.slice(0,4),'C']]]},
  {id:'latin-g-dur-108', dank:FLUEGEL, titel:'Latin Cha-Cha-Cha in G-Dur', datei:'latin-g-dur-108.mp3', bpm:108, vor:1, spuren:['percussion','bass','klavier','blaeser','gitarre'],
@@ -45,7 +45,7 @@ const TRACKS=[
   skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',
   teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}
 ];
-const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],oud:['Oud','🪕','#f2cf3a'],qanun:['Qanun','🎶','#3f8ee8'],vibraphon:['Vibraphon','🎶','#46b37b'],epiano:['E-Piano','🎹','#f2cf3a'],orgel:['Orgel','🎹','#46b37b'],rhythmusgitarre:['Rhythmusgitarre','🎸','#3f8ee8'],keyboard:['Keyboard','🎹','#f2cf3a'],cleangitarre:['Cleane Gitarre','🎸','#46b37b'],rockgitarre:['Rockgitarre','🎸','#3f8ee8'],percussion:['Percussion','🪘','#ff6b70'],blaeser:['Bläser','🎺','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
+const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],oud:['Oud','🪕','#f2cf3a'],qanun:['Qanun','🎶','#3f8ee8'],vibraphon:['Vibraphon','🎶','#46b37b'],epiano:['E-Piano','🎹','#f2cf3a'],orgel:['Orgel','🎹','#b58cff'],rhythmusgitarre:['Rhythmusgitarre','🎸','#3f8ee8'],keyboard:['Keyboard','🎹','#f2cf3a'],cleangitarre:['Cleane Gitarre','🎸','#46b37b'],rockgitarre:['Rockgitarre','🎸','#3f8ee8'],percussion:['Percussion','🪘','#ff6b70'],blaeser:['Bläser','🎺','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
 // Dateiname ohne Umlaute (sonst heißt der Download in manchen Browsern nur „download“)
 const dateiname=s=>s.replace(/[äöüÄÖÜß]/g,c=>({ä:'ae',ö:'oe',ü:'ue',Ä:'Ae',Ö:'Oe',Ü:'Ue',ß:'ss'})[c]);
 // Akkordplan: Startzeit, Akkord und Teil je Akkord; Startzeiten der Teile

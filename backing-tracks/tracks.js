@@ -1,0 +1,19 @@
+// Neuer Track: MP3 in diesen Ordner legen, Einzelspuren mit bau/spuren.py nach spuren/<id>/ schreiben und hier vorn einen Block ergänzen.
+// spuren = Dateinamen in spuren/<id>/ in der Reihenfolge der Regler (Namen und Farben stehen in SPUREN)
+// teile = [Name, [Akkorde je Takt, "C Gsus" = zwei Akkorde im Takt]]; vor = Takte Einzähler
+const A=['C','G','Am','F'], mal=(a,n)=>Array.from({length:n},()=>a).flat();
+const B=['F','G','Em','Am','F','G','C','C Gsus4','F','G','Em','Am','Dm','Gsus4 G','C','C Gsus4'];
+const GA=['G','D','Em','C'], GB=['C','D','Em','Hm','C','G','Am','Dsus4 D','C','D','Em','Hm','C','D','G','G Dsus4'];
+const TRACKS=[
+ {id:'g-dur-100', titel:'G-Dur Folk-Pop', datei:'g-dur-100.mp3', bpm:100, vor:1, spuren:['schlagzeug','bass','klavier','streicher','gitarre'],
+  info:'100 bpm · 4:16 Minuten · Schlagzeug, Bass, Klavier, Streicher, akustische Rhythmusgitarre',
+  skala:'G-Dur-Tonleiter oder e-Moll-Pentatonik (E G A H D)',
+  teile:[['Intro',mal(GA,2)],['Strophe 1',mal(GA,4)],['Refrain 1',GB],['Strophe 2',mal(GA,4)],['Refrain 2',GB],['Ruhiger Teil',mal(GA,2)],['Refrain 3',GB],['Schluss',[...mal(GA,2),'G']]]},
+ {id:'c-dur-90', titel:'C-Dur Pop-Ballade', datei:'c-dur-90.mp3', bpm:90, vor:1, spuren:['schlagzeug','bass','klavier','streicher'],
+  info:'90 bpm · 4:34 Minuten · Schlagzeug, Bass, Klavier, Streicher',
+  skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',
+  teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}
+];
+const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
+// Akkordplan: Startzeit, Akkord und Teil je Akkord; Startzeiten der Teile
+function planen(t){const takt=240/t.bpm,plan=[];let p=t.vor*takt;const starts=t.teile.map(([name,ak])=>{const s=p;ak.forEach(x=>{const c=x.split(' ');c.forEach((k,i)=>plan.push({t:p+i*takt/c.length,k,name}));p+=takt});return[name,s]});return{plan,starts}}

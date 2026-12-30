@@ -17,6 +17,7 @@ a{color:var(--a)}
 .akk .next{font-size:22px}.akk .teil{margin-left:auto;color:var(--mute)}
 .reihe{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 button,.btn{font:inherit;font-weight:700;min-height:52px;padding:10px 18px;border-radius:12px;border:2px solid var(--feld);background:var(--feld);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+.misch{border-color:var(--y);color:var(--y)}
 .play{background:var(--g);border-color:var(--g);color:#06140c;font-size:21px;min-height:64px;flex:1 1 200px}
 button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
@@ -29,32 +30,17 @@ h3{font-size:16px;margin:18px 0 0;color:var(--mute)}.teile{margin-top:8px}.teile
 <h1>🎸 Backing Tracks</h1>
 <div id="liste"></div>
 </main>
+<script src="tracks.js?v=1"></script>
 <script>
-// Neuer Track: MP3 in diesen Ordner legen und hier vorn einen Block ergänzen.
-// teile = [Name, [Akkorde je Takt, "C Gsus" = zwei Akkorde im Takt]]; vor = Takte Einzähler
-const A=['C','G','Am','F'], mal=(a,n)=>Array.from({length:n},()=>a).flat();
-const B=['F','G','Em','Am','F','G','C','C Gsus4','F','G','Em','Am','Dm','Gsus4 G','C','C Gsus4'];
-const GA=['G','D','Em','C'], GB=['C','D','Em','Hm','C','G','Am','Dsus4 D','C','D','Em','Hm','C','D','G','G Dsus4'];
-const TRACKS=[
- {titel:'G-Dur Folk-Pop', datei:'g-dur-100.mp3', bpm:100, vor:1,
-  info:'100 bpm · 4:16 Minuten · Schlagzeug, Bass, Klavier, Streicher, akustische Rhythmusgitarre',
-  skala:'G-Dur-Tonleiter oder e-Moll-Pentatonik (E G A H D)',
-  teile:[['Intro',mal(GA,2)],['Strophe 1',mal(GA,4)],['Refrain 1',GB],['Strophe 2',mal(GA,4)],['Refrain 2',GB],['Ruhiger Teil',mal(GA,2)],['Refrain 3',GB],['Schluss',[...mal(GA,2),'G']]]},
- {titel:'C-Dur Pop-Ballade', datei:'c-dur-90.mp3', bpm:90, vor:1,
-  info:'90 bpm · 4:34 Minuten · Schlagzeug, Bass, Klavier, Streicher',
-  skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',
-  teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}
-];
 const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const alle=[];
 TRACKS.forEach(t=>{
-  const takt=240/t.bpm, plan=[]; let p=t.vor*takt;
-  const starts=t.teile.map(([name,ak])=>{const s=p;ak.forEach(x=>{const c=x.split(' ');c.forEach((k,i)=>plan.push({t:p+i*takt/c.length,k,name}));p+=takt});return[name,s]});
+  const {plan,starts}=planen(t);
   const el=document.createElement('section');el.className='track';
   el.innerHTML=`<h2>${t.titel}</h2><p class="info">${t.info}<br>Zum Improvisieren: ${t.skala}</p>
   <div class="akk"><b class="jetzt">${plan[0].k}</b><span class="next"></span><span class="teil"></span></div>
   <div class="zeit"><span class="ist">0:00</span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Track"><span class="ges">–:––</span></div>
-  <div class="reihe"><button class="play" type="button">▶ Abspielen</button><button class="vorne" type="button">↺ Von vorne</button><button class="loop" type="button" aria-pressed="false">🔁 Wiederholen: aus</button><a class="btn" href="${t.datei}" download="Backing Track ${t.titel} ${t.bpm} bpm.mp3">⬇ MP3</a></div>
+  <div class="reihe"><button class="play" type="button">▶ Abspielen</button><button class="vorne" type="button">↺ Von vorne</button><a class="btn misch" href="mischpult/?t=${t.id}">🎚 Selbst abmischen</a><button class="loop" type="button" aria-pressed="false">🔁 Wiederholen: aus</button><a class="btn" href="${t.datei}" download="Backing Track ${t.titel} ${t.bpm} bpm.mp3">⬇ MP3</a></div>
   <p class="meld" role="status"></p><h3>Springen zu</h3><div class="reihe teile">${starts.map(([n,s])=>`<button type="button" data-s="${s}">${n}</button>`).join('')}</div>`;
   document.getElementById('liste').append(el);
   const q=s=>el.querySelector(s), au=new Audio(); au.preload='metadata'; au.src=t.datei; alle.push(au);

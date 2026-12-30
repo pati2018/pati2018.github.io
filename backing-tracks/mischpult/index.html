@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mischpult</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef1ff;--mute:#aab3dd;--card:#16224d;--feld:#22306a;--a:#4fc1c6;--y:#f7e463;--g:#46b37b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 56px}
+a{color:var(--a)}h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:10px 0 14px}
+button,.btn{font:inherit;font-weight:700;min-height:52px;padding:8px 16px;border-radius:12px;border:2px solid var(--feld);background:var(--feld);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.reihe{display:flex;flex-wrap:wrap;gap:10px}
+.wahl .btn[aria-current]{border-color:var(--y);color:var(--y)}
+.play{background:var(--g);border-color:var(--g);color:#06140c;font-size:21px;min-height:60px;flex:1 1 220px}
+.kasten{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:14px}
+.akk{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.akk b{font-size:44px;line-height:1.15;color:var(--y);min-width:2.2em}.akk .next{font-size:21px}.akk .teil{margin-left:auto;color:var(--mute)}
+.zeit{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;margin-bottom:8px}
+input[type=range]{flex:1;width:100%;height:48px;margin:0;accent-color:var(--f,var(--a));touch-action:pan-y}
+.zug{display:grid;grid-template-columns:190px 1fr auto;gap:8px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--feld)}
+.zug:first-child{border:0}
+.name{display:flex;align-items:center;gap:10px;font-weight:700}
+.nr{flex:none;width:36px;height:36px;border-radius:50%;background:var(--f);color:#0b1020;display:grid;place-items:center}
+.regler{display:flex;align-items:center;gap:8px}.regler button{width:52px;padding:0;font-size:24px;flex:none}
+.wert{flex:none;width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.pegel{height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin:6px calc(68px + 3.6em) 0 60px}.pegel i{display:block;height:100%;background:var(--f);transform-origin:left;transform:scaleX(0)}
+.sch{display:flex;gap:8px}.sch button{min-width:84px}
+.stumm[aria-pressed=true]{background:#e5484d;border-color:#e5484d;color:#fff}.solo[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#1a1a00}
+.zug.leise .regler,.zug.leise .name{opacity:.45}
+@media(max-width:760px){.zug{grid-template-columns:1fr auto}.mitte{grid-column:1/-1;grid-row:2}.sch button{min-width:72px;padding:8px 10px}}
+@media(max-width:380px){.sch button{min-width:62px;font-size:15px}}
+.speichern{border-color:var(--y);color:var(--y);flex:1 1 260px;min-height:60px}
+.meld{margin:12px 0 0;color:var(--y)}.meld:empty{display:none}
+.balken{height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin-top:12px}.balken i{display:block;height:100%;width:0;background:var(--y)}
+h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px;padding:6px 14px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<a href="../">← Backing Tracks</a>
+<h1>🎚 Mischpult</h1>
+<div class="reihe wahl" id="wahl"></div>
+<div class="kasten">
+ <div class="akk"><b id="jetzt"></b><span class="next" id="next"></span><span class="teil" id="teil"></span></div>
+ <div class="zeit"><span id="ist">0:00</span><input type="range" id="stelle" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Track" disabled><span id="ges">–:––</span></div>
+ <div class="reihe"><button class="play" id="play" type="button" disabled>Spuren werden geladen …</button><button id="vorne" type="button" disabled>↺ Von vorne</button></div>
+ <div class="balken" id="ladeB"><i></i></div>
+ <p class="meld" id="meld" role="status"></p>
+</div>
+<div class="kasten" id="zuege"></div>
+<div class="kasten">
+ <div class="reihe"><button class="speichern" id="speichern" type="button" disabled>💾 Meinen Mix als MP3 speichern</button><button id="original" type="button">↺ Regler wie im Original</button></div>
+ <div class="balken" id="sichB" hidden><i></i></div>
+ <p class="meld" id="sMeld" role="status"></p>
+ <div class="reihe" id="fertig" style="margin-top:12px" hidden><a class="btn play" id="laden">⬇ MP3 herunterladen</a><button id="teilen" type="button" hidden>📤 Teilen / In Dateien sichern</button></div>
+</div>
+<div class="kasten"><h2>Springen zu</h2><div class="reihe teile" id="teile"></div></div>
+</main>
+<script src="../tracks.js?v=1"></script>
+<script>
+const $=i=>document.getElementById(i),V='?v=1';
+const T=TRACKS.find(t=>t.id===new URLSearchParams(location.search).get('t'))||TRACKS[0],{plan,starts}=planen(T);
+const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+document.title='Mischpult – '+T.titel;
+$('wahl').innerHTML=TRACKS.map(t=>`<a class="btn" href="?t=${t.id}"${t===T?' aria-current="page"':''}>${t.titel}</a>`).join('');
+$('teile').innerHTML=starts.map(([n,s])=>`<button type="button" data-s="${s}" disabled>${n}</button>`).join('');
+// ===== Regler =====
+const KEY='backing-mischpult';let alles={};try{alles=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const alt=alles[T.id]||{},Z=T.spuren.map(k=>({k,v:Number.isFinite(alt[k]&&alt[k].v)?Math.max(0,Math.min(150,alt[k].v)):100,stumm:!!(alt[k]&&alt[k].stumm),solo:false}));
+$('zuege').innerHTML=Z.map((z,j)=>{const[n,,f]=SPUREN[z.k];return`<div class="zug" style="--f:${f}" data-j="${j}"><div class="name"><span class="nr" aria-hidden="true">${j+1}</span>${n}</div>
+<div class="mitte"><div class="regler"><button type="button" data-d="-10" aria-label="${n} leiser">−</button><input type="range" min="0" max="150" step="5" aria-label="Lautstärke ${n}"><button type="button" data-d="10" aria-label="${n} lauter">+</button><span class="wert"></span></div><div class="pegel" aria-hidden="true"><i></i></div></div>
+<div class="sch"><button type="button" class="stumm" aria-label="${n} stumm">Stumm</button><button type="button" class="solo" aria-label="Nur ${n} hören">Solo</button></div></div>`}).join('');
+const zug=[...document.querySelectorAll('.zug')];
+const gains=()=>{const s=Z.some(z=>z.solo);return Z.map(z=>z.stumm||(s&&!z.solo)?0:(z.v/100)**1.5)};   // gehörrichtiger als linear, 100 % = Original
+let knoten=null,ctx=null;
+function regler(){const g=gains();Z.forEach((z,j)=>{const e=zug[j],r=e.querySelector('input');r.value=z.v;r.setAttribute('aria-valuetext',z.v+' Prozent');e.querySelector('.wert').textContent=z.v+' %';
+  e.querySelector('.stumm').setAttribute('aria-pressed',z.stumm);e.querySelector('.solo').setAttribute('aria-pressed',z.solo);e.classList.toggle('leise',!g[j])});
+  if(knoten)knoten.port.postMessage({t:'g',g});
+  alles[T.id]=Object.fromEntries(Z.map(z=>[z.k,{v:z.v,stumm:z.stumm}]));try{localStorage.setItem(KEY,JSON.stringify(alles))}catch(e){}
+  if(!sichert){$('fertig').hidden=true;$('sMeld').textContent=''}}
+let sichert=false;
+zug.forEach((e,j)=>{const z=Z[j];e.querySelector('input').oninput=x=>{z.v=+x.target.value;regler()};
+  e.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{z.v=Math.max(0,Math.min(150,z.v+ +b.dataset.d));regler()});
+  e.querySelector('.stumm').onclick=()=>{z.stumm=!z.stumm;regler()};e.querySelector('.solo').onclick=()=>{z.solo=!z.solo;regler()}});
+$('original').onclick=()=>{Z.forEach(z=>{z.v=100;z.stumm=z.solo=false});regler()};
+// ===== Ton =====
+let an=false,zieht=false,pos=0,len=0,bereit=false,warteSpuren=null;
+const iOS=/iPad|iPhone/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function zeige(){const s=zieht?+$('stelle').value:pos;if(!zieht)$('stelle').value=s;$('ist').textContent=min(s);
+  let i=-1;while(i+1<plan.length&&plan[i+1].t<=s+.03)i++;const n=plan[i+1];$('jetzt').textContent=plan[Math.max(i,0)].k;
+  $('next').textContent=i<0?(an?'Einzähler …':'erster Akkord'):n?'→ '+n.k:'Ende';$('teil').textContent=i<0?'':plan[i].name;
+  if(bereit&&!sichert)$('play').textContent=an?'⏸ Pause':'▶ Abspielen'}
+function pegel(p){zug.forEach((e,j)=>e.querySelector('.pegel i').style.transform=`scaleX(${Math.min(1,(p[j]||0)**.6)})`)}
+function frei(x){['play','vorne','speichern','stelle'].forEach(i=>$(i).disabled=!x);document.querySelectorAll('#teile button').forEach(b=>b.disabled=!x)}
+async function spiele(x){if(!bereit||sichert)return;an=x;if(x){try{await ctx.resume()}catch(e){}}knoten.port.postMessage({t:'an',an});if(!an)pegel([]);zeige();
+  if(x&&iOS&&!sessionStorage.stummHinweis){$('meld').textContent='🔔 Kein Ton? Dann ist dein Gerät auf „Stumm“ gestellt.';try{sessionStorage.stummHinweis=1}catch(e){}setTimeout(()=>$('meld').textContent='',6000)}}
+function springe(s,los){pos=s;knoten.port.postMessage({t:'pos',pos:Math.round(s*ctx.sampleRate)});if(los)spiele(true);zeige()}
+$('play').onclick=()=>spiele(!an);$('vorne').onclick=()=>springe(0,true);
+$('stelle').oninput=()=>{zieht=true;zeige()};$('stelle').onchange=()=>{zieht=false;springe(+$('stelle').value)};
+$('teile').onclick=e=>{const b=e.target.closest('[data-s]');if(b)springe(+b.dataset.s,true)};
+addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key>='1'&&e.key<=String(Z.length)){Z[e.key-1].stumm=!Z[e.key-1].stumm;regler()}
+  else if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();spiele(!an)}});
+async function hole(url,fort){const r=await fetch(url);if(!r.ok)throw Error(r.status);const ges=+r.headers.get('content-length')||0;if(!r.body||!ges)return r.arrayBuffer();
+  const l=r.body.getReader(),t=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;t.push(value);n+=value.length;fort(Math.min(1,n/ges))}
+  const a=new Uint8Array(n);let o=0;for(const x of t){a.set(x,o);o+=x.length}return a.buffer}
+async function laden(){
+  try{try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}      // GarageBand darf weiterlaufen
+    const AC=window.AudioContext||window.webkitAudioContext;try{ctx=new AC({sampleRate:44100})}catch(e){ctx=new AC()}
+    await ctx.audioWorklet.addModule('kern.js'+V);
+    knoten=new AudioWorkletNode(ctx,'mischpult',{numberOfInputs:0,outputChannelCount:[2]});knoten.connect(ctx.destination);
+    knoten.port.onmessage=({data:d})=>{if(d.t==='pos'){pos=d.pos/ctx.sampleRate;if(d.ende){an=false;pegel([])}else if(an)pegel(d.pg);zeige()}if(d.t==='gegeben'&&warteSpuren)warteSpuren(d)};
+    const g=gains(),sp=[],N=Z.length,B=$('ladeB').firstElementChild;
+    for(let j=0;j<N;j++){const zeig=p=>{const q=Math.round((j+p*.85)/N*100);B.style.width=q+'%';$('play').textContent=`Spuren werden geladen … ${q} %`};
+      let ab=await hole(`../spuren/${T.id}/${Z[j].k}.mp3${V}`,zeig);
+      const b=await new Promise((ok,no)=>{const p=new OfflineAudioContext(1,1,ctx.sampleRate).decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)});ab=null;
+      const ch=[];for(let c=0;c<Math.min(2,b.numberOfChannels);c++){const f=b.getChannelData(c),i=new Int16Array(f.length);for(let x=0;x<f.length;x++)i[x]=Math.max(-32768,Math.min(32767,Math.round(f[x]*32768)));ch.push(i)}
+      len=len?Math.min(len,b.length):b.length;sp.push({k:Z[j].k,g:g[j],ch})}
+    knoten.port.postMessage({t:'spuren',sp},sp.flatMap(s=>s.ch.map(c=>c.buffer)));knoten.port.postMessage({t:'g',g:gains()});
+    $('stelle').max=len/ctx.sampleRate;$('ges').textContent=min(len/ctx.sampleRate);$('ladeB').hidden=true;bereit=true;frei(true);zeige();
+  }catch(e){console.error(e);$('ladeB').hidden=true;$('play').textContent='Laden hat nicht geklappt';$('meld').innerHTML='Bitte Internet prüfen und <a href="">neu laden</a>.'}}
+// ===== Speichern: Spuren wandern ohne Kopie zum Rechnen in den Worker und danach zurück =====
+let url=null;
+$('speichern').onclick=async()=>{if(!bereit||sichert)return;
+  if(!gains().some(g=>g>0)){$('sMeld').textContent='Alle Spuren sind stumm. Stell zuerst mindestens eine an.';return}
+  await spiele(false);sichert=true;frei(false);$('fertig').hidden=true;$('sichB').hidden=false;const B=$('sichB').firstElementChild;B.style.width='0';$('sMeld').textContent='Dein Mix wird gespeichert …';
+  const ende=()=>{sichert=false;frei(true);$('sichB').hidden=true;zeige()};
+  try{await ctx.resume();const g=gains();
+    const d=await new Promise((ok,no)=>{warteSpuren=ok;setTimeout(()=>no(Error('keine Antwort')),8000);knoten.port.postMessage({t:'geben'})});warteSpuren=null;
+    d.sp.forEach((s,j)=>s.g=g[j]);const w=new Worker('kern.js'+V);
+    const e=await new Promise((ok,no)=>{w.onerror=x=>no(Error(x.message||'Worker'));w.onmessage=({data:m})=>{if(m.t==='stand')B.style.width=Math.round(m.p*100)+'%';else ok(m)};
+      w.postMessage({sp:d.sp,rate:ctx.sampleRate,kbps:256},d.sp.flatMap(s=>s.ch.map(c=>c.buffer)))});
+    w.terminate();e.sp.forEach((s,j)=>s.g=gains()[j]);knoten.port.postMessage({t:'spuren',sp:e.sp,pos:d.pos},e.sp.flatMap(s=>s.ch.map(c=>c.buffer)));knoten.port.postMessage({t:'g',g:gains()});
+    if(e.t==='fehler')throw Error(e.text);
+    const name=`Backing Track ${T.titel} - mein Mix.mp3`,datei=new File([e.blob],name,{type:'audio/mpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(datei);
+    $('laden').href=url;$('laden').download=name;const kann=navigator.canShare&&navigator.canShare({files:[datei]});$('teilen').hidden=!kann;
+    $('teilen').onclick=()=>navigator.share({files:[datei],title:name}).catch(()=>{});
+    ende();$('fertig').hidden=false;$('sMeld').textContent=`✓ Dein Mix ist fertig (${(e.blob.size/1e6).toFixed(1).replace('.',',')} MB).`;$('laden').focus();
+  }catch(f){console.error(f);warteSpuren=null;ende();bereit=false;frei(false);$('play').textContent='Bitte Seite neu laden';$('sMeld').textContent='Das Speichern hat nicht geklappt. Bitte die Seite neu laden und noch einmal versuchen – deine Regler bleiben erhalten.'}};
+regler();zeige();$('play').textContent='Spuren werden geladen …';laden();
+</script></body></html>

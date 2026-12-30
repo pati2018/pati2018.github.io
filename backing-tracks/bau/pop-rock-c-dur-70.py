@@ -21,7 +21,7 @@ def power(b,bt,d,c,v):
     for k in('rockl','rockr'):
         t=random.gauss(0,.012)
         for j,p in enumerate(CH[c][1]): note(k,b,bt+t+j*.012,d,p,v,1)
-for b in range(4): note('drums',0,b,.2,37,88,0)
+for b in range(4): note('drums',0,b,.2,37,82,0)
 o=1
 for bi,(sec,lv,i,n,chs) in enumerate(bars):
     b=bi+o; last=i==n-1; nxt=bars[bi+1] if bi+1<len(bars) else None; seg=4/len(chs)
@@ -31,40 +31,38 @@ for bi,(sec,lv,i,n,chs) in enumerate(bars):
         for j,p in enumerate(a): note('clean',b,j*.06,6,p,74)
         for p in [48]+k: note('epiano',b,0,6,p,74)
         for p in og: note('orgel',b,0,4,p,60)
-        D(0,36,108);D(0,49,96);D(0,57,80); continue
-    # --- Schlagzeug
-    fill=last and nxt and nxt[1]>=2 and sec!='outro'
-    if lv==1:
-        if sec=='intro' and i>=2 or sec=='ruhig':
-            for h in range(4 if i<4 and sec=='ruhig' else 8): D(h if i<4 and sec=='ruhig' else h/2,42,50 if h%2 else 62)
-            D(0,36,84)
-            if sec=='ruhig' and i>=4:
-                D(2,37,72); D(2.5,36,70)
-        if last:
-            for q,(p,v) in enumerate([(38,54),(38,62),(38,72),(48,80),(38,86),(38,94),(45,100),(43,108)]): D(2+q*.25,p,v)
-    else:
-        ende=3 if fill else 4; hv=6*(lv-2)
-        if i==0 or (i==8): D(0,49,98+hv)
-        elif i%4==0 and lv>=3: D(0,57,84)
+        D(0,49,74);D(0,36,86); continue
+    # --- Schlagzeug: Klang und Spielweise aus der Ballade in G-Dur (Wunsch Nutzer)
+    st=lambda n_,l_:{'A':2,'B':3,'A2':3,'B2':4,'solo':5,'outro':2}.get(n_,l_)
+    lw,lv=lv,st(sec,lv); nl=st(nxt[0],nxt[1]) if nxt else 0
+    fill=last and nxt and nl>=3 and sec!='outro'; ende=3 if fill else 4
+    if lv>=2:
+        z=lv-2; hart=5*z
+        if i==0: D(0,49,82+hart)
+        elif lv>=4 and i%4==0: D(0,57,80+2*z)
         for h in range(8):
             bt=h/2
             if bt>=ende: break
-            if lv==4: D(bt,51,80 if h%2==0 else 62); (h%2==0) and D(bt,53,34)
-            elif lv==3: D(bt,46,70 if h%2==0 else 52)
-            else: D(bt,42,74 if h%2==0 else 54)
-        if lv==2:
-            for bt in(1.75,3.25):
-                if bt<ende: D(bt,42,36)
-        for bt,v in ([(0,104),(1.75,72),(2.5,92)] if i%2==0 else [(0,104),(2.25,74),(2.5,94)] if lv==2 else [(0,106),(1.5,84),(2.5,98),(3.75,70)]):
-            if bt<ende: D(bt,36,v+hv)
+            if lv>=4: D(bt,51,76 if h%2==0 else 58)
+            else: D(bt,42,66+hart if h%2==0 else 46+hart)
+        if lv in(3,5):
+            for bt in(.75,1.75,2.75,3.25):
+                if bt<ende: D(bt,42 if lv==3 else 51,34)
+        for bt,v in ([(0,98),(2.5,86)] if lv==2 else [(0,100),(1.75,66),(2.5,92)] if i%2==0 else [(0,100),(1.5,72),(2.5,92),(3.75,62)]):
+            if bt<ende: D(bt,36,v+hart//2)
         for bt in(1,3):
-            if bt<ende: D(bt,38,104+hv)
-        for bt in(1.75,2.25,):
-            if random.random()<.6: D(bt,38,28)
+            if bt<ende: D(bt,37 if lv==2 else 38,(90 if lv==2 else 92+hart))
+        if lv>=3 and random.random()<.7: D(2.25,38,28)
         if fill:
-            F=[[(38,96),(38,72),(48,98),(45,104)],[(48,96),(48,88),(45,100),(43,108)],[(38,88),(38,96),(38,104),(38,112)]][bi%3]
-            for q,(p,v) in enumerate(F): D(3+q*.25,p,v)
-            D(3,36,96)
+            for q,(p,v) in enumerate([[(38,74),(48,88),(45,94),(43,102)],[(48,80),(45,88),(45,92),(43,104)],[(38,66),(38,80),(38,92),(43,104)]][bi%3]): D(3+q*.25,p,v+hart//2)
+    elif sec=='ruhig':
+        if i>=4:
+            D(0,36,78)
+            for h in range(4): D(h,42,50)
+        if last:
+            for q in range(8): D(2+q*.25,(38,38,38,38,48,48,45,43)[q],48+q*8)
+    elif last: D(3,49,40)
+    lv=lw
     for ci,c in enumerate(chs):
         a,pw,k,og,r=CH[c]; s=ci*seg; nc=chs[ci+1] if ci+1<len(chs) else (nxt[4][0] if nxt else 'C'); nr=CH[nc][4]
         gang={('C','G'):35,('G','Am'):31,('Am','F'):31,('F','C'):31,('F','G'):29,('G','C'):35,('C','Am'):35,('F','Am'):31}.get((c,nc),r)
@@ -108,7 +106,8 @@ def fix(k):
     ev[k]=out
 import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
 from gitarre import Gitarre, verstaerker, rockamp, Akustik, aus_ev, mikro      # echte Gitarrenaufnahmen, siehe gitarre.py
-roh={k:ev.pop(k) for k in ('clean', 'rockl', 'rockr')}
+from bass_klavier import bass, fluegel                                          # echter Fender-Bass, echter Konzertflügel
+roh={k:ev.pop(k) for k in ('clean', 'rockl', 'rockr', 'bass')}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch):
@@ -129,11 +128,9 @@ def pan(x,p):
 def loud(x):
     e=np.sqrt(np.convolve((x**2).mean(0),np.ones(SR//10)/(SR//10),'same')[::1000]);return 20*np.log10(np.percentile(e,90)+1e-9)
 def auf(x,z): return x*10**((z-loud(x))/20)
-kit=stem('drums',16,9)
-raum=np.random.default_rng(5).standard_normal((2,int(.5*SR)))*np.exp(-np.arange(int(.5*SR))/SR*11); raum=np.stack([sosfilt(butter(2,[180,6000],'band',fs=SR,output='sos'),c) for c in raum]); raum/=np.sqrt((raum**2).sum(1,keepdims=True))
-rk=np.stack([fftconvolve(kit[c],raum[c])[:kit.shape[1]] for c in(0,1)]).astype(np.float32)
-druck=P([Compressor(-32,8,3,90)])(kit,SR)
-kit=kit+.22*rk+auf(druck,loud(kit)-7)                                   # Raumklang und parallele Kompression
+kit=stem('drums',8,9)
+raum=np.random.default_rng(5).standard_normal((2,int(.7*SR)))*np.exp(-np.arange(int(.7*SR))/SR*8); raum=np.stack([sosfilt(butter(2,[180,6500],'band',fs=SR,output='sos'),c) for c in raum]); raum/=np.sqrt((raum**2).sum(1,keepdims=True))
+kit=kit+.2*np.stack([fftconvolve(kit[c],raum[c])[:kit.shape[1]] for c in(0,1)]).astype(np.float32)
 def amp(x,p):                                                           # Verstärker: 4-fach überabgetastet verzerren, dann Boxen-Klang
     m=P([HighpassFilter(110),PeakFilter(700,4,.8),Gain(0)])(x.mean(0,keepdims=True),SR)[0]; m=m/np.percentile(abs(m),99.5)
     u=resample_poly(m,4,1)*9; u=np.tanh(u+.15)-np.tanh(.15); u=np.tanh(1.6*u); m=resample_poly(u,1,4)[:x.shape[1]].astype(np.float32)[None]
@@ -141,13 +138,13 @@ def amp(x,p):                                                           # Verst�
     h=np.sqrt(np.convolve(x.mean(0)**2,np.ones(2000)/2000,'same')); tor=np.clip(h/(np.percentile(h[h>1e-5],20)*.25),0,1)      # Rauschen/Ausklang sauber schließen
     return pan(np.repeat(m*tor[None],2,0).astype(np.float32),p)
 S={
-'drums':P([HighpassFilter(32),PeakFilter(60,3,1),PeakFilter(350,-3,1),PeakFilter(4500,2,1),HighShelfFilter(9000,2),Compressor(-18,2.5,12,120)])(kit.astype(np.float32),SR),
-'bass':P([HighpassFilter(35),PeakFilter(85,2,1),PeakFilter(850,3,1),LowpassFilter(4500),Compressor(-24,4,8,140)])(stem('bass',33,0),SR),
+'drums':P([HighpassFilter(32),PeakFilter(62,3,1),PeakFilter(380,-3,1),HighShelfFilter(8500,2),Compressor(-20,2.5,12,120)])(kit.astype(np.float32),SR),
+'bass':P([HighpassFilter(32),PeakFilter(75,1.5,1),PeakFilter(240,-2.5,.9),PeakFilter(900,3.5,.7),LowpassFilter(6500),Compressor(-24,3.5,18,150)])(bass(roh['bass'],BPM,total,'Pick',65,0.06),SR),
 'keys':auf(P([HighpassFilter(140),PeakFilter(320,-2,.8),Chorus(.7,.18,7,0,.3)])(stem('epiano',4,1),SR),-20)+auf(P([HighpassFilter(200),LowpassFilter(6000),Chorus(5.5,.12,5,0,.35)])(stem('orgel',18,2),SR),-26),
 'clean':P([HighpassFilter(130),PeakFilter(300,-2,.8),HighShelfFilter(5000,3),Compressor(-24,3,8,120),Chorus(.5,.2,7,0,.35),Delay(60/BPM*.75,.22,.16)])(.5*pan(verstaerker(elektrisch('clean',41,daempf=.08,schwebe=.015),1.2),-.4)+.5*verstaerker(elektrisch('clean',41,daempf=.08,schwebe=.015),1.2),SR),
 'rock':pan(np.repeat(rockamp(elektrisch('rockl',42,daempf=.06),3)[None],2,0),-.8)+pan(np.repeat(rockamp(elektrisch('rockr',43,daempf=.06),5)[None],2,0),.8)}
-target={'drums':-16.5,'bass':-19,'keys':-22.5,'clean':-23.5,'rock':-21.5}
-send={'drums':.10,'bass':0,'keys':.18,'clean':.26,'rock':.12}
+target={'drums':-17.8,'bass':-19,'keys':-22.5,'clean':-23.5,'rock':-21.5}
+send={'drums':.12,'bass':0,'keys':.18,'clean':.26,'rock':.12}
 rng=np.random.default_rng(1);n=int(2.4*SR);tt=np.arange(n)/SR
 ir=rng.standard_normal((2,n))*np.exp(-tt*2.9);ir=np.stack([sosfilt(butter(2,[250,6000],'band',fs=SR,output='sos'),c) for c in ir]);ir=np.concatenate([np.zeros((2,int(.03*SR))),ir],1);ir/=np.sqrt((ir**2).sum(1,keepdims=True))
 kurve=np.ones(mix_n:=S['rock'].shape[1],np.float32); x0=1                  # zweite Strophe: Rockgitarre nur leise im Hintergrund

@@ -30,20 +30,20 @@ h3{font-size:16px;margin:18px 0 0;color:var(--mute)}.teile{margin-top:8px}.teile
 <h1>🎸 Backing Tracks</h1>
 <div id="liste"></div>
 </main>
-<script src="tracks.js?v=7"></script>
+<script src="tracks.js?v=9"></script>
 <script>
 const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const alle=[];
 TRACKS.forEach(t=>{
   const {plan,starts}=planen(t);
   const el=document.createElement('section');el.className='track';
-  el.innerHTML=`<h2>${t.titel}</h2><p class="info">${t.info}<br>Zum Improvisieren: ${t.skala}</p>
+  el.innerHTML=`<h2>${t.titel}</h2><p class="info">${t.info}<br>Zum Improvisieren: ${t.skala}${t.dank?`<br><small>${t.dank}</small>`:''}</p>
   <div class="akk"><b class="jetzt">${plan[0].k}</b><span class="next"></span><span class="teil"></span></div>
   <div class="zeit"><span class="ist">0:00</span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Track"><span class="ges">–:––</span></div>
   <div class="reihe"><button class="play" type="button">▶ Abspielen</button><button class="vorne" type="button">↺ Von vorne</button><a class="btn misch" href="mischpult/?t=${t.id}">🎚 Selbst abmischen</a><button class="loop" type="button" aria-pressed="false">🔁 Wiederholen: aus</button><a class="btn" href="${t.datei}" download="${dateiname(`Backing Track ${t.titel} ${t.bpm} bpm.mp3`)}">⬇ MP3</a></div>
   <p class="meld" role="status"></p><h3>Springen zu</h3><div class="reihe teile">${starts.map(([n,s])=>`<button type="button" data-s="${s}">${n}</button>`).join('')}</div>`;
   document.getElementById('liste').append(el);
-  const q=s=>el.querySelector(s), au=new Audio(); au.preload='metadata'; au.src=t.datei+'?v=2'; alle.push(au);
+  const q=s=>el.querySelector(s), au=new Audio(); au.preload='metadata'; au.src=t.datei+'?v=4'; alle.push(au);
   const r=q('input'), play=q('.play'); let zieht=false;
   const zeige=()=>{const s=au.currentTime; if(!zieht)r.value=s; q('.ist').textContent=min(zieht?r.value:s);
     let i=-1; while(i+1<plan.length&&plan[i+1].t<=s+.03)i++;

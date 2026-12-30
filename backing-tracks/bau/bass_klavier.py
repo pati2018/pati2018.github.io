@@ -5,6 +5,8 @@
 # Flügel: "Salamander Grand Piano V3" (Yamaha C5), Alexander Holm, CC BY 3.0 -> NAMENSNENNUNG NÖTIG
 #         git clone --filter=blob:none --no-checkout https://github.com/sfzinstruments/SalamanderGrandPiano /home/claude/gitklang/SalamanderGrandPiano
 #         git sparse-checkout set --no-cone /LICENSE /README.md '/Samples/*v2.flac' (ebenso v4 v6 v8 v10 v12 v14) '/Samples/rel*.flac' && git checkout HEAD
+# E-Piano: "jRhodes3d" (Rhodes Mark I von 1977), Jeff Learman, CC BY 4.0 für die Töne selbst, fertige Musik damit CC0 (keine Namensnennung nötig)
+#         git clone https://github.com/sfzinstruments/jlearman.jRhodes3d /home/claude/gitklang/jlearman.jRhodes3d
 import os, random, numpy as np
 from functools import lru_cache
 from pedalboard.io import AudioFile
@@ -82,3 +84,21 @@ def fluegel(ev,bpm,sek,seed=1,pedal=None):                                      
             r=loslassen(p); a1=int(e*SR); n=min(r.shape[1],out.shape[1]-a1)
             if n>0: out[:,a1:a1+n]+=r[:,:n]*gg*10**((-37-2*(e-t))/20)                   # Klopfen der Mechanik: Herstellervorgabe -37 dB (hammer.txt), lauter klingt es wie „rum, rum“
     return out[:,:N].astype(np.float32)
+RH=os.environ.get('RHODES','/home/claude/gitklang/jlearman.jRhodes3d/jRhodes3d-mono')+'/'
+RN={29:'F1',35:'B1',40:'E2',45:'A2',50:'D3',55:'G3',59:'B3',62:'D4',65:'F4',71:'B4',76:'E5',81:'A5',86:'D6'}
+@lru_cache(None)
+def rtaste(p,l):
+    while not os.path.exists(f:=f'{RH}A_{p:03d}__{RN[p]}_{l}.flac'): l+=1
+    with AudioFile(f) as a: sr=a.samplerate; x=a.read(a.frames).mean(0)
+    k=max(0,np.argmax(abs(x)>.02*abs(x).max())-90); x=x[k:].copy(); x[:60]*=np.linspace(0,1,60)
+    return x,sr/SR*2**(-np.clip(grundton(x[int(.1*sr):int(2.1*sr)],sr,p),-.2,.2)/12)
+def rhodes(ev,bpm,sek,seed=1,hart=0):                                               # Lagen und Lautstärken wie in der SFZ-Datei; keine Verzerrung auf der Summe (Akkorde kratzen sonst)
+    z=random.Random(seed); N=int(sek*SR); out=np.zeros(N+SR*2); al=sorted([t+z.uniform(0,.006),p,max(20,min(120,v+z.gauss(0,1.5))),t+d] for a in aus_ev(ev,bpm) for t,p,v,d in a)
+    for i,(t,p,v,e) in enumerate(al):
+        nx=next((r[0] for r in al[i+1:i+60] if r[1]==p),1e9); e=min(e,nx-.004)
+        if e-t<.03: continue
+        w=v+hart; l=5 if w<48 else 4 if w<73 else 3 if w<96 else 2 if w<112 else 1; s=min(RN,key=lambda x:abs(x-p)); x,sr=rtaste(s,l)
+        tau=np.interp(p,(36,60,84),(.09,.06,.04)); m=int((e-t+tau*7)*SR); pos=np.arange(m)*sr*2**((p-s)/12)+1; pos=pos[pos<len(x)-4]; h=np.ones(len(pos)); k=int((e-t)*SR)
+        if k<len(h): h[k:]=np.exp(-np.arange(len(h)-k)/SR/tau)
+        a0=max(0,int(t*SR)); n=min(len(pos),len(out)-a0); out[a0:a0+n]+=(lies(x,pos)*h*(v/127)**2)[:n]
+    return np.stack([out[:N]]*2).astype(np.float32)

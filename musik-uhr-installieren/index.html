@@ -112,7 +112,7 @@
           <span class="swtNr">Nummer: <select id="swtNr" aria-label="Nummer des SoundWhackers"><option value="1">SW 1</option><option value="2">SW 2</option><option value="3">SW 3</option><option value="4">SW 4</option><option value="5">SW 5</option></select></span>
           <span class="klein" id="v-swt"></span></div></label>
       <label id="mbWahl"><input type="radio" name="prog" value="mbv1">
-        <div><b>🔲 SoundWhacker für den alten BBC micro:bit</b><span>Für den alten micro:bit (V1, V1.3, V1.5 – nicht V2): jeder micro:bit ist eine eigene Bluetooth-Tastatur wie der SoundWhacker Selbstbau. Body-Touch an Anschluss 0 (andere Hand an GND), Rot/Grün-LED an Anschluss 1 und 2, Nummer auf der LED-Anzeige. Version 2: Body-Touch reagiert jetzt richtig (Version 1 zeigte immer „berührt“).</span>
+        <div><b>🔲 SoundWhacker für den alten BBC micro:bit</b><span>Für den alten micro:bit (V1, V1.3, V1.5 – nicht V2): jeder micro:bit ist eine eigene Bluetooth-Tastatur wie der SoundWhacker Selbstbau. Body-Touch an Anschluss 0 (andere Hand an GND), Rot/Grün-LED an Anschluss 1 und 2, Nummer auf der LED-Anzeige. Version 3: verbindet sich nach Aus- und Einschalten wieder von selbst.</span>
           <span class="swtNr">Nummer: <select id="mbNr" aria-label="Nummer des SoundWhackers (micro:bit)"><option value="1">SW 1</option><option value="2">SW 2</option><option value="3">SW 3</option><option value="4">SW 4</option><option value="5">SW 5</option></select></span>
           <span class="klein" id="v-mbv1"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
@@ -212,6 +212,7 @@
       <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker <span class="mbNrT">1</span>“</b> koppeln. Verbunden = die Nummer leuchtet fest.</li>
       <li><b>Body-Touch:</b> eine Hand an <b>Anschluss 0</b>, die andere an <b>GND</b> – solange beide berührt werden, spielt er (alle 25 LEDs an). Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>.</li>
       <li><b>Farb-LED</b> an Anschluss 1 (Rot) und 2 (Grün): leuchtet beim Spielen – SW 1 rot, 2 orange, 3 gelb, 4 grün, 5 hellgrün (ohne Blau).</li>
+      <li><b>Nach dem Aufspielen</b> ist die alte Kopplung weg: am iPad bei „SoundWhacker <span class="mbNrT">1</span>“ auf ⓘ → <b>„Dieses Gerät ignorieren“</b>, dann neu koppeln. Danach verbindet er sich nach dem Aus- und Einschalten von selbst.</li>
       <li><b>Kopplung löschen:</b> beim Einschalten <b>Knopf A</b> gedrückt halten, bis ein <b>X</b> erscheint.</li>
       <li>Bitte sag Bescheid, ob Koppeln, Body-Touch und Farben stimmen – diese Fassung ist noch nicht an einem echten micro:bit getestet.</li>
     </ol>
@@ -282,11 +283,11 @@ const PROGRAMME = {
   swt3:    { name: 'SoundWhacker 3 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
   swt4:    { name: 'SoundWhacker 4 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
   swt5:    { name: 'SoundWhacker 5 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
-  'mbv1-1': { name: 'SoundWhacker 1 (micro:bit)', version: 2, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-1-v2.enc', hex: true, gruppe: 'mbv1' },
-  'mbv1-2': { name: 'SoundWhacker 2 (micro:bit)', version: 2, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-2-v2.enc', hex: true, gruppe: 'mbv1' },
-  'mbv1-3': { name: 'SoundWhacker 3 (micro:bit)', version: 2, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-3-v2.enc', hex: true, gruppe: 'mbv1' },
-  'mbv1-4': { name: 'SoundWhacker 4 (micro:bit)', version: 2, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-4-v2.enc', hex: true, gruppe: 'mbv1' },
-  'mbv1-5': { name: 'SoundWhacker 5 (micro:bit)', version: 2, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-5-v2.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-1': { name: 'SoundWhacker 1 (micro:bit)', version: 3, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-1-v3.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-2': { name: 'SoundWhacker 2 (micro:bit)', version: 3, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-2-v3.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-3': { name: 'SoundWhacker 3 (micro:bit)', version: 3, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-3-v3.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-4': { name: 'SoundWhacker 4 (micro:bit)', version: 3, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-4-v3.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-5': { name: 'SoundWhacker 5 (micro:bit)', version: 3, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-5-v3.enc', hex: true, gruppe: 'mbv1' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.

@@ -34,7 +34,12 @@ h3{font-size:16px;margin:18px 0 0;color:var(--mute)}.teile{margin-top:8px}.teile
 // teile = [Name, [Akkorde je Takt, "C Gsus" = zwei Akkorde im Takt]]; vor = Takte Einzähler
 const A=['C','G','Am','F'], mal=(a,n)=>Array.from({length:n},()=>a).flat();
 const B=['F','G','Em','Am','F','G','C','C Gsus4','F','G','Em','Am','Dm','Gsus4 G','C','C Gsus4'];
+const GA=['G','D','Em','C'], GB=['C','D','Em','Hm','C','G','Am','Dsus4 D','C','D','Em','Hm','C','D','G','G Dsus4'];
 const TRACKS=[
+ {titel:'G-Dur Folk-Pop', datei:'g-dur-100.mp3', bpm:100, vor:1,
+  info:'100 bpm · 4:16 Minuten · Schlagzeug, Bass, Klavier, Streicher, akustische Rhythmusgitarre',
+  skala:'G-Dur-Tonleiter oder e-Moll-Pentatonik (E G A H D)',
+  teile:[['Intro',mal(GA,2)],['Strophe 1',mal(GA,4)],['Refrain 1',GB],['Strophe 2',mal(GA,4)],['Refrain 2',GB],['Ruhiger Teil',mal(GA,2)],['Refrain 3',GB],['Schluss',[...mal(GA,2),'G']]]},
  {titel:'C-Dur Pop-Ballade', datei:'c-dur-90.mp3', bpm:90, vor:1,
   info:'90 bpm · 4:34 Minuten · Schlagzeug, Bass, Klavier, Streicher',
   skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',

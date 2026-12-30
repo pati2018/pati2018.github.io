@@ -176,7 +176,7 @@
   </div>
 </div>
 
-<script src="../backing-tracks/tracks.js?v=9"></script>
+<script src="../backing-tracks/tracks.js?v=10"></script>
 <script>
 (function(){
 'use strict';
@@ -577,7 +577,7 @@ btFenster.addEventListener('click',async e=>{
   const b=e.target.closest('[data-k]'); if(!b) return;
   if(bt&&bt.key===b.dataset.k){ btStopp(); return; }
   const [art,id]=[b.dataset.k.slice(0,1),b.dataset.k.slice(2)];
-  if(art==='t'){ const t=BTL.find(x=>x.id===id); if(t) btStart(b.dataset.k,t.titel,'../backing-tracks/'+t.datei+'?v=4',t.id); }
+  if(art==='t'){ const t=BTL.find(x=>x.id===id); if(t) btStart(b.dataset.k,t.titel,'../backing-tracks/'+t.datei+'?v=5',t.id); }
   else { const m=MIXE.find(x=>x.id===id); if(m) btStart(b.dataset.k,m.titel,m.blob,m.track); }
 });
 const btLautR=document.getElementById('btLaut'), btPassR=document.getElementById('btPassend');

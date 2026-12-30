@@ -55,6 +55,19 @@
     #uhr{width:min(calc(100dvh - 24px),calc(68vw - 24px))}
   }
 
+  #tonKnopf.aus{background:var(--sw1);border-color:var(--sw1);color:#fff}
+  .laut{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;border-radius:16px;border:1.5px solid var(--gold);background:var(--panel);font-weight:700;font-size:18px}
+  .laut input{width:130px;height:40px;accent-color:var(--gold);touch-action:pan-y}
+  #btKnopf.an{background:var(--sw4);border-color:var(--sw4);color:#0b1a10}
+  .btListe{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+  .btZeile{display:flex;gap:8px;align-items:stretch}
+  .btZeile .knopf{margin:0;flex:1;text-align:left;font-size:17px;line-height:1.25}
+  .btZeile .knopf small{display:block;font-weight:400;opacity:.8;font-size:14px}
+  .btZeile .knopf.an{background:var(--sw4);border-color:var(--sw4);color:#0b1a10}
+  .btZeile .weg{flex:0 0 56px;width:56px;text-align:center;font-size:22px}
+  .karte h3{margin:14px 0 4px;font-size:17px;opacity:.85}
+  @media (max-width:520px){ .laut{flex:1 1 100%} .laut input{flex:1;width:auto} }
+  @media (orientation:landscape) and (max-height:540px){ .laut{min-height:44px} .laut input{flex:1;width:auto} }
   #ende{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
   #ende h2{font-family:var(--fd);font-size:28px;margin:6px 0 0}
   #ende p{margin:0;font-size:18px;max-width:30em}
@@ -64,7 +77,7 @@
   #hinweis{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#243052;border:1.5px solid var(--gold);
            border-radius:14px;padding:10px 16px;font-weight:700;font-size:17px;max-width:92vw;text-align:center;z-index:6;pointer-events:none}
 
-  #einst{position:fixed;inset:0;background:rgba(10,13,30,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+  #einst,.dlg{position:fixed;inset:0;background:rgba(10,13,30,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
   .karte{background:var(--panel);border-radius:22px;padding:16px 18px;width:min(100%,560px);max-height:calc(100dvh - 32px);overflow:auto;border:1.5px solid var(--gold)}
   .karte h2{margin:0 0 12px;font-family:var(--fd);font-size:24px}
   .zeile{display:flex;align-items:center;gap:12px;margin:8px 0}
@@ -80,6 +93,9 @@
   <h1><img src="icon.svg" alt="" width="34" height="34" style="vertical-align:-6px;border-radius:9px;margin-right:8px">Musikkompass</h1>
   <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
   <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
+  <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
+  <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
+  <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
   <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
   <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
 </header>
@@ -96,6 +112,21 @@
   <p class="klein2">Ganz schließen: vom unteren Rand nach oben wischen (iPhone/iPad) – oder den Tab schließen.</p>
   <button class="knopf an" id="weiterKnopf" type="button">▶ Wieder starten</button>
   <a class="knopf" href="../">Zu meinen Musik-Apps</a>
+</div>
+<div id="btFenster" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="btTitel">
+  <div class="karte">
+    <h2 id="btTitel">🥁 Backing-Track</h2>
+    <button class="knopf" id="btStopp" type="button" hidden>■ Backing-Track stoppen</button>
+    <div class="zeile"><span>Lautstärke</span><input type="range" id="btLaut" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks" style="flex:1;height:44px;accent-color:var(--gold)"></div>
+    <div class="zeile"><span>Skala</span><select id="btPassend" aria-label="Skala beim Start anpassen">
+      <option value="1">beim Start passend einstellen</option><option value="0">so lassen, wie sie ist</option></select></div>
+    <h3>💾 Meine Mixe aus dem Mischpult</h3>
+    <div class="btListe" id="btMixe"></div>
+    <h3>🎸 Backing-Tracks</h3>
+    <div class="btListe" id="btListe"></div>
+    <p class="tipp">Eigene Mixe: im <a href="/backing-tracks/" style="color:var(--gold)">Mischpult</a> abmischen und „🧭 In den Musikkompass übertragen“ drücken. Der Backing-Track läuft weiter, wenn du dieses Fenster schließt.</p>
+    <button class="knopf" id="btFertig" type="button">✓ Fertig</button>
+  </div>
 </div>
 <div id="einst" hidden role="dialog" aria-modal="true" aria-labelledby="einstTitel">
   <div class="karte">
@@ -121,6 +152,7 @@
   </div>
 </div>
 
+<script src="../backing-tracks/tracks.js?v=6"></script>
 <script>
 (function(){
 'use strict';
@@ -131,7 +163,8 @@ const SKALEN={
   blues:{n:'Blues-Skala (Moll)', s:[0,3,5,6,7,10]},
   durblues:{n:'Blues-Skala (Dur)',s:[0,2,3,4,7,9]},
   dur:{n:'Dur-Tonleiter',        s:[0,2,4,5,7,9,11]},
-  moll:{n:'Moll-Tonleiter',      s:[0,2,3,5,7,8,10]}
+  moll:{n:'Moll-Tonleiter',      s:[0,2,3,5,7,8,10]},
+  orient:{n:'Orientalisch (phrygisch-dominant)', s:[0,1,4,5,7,8,10]}
 };
 const KLAENGE={marimba:['Marimba',.96],klavier:['Klavier',.84],vibraphon:['Vibraphon',.68],xylophon:['Xylophon',2.18],spieluhr:['Spieluhr',1.12],
   kalimba:['Kalimba',1.31],steeldrums:['Steeldrums',1.34],epiano:['E-Piano',.4],gitarre:['Gitarre',1.36],koto:['Koto',2.2],
@@ -142,11 +175,13 @@ const SYNTHS={'syn-lead':'Synth-Lead','syn-pluck':'Trance-Pluck','syn-pad':'Synt
   'syn-8bit':'8-Bit Retro','syn-fm':'FM-Glocke','syn-space':'Space-Synth','syn-orgel':'Synth-Orgel'};
 const FARBEN=['var(--sw1)','var(--sw2)','var(--sw3)','var(--sw4)','var(--sw5)'];
 const SPEICHER='motion-watch';
-let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', richt:1, weit:45, reakt:'mittel'};   // A-Moll-Pentatonik
+let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', richt:1, weit:45, reakt:'mittel', laut:100, btLaut:100, btPassend:1};   // A-Moll-Pentatonik
 try{Object.assign(st,JSON.parse(localStorage.getItem(SPEICHER)||'{}'))}catch(e){}
 if(!(st.v>=3)){ st.modus='dreh'; st.v=3; }
 if(!['fein','mittel','ruhig'].includes(st.reakt)) st.reakt='mittel';
 if(!['dreh','vh','uhr'].includes(st.modus)) st.modus='dreh';   // „Im Kreis schieben“ und „Neigen links/rechts“ wurden entfernt   // neuer Standard: Kreise fahren = drehen (z. B. E-Rolli)
+st.stumm=false;   // beim Öffnen klingt es immer
+const tonGain=()=>st.stumm?0:0.9*Math.pow((+st.laut||0)/100,1.5);
 const sichern=()=>{try{localStorage.setItem(SPEICHER,JSON.stringify(st))}catch(e){}};
 
 /* ---------- Töne der Skala ---------- */
@@ -164,7 +199,7 @@ function audio(){
     if(/iPhone|iPod/.test(navigator.userAgent)) setTimeout(()=>zeige('🔔 Kein Ton? Am iPhone den Stummschalter ausschalten (kein Orange zu sehen) – dann klingt die App und GarageBand läuft weiter.',7000),400);
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
     const k=ctx.createDynamicsCompressor(); k.threshold.value=-10; k.ratio.value=4; k.connect(ctx.destination);
-    haupt=ctx.createGain(); haupt.gain.value=0.9; haupt.connect(k); }
+    haupt=ctx.createGain(); haupt.gain.value=tonGain(); haupt.connect(k); }
   if(ctx.state!=='running') ctx.resume();
   return ctx;
 }
@@ -180,7 +215,7 @@ function vorladen(){ if(SYNTHS[st.inst]) return; const s=new Set(TOENE.map(naech
 function abklingen(){ if(!letzte) return; const t=ctx.currentTime;
   try{ letzte.g.gain.cancelScheduledValues(t); letzte.g.gain.setValueAtTime(letzte.g.gain.value,t); letzte.g.gain.linearRampToValueAtTime(0,t+.12); letzte.stop(t+.15);}catch(e){} }
 function spiele(m){
-  audio(); const inst=st.inst;
+  audio(); if(st.stumm) return; const inst=st.inst;
   if(SYNTHS[inst]){ abklingen(); letzte=synth(inst,m); return; }
   const b=naechste(m);
   laden(inst,b).then(buf=>{
@@ -290,6 +325,7 @@ const gedrueckt=new Set();
 document.addEventListener('keydown',e=>{
   if(!document.getElementById('ende').hidden) return;   // beendet: SW/Tasten spielen nicht
   if(!einst.hidden){ if(e.key==='Escape') zu(); return; }
+  if(!btFenster.hidden && e.key==='Escape'){ btZu(); return; }
   // ⌚ Musik-Uhr: Buchstaben a–z = Armhöhe (a = unten, z = oben). e.code, damit y/z bei deutscher Tastatur stimmen.
   if(/^Key[A-Z]$/.test(e.code) && !e.metaKey && !e.ctrlKey && !e.altKey){ e.preventDefault(); uhrTaste(e.code.charCodeAt(3)-65); return; }
   let i=-1;
@@ -381,7 +417,7 @@ async function bewegungEin(){
 }
 // App schließen: Bewegung aus, Ton aus, Bildschirm darf aus. Echtes Schließen erlaubt der Browser nur bei selbst geöffneten Fenstern.
 document.getElementById('endeKnopf').addEventListener('click',()=>{
-  bewAn=false; bewZeigen(); wachHalten(false); try{ abklingen(); }catch(e){}
+  bewAn=false; bewZeigen(); wachHalten(false); try{ abklingen(); }catch(e){} btStopp();
   if(ctx) ctx.suspend().catch(()=>{});
   try{ window.close(); }catch(e){}
   document.getElementById('ende').hidden=false; document.getElementById('weiterKnopf').focus();
@@ -421,9 +457,77 @@ document.getElementById('einstKnopf').addEventListener('click',auf);
 document.getElementById('fertig').addEventListener('click',zu);
 einst.addEventListener('pointerdown',e=>{ if(e.target===einst) zu(); });
 
+/* ---------- 🔇 Ton aus + Lautstärke ---------- */
+const tonKnopf=document.getElementById('tonKnopf'), lautR=document.getElementById('laut');
+function tonZeigen(){ tonKnopf.textContent=st.stumm?'🔊 Ton an':'🔇 Ton aus'; tonKnopf.classList.toggle('aus',st.stumm); tonKnopf.setAttribute('aria-pressed',st.stumm);
+  lautR.value=st.laut; lautR.setAttribute('aria-valuetext',st.laut+' Prozent');
+  if(haupt){ const t=ctx.currentTime; haupt.gain.cancelScheduledValues(t); haupt.gain.setTargetAtTime(tonGain(),t,.02); } }
+tonKnopf.addEventListener('click',()=>{ st.stumm=!st.stumm; if(st.stumm&&ctx) abklingen(); tonZeigen(); });
+lautR.addEventListener('input',()=>{ st.laut=+lautR.value; if(st.stumm){ st.stumm=false; } tonZeigen(); sichern(); });
+lautR.addEventListener('change',()=>lautR.blur());   // sonst ändern Pfeiltasten/SW den Regler
+
+/* ---------- 🥁 Backing-Tracks (Liste aus /backing-tracks/tracks.js, eigene Mixe aus dem Mischpult per IndexedDB) ---------- */
+const PASSEND={'orient-c-96':[0,'orient'],'blues-a-moll-88':[9,'mollpenta'],'ballade-g-dur-76':[7,'durpenta'],'pop-rock-c-dur-70':[0,'durpenta'],
+  'latin-g-dur-108':[7,'durpenta'],'g-dur-100':[7,'durpenta'],'c-dur-90':[0,'durpenta']};
+const BTL=typeof TRACKS!=='undefined'?TRACKS:[];
+const btFenster=document.getElementById('btFenster'), btKnopf=document.getElementById('btKnopf');
+let bt=null;   // {el, quelle, g, key, titel, url}
+function mixDB(){ return new Promise((ok,no)=>{ const r=indexedDB.open('backing-mixe',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('mixe',{keyPath:'id'}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }); }
+async function mixe(){ try{ const db=await mixDB(); return await new Promise(ok=>{ const q=db.transaction('mixe').objectStore('mixe').getAll(); q.onsuccess=()=>ok(q.result.sort((a,b)=>b.datum-a.datum)); q.onerror=()=>ok([]); }); }catch(e){ return []; } }
+async function mixWeg(id){ const db=await mixDB(); await new Promise(ok=>{ const t=db.transaction('mixe','readwrite'); t.objectStore('mixe').delete(id); t.oncomplete=ok; t.onerror=ok; }); }
+const btGain=()=>Math.pow((+st.btLaut||0)/100,1.5);
+function btStopp(){ if(!bt) return; try{ bt.el.pause(); }catch(e){} if(bt.url) URL.revokeObjectURL(bt.url); bt=null; btZeigen(); }
+function btStart(key,titel,src,trackId){
+  audio(); btStopp();
+  const el=new Audio(); el.loop=true; el.preload='auto'; el.setAttribute('playsinline','');
+  let url=null; if(src instanceof Blob){ url=URL.createObjectURL(src); el.src=url; } else el.src=src;
+  const g=ctx.createGain(); g.gain.value=btGain(); g.connect(ctx.destination);   // am Kompressor vorbei
+  try{ ctx.createMediaElementSource(el).connect(g); }catch(e){}
+  bt={el,g,key,titel,url};
+  if(+st.btPassend && PASSEND[trackId]){ const [gr,sk]=PASSEND[trackId]; if(st.grund!==gr||st.skala!==sk){ st.grund=gr; st.skala=sk; sichern(); neu(); zeige('Skala passend eingestellt: '+TONNAME[gr]+' '+SKALEN[sk].n,3000); } }
+  el.play().catch(()=>{ zeige('Backing-Track startet nicht – bitte nochmal tippen.',3000); btStopp(); });
+  el.addEventListener('error',()=>{ if(bt&&bt.el===el){ zeige('Backing-Track konnte nicht geladen werden (Internet?).',3500); btStopp(); } });
+  btZeigen();
+}
+function btZeigen(){
+  btKnopf.textContent=bt?'■ Backing-Track':'🥁 Backing-Track'; btKnopf.classList.toggle('an',!!bt);
+  btKnopf.setAttribute('aria-label',bt?'Backing-Track stoppen: '+bt.titel:'Backing-Track auswählen');
+  document.getElementById('btStopp').hidden=!bt;
+  btFenster.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('an',!!bt&&b.dataset.k===bt.key));
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let MIXE=[];
+async function btListe(){
+  document.getElementById('btListe').innerHTML=BTL.map(t=>`<div class="btZeile"><button class="knopf" type="button" data-k="t:${t.id}">▶ ${esc(t.titel)}<small>${esc(t.skala||'')}</small></button></div>`).join('')||'<p class="tipp">Liste nicht geladen (Internet?).</p>';
+  MIXE=await mixe();
+  document.getElementById('btMixe').innerHTML=MIXE.length?MIXE.map(m=>`<div class="btZeile"><button class="knopf" type="button" data-k="m:${esc(m.id)}">▶ ${esc(m.titel)}<small>${new Date(m.datum).toLocaleDateString('de-DE')} · ${esc(m.info||'')}</small></button><button class="knopf weg" type="button" data-weg="${esc(m.id)}" aria-label="Mix löschen: ${esc(m.titel)}">🗑</button></div>`).join('')
+    :'<p class="tipp">Noch keine eigenen Mixe.</p>';
+  btZeigen();
+}
+btFenster.addEventListener('click',async e=>{
+  const w=e.target.closest('[data-weg]');
+  if(w){ const m=MIXE.find(x=>x.id===w.dataset.weg); if(m&&confirm('Mix „'+m.titel+'“ löschen?')){ if(bt&&bt.key==='m:'+m.id) btStopp(); await mixWeg(m.id); btListe(); } return; }
+  const b=e.target.closest('[data-k]'); if(!b) return;
+  if(bt&&bt.key===b.dataset.k){ btStopp(); return; }
+  const [art,id]=[b.dataset.k.slice(0,1),b.dataset.k.slice(2)];
+  if(art==='t'){ const t=BTL.find(x=>x.id===id); if(t) btStart(b.dataset.k,t.titel,'../backing-tracks/'+t.datei,t.id); }
+  else { const m=MIXE.find(x=>x.id===id); if(m) btStart(b.dataset.k,m.titel,m.blob,m.track); }
+});
+const btLautR=document.getElementById('btLaut'), btPassR=document.getElementById('btPassend');
+btLautR.addEventListener('input',()=>{ st.btLaut=+btLautR.value; if(bt) bt.g.gain.setTargetAtTime(btGain(),ctx.currentTime,.02); sichern(); });
+btPassR.addEventListener('change',()=>{ st.btPassend=+btPassR.value; sichern(); });
+document.getElementById('btStopp').addEventListener('click',btStopp);
+function btAuf(){ btLautR.value=st.btLaut; btPassR.value=st.btPassend; btListe(); btFenster.hidden=false; document.getElementById('btFertig').focus(); }
+function btZu(){ btFenster.hidden=true; btKnopf.focus(); }
+btKnopf.addEventListener('click',()=>{ if(bt) btStopp(); else btAuf(); });
+document.getElementById('btFertig').addEventListener('click',btZu);
+btFenster.addEventListener('pointerdown',e=>{ if(e.target===btFenster) btZu(); });
+if(new URLSearchParams(location.search).has('mix')) setTimeout(btAuf,300);   // kommt vom Mischpult
+
 function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
-neu(); bewZeigen();
-if(location.search.includes('test')) window.__MK={st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT};
+neu(); bewZeigen(); tonZeigen();
+if(location.search.includes('test')) window.__MK={st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
 })();
 </script>
 </body>

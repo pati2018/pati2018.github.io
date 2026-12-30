@@ -150,6 +150,10 @@
   #buehneAus{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:5;min-width:150px}
   html.knopfRund #buehneAus{min-width:0;width:84px;height:84px;border-radius:50%;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
   html.knopfRund #buehneAus .ik{font-size:28px} html.knopfRund #buehneAus .tx{font-size:12px}
+  #lizenzen{margin:14px 0 4px;font-size:14px;opacity:.85}
+  #lizenzen summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+  #lizenzen p,#lizenzen li{line-height:1.4;margin:6px 0} #lizenzen ul{padding-left:20px;margin:4px 0}
+  #lizenzen a{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -226,6 +230,18 @@
     <p class="tipp" id="uhrTipp">⌚ <b>Musik-Uhr</b> (Waveshare-Uhr mit Bewegungssensor): einmal per Bluetooth koppeln („Musikkompass Uhr“), auf der Uhr „Einmessen“ – dann spielt Arm heben und senken die Töne dieser Skala. Grundton, Skala, Anzahl Töne und Instrument stellst du hier ein. Weniger Töne = jeder Ton hat mehr Platz am Arm. Reaktion: <b>feinfühlig</b> = schon eine kleine Bewegung wechselt den Ton, <b>ruhig</b> = der Ton bleibt, wenn der Arm zittert.</p>
     <div class="zeile"><span>Knöpfe</span><select id="wForm" aria-label="Form der Knöpfe">
       <option value="rund">⚪ rund</option><option value="lang">▭ lang (wie vorher)</option></select></div>
+    <details id="lizenzen"><summary>ℹ Klänge &amp; Lizenzen</summary>
+      <p><b>Instrumente auf der Scheibe:</b> aus <a href="https://schristiancollins.com/generaluser.php" target="_blank" rel="noopener">GeneralUser GS v2.0</a> von S. Christian Collins – frei nutzbar, auch für eigene Musik (<a href="../tischharfe/klaenge/LIZENZ-GeneralUser-GS.txt" target="_blank" rel="noopener">Lizenztext</a>). Die Synthesizer erzeugt die App selbst im Browser.</p>
+      <p><b>Backing-Tracks</b> (selbst komponiert und gemischt) mit Klängen aus:</p>
+      <ul>
+        <li>Klavier: <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano V3</a> von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>, bearbeitet</li>
+        <li>E-Piano: jRhodes3d von Jeff Learman, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></li>
+        <li>Bass und akustische Gitarren: Meta Electric Bass, Meta Steel Guitar, Meta Nylon Guitar (Meta Open Sound), CC0 – gemeinfrei</li>
+        <li>E-Gitarre: Emilyguitar von Karoryfer, CC0 – gemeinfrei</li>
+        <li>Weitere Instrumente und Schlagzeug: FluidR3 GM von Frank Wen, MIT-Lizenz</li>
+      </ul>
+      <p><b>Schriften:</b> Work Sans und Bricolage Grotesque, SIL Open Font License.</p>
+    </details>
     <button class="knopf" id="fertig" type="button">✓ Fertig</button>
   </div>
 </div>

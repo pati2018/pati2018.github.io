@@ -58,16 +58,22 @@
   .saeule{display:flex;flex-direction:column;gap:10px;width:clamp(170px,19vw,240px);flex:0 0 auto}
   .saeule>*{width:100%;box-sizing:border-box;margin:0}
   .saeule .laut input{width:auto;flex:1;min-width:0}
+  .hallWort{font-size:15px}
+  #endeKnopf{width:clamp(170px,19vw,240px)}
   #uhr{width:min(calc(100vw - 2*clamp(170px,19vw,240px) - 80px),calc(100dvh - 90px),720px)}
   /* schmal hochkant: Säulen werden 2×2-Raster über und unter dem Kreis */
   @media (max-width:900px) and (orientation:portrait){
     main{flex-direction:column;justify-content:flex-start;gap:10px}
     .saeule{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-    #uhr{width:min(94vw,calc(100dvh - 330px),720px)}
+    #uhr{width:min(94vw,calc(100dvh - 350px),720px)}
+    header{flex-wrap:nowrap} header h1{flex:1 1 auto;font-size:clamp(17px,4.9vw,22px);min-width:0;overflow:hidden;text-overflow:ellipsis}
+    #endeKnopf{width:auto;flex:0 0 auto;min-height:44px;font-size:15px;padding:4px 10px}
   }
   /* Handy quer: Titel weg, Säulen schmal und kompakt */
   @media (orientation:landscape) and (max-height:540px){
-    header{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0}
+    header{position:absolute;top:6px;left:6px;right:6px;padding:0;z-index:2;justify-content:flex-end;pointer-events:none}
+    header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    #endeKnopf{pointer-events:auto;width:clamp(150px,22vw,200px);min-height:42px;font-size:15px;padding:4px 8px}
     body{flex-direction:column}
     .saeule{width:clamp(150px,22vw,200px);gap:6px}
     .saeule .knopf,.saeule .laut{min-height:42px;font-size:15px;padding:4px 8px}
@@ -106,23 +112,24 @@
 <body>
 <header>
   <h1><img src="icon.svg" alt="" width="34" height="34" style="vertical-align:-6px;border-radius:9px;margin-right:8px">Musikkompass Plus</h1>
+  <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
 </header>
 
 <main>
-  <div class="saeule" id="links" role="group" aria-label="Backing-Track">
+  <div class="saeule" id="links" role="group" aria-label="Töne">
+    <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
+    <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
+    <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
+    <label class="laut" title="Hall für dein Instrument"><span class="hallWort">Hall</span><input type="range" id="hallR" min="0" max="100" step="5" aria-label="Hall für dein Instrument"></label>
+    <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
+    <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
+  </div>
+  <svg id="uhr" viewBox="-260 -260 520 520" role="group" aria-label="Uhr mit den Tönen der Skala"></svg>
+  <div class="saeule" id="rechts" role="group" aria-label="Backing-Track">
     <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
     <button class="knopf" id="btPause" type="button" disabled>■ Stopp</button>
     <button class="knopf" id="btVorne" type="button" disabled>↺ Von vorne</button>
     <label class="laut" id="btLautBox" title="Lautstärke des Backing-Tracks">🥁<input type="range" id="btLautOben" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks"></label>
-  </div>
-  <svg id="uhr" viewBox="-260 -260 520 520" role="group" aria-label="Uhr mit den Tönen der Skala"></svg>
-  <div class="saeule" id="rechts" role="group" aria-label="Töne und App">
-    <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
-    <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
-    <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
-    <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
-    <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
-    <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
   </div>
 </main>
 
@@ -199,12 +206,13 @@ const SYNTHS={'syn-lead':'Synth-Lead','syn-pluck':'Trance-Pluck','syn-pad':'Synt
   'syn-8bit':'8-Bit Retro','syn-fm':'FM-Glocke','syn-space':'Space-Synth','syn-orgel':'Synth-Orgel'};
 const FARBEN=['var(--sw1)','var(--sw2)','var(--sw3)','var(--sw4)','var(--sw5)'];
 const SPEICHER='musikkompass-privat';
-let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', richt:1, weit:45, reakt:'mittel', laut:100, btLaut:100, btPassend:1};   // A-Moll-Pentatonik
+let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', richt:1, weit:45, reakt:'mittel', laut:100, btLaut:100, btPassend:1, hall:25};   // A-Moll-Pentatonik
 try{Object.assign(st,JSON.parse(localStorage.getItem(SPEICHER)||'{}'))}catch(e){}
 if(!(st.v>=3)){ st.modus='dreh'; st.v=3; }
 if(!['fein','mittel','ruhig'].includes(st.reakt)) st.reakt='mittel';
 if(!['dreh','vh','uhr','tipp'].includes(st.modus)) st.modus='dreh';   // „Im Kreis schieben“ und „Neigen links/rechts“ wurden entfernt   // neuer Standard: Kreise fahren = drehen (z. B. E-Rolli)
 st.stumm=false;   // beim Öffnen klingt es immer
+let hallG=null; const hallWert=()=>Math.min(1,(+st.hall||0)/100)*0.9;
 const tonGain=()=>st.stumm?0:0.9*Math.pow((+st.laut||0)/100,1.5);
 const sichern=()=>{try{localStorage.setItem(SPEICHER,JSON.stringify(st))}catch(e){}};
 
@@ -223,7 +231,12 @@ function audio(){
     if(/iPhone|iPod/.test(navigator.userAgent)) setTimeout(()=>zeige('🔔 Kein Ton? Am iPhone den Stummschalter ausschalten (kein Orange zu sehen) – dann klingt die App und GarageBand läuft weiter.',7000),400);
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
     const k=ctx.createDynamicsCompressor(); k.threshold.value=-10; k.ratio.value=4; k.connect(ctx.destination);
-    haupt=ctx.createGain(); haupt.gain.value=tonGain(); haupt.connect(k); }
+    haupt=ctx.createGain(); haupt.gain.value=tonGain(); haupt.connect(k);
+    // 🏛 Hall (Wunsch Nutzer 30.12.2026): künstlicher Raum, 2,4 s Nachhall, Anteil über Regler „Hall“
+    const len=Math.floor(ctx.sampleRate*2.4), ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2); }
+    const conv=ctx.createConvolver(); conv.buffer=ir; hallG=ctx.createGain(); hallG.gain.value=hallWert();
+    haupt.connect(conv); conv.connect(hallG); hallG.connect(k); }
   if(ctx.state!=='running') ctx.resume();
   return ctx;
 }
@@ -519,6 +532,8 @@ function tonZeigen(){ tonKnopf.textContent=st.stumm?'🔊 Ton an':'🔇 Ton aus'
   lautR.value=st.laut; lautR.setAttribute('aria-valuetext',st.laut+' Prozent');
   if(haupt){ const t=ctx.currentTime; haupt.gain.cancelScheduledValues(t); haupt.gain.setTargetAtTime(tonGain(),t,.02); } }
 tonKnopf.addEventListener('click',()=>{ st.stumm=!st.stumm; if(st.stumm&&ctx) abklingen(); tonZeigen(); });
+const hallR=document.getElementById('hallR'); hallR.value=st.hall??25; hallR.setAttribute('aria-valuetext',hallR.value+' Prozent');
+hallR.addEventListener('input',()=>{ st.hall=+hallR.value; hallR.setAttribute('aria-valuetext',st.hall+' Prozent'); if(hallG) hallG.gain.setTargetAtTime(hallWert(),ctx.currentTime,.05); sichern(); });
 lautR.addEventListener('input',()=>{ st.laut=+lautR.value; if(st.stumm){ st.stumm=false; } tonZeigen(); sichern(); });
 lautR.addEventListener('change',()=>lautR.blur());   // sonst ändern Pfeiltasten/SW den Regler
 

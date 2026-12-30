@@ -8,7 +8,12 @@ const LA=['G','C','D','C'], LB=['Em','C','G','D','Em','C','Am','D'];
 const PA=['C','G','Am','F','C','G','Am','F G'], PB=['Am','F','C','G'];
 const BL=['Am7','Am7','Am7','Am7','Dm7','Dm7','Am7','Am7','Fmaj7','E7','Am7','Am7 E7'];
 const OA=['C','C','D♭','C'], OB=['Fm','C','D♭','C','B♭m','C','D♭','C'];
+const EA=['Am7','D7','Fmaj7','Em7'], EB=['Dm7','Em7','Fmaj7','G7','Dm7','Em7','Am7','Am7'];
 const TRACKS=[
+ {id:'groove-a-moll-84', titel:'Lockerer Jazz-Groove in a-Moll', datei:'groove-a-moll-84.mp3', bpm:84, vor:1, spuren:['schlagzeug','bass','epiano','vibraphon','rhythmusgitarre'],
+  info:'84 bpm · 3:57 Minuten · Schlagzeug, Bass, E-Piano, Vibraphon, Rhythmusgitarre',
+  skala:'a-Moll-Pentatonik (A C D E G), über D7 klingt auch das Fis gut',
+  teile:[['Intro',EA],['Teil 1',mal(EA,4)],['Refrain 1',EB],['Teil 2',mal(EA,4)],['Refrain 2',EB],['Ruhiger Teil',mal(EA,2)],['Solo-Teil',mal(EA,4)],['Schluss',[...EA,'Am7']]]},
  {id:'orient-c-96', titel:'Orientalischer Groove in C', datei:'orient-c-96.mp3', bpm:96, vor:1, spuren:['percussion','bass','oud','streicher','qanun'],
   info:'96 bpm · 3:57 Minuten · Darbuka und Riq, Bass, Oud, Streicher, Qanun',
   skala:'C phrygisch-dominant (C Des E F G As B)',
@@ -38,7 +43,7 @@ const TRACKS=[
   skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',
   teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}
 ];
-const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],oud:['Oud','🪕','#f2cf3a'],qanun:['Qanun','🎶','#3f8ee8'],epiano:['E-Piano','🎹','#f2cf3a'],orgel:['Orgel','🎹','#46b37b'],rhythmusgitarre:['Rhythmusgitarre','🎸','#3f8ee8'],keyboard:['Keyboard','🎹','#f2cf3a'],cleangitarre:['Cleane Gitarre','🎸','#46b37b'],rockgitarre:['Rockgitarre','🎸','#3f8ee8'],percussion:['Percussion','🪘','#ff6b70'],blaeser:['Bläser','🎺','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
+const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],oud:['Oud','🪕','#f2cf3a'],qanun:['Qanun','🎶','#3f8ee8'],vibraphon:['Vibraphon','🎶','#46b37b'],epiano:['E-Piano','🎹','#f2cf3a'],orgel:['Orgel','🎹','#46b37b'],rhythmusgitarre:['Rhythmusgitarre','🎸','#3f8ee8'],keyboard:['Keyboard','🎹','#f2cf3a'],cleangitarre:['Cleane Gitarre','🎸','#46b37b'],rockgitarre:['Rockgitarre','🎸','#3f8ee8'],percussion:['Percussion','🪘','#ff6b70'],blaeser:['Bläser','🎺','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
 // Dateiname ohne Umlaute (sonst heißt der Download in manchen Browsern nur „download“)
 const dateiname=s=>s.replace(/[äöüÄÖÜß]/g,c=>({ä:'ae',ö:'oe',ü:'ue',Ä:'Ae',Ö:'Oe',Ü:'Ue',ß:'ss'})[c]);
 // Akkordplan: Startzeit, Akkord und Teil je Akkord; Startzeiten der Teile

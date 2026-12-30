@@ -332,7 +332,7 @@ function zeichnen(){
   zeiger.append(el('line',{x1:0,y1:-104,x2:0,y2:-R0+18,stroke:'#fff','stroke-width':8,'stroke-linecap':'round'}),
                 el('path',{d:`M-14 ${-R0+22} L0 ${-R0+2} L14 ${-R0+22} Z`,fill:'#fff'}));
   if(rund()) gZeit.setAttribute('y',112);
-  uhr.append(zeiger,gTon,gSkala,gZeit);
+  uhr.append(zeiger);   // Mitte bleibt leer (Wunsch Nutzer 30.12.2026: kein Tonname, keine Skala, keine Uhrzeit) – gTon/gSkala/gZeit nur unsichtbar im Speicher
   zeigerAuf(aktiv>=0?aktiv+.5:(rund()?.5:n/2));
   uhrzeit();
 }

@@ -37,6 +37,7 @@
   .seg{cursor:pointer;transition:filter .3s}
   .seg path{stroke:var(--bg);stroke-width:5}
   .seg.hit{filter:brightness(1.6) drop-shadow(0 0 14px #fff);transition:filter 0s}
+  html.ohneNamen .seg text{display:none}
   .seg text{font-family:var(--fd);font-weight:800;fill:#141a33;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
   #zeiger{transition:transform .07s linear;filter:drop-shadow(3px 5px 4px rgba(0,0,0,.45))}
   .gross,.klein{paint-order:stroke;stroke:#1f2747;stroke-linejoin:round;pointer-events:none}
@@ -228,6 +229,8 @@
       Ohne Bewegung: Töne antippen, Tasten/SoundWhacker 1–9 oder Pfeiltasten ↑ ↓.</p>
     <p class="tipp" id="tippTipp">👆 <b>Tippen</b>: Ton antippen – er klingt genau so lange, wie du den Finger draufhältst (kurz tippen = kurzer Ton). Gleiten zum nächsten Ton geht, mehrere Finger auch. Tasten/SoundWhacker 1–9 genauso: halten = Ton hält.</p>
     <p class="tipp" id="uhrTipp">⌚ <b>Musik-Uhr</b> (Waveshare-Uhr mit Bewegungssensor): einmal per Bluetooth koppeln („Musikkompass Uhr“), auf der Uhr „Einmessen“ – dann spielt Arm heben und senken die Töne dieser Skala. Grundton, Skala, Anzahl Töne und Instrument stellst du hier ein. Weniger Töne = jeder Ton hat mehr Platz am Arm. Reaktion: <b>feinfühlig</b> = schon eine kleine Bewegung wechselt den Ton, <b>ruhig</b> = der Ton bleibt, wenn der Arm zittert.</p>
+    <div class="zeile"><span>Tonnamen</span><select id="wNamen" aria-label="Tonnamen auf dem Kompass zeigen?">
+      <option value="an">👁 zeigen (C, D, E …)</option><option value="aus">🚫 ausblenden</option></select></div>
     <div class="zeile"><span>Knöpfe</span><select id="wForm" aria-label="Form der Knöpfe">
       <option value="rund">⚪ rund</option><option value="lang">▭ lang (wie vorher)</option></select></div>
     <details id="lizenzen"><summary>ℹ Klänge &amp; Lizenzen</summary>
@@ -724,6 +727,11 @@ if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastSti
   const formSetzen=()=>{ H.classList.toggle('knopfRund',st.form==='rund'); wF.value=st.form; };
   wF.addEventListener('change',()=>{ st.form=wF.value; sichern(); formSetzen(); });
   formSetzen();
+  // Tonnamen auf der Scheibe zeigen/ausblenden (Wunsch Nutzer 30.12.2026)
+  const wN=document.getElementById('wNamen');
+  const namenSetzen=()=>{ H.classList.toggle('ohneNamen',st.namen==='aus'); wN.value=st.namen==='aus'?'aus':'an'; };
+  wN.addEventListener('change',()=>{ st.namen=wN.value; sichern(); namenSetzen(); });
+  namenSetzen();
   // Halten-Knöpfe: erst nach 1,2 s langem Halten (gegen Versehen)
   const HALTE=1200;
   function halten(b,fn){

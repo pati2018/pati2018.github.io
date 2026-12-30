@@ -1,4 +1,4 @@
-# Slow Pop-Rock in C-Dur, 70 bpm: Schlagzeug, Bass, Keyboard (E-Piano + Orgel), cleane Gitarre, Rockgitarre (eigene Verzerrung + Boxen-Klang)
+# Slow Pop-Rock in C-Dur, 70 bpm: Schlagzeug, Bass, E-Piano (Strophen), Orgel (Refrains, Solo, Schluss), cleane Gitarre, Rockgitarre (eigene Verzerrung + Boxen-Klang)
 import mido, random, subprocess, numpy as np
 from scipy.io import wavfile
 from scipy.signal import fftconvolve, butter, sosfilt, resample_poly
@@ -29,7 +29,6 @@ for bi,(sec,lv,i,n,chs) in enumerate(bars):
     if sec=='end':
         a,pw,k,og,r=CH['C']; power(b,0,6,'C',100); note('bass',b,0,6,r,98)
         for j,p in enumerate(a): note('clean',b,j*.06,6,p,74)
-        for p in [48]+k: note('epiano',b,0,6,p,74)
         for p in og: note('orgel',b,0,4,p,60)
         D(0,49,74);D(0,36,86); continue
     # --- Schlagzeug: Klang und Spielweise aus der Ballade in G-Dur (Wunsch Nutzer)
@@ -74,16 +73,14 @@ for bi,(sec,lv,i,n,chs) in enumerate(bars):
             note('bass',b,0,1.65,r,98); note('bass',b,1.75,.6,r,76); note('bass',b,2.5,.95,r,92); note('bass',b,3.5,.45,gang,86)
         else:
             for h in range(8): note('bass',b,h/2,.44,r if h<7 else gang,(100 if h%2==0 else 86),4)
-        # --- E-Piano, Orgel
+        # --- E-Piano oder Orgel, nie beide zugleich (Wunsch Nutzer: zusammen klang es verwaschen)
+        orgel=lv>=3 or sec=='outro'
         v0=[0,60,62,66,68][lv]
-        if lv<=2:
+        if not orgel:
             for p in [k[0]-12]+k: note('epiano',b,s,seg*.95,p,v0)
             if seg==4 and i%2==1:
                 for q,p in enumerate([k[1]+12,k[0]+12]): note('epiano',b,2.5+q*.5,1.2,p,v0-10)
         else:
-            for bt,d in ([(0,1.4),(1.5,.9),(2.5,1.4)] if seg==4 else [(0,1.4),(1.5,.45)]):
-                for p in k: note('epiano',b,s+bt,d,p,v0-(0 if bt==0 else 6))
-        if lv>=3 or sec=='ruhig' and i>=4 or sec=='outro':
             for p in og+([og[0]+12] if lv==4 else []): note('orgel',b,s,seg*1.0,p,70)
         # --- Cleane Gitarre: Zerlegung in Achteln, klingt durch
         mu=[0,2,3,4,3,2,3,1]; vv=[82,62,68,74,62,60,66,56]
@@ -106,8 +103,8 @@ def fix(k):
     ev[k]=out
 import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
 from gitarre import Gitarre, verstaerker, rockamp, Akustik, aus_ev, mikro      # echte Gitarrenaufnahmen, siehe gitarre.py
-from bass_klavier import bass, fluegel                                          # echter Fender-Bass, echter Konzertflügel
-roh={k:ev.pop(k) for k in ('clean', 'rockl', 'rockr', 'bass')}
+from bass_klavier import bass, rhodes                                          # echter Fender-Bass, echter Konzertflügel
+roh={k:ev.pop(k) for k in ('clean', 'rockl', 'rockr', 'bass', 'epiano')}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch):
@@ -140,11 +137,12 @@ def amp(x,p):                                                           # Verst�
 S={
 'drums':P([HighpassFilter(32),PeakFilter(62,3,1),PeakFilter(380,-3,1),HighShelfFilter(8500,2),Compressor(-20,2.5,12,120)])(kit.astype(np.float32),SR),
 'bass':P([HighpassFilter(32),PeakFilter(75,1.5,1),PeakFilter(240,-2.5,.9),PeakFilter(900,3.5,.7),LowpassFilter(6500),Compressor(-24,3.5,18,150)])(bass(roh['bass'],BPM,total,'Pick',65,0.06),SR),
-'keys':auf(P([HighpassFilter(140),PeakFilter(320,-2,.8),Chorus(.7,.18,7,0,.3)])(stem('epiano',4,1),SR),-20)+auf(P([HighpassFilter(200),LowpassFilter(6000),Chorus(5.5,.12,5,0,.35)])(stem('orgel',18,2),SR),-26),
+'ep':P([HighpassFilter(90),PeakFilter(300,-2.5,.8),PeakFilter(1500,4,.6),HighShelfFilter(3500,4),Compressor(-24,1.8,20,180),Chorus(.7,.14,7,0,.25)])(rhodes(roh['epiano'],BPM,total,83),SR),
+'orgel':P([HighpassFilter(200),LowpassFilter(6000),Chorus(5.5,.12,5,0,.35)])(stem('orgel',18,2),SR),
 'clean':P([HighpassFilter(130),PeakFilter(300,-2,.8),HighShelfFilter(5000,3),Compressor(-24,3,8,120),Chorus(.5,.2,7,0,.35),Delay(60/BPM*.75,.22,.16)])(.5*pan(verstaerker(elektrisch('clean',41,daempf=.08,schwebe=.015),1.2),-.4)+.5*verstaerker(elektrisch('clean',41,daempf=.08,schwebe=.015),1.2),SR),
 'rock':pan(np.repeat(rockamp(elektrisch('rockl',42,daempf=.06),3)[None],2,0),-.8)+pan(np.repeat(rockamp(elektrisch('rockr',43,daempf=.06),5)[None],2,0),.8)}
-target={'drums':-17.8,'bass':-19,'keys':-22.5,'clean':-23.5,'rock':-21.5}
-send={'drums':.12,'bass':0,'keys':.18,'clean':.26,'rock':.12}
+target={'drums':-17.8,'bass':-19,'ep':-22.5,'orgel':-24.5,'clean':-23.5,'rock':-21.5}
+send={'drums':.12,'bass':0,'ep':.18,'orgel':.18,'clean':.26,'rock':.12}
 rng=np.random.default_rng(1);n=int(2.4*SR);tt=np.arange(n)/SR
 ir=rng.standard_normal((2,n))*np.exp(-tt*2.9);ir=np.stack([sosfilt(butter(2,[250,6000],'band',fs=SR,output='sos'),c) for c in ir]);ir=np.concatenate([np.zeros((2,int(.03*SR))),ir],1);ir/=np.sqrt((ir**2).sum(1,keepdims=True))
 kurve=np.ones(mix_n:=S['rock'].shape[1],np.float32); x0=1                  # zweite Strophe: Rockgitarre nur leise im Hintergrund

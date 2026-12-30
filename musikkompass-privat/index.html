@@ -38,7 +38,7 @@
   .seg path{stroke:var(--bg);stroke-width:5}
   .seg.hit{filter:brightness(1.6) drop-shadow(0 0 14px #fff);transition:filter 0s}
   .seg text{font-family:var(--fd);font-weight:800;fill:#141a33;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
-  #zeiger{transition:transform .07s linear}
+  #zeiger{transition:transform .07s linear;filter:drop-shadow(3px 5px 4px rgba(0,0,0,.45))}
   .gross,.klein{paint-order:stroke;stroke:#1f2747;stroke-linejoin:round;pointer-events:none}
   .gross{stroke-width:10;font-family:var(--fd);font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:middle}
   .klein{stroke-width:6;font-family:var(--f);font-weight:700;fill:#c9d1f0;text-anchor:middle;dominant-baseline:middle}
@@ -48,28 +48,31 @@
     h1{flex:1 0 100%;font-size:24px}
     .knopf{flex:1 1 auto;font-size:16px;min-height:48px;padding:6px 10px}
   }
-  @media (orientation:landscape) and (max-height:540px){
-    body{flex-direction:row}
-    header{flex-direction:column;align-items:stretch;justify-content:center;width:min(32vw,230px);padding:8px}
-    h1{flex:0;font-size:22px}
-    .knopf{font-size:16px;min-height:48px;padding:6px 10px}
-    #uhr{width:min(calc(100dvh - 24px),calc(68vw - 24px))}
-    /* Handy quer: Gruppen untereinander links, damit nichts in den Kompass ragt */
-    header{width:min(50vw,430px);gap:5px;justify-content:flex-start;overflow-y:auto}
-    .gruppe{flex-wrap:wrap;padding:4px;gap:4px}
-    .gruppe>*{flex:1 1 40%}
-    header .knopf,header .laut{min-height:40px;font-size:14px;padding:3px 7px;min-width:0}
-    header .laut input{width:auto;flex:1;min-width:0}
-    #uhr{width:min(calc(100dvh - 24px),calc(50vw - 24px))}
-  }
 
   #tonKnopf.aus{background:var(--sw1);border-color:var(--sw1);color:#fff}
   .laut{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;border-radius:16px;border:1.5px solid var(--gold);background:var(--panel);font-weight:700;font-size:18px}
   .laut input{width:130px;height:40px;accent-color:var(--gold);touch-action:pan-y}
-  .gruppe{display:flex;align-items:center;gap:6px;padding:5px;border-radius:20px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12)}
-  .btGruppe{border-color:var(--sw4);background:rgba(70,179,123,.12)}
   .knopf:disabled{opacity:.4;cursor:default}
-  @media (max-width:760px) and (orientation:portrait){ .gruppe{flex:1 1 100%;flex-wrap:wrap} .gruppe>*{flex:1 1 auto} .gruppe .laut{flex:1 1 100%} .gruppe .laut input{width:auto;flex:1} }
+  /* Säulen links und rechts vom Kreis (Wunsch Nutzer 30.12.2026), alle Knöpfe gleich breit */
+  main{gap:clamp(10px,2vw,28px)}
+  .saeule{display:flex;flex-direction:column;gap:10px;width:clamp(170px,19vw,240px);flex:0 0 auto}
+  .saeule>*{width:100%;box-sizing:border-box;margin:0}
+  .saeule .laut input{width:auto;flex:1;min-width:0}
+  #uhr{width:min(calc(100vw - 2*clamp(170px,19vw,240px) - 80px),calc(100dvh - 90px),720px)}
+  /* schmal hochkant: Säulen werden 2×2-Raster über und unter dem Kreis */
+  @media (max-width:900px) and (orientation:portrait){
+    main{flex-direction:column;justify-content:flex-start;gap:10px}
+    .saeule{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+    #uhr{width:min(94vw,calc(100dvh - 330px),720px)}
+  }
+  /* Handy quer: Titel weg, Säulen schmal und kompakt */
+  @media (orientation:landscape) and (max-height:540px){
+    header{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0}
+    body{flex-direction:column}
+    .saeule{width:clamp(150px,22vw,200px);gap:6px}
+    .saeule .knopf,.saeule .laut{min-height:42px;font-size:15px;padding:4px 8px}
+    #uhr{width:min(calc(100dvh - 20px),calc(100vw - 2*clamp(150px,22vw,200px) - 50px))}
+  }
   #btKnopf.an{background:var(--sw4);border-color:var(--sw4);color:#0b1a10}
   .btListe{display:flex;flex-direction:column;gap:8px;margin:8px 0}
   .btZeile{display:flex;gap:8px;align-items:stretch}
@@ -103,28 +106,24 @@
 <body>
 <header>
   <h1><img src="icon.svg" alt="" width="34" height="34" style="vertical-align:-6px;border-radius:9px;margin-right:8px">Musikkompass Plus</h1>
-  <div class="gruppe" role="group" aria-label="Bewegung">
-    <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
-    <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
-  </div>
-  <div class="gruppe" role="group" aria-label="Töne">
-    <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
-    <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
-  </div>
-  <div class="gruppe btGruppe" role="group" aria-label="Backing-Track">
-    <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
-    <button class="knopf" id="btPause" type="button" disabled>■ Stopp</button>
-    <button class="knopf" id="btVorne" type="button" disabled>↺ Von vorne</button>
-    <label class="laut" id="btLautBox" title="Lautstärke des Backing-Tracks">🔊<input type="range" id="btLautOben" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks"></label>
-  </div>
-  <div class="gruppe" role="group" aria-label="App">
-    <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
-    <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
-  </div>
 </header>
 
 <main>
+  <div class="saeule" id="links" role="group" aria-label="Backing-Track">
+    <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
+    <button class="knopf" id="btPause" type="button" disabled>■ Stopp</button>
+    <button class="knopf" id="btVorne" type="button" disabled>↺ Von vorne</button>
+    <label class="laut" id="btLautBox" title="Lautstärke des Backing-Tracks">🥁<input type="range" id="btLautOben" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks"></label>
+  </div>
   <svg id="uhr" viewBox="-260 -260 520 520" role="group" aria-label="Uhr mit den Tönen der Skala"></svg>
+  <div class="saeule" id="rechts" role="group" aria-label="Töne und App">
+    <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
+    <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
+    <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
+    <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
+    <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
+    <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
+  </div>
 </main>
 
 <div id="hinweis" hidden role="status"></div>
@@ -328,9 +327,18 @@ function zeichnen(){
   gSkala=el('text',{x:0,y:66,class:'klein','font-size':22}); gSkala.textContent=TONNAME[st.grund]+' · '+SKALEN[st.skala].n;
   gZeit=el('text',{x:0,y:200,class:'klein','font-size':26});
   zeiger=el('g',{id:'zeiger'});
-  // Zeiger nur am Rand (die Mitte bleibt frei für den Tonnamen)
-  zeiger.append(el('line',{x1:0,y1:-104,x2:0,y2:-R0+18,stroke:'#fff','stroke-width':8,'stroke-linecap':'round'}),
-                el('path',{d:`M-14 ${-R0+22} L0 ${-R0+2} L14 ${-R0+22} Z`,fill:'#fff'}));
+  // Kompassnadel wie bei einem echten Kompass (Wunsch Nutzer 30.12.2026, Vorlage-Bild): goldene Nadel durch die Mitte,
+  // rote Spitze zeigt auf den Ton, Längskante hell/dunkel, silberner Knopf in der Mitte
+  { const L=R0-4, w=30, f=.42, ys=-L*(1-f), ws=w*f;
+    const P=(d,fill)=>el('path',{d,fill,stroke:'#5a3d0a','stroke-width':1.5,'stroke-linejoin':'round'});
+    const sil=el('radialGradient',{id:'nadelKnopf',cx:'.35',cy:'.35',r:'.75'});
+    sil.append(el('stop',{offset:'0','stop-color':'#ffffff'}),el('stop',{offset:'.55','stop-color':'#b9bec9'}),el('stop',{offset:'1','stop-color':'#5d6270'}));
+    const defs=el('defs',{}); defs.append(sil);
+    zeiger.append(defs,
+      P(`M${-ws} ${ys} L${-w} 0 L0 0 L0 ${ys} Z`,'#f6d36b'), P(`M${ws} ${ys} L${w} 0 L0 0 L0 ${ys} Z`,'#c9962a'),   // Gold vorne
+      P(`M0 ${-L} L${-ws} ${ys} L0 ${ys} Z`,'#ff5a4f'), P(`M0 ${-L} L${ws} ${ys} L0 ${ys} Z`,'#c0302c'),             // rote Spitze
+      P(`M0 ${L} L${-w} 0 L0 0 Z`,'#f6d36b'), P(`M0 ${L} L${w} 0 L0 0 Z`,'#c9962a'),                                // Gold hinten
+      el('circle',{r:17,fill:'url(#nadelKnopf)',stroke:'#3a3f4d','stroke-width':2.5})); }
   if(rund()) gZeit.setAttribute('y',112);
   uhr.append(zeiger);   // Mitte bleibt leer (Wunsch Nutzer 30.12.2026: kein Tonname, keine Skala, keine Uhrzeit) – gTon/gSkala/gZeit nur unsichtbar im Speicher
   zeigerAuf(aktiv>=0?aktiv+.5:(rund()?.5:n/2));

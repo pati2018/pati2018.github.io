@@ -54,6 +54,12 @@
     h1{flex:0;font-size:22px}
     .knopf{font-size:16px;min-height:48px;padding:6px 10px}
     #uhr{width:min(calc(100dvh - 24px),calc(68vw - 24px))}
+    /* Handy quer: Knöpfe in zwei Spalten, damit nichts in den Kompass ragt */
+    header{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:6px;width:min(46vw,400px)}
+    header h1{grid-column:1/-1}
+    header .knopf,header .laut{min-height:44px;font-size:15px;padding:4px 8px;min-width:0}
+    header .laut input{width:auto;flex:1;min-width:0}
+    #uhr{width:min(calc(100dvh - 24px),calc(54vw - 24px))}
   }
 
   #tonKnopf.aus{background:var(--sw1);border-color:var(--sw1);color:#fff}
@@ -97,6 +103,7 @@
   <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
   <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
   <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
+  <label class="laut" id="btLautBox" title="Lautstärke des Backing-Tracks">🥁<input type="range" id="btLautOben" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks"></label>
   <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
   <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
 </header>
@@ -516,7 +523,12 @@ btFenster.addEventListener('click',async e=>{
   else { const m=MIXE.find(x=>x.id===id); if(m) btStart(b.dataset.k,m.titel,m.blob,m.track); }
 });
 const btLautR=document.getElementById('btLaut'), btPassR=document.getElementById('btPassend');
-btLautR.addEventListener('input',()=>{ st.btLaut=+btLautR.value; if(bt) bt.g.gain.setTargetAtTime(btGain(),ctx.currentTime,.02); sichern(); });
+const btLautO=document.getElementById('btLautOben');
+function btLautSetzen(v){ st.btLaut=+v; btLautR.value=st.btLaut; btLautO.value=st.btLaut; btLautO.setAttribute('aria-valuetext',st.btLaut+' Prozent'); if(bt) bt.g.gain.setTargetAtTime(btGain(),ctx.currentTime,.02); sichern(); }
+btLautR.addEventListener('input',()=>btLautSetzen(btLautR.value));
+btLautO.addEventListener('input',()=>btLautSetzen(btLautO.value));
+btLautO.addEventListener('change',()=>btLautO.blur());   // sonst ändern Pfeiltasten/SW den Regler
+btLautO.value=st.btLaut;
 btPassR.addEventListener('change',()=>{ st.btPassend=+btPassR.value; sichern(); });
 document.getElementById('btStopp').addEventListener('click',btStopp);
 function btAuf(){ btLautR.value=st.btLaut; btPassR.value=st.btPassend; btListe(); btFenster.hidden=false; document.getElementById('btFertig').focus(); }

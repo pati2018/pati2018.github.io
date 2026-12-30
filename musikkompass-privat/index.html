@@ -107,6 +107,49 @@
   .karte .knopf{width:100%;margin-top:14px}
   .tipp{opacity:.85;font-size:15px;margin:6px 0 0}
   @media (max-width:420px){ .zeile>span{flex-basis:100px;font-size:15px} }
+
+  /* ⚪ Runde Knöpfe (Wunsch Nutzer 30.12.2026, umschaltbar unter ⚙ Einstellen → Knöpfe: rund/lang) */
+  .knopf.halten{position:relative;overflow:visible}
+  .knopf.halten::after{content:'';position:absolute;left:10%;right:10%;bottom:4px;height:5px;border-radius:3px;background:var(--sw4);transform-origin:left;transform:scaleX(var(--h,0));pointer-events:none}
+  html.knopfRund{--r:clamp(76px,8.4vw,104px)}
+  html.knopfRund .saeule{display:grid;grid-template-columns:repeat(2,var(--r));gap:14px 12px;width:auto;justify-content:center;align-content:center}
+  html.knopfRund .saeule>*{width:var(--r)!important;height:var(--r);min-height:0;border-radius:50%;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;line-height:1.1}
+  html.knopfRund .saeule>.laut{display:none!important}
+  html.knopfRund .ik{font-size:calc(var(--r)*.34);line-height:1}
+  html.knopfRund .tx{font-size:calc(var(--r)*.14);font-weight:700}
+  html.knopfRund #endeKnopf{width:64px;height:64px;min-height:0;border-radius:50%;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+  html.knopfRund #endeKnopf .ik{font-size:22px} html.knopfRund #endeKnopf .tx{font-size:10px}
+  html.knopfRund .knopf.halten::after{left:-7px;right:-7px;top:-7px;bottom:-7px;height:auto;border-radius:50%;transform:none;
+    background:conic-gradient(var(--sw4) calc(var(--h,0)*360deg),transparent 0);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
+  html:not(.knopfRund) .knopf .ik{margin-right:.35em}
+  .dreh{display:none}
+  html.knopfRund .dreh{display:flex;position:relative;border:1.5px solid var(--gold);background:var(--panel);cursor:ns-resize;touch-action:none;color:var(--ink)}
+  .dreh svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);transform:rotate(135deg);pointer-events:none}
+  .dreh .bahn{fill:none;stroke:rgba(255,255,255,.15);stroke-width:7;stroke-linecap:round}
+  .dreh .wert{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round}
+  .dreh .ik,.dreh .tx{position:relative}
+  html.knopfRund .dreh .ik{font-size:calc(var(--r)*.28)} html.knopfRund .dreh.wort .ik{font-size:calc(var(--r)*.2);font-weight:800}
+  html.knopfRund .dreh .tx{font-size:calc(var(--r)*.15)}
+  .dreh .bahn,.dreh .wert{stroke-width:6}
+  html.knopfRund #uhr{width:min(calc(100vw - 4*var(--r) - 140px),calc(100dvh - 100px),720px)}
+  @media (max-width:900px) and (orientation:portrait){
+    html.knopfRund{--r:min(17vw,96px)}
+    html.knopfRund .saeule{grid-template-columns:repeat(5,var(--r));gap:10px;width:100%}
+    html.knopfRund #uhr{width:min(94vw,calc(100dvh - 2*var(--r) - 150px),720px)}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    html.knopfRund{--r:min(68px,17dvh)}
+    html.knopfRund .saeule{gap:8px}
+    html.knopfRund #uhr{width:min(calc(100dvh - 20px),calc(100vw - 4*var(--r) - 70px))}
+    html.knopfRund #endeKnopf{width:56px;height:56px}
+  }
+  /* 🎭 Bühne: nur der Kompass */
+  html.buehne header,html.buehne .saeule{display:none!important}
+  html.buehne #uhr{width:min(96vw,calc(100dvh - 24px),980px)!important}
+  #buehneAus{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:5;min-width:150px}
+  html.knopfRund #buehneAus{min-width:0;width:84px;height:84px;border-radius:50%;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+  html.knopfRund #buehneAus .ik{font-size:28px} html.knopfRund #buehneAus .tx{font-size:12px}
 </style>
 </head>
 <body>
@@ -130,9 +173,11 @@
     <button class="knopf" id="btPause" type="button" disabled>■ Stopp</button>
     <button class="knopf" id="btVorne" type="button" disabled>↺ Von vorne</button>
     <label class="laut" id="btLautBox" title="Lautstärke des Backing-Tracks">🥁<input type="range" id="btLautOben" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks"></label>
+    <button class="knopf halten" id="buehneKnopf" type="button" aria-label="Bühne – länger halten">🎭 Bühne</button>
   </div>
 </main>
 
+<button class="knopf halten" id="buehneAus" type="button" hidden aria-label="Zurück – länger halten">↩ Zurück</button>
 <div id="hinweis" hidden role="status"></div>
 <div id="ende" hidden role="dialog" aria-modal="true" aria-labelledby="endeTitel">
   <img src="icon.svg" alt="" width="120" height="120">
@@ -179,6 +224,8 @@
       Ohne Bewegung: Töne antippen, Tasten/SoundWhacker 1–9 oder Pfeiltasten ↑ ↓.</p>
     <p class="tipp" id="tippTipp">👆 <b>Tippen</b>: Ton antippen – er klingt genau so lange, wie du den Finger draufhältst (kurz tippen = kurzer Ton). Gleiten zum nächsten Ton geht, mehrere Finger auch. Tasten/SoundWhacker 1–9 genauso: halten = Ton hält.</p>
     <p class="tipp" id="uhrTipp">⌚ <b>Musik-Uhr</b> (Waveshare-Uhr mit Bewegungssensor): einmal per Bluetooth koppeln („Musikkompass Uhr“), auf der Uhr „Einmessen“ – dann spielt Arm heben und senken die Töne dieser Skala. Grundton, Skala, Anzahl Töne und Instrument stellst du hier ein. Weniger Töne = jeder Ton hat mehr Platz am Arm. Reaktion: <b>feinfühlig</b> = schon eine kleine Bewegung wechselt den Ton, <b>ruhig</b> = der Ton bleibt, wenn der Arm zittert.</p>
+    <div class="zeile"><span>Knöpfe</span><select id="wForm" aria-label="Form der Knöpfe">
+      <option value="rund">⚪ rund</option><option value="lang">▭ lang (wie vorher)</option></select></div>
     <button class="knopf" id="fertig" type="button">✓ Fertig</button>
   </div>
 </div>
@@ -618,6 +665,69 @@ if(new URLSearchParams(location.search).has('mix')) setTimeout(btAuf,300);   // 
 function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
 neu(); bewZeigen(); tonZeigen();
 if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastStimmen,st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
+/* ---------- ⚪ Runde Knöpfe + 🎭 Bühne (30.12.2026, Wunsch Nutzer) ---------- */
+(()=>{
+  if(st.form!=='lang') st.form='rund';
+  const H=document.documentElement;
+  // Knopftext „🔇 Ton aus“ → Symbol oben, Wort darunter (nur Darstellung; App setzt weiter textContent)
+  const teilen=b=>{ if(b.querySelector('.ik')) return; const t=b.textContent.trim(), m=/^(\S+)\s+(.*)$/.exec(t);
+    if(!m||/[A-Za-zÄÖÜäöü]/.test(m[1])) return; b.innerHTML=''; const a=document.createElement('span'); a.className='ik'; a.textContent=m[1];
+    const c=document.createElement('span'); c.className='tx'; c.textContent=m[2]; b.append(a,c); };
+  const knoepfe=[...document.querySelectorAll('.saeule>.knopf,#endeKnopf,#buehneAus')];
+  const mo=new MutationObserver(ms=>ms.forEach(x=>{ const b=x.target.closest?x.target.closest('.knopf'):x.target.parentElement.closest('.knopf'); if(b) teilen(b); }));
+  knoepfe.forEach(b=>{ teilen(b); mo.observe(b,{childList:true,characterData:true,subtree:true}); });
+  // Drehregler statt Schieberegler (die echten Regler bleiben versteckt und machen die Arbeit)
+  const DR=[];
+  document.querySelectorAll('.saeule>.laut').forEach(lab=>{
+    const inp=lab.querySelector('input'), sym=lab.firstChild.nodeType===3?lab.firstChild.textContent.trim():(lab.querySelector('.hallWort')?'🏛':'🔊');
+    const name=inp.id==='hallR'?'Hall':(inp.id==='laut'?'Lautstärke':'Track laut');
+    const d=document.createElement('div'); d.className='dreh'; d.tabIndex=0; d.setAttribute('role','slider'); d.setAttribute('aria-label',inp.getAttribute('aria-label'));
+    d.innerHTML='<svg viewBox="0 0 100 100"><path class="bahn" d=""/><path class="wert" d=""/></svg><span class="ik"></span><span class="tx"></span>';
+    d.querySelector('.ik').textContent=inp.id==='hallR'?'Hall':sym; if(inp.id==='hallR') d.classList.add('wort');
+    const min=+inp.min, max=+inp.max, step=+inp.step||1, R=42, U=2*Math.PI*R*.75;
+    const wP=d.querySelector('.wert'), bP=d.querySelector('.bahn');
+    [bP,wP].forEach(p=>p.setAttribute('d',`M ${50+R} 50 A ${R} ${R} 0 1 1 50 ${50-R}`));
+    bP.style.strokeDasharray=wP.style.strokeDasharray=U+' 999';
+    const zeigeW=()=>{ const v=+inp.value, q=(v-min)/(max-min); wP.style.strokeDasharray=(U*q)+' 999';
+      d.querySelector('.tx').textContent=Math.round(v)+'%'; d.setAttribute('aria-valuenow',v); d.setAttribute('aria-valuetext',Math.round(v)+' Prozent');
+      d.setAttribute('aria-valuemin',min); d.setAttribute('aria-valuemax',max); };
+    const setze=v=>{ v=Math.max(min,Math.min(max,Math.round(v/step)*step)); if(v===+inp.value) return; inp.value=v; inp.dispatchEvent(new Event('input',{bubbles:true})); zeigeW(); };
+    let zug=null;
+    d.addEventListener('pointerdown',e=>{ e.preventDefault(); d.setPointerCapture(e.pointerId); zug={y:e.clientY,x:e.clientX,v:+inp.value}; });
+    d.addEventListener('pointermove',e=>{ if(!zug) return; const dv=((zug.y-e.clientY)+(e.clientX-zug.x))/160*(max-min); setze(zug.v+dv); });
+    const ende=()=>{ zug=null; }; d.addEventListener('pointerup',ende); d.addEventListener('pointercancel',ende);
+    d.addEventListener('wheel',e=>{ e.preventDefault(); setze(+inp.value-(e.deltaY>0?1:-1)*step*2); },{passive:false});
+    d.addEventListener('keydown',e=>{ const k=e.key; let v=null;
+      if(k==='ArrowUp'||k==='ArrowRight') v=+inp.value+step*2; else if(k==='ArrowDown'||k==='ArrowLeft') v=+inp.value-step*2;
+      else if(k==='Home') v=min; else if(k==='End') v=max; if(v!==null){ e.preventDefault(); e.stopPropagation(); setze(v); } });
+    lab.after(d); DR.push(zeigeW); zeigeW();
+  });
+  setInterval(()=>DR.forEach(f=>f()),400);   // falls ein anderer Regler (z. B. im Backing-Track-Fenster) den Wert ändert
+  // Form umschalten
+  const wF=document.getElementById('wForm');
+  const formSetzen=()=>{ H.classList.toggle('knopfRund',st.form==='rund'); wF.value=st.form; };
+  wF.addEventListener('change',()=>{ st.form=wF.value; sichern(); formSetzen(); });
+  formSetzen();
+  // Halten-Knöpfe: erst nach 1,2 s langem Halten (gegen Versehen)
+  const HALTE=1200;
+  function halten(b,fn){
+    let t0=0, raf=0, fertig=false;
+    const los=()=>{ cancelAnimationFrame(raf); b.style.setProperty('--h',0); t0=0; };
+    const lauf=()=>{ const q=(performance.now()-t0)/HALTE; b.style.setProperty('--h',Math.min(1,q)); if(q>=1){ fertig=true; los(); fn(); } else raf=requestAnimationFrame(lauf); };
+    const start=()=>{ if(t0) return; fertig=false; t0=performance.now(); raf=requestAnimationFrame(lauf); };
+    const stop=()=>{ if(t0&&!fertig&&performance.now()-t0<HALTE) zeige('✋ Länger gedrückt halten',1800); los(); };
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); start(); });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,stop));
+    b.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.stopPropagation(); if(!e.repeat) start(); } });
+    b.addEventListener('keyup',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); stop(); } });
+    b.addEventListener('click',e=>e.preventDefault());
+    b.addEventListener('contextmenu',e=>e.preventDefault());
+  }
+  const bk=document.getElementById('buehneKnopf'), ba=document.getElementById('buehneAus');
+  const buehne=an=>{ H.classList.toggle('buehne',an); ba.hidden=!an; };
+  halten(bk,()=>buehne(true)); halten(ba,()=>buehne(false));
+  window.__MK&&(window.__MK.buehne=buehne);
+})();
 })();
 </script>
 </body>

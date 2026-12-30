@@ -53,7 +53,7 @@ h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px
  <div class="reihe"><button class="speichern" id="speichern" type="button" disabled>💾 Meinen Mix als MP3 speichern</button><button id="original" type="button">↺ Regler wie im Original</button></div>
  <div class="balken" id="sichB" hidden><i></i></div>
  <p class="meld" id="sMeld" role="status"></p>
- <div class="reihe" id="fertig" style="margin-top:12px" hidden><a class="btn play" id="laden">⬇ MP3 herunterladen</a><button id="teilen" type="button" hidden>📤 Teilen / In Dateien sichern</button><button id="kompass" type="button">🧭 In den Musikkompass übertragen</button></div>
+ <div class="reihe" id="fertig" style="margin-top:12px" hidden><a class="btn play" id="laden">⬇ MP3 herunterladen</a><button id="teilen" type="button" hidden>📤 Teilen / In Dateien sichern</button><button id="kompass" type="button">🧭 In den Musikkompass Plus übertragen</button></div>
  <p class="meld" id="kMeld" role="status"></p>
 </div>
 <div class="kasten"><h2>Springen zu</h2><div class="reihe teile" id="teile"></div></div>
@@ -148,7 +148,7 @@ async function inKompass(blob){$('kompass').disabled=true;
     const n=alle.filter(m=>m.track===T.id).length+1,an=Z.filter((z,j)=>gains()[j]>0).map(z=>SPUREN[z.k][0]);
     const m={id:T.id+'-'+Date.now(),track:T.id,titel:T.titel+' – mein Mix'+(n>1?' '+n:''),info:an.join(', '),datum:Date.now(),blob};
     await new Promise((ok,no)=>{const t=db.transaction('mixe','readwrite');t.objectStore('mixe').put(m);t.oncomplete=ok;t.onerror=()=>no(t.error)});
-    $('kMeld').innerHTML=`✓ Übertragen als „${m.titel}“. <a href="/motion-watch/?mix">🧭 Musikkompass öffnen</a> → „🥁 Backing-Track“ → Meine Mixe.`;
+    $('kMeld').innerHTML=`✓ Übertragen als „${m.titel}“. <a href="/musikkompass-privat/?mix">🧭 Musikkompass Plus öffnen</a> → „🥁 Backing-Track“ → Meine Mixe.`;
   }catch(f){console.error(f);$('kompass').disabled=false;$('kMeld').textContent='Das Übertragen hat nicht geklappt (Speicher voll oder privates Surfen?). Lade die MP3 herunter.'}}
 regler();zeige();$('play').textContent='Spuren werden geladen …';laden();
 </script></body></html>

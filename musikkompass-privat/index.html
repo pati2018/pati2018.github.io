@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musikkompass Plus</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Musikkompass: iPad oder Handy flach hinlegen und Kreise fahren – oder neigen – und die Töne einer Skala spielen (Dur-/Moll-Pentatonik, Blues …).">
+<meta name="theme-color" content="#141a33">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kompass Plus">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script data-goatcounter="https://pati2018.goatcounter.com/count" data-goatcounter-settings='{"path":"/musikkompass-privat/"}' async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root{--bg:#141a33;--panel:#1f2747;--ink:#fff;--gold:#f6c83f;
+        --sw1:#e5484d;--sw2:#9b5de5;--sw3:#f2cf3a;--sw4:#46b37b;--sw5:#3f8ee8;   /* Farben wie SoundWhacker Band (SW2 lila) */
+        --f:"Work Sans","Segoe UI",system-ui,sans-serif;--fd:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f)}
+  body{display:flex;flex-direction:column;min-height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+       padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  button,select{font:inherit;color:inherit}
+  :focus-visible{outline:4px solid #fff;outline-offset:3px}
+
+  header{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+  h1{font-family:var(--fd);font-weight:800;font-size:clamp(22px,5vw,32px);margin:0;flex:1;white-space:nowrap}
+  .knopf{min-height:52px;padding:8px 16px;border-radius:16px;border:1.5px solid var(--gold);background:var(--panel);font-weight:700;font-size:18px;cursor:pointer}
+  .knopf.an{background:var(--gold);color:#141a33}
+
+  main{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:8px}
+  #uhr{width:min(94vw,calc(100dvh - 130px),720px);height:auto;aspect-ratio:1;touch-action:none;display:block;overflow:visible}
+  .seg{cursor:pointer;transition:filter .3s}
+  .seg path{stroke:var(--bg);stroke-width:5}
+  .seg.hit{filter:brightness(1.6) drop-shadow(0 0 14px #fff);transition:filter 0s}
+  .seg text{font-family:var(--fd);font-weight:800;fill:#141a33;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+  #zeiger{transition:transform .07s linear}
+  .gross,.klein{paint-order:stroke;stroke:#1f2747;stroke-linejoin:round;pointer-events:none}
+  .gross{stroke-width:10;font-family:var(--fd);font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:middle}
+  .klein{stroke-width:6;font-family:var(--f);font-weight:700;fill:#c9d1f0;text-anchor:middle;dominant-baseline:middle}
+
+  @media (max-width:520px){
+    header{gap:8px;padding:8px 10px}
+    h1{flex:1 0 100%;font-size:24px}
+    .knopf{flex:1 1 auto;font-size:16px;min-height:48px;padding:6px 10px}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    body{flex-direction:row}
+    header{flex-direction:column;align-items:stretch;justify-content:center;width:min(32vw,230px);padding:8px}
+    h1{flex:0;font-size:22px}
+    .knopf{font-size:16px;min-height:48px;padding:6px 10px}
+    #uhr{width:min(calc(100dvh - 24px),calc(68vw - 24px))}
+  }
+
+  #tonKnopf.aus{background:var(--sw1);border-color:var(--sw1);color:#fff}
+  .laut{display:flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;border-radius:16px;border:1.5px solid var(--gold);background:var(--panel);font-weight:700;font-size:18px}
+  .laut input{width:130px;height:40px;accent-color:var(--gold);touch-action:pan-y}
+  #btKnopf.an{background:var(--sw4);border-color:var(--sw4);color:#0b1a10}
+  .btListe{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+  .btZeile{display:flex;gap:8px;align-items:stretch}
+  .btZeile .knopf{margin:0;flex:1;text-align:left;font-size:17px;line-height:1.25}
+  .btZeile .knopf small{display:block;font-weight:400;opacity:.8;font-size:14px}
+  .btZeile .knopf.an{background:var(--sw4);border-color:var(--sw4);color:#0b1a10}
+  .btZeile .weg{flex:0 0 56px;width:56px;text-align:center;font-size:22px}
+  .karte h3{margin:14px 0 4px;font-size:17px;opacity:.85}
+  @media (max-width:520px){ .laut{flex:1 1 100%} .laut input{flex:1;width:auto} }
+  @media (orientation:landscape) and (max-height:540px){ .laut{min-height:44px} .laut input{flex:1;width:auto} }
+  #ende{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+  #ende h2{font-family:var(--fd);font-size:28px;margin:6px 0 0}
+  #ende p{margin:0;font-size:18px;max-width:30em}
+  #ende .klein2{opacity:.8;font-size:16px}
+  #ende .knopf{flex:0 0 auto;min-height:56px;min-width:260px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
+  #ende .knopf.an{color:#141a33}
+  #hinweis{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#243052;border:1.5px solid var(--gold);
+           border-radius:14px;padding:10px 16px;font-weight:700;font-size:17px;max-width:92vw;text-align:center;z-index:6;pointer-events:none}
+
+  #einst,.dlg{position:fixed;inset:0;background:rgba(10,13,30,.82);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+  .karte{background:var(--panel);border-radius:22px;padding:16px 18px;width:min(100%,560px);max-height:calc(100dvh - 32px);overflow:auto;border:1.5px solid var(--gold)}
+  .karte h2{margin:0 0 12px;font-family:var(--fd);font-size:24px}
+  .zeile{display:flex;align-items:center;gap:12px;margin:8px 0}
+  .zeile>span{flex:0 0 130px;font-weight:700}
+  .zeile select{flex:1;min-width:0;min-height:50px;border-radius:14px;background:#141a33;border:1.5px solid var(--gold);padding:0 12px;font-size:18px}
+  .karte .knopf{width:100%;margin-top:14px}
+  .tipp{opacity:.85;font-size:15px;margin:6px 0 0}
+  @media (max-width:420px){ .zeile>span{flex-basis:100px;font-size:15px} }
+</style>
+</head>
+<body>
+<header>
+  <h1><img src="icon.svg" alt="" width="34" height="34" style="vertical-align:-6px;border-radius:9px;margin-right:8px">Musikkompass Plus</h1>
+  <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
+  <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
+  <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
+  <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
+  <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
+  <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
+  <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
+</header>
+
+<main>
+  <svg id="uhr" viewBox="-260 -260 520 520" role="group" aria-label="Uhr mit den Tönen der Skala"></svg>
+</main>
+
+<div id="hinweis" hidden role="status"></div>
+<div id="ende" hidden role="dialog" aria-modal="true" aria-labelledby="endeTitel">
+  <img src="icon.svg" alt="" width="120" height="120">
+  <h2 id="endeTitel">Musikkompass ist beendet</h2>
+  <p>Kein Ton, keine Bewegung, der Bildschirm darf wieder ausgehen.</p>
+  <p class="klein2">Ganz schließen: vom unteren Rand nach oben wischen (iPhone/iPad) – oder den Tab schließen.</p>
+  <button class="knopf an" id="weiterKnopf" type="button">▶ Wieder starten</button>
+  <a class="knopf" href="../">Zu meinen Musik-Apps</a>
+</div>
+<div id="btFenster" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="btTitel">
+  <div class="karte">
+    <h2 id="btTitel">🥁 Backing-Track</h2>
+    <button class="knopf" id="btStopp" type="button" hidden>■ Backing-Track stoppen</button>
+    <div class="zeile"><span>Lautstärke</span><input type="range" id="btLaut" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks" style="flex:1;height:44px;accent-color:var(--gold)"></div>
+    <div class="zeile"><span>Skala</span><select id="btPassend" aria-label="Skala beim Start anpassen">
+      <option value="1">beim Start passend einstellen</option><option value="0">so lassen, wie sie ist</option></select></div>
+    <h3>💾 Meine Mixe aus dem Mischpult</h3>
+    <div class="btListe" id="btMixe"></div>
+    <h3>🎸 Backing-Tracks</h3>
+    <div class="btListe" id="btListe"></div>
+    <p class="tipp">Eigene Mixe: im <a href="/backing-tracks/" style="color:var(--gold)">Mischpult</a> abmischen und „🧭 In den Musikkompass übertragen“ drücken. Der Backing-Track läuft weiter, wenn du dieses Fenster schließt.</p>
+    <button class="knopf" id="btFertig" type="button">✓ Fertig</button>
+  </div>
+</div>
+<div id="einst" hidden role="dialog" aria-modal="true" aria-labelledby="einstTitel">
+  <div class="karte">
+    <h2 id="einstTitel">⚙ Einstellen</h2>
+    <div class="zeile"><span>Grundton</span><select id="wGrund" aria-label="Grundton"></select></div>
+    <div class="zeile"><span>Skala</span><select id="wSkala" aria-label="Skala"></select></div>
+    <div class="zeile"><span>Anzahl Töne</span><select id="wAnzahl" aria-label="Anzahl Töne"></select></div>
+    <div class="zeile"><span>Instrument</span><select id="wInst" aria-label="Instrument"></select></div>
+    <div class="zeile"><span>Bewegung</span><select id="wModus" aria-label="Welche Bewegung spielt?">
+      <option value="dreh">🔄 Kreise fahren / drehen (flach)</option>
+      <option value="vh">↕ Neigen vorne/hinten</option>
+      <option value="uhr">⌚ Musik-Uhr (Arm heben)</option></select></div>
+    <div class="zeile" id="zRicht"><span>Hohe Töne</span><select id="wRicht" aria-label="Wo sind die hohen Töne?">
+      <option value="1">im Uhrzeigersinn</option><option value="-1">gegen den Uhrzeigersinn</option></select></div>
+    <div class="zeile" id="zWeit"><span>Wie weit?</span><select id="wWeit" aria-label="Wie weit neigen?">
+      <option value="30">wenig (± 30°)</option><option value="45">mittel (± 45°)</option><option value="60">stark (± 60°)</option></select></div>
+    <div class="zeile" id="zReakt"><span>Reaktion</span><select id="wReakt" aria-label="Wie fein reagiert die Musik-Uhr?">
+      <option value="fein">🎯 feinfühlig</option><option value="mittel">⚖ mittel</option><option value="ruhig">🧘 ruhig</option></select></div>
+    <p class="tipp" id="handyTipp">„📱 Bewegung“ einschalten. 🔄 Kreise fahren: iPad/Handy liegt flach (z. B. auf dem Tisch am E-Rolli) und dreht sich mit – eine Runde = alle Töne. Neigen: Handy wie eine Uhr ans Handgelenk. Jeder neue Ton auf der Uhr erklingt.
+      Ohne Bewegung: Töne antippen, Tasten/SoundWhacker 1–9 oder Pfeiltasten ↑ ↓.</p>
+    <p class="tipp" id="uhrTipp">⌚ <b>Musik-Uhr</b> (Waveshare-Uhr mit Bewegungssensor): einmal per Bluetooth koppeln („Musikkompass Uhr“), auf der Uhr „Einmessen“ – dann spielt Arm heben und senken die Töne dieser Skala. Grundton, Skala, Anzahl Töne und Instrument stellst du hier ein. Weniger Töne = jeder Ton hat mehr Platz am Arm. Reaktion: <b>feinfühlig</b> = schon eine kleine Bewegung wechselt den Ton, <b>ruhig</b> = der Ton bleibt, wenn der Arm zittert.</p>
+    <button class="knopf" id="fertig" type="button">✓ Fertig</button>
+  </div>
+</div>
+
+<script src="../backing-tracks/tracks.js?v=6"></script>
+<script>
+(function(){
+'use strict';
+const TONNAME=['C','Cis','D','Es','E','F','Fis','G','As','A','B','H'];
+const SKALEN={
+  durpenta:{n:'Dur-Pentatonik',  s:[0,2,4,7,9]},
+  mollpenta:{n:'Moll-Pentatonik',s:[0,3,5,7,10]},
+  blues:{n:'Blues-Skala (Moll)', s:[0,3,5,6,7,10]},
+  durblues:{n:'Blues-Skala (Dur)',s:[0,2,3,4,7,9]},
+  dur:{n:'Dur-Tonleiter',        s:[0,2,4,5,7,9,11]},
+  moll:{n:'Moll-Tonleiter',      s:[0,2,3,5,7,8,10]},
+  orient:{n:'Orientalisch (phrygisch-dominant)', s:[0,1,4,5,7,8,10]}
+};
+const KLAENGE={marimba:['Marimba',.96],klavier:['Klavier',.84],vibraphon:['Vibraphon',.68],xylophon:['Xylophon',2.18],spieluhr:['Spieluhr',1.12],
+  kalimba:['Kalimba',1.31],steeldrums:['Steeldrums',1.34],epiano:['E-Piano',.4],gitarre:['Gitarre',1.36],koto:['Koto',2.2],
+  overdrive:['Verzerrte Gitarre',.46],wah:['Wah-Wah-Gitarre',.52],floete:['Querflöte',.37],panfloete:['Panflöte',.26],okarina:['Okarina',.19],
+  klarinette:['Klarinette',.24],sopransax:['Sopransaxophon',.31],altsax:['Altsaxophon',.48],tenorsax:['Tenorsaxophon',.5]};
+/* 🎛 Synthesizer – direkt im Browser erzeugt (keine Dateien, klingt auch offline) */
+const SYNTHS={'syn-lead':'Synth-Lead','syn-pluck':'Trance-Pluck','syn-pad':'Synth-Pad (weich)','syn-acid':'Acid-Synth',
+  'syn-8bit':'8-Bit Retro','syn-fm':'FM-Glocke','syn-space':'Space-Synth','syn-orgel':'Synth-Orgel'};
+const FARBEN=['var(--sw1)','var(--sw2)','var(--sw3)','var(--sw4)','var(--sw5)'];
+const SPEICHER='musikkompass-privat';
+let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', richt:1, weit:45, reakt:'mittel', laut:100, btLaut:100, btPassend:1};   // A-Moll-Pentatonik
+try{Object.assign(st,JSON.parse(localStorage.getItem(SPEICHER)||'{}'))}catch(e){}
+if(!(st.v>=3)){ st.modus='dreh'; st.v=3; }
+if(!['fein','mittel','ruhig'].includes(st.reakt)) st.reakt='mittel';
+if(!['dreh','vh','uhr'].includes(st.modus)) st.modus='dreh';   // „Im Kreis schieben“ und „Neigen links/rechts“ wurden entfernt   // neuer Standard: Kreise fahren = drehen (z. B. E-Rolli)
+st.stumm=false;   // beim Öffnen klingt es immer
+const tonGain=()=>st.stumm?0:0.9*Math.pow((+st.laut||0)/100,1.5);
+const sichern=()=>{try{localStorage.setItem(SPEICHER,JSON.stringify(st))}catch(e){}};
+
+/* ---------- Töne der Skala ---------- */
+let TOENE=[];
+function toeneBerechnen(){
+  const s=SKALEN[st.skala].s, basis=55+((st.grund-7+12)%12);   // Grundton zwischen G3 und Fis4
+  TOENE=[]; for(let i=0;i<st.anzahl;i++) TOENE.push(basis+12*Math.floor(i/s.length)+s[i%s.length]);
+}
+const tonName=m=>TONNAME[m%12];
+
+/* ---------- Klang ---------- */
+let ctx=null, haupt=null; const puffer={}; let letzte=null;
+function audio(){
+  if(!ctx){ try{ if(navigator.audioSession) navigator.audioSession.type='ambient'   /* mischt mit GarageBand – dafür muss der Stummschalter aus sein */; }catch(e){}
+    if(/iPhone|iPod/.test(navigator.userAgent)) setTimeout(()=>zeige('🔔 Kein Ton? Am iPhone den Stummschalter ausschalten (kein Orange zu sehen) – dann klingt die App und GarageBand läuft weiter.',7000),400);
+    ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+    const k=ctx.createDynamicsCompressor(); k.threshold.value=-10; k.ratio.value=4; k.connect(ctx.destination);
+    haupt=ctx.createGain(); haupt.gain.value=tonGain(); haupt.connect(k); }
+  if(ctx.state!=='running') ctx.resume();
+  return ctx;
+}
+const BASIS=[54,57,60,63,66,69,72,75,78,81];
+const naechste=m=>BASIS.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a);
+function laden(inst,b){
+  const k=inst+'/'+b; if(puffer[k]) return puffer[k];
+  puffer[k]=fetch('../tischharfe/klaenge/'+inst+'/'+b+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
+    .then(x=>new Promise((ok,nein)=>audio().decodeAudioData(x,ok,nein))).catch(e=>{delete puffer[k]; throw e});
+  return puffer[k];
+}
+function vorladen(){ if(SYNTHS[st.inst]) return; const s=new Set(TOENE.map(naechste)); s.forEach(b=>laden(st.inst,b).catch(()=>{})); }
+function abklingen(){ if(!letzte) return; const t=ctx.currentTime;
+  try{ letzte.g.gain.cancelScheduledValues(t); letzte.g.gain.setValueAtTime(letzte.g.gain.value,t); letzte.g.gain.linearRampToValueAtTime(0,t+.12); letzte.stop(t+.15);}catch(e){} }
+function spiele(m){
+  audio(); if(st.stumm) return; const inst=st.inst;
+  if(SYNTHS[inst]){ abklingen(); letzte=synth(inst,m); return; }
+  const b=naechste(m);
+  laden(inst,b).then(buf=>{
+    const t=ctx.currentTime; abklingen();
+    const q=ctx.createBufferSource(); q.buffer=buf; q.playbackRate.value=Math.pow(2,(m-b)/12);
+    const g=ctx.createGain(), p=KLAENGE[inst][1]; g.gain.setValueAtTime(p,t); g.gain.setValueAtTime(p,t+1.4); g.gain.linearRampToValueAtTime(0,t+2.2);
+    q.connect(g); g.connect(haupt); q.start(t); q.stop(t+2.3); letzte={g,stop:x=>q.stop(x)};
+  }).catch(()=>{});
+}
+// Ein Synth-Ton: Oszillatoren → Filter → Lautstärke-Hüllkurve. Gibt {g, stop} zurück.
+function synth(art,m){
+  const t=ctx.currentTime, f=440*Math.pow(2,(m-69)/12), out=ctx.createGain(), oscs=[];
+  out.connect(haupt); out.gain.setValueAtTime(0,t);
+  const osc=(typ,fr,ziel,cent)=>{ const o=ctx.createOscillator(); o.type=typ; o.frequency.value=fr; if(cent) o.detune.value=cent; o.connect(ziel); o.start(t); oscs.push(o); return o; };
+  const filter=(fr,q)=>{ const b=ctx.createBiquadFilter(); b.type='lowpass'; b.frequency.value=fr; b.Q.value=q||1; b.connect(out); return b; };
+  const huelle=(a,peak,halt,ende)=>{ const g=out.gain; g.linearRampToValueAtTime(peak,t+a); g.setValueAtTime(peak,t+halt); g.exponentialRampToValueAtTime(.0005,t+ende); return ende; };
+  let ende;
+  switch(art){
+    case 'syn-lead': { const lp=filter(2400,6); lp.frequency.setValueAtTime(6000,t); lp.frequency.exponentialRampToValueAtTime(1800,t+.4);
+      const a=osc('sawtooth',f,lp,-7), b=osc('sawtooth',f,lp,7);
+      const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=5.5; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(8,t+.5);
+      lfo.connect(lg); lg.connect(a.detune); lg.connect(b.detune); lfo.start(t); oscs.push(lfo);
+      ende=huelle(.01,.22,1.3,2.1); break; }
+    case 'syn-pluck': { const lp=filter(600,4); lp.frequency.setValueAtTime(9000,t); lp.frequency.exponentialRampToValueAtTime(500,t+.3);
+      [-22,-11,0,11,22].forEach(c=>osc('sawtooth',f,lp,c)); osc('sawtooth',f/2,lp,0);
+      out.gain.linearRampToValueAtTime(.16,t+.004); out.gain.exponentialRampToValueAtTime(.0005,t+.9); ende=.9; break; }
+    case 'syn-pad': { const lp=filter(1300,1); [-12,0,12].forEach(c=>osc('sawtooth',f,lp,c)); osc('sine',f/2,lp,0);
+      ende=huelle(.35,.13,2.2,3.6); break; }
+    case 'syn-acid': { const lp=filter(300,18); lp.frequency.setValueAtTime(4500,t); lp.frequency.exponentialRampToValueAtTime(260,t+.32);
+      osc('sawtooth',f/2,lp,0); out.gain.linearRampToValueAtTime(.3,t+.005); out.gain.setValueAtTime(.3,t+.25); out.gain.exponentialRampToValueAtTime(.0005,t+.8); ende=.8; break; }
+    case 'syn-8bit': { const o=osc('square',f*2,out,0); o.frequency.setValueAtTime(f*2,t); o.frequency.setValueAtTime(f,t+.05);
+      out.gain.linearRampToValueAtTime(.32,t+.003); out.gain.setValueAtTime(.32,t+.25); out.gain.exponentialRampToValueAtTime(.0005,t+.55); ende=.55; break; }
+    case 'syn-fm': { const tr=osc('sine',f,out,0), mod=ctx.createOscillator(), mg=ctx.createGain(); mod.frequency.value=f*3.5;
+      mg.gain.setValueAtTime(f*2.2,t); mg.gain.exponentialRampToValueAtTime(1,t+1.6); mod.connect(mg); mg.connect(tr.frequency); mod.start(t); oscs.push(mod);
+      out.gain.linearRampToValueAtTime(.55,t+.003); out.gain.exponentialRampToValueAtTime(.0005,t+2.6); ende=2.6; break; }
+    case 'syn-space': { const lp=filter(1800,8); const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=3; lg.gain.value=900;
+      lfo.connect(lg); lg.connect(lp.frequency); lfo.start(t); oscs.push(lfo);
+      osc('sawtooth',f,lp,-5); osc('square',f*1.005,lp,0); osc('sine',f*2,lp,0);
+      const d=ctx.createDelay(); d.delayTime.value=.28; const fb=ctx.createGain(); fb.gain.value=.35; out.connect(d); d.connect(fb); fb.connect(d); d.connect(haupt);
+      ende=huelle(.06,.14,1.4,2.6); break; }
+    case 'syn-orgel': { [[1,.5],[2,.3],[3,.18],[4,.1]].forEach(([h,v])=>{ const g=ctx.createGain(); g.gain.value=v; g.connect(out); osc('sine',f*h,g,0); });
+      const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=6.5; lg.gain.value=.05; lfo.connect(lg); lg.connect(out.gain); lfo.start(t); oscs.push(lfo);
+      ende=huelle(.02,.3,1.3,1.9); break; }
+  }
+  oscs.forEach(o=>o.stop(t+ende+.05));
+  return {g:out, stop:x=>oscs.forEach(o=>{try{o.stop(x)}catch(e){}})};
+}
+/* ---------- Uhr zeichnen ---------- */
+const uhr=document.getElementById('uhr'), NS='http://www.w3.org/2000/svg';
+const el=(n,a)=>{const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e};
+const pt=(w,r)=>[Math.sin(w*Math.PI/180)*r, -Math.cos(w*Math.PI/180)*r];   // 0° = oben, im Uhrzeigersinn
+let A0=0, A1=360; const R1=238, R0=150;    // rund (Kreise/Drehen) oder Bogen unten links → oben → unten rechts (Neigen)
+const rund=()=>st.modus==='dreh';
+let segs=[], zeiger, gTon, gSkala, gZeit, aktiv=-1;
+function zeichnen(){
+  uhr.innerHTML=''; if(rund()){A0=0;A1=360;}else{A0=-135;A1=135;}
+  uhr.appendChild(el('circle',{r:252,fill:'#1f2747',stroke:'#fff','stroke-width':8}));
+  // Minutenstriche wie bei einer Uhr
+  for(let i=0;i<60;i++){ const [x1,y1]=pt(i*6,140),[x2,y2]=pt(i*6,i%5?132:122);
+    uhr.appendChild(el('line',{x1,y1,x2,y2,stroke:'#c9d1f0','stroke-width':i%5?2:4,opacity:.5})); }
+  const n=TOENE.length, w=(A1-A0)/n; segs=[];
+  TOENE.forEach((m,i)=>{
+    const a=A0+i*w, b=a+w, [x1,y1]=pt(a,R1),[x2,y2]=pt(b,R1),[x3,y3]=pt(b,R0),[x4,y4]=pt(a,R0), gr=w>180?1:0;
+    const g=el('g',{class:'seg',tabindex:'0',role:'button','aria-label':'Ton '+(i+1)+': '+tonName(m)}); g.dataset.i=i;
+    const p=el('path',{d:`M${x1} ${y1} A${R1} ${R1} 0 ${gr} 1 ${x2} ${y2} L${x3} ${y3} A${R0} ${R0} 0 ${gr} 0 ${x4} ${y4} Z`}); p.style.fill=FARBEN[i%5];
+    const [tx,ty]=pt(a+w/2,(R0+R1)/2), t=el('text',{x:tx,y:ty,'font-size':n>12?24:30}); t.textContent=tonName(m);
+    g.append(p,t); uhr.appendChild(g); segs.push(g);
+  });
+  gTon=el('text',{x:0,y:-14,class:'gross','font-size':96}); gTon.textContent='♪';
+  gSkala=el('text',{x:0,y:66,class:'klein','font-size':22}); gSkala.textContent=TONNAME[st.grund]+' · '+SKALEN[st.skala].n;
+  gZeit=el('text',{x:0,y:200,class:'klein','font-size':26});
+  zeiger=el('g',{id:'zeiger'});
+  // Zeiger nur am Rand (die Mitte bleibt frei für den Tonnamen)
+  zeiger.append(el('line',{x1:0,y1:-104,x2:0,y2:-R0+18,stroke:'#fff','stroke-width':8,'stroke-linecap':'round'}),
+                el('path',{d:`M-14 ${-R0+22} L0 ${-R0+2} L14 ${-R0+22} Z`,fill:'#fff'}));
+  if(rund()) gZeit.setAttribute('y',112);
+  uhr.append(zeiger,gTon,gSkala,gZeit);
+  zeigerAuf(aktiv>=0?aktiv+.5:(rund()?.5:n/2));
+  uhrzeit();
+}
+function zeigerAuf(pos){ const n=TOENE.length; if(!rund()) pos=Math.max(0,Math.min(n,pos));
+  zeiger.style.transition=rund()?'none':''; zeiger.setAttribute('transform',`rotate(${A0+(A1-A0)*pos/n})`); }
+function uhrzeit(){ if(gZeit){ const d=new Date(); gZeit.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); } }
+setInterval(uhrzeit,10000);
+
+function spieleIndex(i,ohneZeiger){
+  if(i<0||i>=TOENE.length) return;
+  aktiv=i; spiele(TOENE[i]); gTon.textContent=tonName(TOENE[i]);
+  if(!ohneZeiger) zeigerAuf(i+.5);
+  const g=segs[i]; g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit');
+  clearTimeout(g._t); g._t=setTimeout(()=>g.classList.remove('hit'),160);
+}
+
+// Antippen / über die Töne streichen
+const finger=new Map();
+function segAn(x,y){ const e=document.elementFromPoint(x,y); const g=e&&e.closest&&e.closest('.seg'); return g?+g.dataset.i:-1; }
+uhr.addEventListener('pointerdown',e=>{ e.preventDefault(); const i=segAn(e.clientX,e.clientY); finger.set(e.pointerId,i); if(i>=0) spieleIndex(i); });
+uhr.addEventListener('pointermove',e=>{ if(!finger.has(e.pointerId)) return; const i=segAn(e.clientX,e.clientY);
+  if(i!==finger.get(e.pointerId)){ finger.set(e.pointerId,i); if(i>=0) spieleIndex(i); } });
+['pointerup','pointercancel','pointerleave'].forEach(t=>uhr.addEventListener(t,e=>finger.delete(e.pointerId)));
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
+
+// Tasten: 1–9 (SoundWhacker 1–5), Pfeile ↑ ↓ eine Stufe
+const gedrueckt=new Set();
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('ende').hidden) return;   // beendet: SW/Tasten spielen nicht
+  if(!einst.hidden){ if(e.key==='Escape') zu(); return; }
+  if(!btFenster.hidden && e.key==='Escape'){ btZu(); return; }
+  // ⌚ Musik-Uhr: Buchstaben a–z = Armhöhe (a = unten, z = oben). e.code, damit y/z bei deutscher Tastatur stimmen.
+  if(/^Key[A-Z]$/.test(e.code) && !e.metaKey && !e.ctrlKey && !e.altKey){ e.preventDefault(); uhrTaste(e.code.charCodeAt(3)-65); return; }
+  let i=-1;
+  if(/^[1-9]$/.test(e.key)) i=+e.key-1;
+  else if(e.key==='ArrowUp'||e.key==='ArrowRight') i=Math.min(TOENE.length-1,(aktiv<0?Math.floor(TOENE.length/2)-1:aktiv)+1);
+  else if(e.key==='ArrowDown'||e.key==='ArrowLeft') i=Math.max(0,(aktiv<0?Math.floor(TOENE.length/2):aktiv)-1);
+  else if((e.key===' '||e.key==='Enter') && e.target.classList && e.target.classList.contains('seg')) i=+e.target.dataset.i;
+  if(i<0) return;
+  e.preventDefault(); if(/^[1-9 ]$|Enter/.test(e.key)){ if(gedrueckt.has(e.code)) return; gedrueckt.add(e.code); }
+  spieleIndex(i);
+});
+document.addEventListener('keyup',e=>gedrueckt.delete(e.code));
+const UHR_STUFEN=26;
+function uhrTaste(k){
+  audio();
+  if(st.modus!=='uhr'){   // Uhr meldet sich → von selbst auf „Musik-Uhr“ umschalten
+    st.modus='uhr'; sichern(); bewAn=false; mitte=null; aktiv=-1; wachHalten(false); bewZeigen(); zeichnen();
+    zeige('⌚ Musik-Uhr erkannt – Arm heben und senken!',3000);
+  }
+  zuFeld((Math.max(0,Math.min(UHR_STUFEN-1,k))+.5)/UHR_STUFEN*TOENE.length);
+}
+document.addEventListener('pointerdown',()=>audio(),{once:true});
+
+/* ---------- Bewegung (Bewegungssensor) ----------
+   🔄 Kreise fahren / Drehen: flach liegend (Gyro, alpha) · ↕ Neigen vorne/hinten: Winkelbereich ± „Wie weit“. Die Uhr ist in so viele Felder geteilt, wie die Skala Töne hat;
+   kommt der Zeiger in ein neues Feld, erklingt dessen Ton. */
+const hinweis=document.getElementById('hinweis');
+function zeige(t,ms){ hinweis.textContent=t; hinweis.hidden=false; clearTimeout(zeige._t); zeige._t=setTimeout(()=>hinweis.hidden=true,ms||2500); }
+const bewKnopf=document.getElementById('bewKnopf'), mitteKnopf=document.getElementById('mitteKnopf');
+let bewAn=false, mitte=null, roh=null, bekommen=false, wachLock=null;
+// neuer Ton erst, wenn der Zeiger deutlich im neuen Feld ist (kein Flattern an der Grenze)
+// Reaktion der Musik-Uhr: [Schwelle, Wartezeit ms]. Schwelle = wie weit (in Ton-Feldern ab Mitte
+// des aktuellen Tons) der Arm sein muss, bis der neue Ton kommt (0,5 = genau an der Grenze).
+// „ruhig“ wartet zusätzlich kurz, ob der Arm dort bleibt – gegen Zittern.
+const REAKT={fein:[.52,0], mittel:[.65,0], ruhig:[.9,180]};
+let wartTon=null, letztPos=0;
+function zuFeld(pos){
+  const n=TOENE.length;
+  if(rund()) pos=((pos%n)+n)%n;
+  zeigerAuf(pos); letztPos=pos;
+  const k=Math.max(0,Math.min(n-1,Math.floor(pos)));
+  if(aktiv<0){ aktiv=k; gTon.textContent=tonName(TOENE[k]); return; }   // erster Wert: nur merken
+  const [schw,ms]=st.modus==='uhr'?(REAKT[st.reakt]||REAKT.mittel):[.65,0];
+  const weit=p=>{ let d=p-(aktiv+0.5); if(rund()){ d=((d%n)+n)%n; if(d>n/2) d-=n; } return Math.abs(d)>schw || (!rund()&&(p<=0||p>=n)); };
+  if(k===aktiv || !weit(pos)){ clearTimeout(wartTon); wartTon=null; return; }
+  if(!ms) return spieleIndex(k,true);
+  if(!wartTon) wartTon=setTimeout(()=>{   // nach der Wartezeit: gilt die neueste Armhöhe
+    wartTon=null;
+    const k2=Math.max(0,Math.min(TOENE.length-1,Math.floor(letztPos)));
+    if(k2!==aktiv && weit(letztPos)) spieleIndex(k2,true);
+  },ms);
+}
+function aufOrientierung(e){
+  if(e.beta==null||e.gamma==null||st.modus==='uhr') return;
+  bekommen=true; roh=[e.beta,e.gamma,e.alpha];
+  if(!bewAn) return;
+  if(!mitte){ mitte=roh.slice(); }
+  const n=TOENE.length;
+  if(st.modus==='dreh'){   // flach liegend drehen: alpha (Kompass-Richtung, kommt vom Gyrosensor)
+    if(e.alpha==null||mitte[2]==null) return;
+    let r=(mitte[2]-e.alpha)*st.richt;          // im Uhrzeigersinn = positiv
+    return zuFeld(0.5+r/360*n);
+  }
+  // Neigen: vorne/hinten = beta (vorne → beta wird kleiner), links/rechts = gamma
+  let d = -(roh[0]-mitte[0]);
+  if(d>180) d-=360; if(d<-180) d+=360;
+  d*=st.richt;
+  zuFeld((d+st.weit)/(2*st.weit)*n);
+}
+window.addEventListener('deviceorientation',aufOrientierung);
+async function wachHalten(an){
+  try{ if(an && 'wakeLock' in navigator){ wachLock=await navigator.wakeLock.request('screen'); }
+       else if(!an && wachLock){ wachLock.release(); wachLock=null; } }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{ if(bewAn && document.visibilityState==='visible') wachHalten(true); });
+function bewZeigen(){ bewKnopf.textContent='📱 Bewegung: '+(bewAn?'an':'aus'); bewKnopf.classList.toggle('an',bewAn);
+  bewKnopf.setAttribute('aria-pressed',bewAn); mitteKnopf.hidden=!bewAn; bewKnopf.hidden=st.modus==='uhr'; }
+async function bewegungEin(){
+  audio();
+  const DOE=window.DeviceOrientationEvent;
+  if(!DOE){ zeige('Dieses Gerät hat keinen Bewegungssensor.'); return; }
+  if(typeof DOE.requestPermission==='function'){
+    try{ if(await DOE.requestPermission()!=='granted'){ zeige('Bewegung nicht erlaubt. Safari ganz schließen, neu öffnen und „Erlauben“ tippen.',4500); return; } }
+    catch(e){ zeige('Bewegung konnte nicht eingeschaltet werden.',3500); return; }
+  }
+  bewAn=true; mitte=null; aktiv=-1; bewZeigen(); wachHalten(true);
+  zeige({dreh:'Flach hinlegen und Kreise fahren oder drehen!'}[st.modus]||'Hand ruhig halten – das ist jetzt die Mitte. Dann neigen!',3000);
+  setTimeout(()=>{ if(bewAn && !bekommen){ bewAn=false; bewZeigen(); wachHalten(false); zeige('Kein Bewegungssensor gefunden (geht am iPhone/iPad).',4000); } },1500);
+}
+// App schließen: Bewegung aus, Ton aus, Bildschirm darf aus. Echtes Schließen erlaubt der Browser nur bei selbst geöffneten Fenstern.
+document.getElementById('endeKnopf').addEventListener('click',()=>{
+  bewAn=false; bewZeigen(); wachHalten(false); try{ abklingen(); }catch(e){} btStopp();
+  if(ctx) ctx.suspend().catch(()=>{});
+  try{ window.close(); }catch(e){}
+  document.getElementById('ende').hidden=false; document.getElementById('weiterKnopf').focus();
+});
+document.getElementById('weiterKnopf').addEventListener('click',()=>{ document.getElementById('ende').hidden=true; audio(); });
+bewKnopf.addEventListener('click',()=>{ if(bewAn){ bewAn=false; bewZeigen(); wachHalten(false); } else bewegungEin(); });
+mitteKnopf.addEventListener('click',()=>{ mitte=roh?roh.slice():null; aktiv=-1; zeige('Neue Mitte gesetzt.',1500); });
+
+/* ---------- Einstellungen ---------- */
+const einst=document.getElementById('einst');
+const W={grund:'wGrund',skala:'wSkala',anzahl:'wAnzahl',inst:'wInst',modus:'wModus',richt:'wRicht',weit:'wWeit',reakt:'wReakt'};
+for(const k in W) W[k]=document.getElementById(W[k]);
+TONNAME.forEach((n,i)=>W.grund.add(new Option(n,i)));
+for(const k in SKALEN) W.skala.add(new Option(SKALEN[k].n,k));
+for(let i=5;i<=15;i++) W.anzahl.add(new Option(i+' Töne',i));
+{ const g1=document.createElement('optgroup'); g1.label='🎹 Instrumente'; for(const k in KLAENGE) g1.appendChild(new Option(KLAENGE[k][0],k));
+  const g2=document.createElement('optgroup'); g2.label='🎛 Synthesizer'; for(const k in SYNTHS) g2.appendChild(new Option(SYNTHS[k],k));
+  W.inst.append(g1,g2); }
+const ZAHL=['grund','anzahl','richt','weit'];
+for(const k in W) W[k].addEventListener('change',()=>{
+  st[k]=ZAHL.includes(k)?+W[k].value:W[k].value; sichern(); neu();
+  if(['grund','skala','anzahl','inst'].includes(k)) spieleIndex(0);
+  if(['modus','richt','weit'].includes(k)){ mitte=null; aktiv=-1; if(st.modus==='uhr'&&bewAn){ bewAn=false; wachHalten(false); } zeilenZeigen(); bewZeigen(); }
+});
+function zeilenZeigen(){
+  const r=rund(), u=st.modus==='uhr';
+  document.getElementById('zWeit').hidden=r||u;
+  document.getElementById('zRicht').hidden=u;
+  document.getElementById('zReakt').hidden=!u;
+  document.getElementById('uhrTipp').hidden=!u; document.getElementById('handyTipp').hidden=u;
+  W.richt.options[0].text=r?'im Uhrzeigersinn':'vorne';
+  W.richt.options[1].text=r?'gegen den Uhrzeigersinn':'hinten';
+}
+function auf(){ for(const k in W) W[k].value=st[k]; zeilenZeigen(); einst.hidden=false; document.getElementById('fertig').focus(); }
+function zu(){ einst.hidden=true; document.getElementById('einstKnopf').focus(); }
+document.getElementById('einstKnopf').addEventListener('click',auf);
+document.getElementById('fertig').addEventListener('click',zu);
+einst.addEventListener('pointerdown',e=>{ if(e.target===einst) zu(); });
+
+/* ---------- 🔇 Ton aus + Lautstärke ---------- */
+const tonKnopf=document.getElementById('tonKnopf'), lautR=document.getElementById('laut');
+function tonZeigen(){ tonKnopf.textContent=st.stumm?'🔊 Ton an':'🔇 Ton aus'; tonKnopf.classList.toggle('aus',st.stumm); tonKnopf.setAttribute('aria-pressed',st.stumm);
+  lautR.value=st.laut; lautR.setAttribute('aria-valuetext',st.laut+' Prozent');
+  if(haupt){ const t=ctx.currentTime; haupt.gain.cancelScheduledValues(t); haupt.gain.setTargetAtTime(tonGain(),t,.02); } }
+tonKnopf.addEventListener('click',()=>{ st.stumm=!st.stumm; if(st.stumm&&ctx) abklingen(); tonZeigen(); });
+lautR.addEventListener('input',()=>{ st.laut=+lautR.value; if(st.stumm){ st.stumm=false; } tonZeigen(); sichern(); });
+lautR.addEventListener('change',()=>lautR.blur());   // sonst ändern Pfeiltasten/SW den Regler
+
+/* ---------- 🥁 Backing-Tracks (Liste aus /backing-tracks/tracks.js, eigene Mixe aus dem Mischpult per IndexedDB) ---------- */
+const PASSEND={'orient-c-96':[0,'orient'],'blues-a-moll-88':[9,'mollpenta'],'ballade-g-dur-76':[7,'durpenta'],'pop-rock-c-dur-70':[0,'durpenta'],
+  'latin-g-dur-108':[7,'durpenta'],'g-dur-100':[7,'durpenta'],'c-dur-90':[0,'durpenta']};
+const BTL=typeof TRACKS!=='undefined'?TRACKS:[];
+const btFenster=document.getElementById('btFenster'), btKnopf=document.getElementById('btKnopf');
+let bt=null;   // {el, quelle, g, key, titel, url}
+function mixDB(){ return new Promise((ok,no)=>{ const r=indexedDB.open('backing-mixe',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('mixe',{keyPath:'id'}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }); }
+async function mixe(){ try{ const db=await mixDB(); return await new Promise(ok=>{ const q=db.transaction('mixe').objectStore('mixe').getAll(); q.onsuccess=()=>ok(q.result.sort((a,b)=>b.datum-a.datum)); q.onerror=()=>ok([]); }); }catch(e){ return []; } }
+async function mixWeg(id){ const db=await mixDB(); await new Promise(ok=>{ const t=db.transaction('mixe','readwrite'); t.objectStore('mixe').delete(id); t.oncomplete=ok; t.onerror=ok; }); }
+const btGain=()=>Math.pow((+st.btLaut||0)/100,1.5);
+function btStopp(){ if(!bt) return; try{ bt.el.pause(); }catch(e){} if(bt.url) URL.revokeObjectURL(bt.url); bt=null; btZeigen(); }
+function btStart(key,titel,src,trackId){
+  audio(); btStopp();
+  const el=new Audio(); el.loop=true; el.preload='auto'; el.setAttribute('playsinline','');
+  let url=null; if(src instanceof Blob){ url=URL.createObjectURL(src); el.src=url; } else el.src=src;
+  const g=ctx.createGain(); g.gain.value=btGain(); g.connect(ctx.destination);   // am Kompressor vorbei
+  try{ ctx.createMediaElementSource(el).connect(g); }catch(e){}
+  bt={el,g,key,titel,url};
+  if(+st.btPassend && PASSEND[trackId]){ const [gr,sk]=PASSEND[trackId]; if(st.grund!==gr||st.skala!==sk){ st.grund=gr; st.skala=sk; sichern(); neu(); zeige('Skala passend eingestellt: '+TONNAME[gr]+' '+SKALEN[sk].n,3000); } }
+  el.play().catch(()=>{ zeige('Backing-Track startet nicht – bitte nochmal tippen.',3000); btStopp(); });
+  el.addEventListener('error',()=>{ if(bt&&bt.el===el){ zeige('Backing-Track konnte nicht geladen werden (Internet?).',3500); btStopp(); } });
+  btZeigen();
+}
+function btZeigen(){
+  btKnopf.textContent=bt?'■ Backing-Track':'🥁 Backing-Track'; btKnopf.classList.toggle('an',!!bt);
+  btKnopf.setAttribute('aria-label',bt?'Backing-Track stoppen: '+bt.titel:'Backing-Track auswählen');
+  document.getElementById('btStopp').hidden=!bt;
+  btFenster.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('an',!!bt&&b.dataset.k===bt.key));
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let MIXE=[];
+async function btListe(){
+  document.getElementById('btListe').innerHTML=BTL.map(t=>`<div class="btZeile"><button class="knopf" type="button" data-k="t:${t.id}">▶ ${esc(t.titel)}<small>${esc(t.skala||'')}</small></button></div>`).join('')||'<p class="tipp">Liste nicht geladen (Internet?).</p>';
+  MIXE=await mixe();
+  document.getElementById('btMixe').innerHTML=MIXE.length?MIXE.map(m=>`<div class="btZeile"><button class="knopf" type="button" data-k="m:${esc(m.id)}">▶ ${esc(m.titel)}<small>${new Date(m.datum).toLocaleDateString('de-DE')} · ${esc(m.info||'')}</small></button><button class="knopf weg" type="button" data-weg="${esc(m.id)}" aria-label="Mix löschen: ${esc(m.titel)}">🗑</button></div>`).join('')
+    :'<p class="tipp">Noch keine eigenen Mixe.</p>';
+  btZeigen();
+}
+btFenster.addEventListener('click',async e=>{
+  const w=e.target.closest('[data-weg]');
+  if(w){ const m=MIXE.find(x=>x.id===w.dataset.weg); if(m&&confirm('Mix „'+m.titel+'“ löschen?')){ if(bt&&bt.key==='m:'+m.id) btStopp(); await mixWeg(m.id); btListe(); } return; }
+  const b=e.target.closest('[data-k]'); if(!b) return;
+  if(bt&&bt.key===b.dataset.k){ btStopp(); return; }
+  const [art,id]=[b.dataset.k.slice(0,1),b.dataset.k.slice(2)];
+  if(art==='t'){ const t=BTL.find(x=>x.id===id); if(t) btStart(b.dataset.k,t.titel,'../backing-tracks/'+t.datei,t.id); }
+  else { const m=MIXE.find(x=>x.id===id); if(m) btStart(b.dataset.k,m.titel,m.blob,m.track); }
+});
+const btLautR=document.getElementById('btLaut'), btPassR=document.getElementById('btPassend');
+btLautR.addEventListener('input',()=>{ st.btLaut=+btLautR.value; if(bt) bt.g.gain.setTargetAtTime(btGain(),ctx.currentTime,.02); sichern(); });
+btPassR.addEventListener('change',()=>{ st.btPassend=+btPassR.value; sichern(); });
+document.getElementById('btStopp').addEventListener('click',btStopp);
+function btAuf(){ btLautR.value=st.btLaut; btPassR.value=st.btPassend; btListe(); btFenster.hidden=false; document.getElementById('btFertig').focus(); }
+function btZu(){ btFenster.hidden=true; btKnopf.focus(); }
+btKnopf.addEventListener('click',()=>{ if(bt) btStopp(); else btAuf(); });
+document.getElementById('btFertig').addEventListener('click',btZu);
+btFenster.addEventListener('pointerdown',e=>{ if(e.target===btFenster) btZu(); });
+if(new URLSearchParams(location.search).has('mix')) setTimeout(btAuf,300);   // kommt vom Mischpult
+
+function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
+neu(); bewZeigen(); tonZeigen();
+if(location.search.includes('test')) window.__MK={st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
+})();
+</script>
+</body>
+</html>

@@ -43,7 +43,7 @@ TRACKS.forEach(t=>{
   <div class="reihe"><button class="play" type="button">▶ Abspielen</button><button class="vorne" type="button">↺ Von vorne</button><a class="btn misch" href="mischpult/?t=${t.id}">🎚 Selbst abmischen</a><button class="loop" type="button" aria-pressed="false">🔁 Wiederholen: aus</button><a class="btn" href="${t.datei}" download="${dateiname(`Backing Track ${t.titel} ${t.bpm} bpm.mp3`)}">⬇ MP3</a></div>
   <p class="meld" role="status"></p><h3>Springen zu</h3><div class="reihe teile">${starts.map(([n,s])=>`<button type="button" data-s="${s}">${n}</button>`).join('')}</div>`;
   document.getElementById('liste').append(el);
-  const q=s=>el.querySelector(s), au=new Audio(); au.preload='metadata'; au.src=t.datei; alle.push(au);
+  const q=s=>el.querySelector(s), au=new Audio(); au.preload='metadata'; au.src=t.datei+'?v=2'; alle.push(au);
   const r=q('input'), play=q('.play'); let zieht=false;
   const zeige=()=>{const s=au.currentTime; if(!zieht)r.value=s; q('.ist').textContent=min(zieht?r.value:s);
     let i=-1; while(i+1<plan.length&&plan[i+1].t<=s+.03)i++;

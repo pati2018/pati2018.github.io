@@ -53,13 +53,14 @@ h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px
  <div class="reihe"><button class="speichern" id="speichern" type="button" disabled>💾 Meinen Mix als MP3 speichern</button><button id="original" type="button">↺ Regler wie im Original</button></div>
  <div class="balken" id="sichB" hidden><i></i></div>
  <p class="meld" id="sMeld" role="status"></p>
- <div class="reihe" id="fertig" style="margin-top:12px" hidden><a class="btn play" id="laden">⬇ MP3 herunterladen</a><button id="teilen" type="button" hidden>📤 Teilen / In Dateien sichern</button></div>
+ <div class="reihe" id="fertig" style="margin-top:12px" hidden><a class="btn play" id="laden">⬇ MP3 herunterladen</a><button id="teilen" type="button" hidden>📤 Teilen / In Dateien sichern</button><button id="kompass" type="button">🧭 In den Musikkompass Plus übertragen</button></div>
+ <p class="meld" id="kMeld" role="status"></p>
 </div>
 <div class="kasten"><h2>Springen zu</h2><div class="reihe teile" id="teile"></div></div>
 </main>
 <script src="../tracks.js?v=7"></script>
 <script>
-const $=i=>document.getElementById(i),V='?v=1';
+const $=i=>document.getElementById(i),V='?v=2';
 const T=TRACKS.find(t=>t.id===new URLSearchParams(location.search).get('t'))||TRACKS[0],{plan,starts}=planen(T);
 const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 document.title='Mischpult – '+T.titel;
@@ -79,7 +80,7 @@ function regler(){const g=gains();Z.forEach((z,j)=>{const e=zug[j],r=e.querySele
   e.querySelector('.stumm').setAttribute('aria-pressed',z.stumm);e.querySelector('.solo').setAttribute('aria-pressed',z.solo);e.classList.toggle('leise',!g[j])});
   if(knoten)knoten.port.postMessage({t:'g',g});
   alles[T.id]=Object.fromEntries(Z.map(z=>[z.k,{v:z.v,stumm:z.stumm}]));try{localStorage.setItem(KEY,JSON.stringify(alles))}catch(e){}
-  if(!sichert){$('fertig').hidden=true;$('sMeld').textContent=''}}
+  if(!sichert){$('fertig').hidden=true;$('sMeld').textContent='';$('kMeld').textContent=''}}
 let sichert=false;
 zug.forEach((e,j)=>{const z=Z[j];e.querySelector('input').oninput=x=>{z.v=+x.target.value;regler()};
   e.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{z.v=Math.max(0,Math.min(150,z.v+ +b.dataset.d));regler()});
@@ -137,7 +138,17 @@ $('speichern').onclick=async()=>{if(!bereit||sichert)return;
     const name=dateiname(`Backing Track ${T.titel} - mein Mix.mp3`),datei=new File([e.blob],name,{type:'audio/mpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(datei);
     $('laden').href=url;$('laden').download=name;const kann=navigator.canShare&&navigator.canShare({files:[datei]});$('teilen').hidden=!kann;
     $('teilen').onclick=()=>navigator.share({files:[datei],title:name}).catch(()=>{});
+    $('kMeld').textContent='';$('kompass').disabled=false;$('kompass').onclick=()=>inKompass(e.blob);
     ende();$('fertig').hidden=false;$('sMeld').textContent=`✓ Dein Mix ist fertig (${(e.blob.size/1e6).toFixed(1).replace('.',',')} MB).`;$('laden').focus();
   }catch(f){console.error(f);warteSpuren=null;ende();bereit=false;frei(false);$('play').textContent='Bitte Seite neu laden';$('sMeld').textContent='Das Speichern hat nicht geklappt. Bitte die Seite neu laden und noch einmal versuchen – deine Regler bleiben erhalten.'}};
+// ===== 🧭 In den Musikkompass: Mix im Browser speichern (IndexedDB „backing-mixe“, gleiche Seite pati2018.github.io) =====
+function mixDB(){return new Promise((ok,no)=>{const r=indexedDB.open('backing-mixe',1);r.onupgradeneeded=()=>r.result.createObjectStore('mixe',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function inKompass(blob){$('kompass').disabled=true;
+  try{const db=await mixDB(),alle=await new Promise(ok=>{const q=db.transaction('mixe').objectStore('mixe').getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>ok([])});
+    const n=alle.filter(m=>m.track===T.id).length+1,an=Z.filter((z,j)=>gains()[j]>0).map(z=>SPUREN[z.k][0]);
+    const m={id:T.id+'-'+Date.now(),track:T.id,titel:T.titel+' – mein Mix'+(n>1?' '+n:''),info:an.join(', '),datum:Date.now(),blob};
+    await new Promise((ok,no)=>{const t=db.transaction('mixe','readwrite');t.objectStore('mixe').put(m);t.oncomplete=ok;t.onerror=()=>no(t.error)});
+    $('kMeld').innerHTML=`✓ Übertragen als „${m.titel}“. <a href="/musikkompass-privat/?mix">🧭 Musikkompass Plus öffnen</a> → „🥁 Backing-Track“ → Meine Mixe.`;
+  }catch(f){console.error(f);$('kompass').disabled=false;$('kMeld').textContent='Das Übertragen hat nicht geklappt (Speicher voll oder privates Surfen?). Lade die MP3 herunter.'}}
 regler();zeige();$('play').textContent='Spuren werden geladen …';laden();
 </script></body></html>

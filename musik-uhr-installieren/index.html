@@ -111,6 +111,10 @@
         <div><b>🎵 SoundWhacker Selbstbau (ESP32-C3)</b><span>Die Tastatur-Software für den echten SoundWhacker: jeder SW ist eine eigene Bluetooth-Tastatur (SW 1 = Taste 1 …), Farb-LED, nach 30 min von selbst aus. Für den ESP32-C3 im Rohr. Nach dem Aufspielen gilt immer: <b>Farbe der Nummer</b> (SW 1 rot, 2 lila, 3 gelb, 4 grün, 5 blau) und <b>Body-Touch</b>.</span>
           <span class="swtNr">Nummer: <select id="swtNr" aria-label="Nummer des SoundWhackers"><option value="1">SW 1</option><option value="2">SW 2</option><option value="3">SW 3</option><option value="4">SW 4</option><option value="5">SW 5</option></select></span>
           <span class="klein" id="v-swt"></span></div></label>
+      <label id="mbWahl" hidden><input type="radio" name="prog" value="mbv1">
+        <div><b>🔲 SoundWhacker für den alten BBC micro:bit</b><span>Für den alten micro:bit (V1, V1.3, V1.5 – nicht V2): jeder micro:bit ist eine eigene Bluetooth-Tastatur wie der SoundWhacker Selbstbau. Body-Touch an Anschluss 0 (andere Hand an GND), Rot/Grün-LED an Anschluss 1 und 2, Nummer auf der LED-Anzeige. Noch nicht an einem echten micro:bit getestet.</span>
+          <span class="swtNr">Nummer: <select id="mbNr" aria-label="Nummer des SoundWhackers (micro:bit)"><option value="1">SW 1</option><option value="2">SW 2</option><option value="3">SW 3</option><option value="4">SW 4</option><option value="5">SW 5</option></select></span>
+          <span class="klein" id="v-mbv1"></span></div></label>
       <label><input type="radio" name="prog" value="maus">
         <div><b>🖱 Uhr-Maus</b><span>Das Display ist ein Touchpad: mit dem Finger streichen = Mauszeiger, kurz tippen = Klick, rechts scrollen. Dazu große Digitaluhr mit Datum und Wecker.</span><span class="klein" id="v-maus"></span></div></label>
     </div>
@@ -118,7 +122,13 @@
 
   <section class="karte nachCode">
     <h2>2. So geht es</h2>
-    <ol class="schritte">
+    <ol class="schritte" id="mbSchritte" hidden>
+      <li>Unten auf den gelben Knopf <b>„⬇ … herunterladen“</b> klicken. Die Datei <b>„SW<span class="mbNrT">1</span>-microbit-v1.hex“</b> landet im Ordner „Downloads“.</li>
+      <li>Den micro:bit mit einem <b>USB-Kabel</b> (Datenkabel) an den PC oder Mac anschließen. Es erscheint ein Laufwerk <b>„MICROBIT“</b> – wie ein USB-Stick.</li>
+      <li>Die Datei mit der Maus auf das Laufwerk <b>MICROBIT</b> ziehen.</li>
+      <li>Die gelbe Lampe hinten blinkt etwa 20 Sekunden. Danach startet der micro:bit von selbst und zeigt die Nummer <b class="mbNrT">1</b>.</li>
+    </ol>
+    <ol class="schritte" id="espSchritte">
       <li>Die Uhr mit einem <b>USB-C-Kabel</b> an den PC anschließen. Das Kabel muss Daten übertragen – nicht jedes Ladekabel kann das.</li>
       <li>Ist die <b>Arduino IDE</b> offen? Dann den seriellen Monitor schließen (oder Arduino ganz beenden).</li>
       <li>Unten auf den gelben Knopf <b>„… aufspielen“</b> klicken.</li>
@@ -197,6 +207,14 @@
       <li><b>🎹 Als MIDI nutzen</b> (GarageBand, Keyboard wie BS-16i): Der SoundWhacker bleibt eine Bluetooth-Tastatur – das MIDI macht die App. Am iPad in der App <b>„Web MIDI Browser“</b> die <a href="/whacker-band/">SoundWhacker Band</a> oder <a href="/soundwhacker-looper/SoundWhacker_Spielen.html">Smart Control</a> öffnen → <b>„🎹 MIDI“</b> → An → Ziel wählen (z. B. „GarageBand – virtueller Eingang“). Kanal: alle auf Kanal 1 oder jeder SW eigener Kanal (SW 1 = Kanal 1 … SW 5 = Kanal 5).</li>
       <li><b>Rote LED oben:</b> leuchtet dauerhaft, solange er mit Bluetooth verbunden ist – aus = nicht verbunden (oder ausgeschaltet). Nach 30 Minuten ohne Berührung schläft er, antippen weckt ihn.</li>
     </ol>
+    <ol class="schritte" data-prog="mbv1" hidden>
+      <li>Nach dem Ziehen auf MICROBIT blinkt die gelbe Lampe hinten, dann startet er neu. Die Nummer <b class="mbNrT">1</b> blinkt = noch nicht verbunden.</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „SoundWhacker <span class="mbNrT">1</span>“</b> koppeln. Verbunden = die Nummer leuchtet fest.</li>
+      <li><b>Body-Touch:</b> eine Hand an <b>Anschluss 0</b>, die andere an <b>GND</b> – solange beide berührt werden, spielt er (alle 25 LEDs an). Eine App öffnen, z. B. die <a href="/whacker-band/">SoundWhacker Band</a>.</li>
+      <li><b>Farb-LED</b> an Anschluss 1 (Rot) und 2 (Grün): leuchtet beim Spielen – SW 1 rot, 2 orange, 3 gelb, 4 grün, 5 hellgrün (ohne Blau).</li>
+      <li><b>Kopplung löschen:</b> beim Einschalten <b>Knopf A</b> gedrückt halten, bis ein <b>X</b> erscheint.</li>
+      <li>Bitte sag Bescheid, ob Koppeln, Body-Touch und Farben stimmen – diese Fassung ist noch nicht an einem echten micro:bit getestet.</li>
+    </ol>
     <ol class="schritte" data-prog="maus" hidden>
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
       <li><b>Koppeln</b> (nur beim ersten Mal): am PC unter Bluetooth, am iPad unter <b>Einstellungen → Bluetooth</b> die <b>„Uhr-Maus-…“</b> wählen. Am iPhone zusätzlich <b>Bedienungshilfen → Tippen → AssistiveTouch</b> einschalten.</li>
@@ -264,6 +282,11 @@ const PROGRAMME = {
   swt3:    { name: 'SoundWhacker 3 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-3-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
   swt4:    { name: 'SoundWhacker 4 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-4-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
   swt5:    { name: 'SoundWhacker 5 (Selbstbau)', version: 7, datum: '27.12.2026', datei: 'firmware/sw-tastatur-5-v7.enc', chip: 'ESP32-C3', uhr: 'SoundWhacker Selbstbau (ESP32-C3)', gruppe: 'swt' },
+  'mbv1-1': { name: 'SoundWhacker 1 (micro:bit)', version: 1, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-1-v1.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-2': { name: 'SoundWhacker 2 (micro:bit)', version: 1, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-2-v1.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-3': { name: 'SoundWhacker 3 (micro:bit)', version: 1, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-3-v1.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-4': { name: 'SoundWhacker 4 (micro:bit)', version: 1, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-4-v1.enc', hex: true, gruppe: 'mbv1' },
+  'mbv1-5': { name: 'SoundWhacker 5 (micro:bit)', version: 1, datum: '30.12.2026', datei: 'firmware/sw-microbit-v1-5-v1.enc', hex: true, gruppe: 'mbv1' },
   maus:    { name: 'Uhr-Maus', version: 3, datum: '21.12.2026', datei: 'firmware/uhrmaus-v3.enc' },
 };
 // Die Dateien sind verschlüsselt (werkzeug/verschluesseln.js): PBKDF2-SHA256 600 000 Runden → AES-GCM.
@@ -292,9 +315,21 @@ let FW = PROGRAMME.kompass;
 
 const $ = id => document.getElementById(id);
 const los = $('los'), status = $('status'), logEl = $('log');
-for(const [k, p] of Object.entries(PROGRAMME)){ const el = $('v-' + (p.gruppe || k)); if(el) el.textContent = `Version ${p.version} vom ${p.datum}` + (p.gruppe ? ' (esp32 2.0.14, NimBLE 2.3.4)' : ''); }
-function knopfText(){ return `⚡ ${FW.name} aufspielen`; }
+for(const [k, p] of Object.entries(PROGRAMME)){ const el = $('v-' + (p.gruppe || k)); if(el) el.textContent = `Version ${p.version} vom ${p.datum}` + (p.gruppe === 'swt' ? ' (esp32 2.0.14, NimBLE 2.3.4)' : p.gruppe === 'mbv1' ? ' (nRF5 0.8.0, Softdevice S110, BLEPeripheral 0.4.0)' : ''); }
+function knopfText(){ return FW.hex ? `⬇ ${FW.name} herunterladen` : `⚡ ${FW.name} aufspielen`; }
+// Knopf je nach Programm: micro:bit = Datei herunterladen (geht in jedem Browser), sonst Web Serial (Chrome/Edge)
+function knopfStand(){
+  if(laeuft) return;
+  const geht = FW.hex || 'serial' in navigator;
+  $('keinBrowser').hidden = geht;
+  if(!geht){ los.disabled = true; los.textContent = '⚡ Nur mit Chrome oder Edge am PC'; return; }
+  los.disabled = !CODE; los.textContent = CODE ? knopfText() : '🔒 Erst oben den Code eingeben';
+}
 function programmWaehlen(k, merken){
+  if(k === 'mbv1' || /^mbv1-[1-5]$/.test(k || '')){  // alter micro:bit: eine Wahl, Nummer 1–5 im Auswahlfeld
+    if(/^mbv1-[1-5]$/.test(k)) $('mbNr').value = k.slice(5);
+    k = 'mbv1-' + $('mbNr').value;
+  }
   if(k === 'swt' || /^swt[1-5]$/.test(k || '')){      // SoundWhacker-Röhre: eine Wahl, Nummer 1–5 im Auswahlfeld
     if(/^swt[1-5]$/.test(k)) $('swtNr').value = k.slice(3);
     k = 'swt' + $('swtNr').value;
@@ -303,9 +338,11 @@ function programmWaehlen(k, merken){
   FW = PROGRAMME[k];
   const gruppe = FW.gruppe || k;
   document.querySelector(`input[name=prog][value=${gruppe}]`).checked = true;
-  if(FW.gruppe) document.querySelectorAll('.swtName').forEach(e => e.textContent = 'SoundWhacker ' + k.slice(3));
+  if(FW.gruppe === 'swt') document.querySelectorAll('.swtName').forEach(e => e.textContent = 'SoundWhacker ' + k.slice(3));
+  if(FW.gruppe === 'mbv1') document.querySelectorAll('.mbNrT').forEach(e => e.textContent = k.slice(5));
+  $('mbSchritte').hidden = !FW.hex; $('espSchritte').hidden = !!FW.hex;
   document.querySelectorAll('#fertig ol[data-prog]').forEach(ol => ol.hidden = ol.dataset.prog !== gruppe);
-  if(!laeuft && 'serial' in navigator && CODE) los.textContent = knopfText();
+  knopfStand();
   if(merken){ try{ localStorage.setItem('musik-uhr-programm', k); }catch(e){} }
 }
 
@@ -318,10 +355,6 @@ function balken(p){
   $('prozent').textContent = Math.round(p*100) + ' %';
 }
 
-if(!('serial' in navigator)){
-  $('keinBrowser').hidden = false;
-  los.disabled = true; los.textContent = '⚡ Nur mit Chrome oder Edge am PC';
-}
 
 async function dateienLaden(){
   if(!CODE) throw new Error('CODE');
@@ -337,7 +370,7 @@ async function dateienLaden(){
 function frei(an){
   document.body.classList.toggle('frei', an);
   $('sperre').hidden = an;
-  if('serial' in navigator){ los.disabled = !an; if(!laeuft) los.textContent = an ? knopfText() : '🔒 Erst oben den Code eingeben'; }
+  knopfStand();
 }
 async function codePruefen(roh, still){
   const code = normCode(roh);
@@ -365,13 +398,36 @@ let laeuft = false;
 frei(false);
 { let c = ''; try{ c = localStorage.getItem(CODE_KEY) || ''; }catch(e){}
   if(c) codePruefen(c, true); }          // schon einmal freigeschaltet: still prüfen
+$('mbNr').addEventListener('change', () => { programmWaehlen('mbv1-' + $('mbNr').value, true); $('fertig').hidden = true; $('mbNr').blur(); });
 $('swtNr').addEventListener('change', () => { programmWaehlen('swt' + $('swtNr').value, true); $('fertig').hidden = true; $('swtNr').blur(); });
 document.querySelectorAll('input[name=prog]').forEach(i => i.addEventListener('change', () => {
   if(i.checked){ programmWaehlen(i.value, true); $('fertig').hidden = true; }
 }));
+// ===== micro:bit: entschlüsselte .hex als Datei herunterladen =====
+async function hexLaden(){
+  laeuft = true; los.disabled = true; los.textContent = '⏳ Bitte warten …';
+  try{
+    zeige('Datei wird vorbereitet …');
+    const teile = klarCache[FW.datei] || (klarCache[FW.datei] = await entschluesseln(FW.datei, CODE));
+    const t = teile[0];
+    if(!t || String.fromCharCode(t.data[0]) !== ':') throw new Error('Datei beschädigt: ' + FW.datei);
+    log(`${t.datei}: ${t.data.length} Bytes`);
+    const url = URL.createObjectURL(new Blob([t.data], { type: 'application/octet-stream' }));
+    const a = document.createElement('a'); a.href = url; a.download = t.datei;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    zeige(`✓ „${t.datei}“ ist heruntergeladen. Jetzt auf das Laufwerk MICROBIT ziehen (siehe oben).`, 'ok');
+    $('fertig').hidden = false;
+  }catch(e){
+    const m = String(e && e.message || e); log('FEHLER: ' + m);
+    if(m === 'CODE'){ zeige('Der Code passt nicht zu dieser Software. Bitte den Code neu eingeben.', 'fehler'); CODE = ''; frei(false); }
+    else zeige(m.startsWith('Datei') ? m + ' – bitte die Seite neu laden.' : 'Das hat nicht geklappt. Bitte nochmal versuchen.', 'fehler');
+  }finally{ laeuft = false; knopfStand(); }
+}
 los.addEventListener('click', async () => {
   if(laeuft) return;
   $('fertig').hidden = true; $('hilfe').hidden = true;
+  if(FW.hex){ await hexLaden(); return; }
   $('balkenBox').hidden = true; $('prozent').hidden = true;
   let port, transport;
   try{
@@ -438,7 +494,7 @@ los.addEventListener('click', async () => {
     $('hilfe').hidden = false;
   }finally{
     try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){}
-    laeuft = false; los.disabled = !CODE; los.textContent = CODE ? knopfText() : '🔒 Erst oben den Code eingeben';
+    laeuft = false; knopfStand();
     document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false); $('swtNr').disabled = false;
   }
 });

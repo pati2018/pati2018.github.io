@@ -99,6 +99,9 @@ def fix(k):
             e=a[1] if b is None else min(a[1],b[0]-8)
             if e>a[0]: out+=[(a[0],1,p,a[2]),(e,0,p,0)]
     ev[k]=out
+import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
+from gitarre import Gitarre, verstaerker, rockamp, Akustik, aus_ev, mikro      # echte Gitarrenaufnahmen, siehe gitarre.py
+roh={k:ev.pop(k) for k in ('git',)}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch):
@@ -111,6 +114,10 @@ def stem(k,prog,ch):
 P=Pedalboard
 def pan(x,p):
     m=x.mean(0); w=(p+1)*np.pi/4; return np.stack([m*np.cos(w),m*np.sin(w)]).astype(np.float32)*1.41
+def konzert(k,seed):
+    g=Akustik(total,'nylon',seed)
+    for a in aus_ev(roh[k],BPM): g.akkord(a)
+    return mikro(g.fertig()[:int(total*SR)],seed,1.5)
 def loud(x):
     e=np.sqrt(np.convolve((x**2).mean(0),np.ones(SR//10)/(SR//10),'same')[::1000]);return 20*np.log10(np.percentile(e,90)+1e-9)
 def auf(x,z): return x*10**((z-loud(x))/20)
@@ -122,7 +129,7 @@ S={'perc':perc,
 'bass':P([HighpassFilter(38),PeakFilter(95,2,1),PeakFilter(900,2,1),LowpassFilter(4500),Compressor(-22,4,8,120)])(stem('bass',32,0),SR),
 'piano':P([HighpassFilter(120),PeakFilter(300,-3,.8),PeakFilter(3000,2,.8),Compressor(-22,2.5,10,120)])(stem('piano',0,1),SR),
 'brass':P([HighpassFilter(180),PeakFilter(2800,-2,.8),LowpassFilter(9500),Compressor(-22,2.5,10,120)])(pan(stem('brass',61,2),.2),SR),
-'git':P([HighpassFilter(110),PeakFilter(220,-2,.9),HighShelfFilter(6000,3),Compressor(-22,2.5,8,120)])(pan(stem('git',24,3),-.5),SR)}
+'git':P([HighpassFilter(110),PeakFilter(220,-2,.9),HighShelfFilter(6000,3),Compressor(-22,2.5,8,120)])(.45*pan(konzert('git',31),-.5)+.55*konzert('git',31)[::-1],SR)}
 target={'perc':-17.5,'bass':-18.5,'piano':-20.5,'brass':-29,'git':-22}
 send={'perc':.13,'bass':0,'piano':.14,'brass':.28,'git':.14}
 rng=np.random.default_rng(1);n=int(1.5*SR);tt=np.arange(n)/SR

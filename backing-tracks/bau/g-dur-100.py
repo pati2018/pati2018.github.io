@@ -28,8 +28,10 @@ def note(k,bar,beat,dur,p,v,hum=6):
     ev[k]+= [(t,1,p,v),(t+max(20,int(dur*T)),0,p,0)]
 def cc(k,bar,beat,c,v): ev[k].append((max(0,int((bar*4+beat)*T)),2,c,int(v)))
 SW=0
+GRIFF2={'G':[55,59,62,67],'D':[57,62,66,69],'Em':[55,59,64,71],'C':[55,60,64,72],'Bm':[59,62,66,71],'Am':[57,60,64,69],'Ds':[57,62,67,69]}      # zweite Gitarre in höherer Lage
+zwischen=[]
 def strum(k,bar,beat,ab,v,ende,c):
-    g=GRIFF[c]; g=g if ab else g[::-1][:random.choice([3,4])]
+    g=(GRIFF if k=='gitl' else GRIFF2)[c]; g=g if ab else g[::-1][:random.choice([3,4])]
     if ab and beat%1==0 and beat not in(0,2) and len(g)>4: g=g[1:]
     t0=random.gauss(0,.008); sp=random.uniform(.010,.017)*BPM/60
     for j,p in enumerate(g): note(k,bar,beat+t0+j*sp,max(.1,ende-beat-j*sp-.03),p,v-(j*1.5 if ab else j*3),1)
@@ -96,6 +98,9 @@ for bi,(sec,lv,i,n,chs) in enumerate(bars):
             else: pat=[(0,1,92),(.5,1,62),(1,1,92),(1.5,0,68),(1.75,1,54),(2,1,72),(2.5,0,72),(3,1,92),(3.5,0,68),(3.75,1,56)]
             for bt,ab,v in pat:
                 if s<=bt<s+seg: strum(k,b,bt,bool(ab),v,s+seg,c)
+            if lv>=2 and sec!='break' and ci==0:                          # leise Zwischenschläge der durchlaufenden Schlaghand
+                for bt in (.5,2):
+                    if not any(q[0]==bt for q in pat): zwischen.append((k,(b*4+bt)*60/BPM+random.gauss(0,.005),random.uniform(30,42)))
         nc=chs[ci+1] if ci+1<len(chs) else (nxt[4][0] if nxt else 'G'); nr=CH[nc][3]
         app=nr-2 if (nr-2)%12 in SKALA and nr-2>=28 else nr+2 if (nr+2)%12 in SKALA else nr+(-1 if nr>28 else 1)
         # --- Bass
@@ -140,6 +145,9 @@ def fix(k):
             if e<=a[0]: continue
             out+=[(a[0],1,p,a[2]),(e,0,p,0)]
     ev[k]=out
+import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
+from gitarre import Gitarre, verstaerker, rockamp, Akustik, aus_ev, mikro      # echte Gitarrenaufnahmen, siehe gitarre.py
+roh={k:ev.pop(k) for k in ('gitl', 'gitr')}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch,bank=0):
@@ -154,14 +162,20 @@ def stem(k,prog,ch,bank=0):
     subprocess.run(['fluidsynth','-ni','-q','-R','0','-C','0','-g','0.5','-r',str(SR),'-O','float','-T','wav','-F',k+'.wav',SF,k+'.mid'],check=True)
     x=wavfile.read(k+'.wav')[1].astype(np.float32).T; N=int(total*SR); y=np.zeros((2,N),np.float32); n=min(N,x.shape[1]); y[:,:n]=x[:,:n]; return y
 P=Pedalboard
+def western(k,seed):
+    g=Akustik(total,'stahl',seed)
+    for a in aus_ev(roh[k],BPM): g.akkord(a)
+    for kk,t,v in zwischen:
+        if kk==k: g.tot(t,v)
+    return mikro(g.fertig()[:int(total*SR)],seed,2.5)
 def pan(x,p):
     m=x.mean(0); w=(p+1)*np.pi/4; return np.stack([m*np.cos(w),m*np.sin(w)]).astype(np.float32)*1.41
 S={
 'drums':P([HighpassFilter(35),PeakFilter(62,3,1),PeakFilter(380,-3,1),HighShelfFilter(8000,2.5),Compressor(-20,3,12,120)])(stem('drums',8,9),SR),
 'bass':P([HighpassFilter(38),PeakFilter(90,2,1),PeakFilter(800,2.5,1),LowpassFilter(5000),Compressor(-22,4,8,120)])(stem('bass',33,0),SR),
 'piano':P([HighpassFilter(110),PeakFilter(300,-3,.8),PeakFilter(2500,-2,.8),Compressor(-22,2,15,150)])(stem('piano',0,1),SR),
-'gitl':P([HighpassFilter(120),PeakFilter(220,-3,.9),PeakFilter(3200,1.5,.8),HighShelfFilter(9000,2.5),Compressor(-22,2.5,8,120)])(pan(stem('gitl',25,3),-.75),SR),
-'gitr':P([HighpassFilter(130),PeakFilter(260,-3,.9),PeakFilter(2400,1.5,.8),HighShelfFilter(8000,2),Compressor(-22,2.5,8,120)])(pan(stem('gitr',25,4),.75),SR),
+'gitl':P([HighpassFilter(120),PeakFilter(220,-3,.9),PeakFilter(3200,1.5,.8),HighShelfFilter(9000,2.5),Compressor(-22,2.5,8,120)])(pan(western('gitl',21),-.72),SR),
+'gitr':P([HighpassFilter(130),PeakFilter(260,-3,.9),PeakFilter(2400,1.5,.8),HighShelfFilter(8000,2),Compressor(-22,2.5,8,120)])(pan(western('gitr',22),.72),SR),
 'strings':P([HighpassFilter(150),PeakFilter(2500,-3,.7),LowpassFilter(9000),Chorus(.4,.12,7,0,.25)])(stem('strings',48,2),SR)}
 def loud(x):
     e=np.sqrt(np.convolve((x**2).mean(0),np.ones(SR//10)/(SR//10),'same')[::1000]);return 20*np.log10(np.percentile(e,90)+1e-9)

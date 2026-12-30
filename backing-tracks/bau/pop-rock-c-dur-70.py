@@ -106,6 +106,9 @@ def fix(k):
             e=a[1] if b is None else min(a[1],b[0]-8)
             if e>a[0]: out+=[(a[0],1,p,a[2]),(e,0,p,0)]
     ev[k]=out
+import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
+from gitarre import Gitarre, verstaerker, rockamp, Akustik, aus_ev, mikro      # echte Gitarrenaufnahmen, siehe gitarre.py
+roh={k:ev.pop(k) for k in ('clean', 'rockl', 'rockr')}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch):
@@ -116,6 +119,11 @@ def stem(k,prog,ch):
     subprocess.run(['fluidsynth','-ni','-q','-R','0','-C','0','-g','0.5','-r',str(SR),'-O','float','-T','wav','-F',k+'.wav',SF,k+'.mid'],check=True)
     x=wavfile.read(k+'.wav')[1].astype(np.float32).T; N=int(total*SR); y=np.zeros((2,N),np.float32); n=min(N,x.shape[1]); y[:,:n]=x[:,:n]; return y
 P=Pedalboard
+def elektrisch(k,seed,**q):                                                       # Töne von der echten E-Gitarre, gleiche Tonhöhe wird neu angeschlagen
+    g=Gitarre(total,seed); n=[w for a in aus_ev(roh[k],BPM) for w in a]
+    for i,(t,p,v,d) in enumerate(n):
+        nx=next((w[0] for w in n[i+1:i+40] if w[1]==p),1e9); g.ton(t,p,v,max(.05,min(d,nx-t-.02)),**q)
+    return g.x[:int(total*SR)]
 def pan(x,p):
     m=x.mean(0); w=(p+1)*np.pi/4; return np.stack([m*np.cos(w),m*np.sin(w)]).astype(np.float32)*1.41
 def loud(x):
@@ -136,9 +144,9 @@ S={
 'drums':P([HighpassFilter(32),PeakFilter(60,3,1),PeakFilter(350,-3,1),PeakFilter(4500,2,1),HighShelfFilter(9000,2),Compressor(-18,2.5,12,120)])(kit.astype(np.float32),SR),
 'bass':P([HighpassFilter(35),PeakFilter(85,2,1),PeakFilter(850,3,1),LowpassFilter(4500),Compressor(-24,4,8,140)])(stem('bass',33,0),SR),
 'keys':auf(P([HighpassFilter(140),PeakFilter(320,-2,.8),Chorus(.7,.18,7,0,.3)])(stem('epiano',4,1),SR),-20)+auf(P([HighpassFilter(200),LowpassFilter(6000),Chorus(5.5,.12,5,0,.35)])(stem('orgel',18,2),SR),-26),
-'clean':P([HighpassFilter(130),PeakFilter(300,-2,.8),HighShelfFilter(5000,3),Compressor(-24,3,8,120),Chorus(.5,.2,7,0,.35),Delay(60/BPM*.75,.22,.16)])(pan(stem('clean',27,3),-.3),SR),
-'rock':amp(stem('rockl',27,4),-.8)+amp(stem('rockr',27,5),.8)}
-target={'drums':-16.5,'bass':-19,'keys':-22.5,'clean':-22,'rock':-22}
+'clean':P([HighpassFilter(130),PeakFilter(300,-2,.8),HighShelfFilter(5000,3),Compressor(-24,3,8,120),Chorus(.5,.2,7,0,.35),Delay(60/BPM*.75,.22,.16)])(.5*pan(verstaerker(elektrisch('clean',41,daempf=.08,schwebe=.015),1.2),-.4)+.5*verstaerker(elektrisch('clean',41,daempf=.08,schwebe=.015),1.2),SR),
+'rock':pan(np.repeat(rockamp(elektrisch('rockl',42,daempf=.06),3)[None],2,0),-.8)+pan(np.repeat(rockamp(elektrisch('rockr',43,daempf=.06),5)[None],2,0),.8)}
+target={'drums':-16.5,'bass':-19,'keys':-22.5,'clean':-23.5,'rock':-21.5}
 send={'drums':.10,'bass':0,'keys':.18,'clean':.26,'rock':.12}
 rng=np.random.default_rng(1);n=int(2.4*SR);tt=np.arange(n)/SR
 ir=rng.standard_normal((2,n))*np.exp(-tt*2.9);ir=np.stack([sosfilt(butter(2,[250,6000],'band',fs=SR,output='sos'),c) for c in ir]);ir=np.concatenate([np.zeros((2,int(.03*SR))),ir],1);ir/=np.sqrt((ir**2).sum(1,keepdims=True))

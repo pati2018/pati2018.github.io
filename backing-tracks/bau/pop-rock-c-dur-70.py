@@ -108,7 +108,8 @@ def fix(k):
     ev[k]=out
 import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
 from gitarre import Gitarre, verstaerker, rockamp, Akustik, aus_ev, mikro      # echte Gitarrenaufnahmen, siehe gitarre.py
-roh={k:ev.pop(k) for k in ('clean', 'rockl', 'rockr')}
+from bass_klavier import bass, fluegel                                          # echter Fender-Bass, echter Konzertfl√ºgel
+roh={k:ev.pop(k) for k in ('clean', 'rockl', 'rockr', 'bass')}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch):
@@ -142,7 +143,7 @@ def amp(x,p):                                                           # Verst√
     return pan(np.repeat(m*tor[None],2,0).astype(np.float32),p)
 S={
 'drums':P([HighpassFilter(32),PeakFilter(60,3,1),PeakFilter(350,-3,1),PeakFilter(4500,2,1),HighShelfFilter(9000,2),Compressor(-18,2.5,12,120)])(kit.astype(np.float32),SR),
-'bass':P([HighpassFilter(35),PeakFilter(85,2,1),PeakFilter(850,3,1),LowpassFilter(4500),Compressor(-24,4,8,140)])(stem('bass',33,0),SR),
+'bass':P([HighpassFilter(32),PeakFilter(75,1.5,1),PeakFilter(240,-2.5,.9),PeakFilter(900,3.5,.7),LowpassFilter(6500),Compressor(-24,3.5,18,150)])(bass(roh['bass'],BPM,total,'Pick',65,0.06),SR),
 'keys':auf(P([HighpassFilter(140),PeakFilter(320,-2,.8),Chorus(.7,.18,7,0,.3)])(stem('epiano',4,1),SR),-20)+auf(P([HighpassFilter(200),LowpassFilter(6000),Chorus(5.5,.12,5,0,.35)])(stem('orgel',18,2),SR),-26),
 'clean':P([HighpassFilter(130),PeakFilter(300,-2,.8),HighShelfFilter(5000,3),Compressor(-24,3,8,120),Chorus(.5,.2,7,0,.35),Delay(60/BPM*.75,.22,.16)])(.5*pan(verstaerker(elektrisch('clean',41,daempf=.08,schwebe=.015),1.2),-.4)+.5*verstaerker(elektrisch('clean',41,daempf=.08,schwebe=.015),1.2),SR),
 'rock':pan(np.repeat(rockamp(elektrisch('rockl',42,daempf=.06),3)[None],2,0),-.8)+pan(np.repeat(rockamp(elektrisch('rockr',43,daempf=.06),5)[None],2,0),.8)}

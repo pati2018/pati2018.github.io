@@ -96,7 +96,8 @@ def fix(k):
     ev[k]=out
 import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
 from gitarre import Gitarre, verstaerker, rockamp, Akustik, aus_ev, mikro      # echte Gitarrenaufnahmen, siehe gitarre.py
-roh={k:ev.pop(k) for k in ('clean',)}
+from bass_klavier import bass, fluegel                                          # echter Fender-Bass, echter Konzertflügel
+roh={k:ev.pop(k) for k in ('clean', 'bass', 'piano')}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch):
@@ -106,6 +107,7 @@ def stem(k,prog,ch):
     t.append(mido.MetaMessage('end_of_track',time=T*4));m.save(k+'.mid')
     subprocess.run(['fluidsynth','-ni','-q','-R','0','-C','0','-g','0.5','-r',str(SR),'-O','float','-T','wav','-F',k+'.wav',SF,k+'.mid'],check=True)
     x=wavfile.read(k+'.wav')[1].astype(np.float32).T; N=int(total*SR); y=np.zeros((2,N),np.float32); n=min(N,x.shape[1]); y[:,:n]=x[:,:n]; return y
+PEDAL=[(b_+o+j/len(x))*240/BPM for b_,q in enumerate(bars) for x in [q[4] if isinstance(q[4],list) else [q[4]]] for j in range(len(x))]      # Pedalwechsel bei jedem Akkord
 P=Pedalboard
 def elektrisch(k,seed,**q):                                                       # Töne von der echten E-Gitarre, gleiche Tonhöhe wird neu angeschlagen
     g=Gitarre(total,seed); n=[w for a in aus_ev(roh[k],BPM) for w in a]
@@ -122,8 +124,8 @@ raum=np.random.default_rng(5).standard_normal((2,int(.7*SR)))*np.exp(-np.arange(
 kit=kit+.2*np.stack([fftconvolve(kit[c],raum[c])[:kit.shape[1]] for c in(0,1)]).astype(np.float32)
 S={
 'drums':P([HighpassFilter(32),PeakFilter(62,3,1),PeakFilter(380,-3,1),HighShelfFilter(8500,2),Compressor(-20,2.5,12,120)])(kit.astype(np.float32),SR),
-'bass':P([HighpassFilter(35),PeakFilter(85,2,1),PeakFilter(800,2.5,1),LowpassFilter(4000),Compressor(-24,4,8,140)])(stem('bass',33,0),SR),
-'piano':P([HighpassFilter(70),PeakFilter(280,-3,.8),HighShelfFilter(5000,1.5),Compressor(-24,2,15,180)])(stem('piano',0,1),SR),
+'bass':P([HighpassFilter(32),PeakFilter(75,1.5,1),PeakFilter(240,-2.5,.9),PeakFilter(900,3.5,.7),LowpassFilter(6500),Compressor(-24,3.5,18,150)])(bass(roh['bass'],BPM,total,'Finger',61,0.14),SR),
+'piano':P([HighpassFilter(45),PeakFilter(260,-2,.8),PeakFilter(2800,4,.7),HighShelfFilter(4500,9),Compressor(-22,1.8,25,220)])(fluegel(roh['piano'],BPM,total,71,PEDAL),SR),
 'strings':P([HighpassFilter(150),PeakFilter(2600,-3,.7),LowpassFilter(9000),Chorus(.35,.12,8,0,.3)])(stem('strings',48,2),SR),
 'clean':P([HighpassFilter(130),PeakFilter(300,-2,.8),HighShelfFilter(4500,3),Compressor(-24,3,8,140),Chorus(.45,.22,8,0,.4),Delay(60/BPM*.75,.32,.24)])(verstaerker(elektrisch('clean',51,daempf=.09,schwebe=.02),1.15),SR)}
 target={'drums':-18.5,'bass':-19.5,'piano':-19.5,'strings':-22,'clean':-23}

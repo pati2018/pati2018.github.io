@@ -122,6 +122,9 @@ def fix(k):
             if e<=a[0]: continue
             out+=[(a[0],1,p,a[2]),(e,0,p,0)]
     ev[k]=out
+import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
+from bass_klavier import bass, fluegel                                          # echter Fender-Bass, echter Konzertflügel
+roh={k:ev.pop(k) for k in ('bass', 'piano')}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch,bank=0):
@@ -135,11 +138,12 @@ def stem(k,prog,ch,bank=0):
     t.append(mido.MetaMessage('end_of_track',time=T*4));m.save(k+'.mid')
     subprocess.run(['fluidsynth','-ni','-q','-R','0','-C','0','-g','0.5','-r',str(SR),'-O','float','-T','wav','-F',k+'.wav',SF,k+'.mid'],check=True)
     x=wavfile.read(k+'.wav')[1].astype(np.float32).T; N=int(total*SR); y=np.zeros((2,N),np.float32); n=min(N,x.shape[1]); y[:,:n]=x[:,:n]; return y
+PEDAL=[(b_+o+j/len(x))*240/BPM for b_,q in enumerate(bars) for x in [q[4] if isinstance(q[4],list) else [q[4]]] for j in range(len(x))]      # Pedalwechsel bei jedem Akkord
 P=Pedalboard
 S={
 'drums':P([HighpassFilter(35),PeakFilter(62,3,1),PeakFilter(380,-3,1),HighShelfFilter(8000,2.5),Compressor(-20,3,12,120)])(stem('drums',8,9),SR),
-'bass':P([HighpassFilter(38),PeakFilter(90,2,1),PeakFilter(800,2.5,1),LowpassFilter(5000),Compressor(-22,4,8,120)])(stem('bass',33,0),SR),
-'piano':P([HighpassFilter(110),PeakFilter(300,-3,.8),PeakFilter(2500,-2,.8),Compressor(-22,2,15,150)])(stem('piano',0,1),SR),
+'bass':P([HighpassFilter(32),PeakFilter(75,1.5,1),PeakFilter(240,-2.5,.9),PeakFilter(900,3.5,.7),LowpassFilter(6500),Compressor(-24,3.5,18,150)])(bass(roh['bass'],BPM,total,'Finger',62,0.1),SR),
+'piano':P([HighpassFilter(60),PeakFilter(260,-2.5,.8),PeakFilter(2800,4,.7),HighShelfFilter(4500,9),Compressor(-22,2,20,200)])(fluegel(roh['piano'],BPM,total,72,PEDAL),SR),
 'strings':P([HighpassFilter(150),PeakFilter(2500,-3,.7),LowpassFilter(9000),Chorus(.4,.12,7,0,.25)])(stem('strings',48,2),SR)}
 def loud(x):
     e=np.sqrt(np.convolve((x**2).mean(0),np.ones(SR//10)/(SR//10),'same')[::1000]);return 20*np.log10(np.percentile(e,90)+1e-9)

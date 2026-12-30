@@ -91,6 +91,9 @@ def fix(k):
             e=a[1] if b is None else min(a[1],b[0]-8)
             if e>a[0]: out+=[(a[0],1,p,a[2]),(e,0,p,0)]
     ev[k]=out
+import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
+from bass_klavier import bass, fluegel                                          # echter Fender-Bass, echter Konzertflügel
+roh={k:ev.pop(k) for k in ('bass',)}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)      # Gitarre: gitarre.py + Spielanweisung
@@ -115,7 +118,7 @@ def sanft(x,g): return (np.tanh(x/np.percentile(abs(x),99.8)*g)/np.tanh(g)).asty
 def tremolo(x,f,t): n=np.arange(x.shape[1])/SR; return (x*np.stack([1-t*(.5+.5*np.sin(2*np.pi*f*n)),1-t*(.5-.5*np.sin(2*np.pi*f*n))])).astype(np.float32)
 S={
 'drums':auf(P([HighpassFilter(32),PeakFilter(65,3,1),PeakFilter(380,-3,1),HighShelfFilter(9000,1.5),Compressor(-20,2.5,12,120)])(kit.astype(np.float32),SR),-17)+auf(P([HighpassFilter(180)])(pan(stem('perc',0,9),.4),SR),-29),
-'bass':P([HighpassFilter(35),PeakFilter(90,2,1),PeakFilter(850,3.5,1),LowpassFilter(4500),Compressor(-24,4,8,130)])(stem('bass',33,0),SR),
+'bass':P([HighpassFilter(32),PeakFilter(75,1.5,1),PeakFilter(240,-2.5,.9),PeakFilter(900,3.5,.7),LowpassFilter(6500),Compressor(-24,3.5,18,150)])(bass(roh['bass'],BPM,total,'Finger',67,0.1),SR),
 'ep':P([HighpassFilter(90),PeakFilter(300,-3,.8),PeakFilter(1700,6,.7),HighShelfFilter(2500,5),Compressor(-24,2,12,160),Chorus(.6,.15,7,0,.25)])(tremolo(sanft(stem('ep',4,1),1.1),3.6,.35),SR),
 'vib':P([HighpassFilter(250),HighShelfFilter(4000,3),Delay(60/BPM*.75,.22,.18)])(tremolo(pan(stem('vib',11,2),.35),4.6,.3),SR),
 'git':P([HighpassFilter(110),PeakFilter(250,-2.5,.8),HighShelfFilter(6500,2),Compressor(-26,2.2,10,130)])(verstaerker(gt.x[:int(total*SR)]),SR)}

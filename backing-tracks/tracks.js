@@ -9,6 +9,8 @@ const PA=['C','G','Am','F','C','G','Am','F G'], PB=['Am','F','C','G'];
 const BL=['Am7','Am7','Am7','Am7','Dm7','Dm7','Am7','Am7','Fmaj7','E7','Am7','Am7 E7'];
 const OA=['C','C','D♭','C'], OB=['Fm','C','D♭','C','B♭m','C','D♭','C'];
 const EA=['Am7','D7','Fmaj7','Em7'], EB=['Dm7','Em7','Fmaj7','G7','Dm7','Em7','Am7','Am7'];
+// Namensnennung ist Pflicht (CC BY 3.0), auch wenn der Track in einer anderen App läuft
+const FLUEGEL='Klavier: <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano V3</a> von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>, bearbeitet';
 const TRACKS=[
  {id:'groove-a-moll-84', titel:'Lockerer Jazz-Groove in a-Moll', datei:'groove-a-moll-84.mp3', bpm:84, vor:1, spuren:['schlagzeug','bass','epiano','vibraphon','rhythmusgitarre'],
   info:'84 bpm · 3:57 Minuten · Schlagzeug, Bass, E-Piano, Vibraphon, Rhythmusgitarre',
@@ -22,7 +24,7 @@ const TRACKS=[
   info:'88 bpm · 3:46 Minuten · Schlagzeug, Bass, E-Piano, Orgel, Rhythmusgitarre',
   skala:'a-Moll-Pentatonik (A C D E G) oder a-Moll-Bluestonleiter (dazu Es)',
   teile:[['Intro',['Am7','Am7','Am7','E7']],['Runde 1',BL],['Runde 2',BL],['Runde 3',BL],['Ruhige Runde',BL],['Runde 5',BL],['Runde 6',BL],['Schluss',['Fmaj7','E7','Am7','E7','Am7']]]},
- {id:'ballade-g-dur-76', titel:'Gefühlvolle Ballade in G-Dur', datei:'ballade-g-dur-76.mp3', bpm:76, vor:1, spuren:['schlagzeug','bass','klavier','streicher','cleangitarre'],
+ {id:'ballade-g-dur-76', dank:FLUEGEL, titel:'Gefühlvolle Ballade in G-Dur', datei:'ballade-g-dur-76.mp3', bpm:76, vor:1, spuren:['schlagzeug','bass','klavier','streicher','cleangitarre'],
   info:'76 bpm · 3:44 Minuten · Schlagzeug, Bass, Klavier, Streicher, cleane Gitarre',
   skala:'G-Dur-Pentatonik (G A H D E), gleiche Töne wie e-Moll-Pentatonik',
   teile:[['Intro',GA],['Teil 1',mal(GA,2)],['Teil 2',mal(GA,2)],['Höhepunkt',mal(GA,2)],['Teil 3',mal(GA,2)],['Ruhiger Teil',mal(GA,2)],['Solo-Teil',mal(GA,4)],['Schluss',[...mal(GA,2),'G']]]},
@@ -30,15 +32,15 @@ const TRACKS=[
   info:'70 bpm · 3:49 Minuten · Schlagzeug, Bass, Keyboard, cleane Gitarre, Rockgitarre',
   skala:'C-Dur-Pentatonik (C D E G A), gleiche Töne wie a-Moll-Pentatonik',
   teile:[['Intro',PA.slice(0,4)],['Strophe 1',PA],['Refrain 1',mal(PB,2)],['Strophe 2',PA],['Refrain 2',mal(PB,2)],['Ruhiger Teil',mal(PB,2)],['Solo-Teil',[...PA,...mal(PB,2)]],['Schluss',[...PA.slice(0,4),'C']]]},
- {id:'latin-g-dur-108', titel:'Latin Cha-Cha-Cha in G-Dur', datei:'latin-g-dur-108.mp3', bpm:108, vor:1, spuren:['percussion','bass','klavier','blaeser','gitarre'],
+ {id:'latin-g-dur-108', dank:FLUEGEL, titel:'Latin Cha-Cha-Cha in G-Dur', datei:'latin-g-dur-108.mp3', bpm:108, vor:1, spuren:['percussion','bass','klavier','blaeser','gitarre'],
   info:'108 bpm · 3:57 Minuten · Percussion, Bass, Latin-Piano, Bläser, Nylongitarre',
   skala:'G-Dur-Pentatonik (G A H D E), passt über alle Akkorde',
   teile:[['Intro',mal(LA,2)],['Strophe 1',mal(LA,4)],['Refrain',mal(LB,2)],['Strophe 2',mal(LA,4)],['Solo-Teil 1',mal(LA,4)],['Ruhiger Teil',mal(LA,2)],['Solo-Teil 2',mal(LA,4)],['Schluss',[...LA,'G','C','D','D','G']]]},
- {id:'g-dur-100', titel:'G-Dur Folk-Pop', datei:'g-dur-100.mp3', bpm:100, vor:1, spuren:['schlagzeug','bass','klavier','streicher','gitarre'],
+ {id:'g-dur-100', dank:FLUEGEL, titel:'G-Dur Folk-Pop', datei:'g-dur-100.mp3', bpm:100, vor:1, spuren:['schlagzeug','bass','klavier','streicher','gitarre'],
   info:'100 bpm · 4:16 Minuten · Schlagzeug, Bass, Klavier, Streicher, akustische Rhythmusgitarre',
   skala:'G-Dur-Tonleiter oder e-Moll-Pentatonik (E G A H D)',
   teile:[['Intro',mal(GA,2)],['Strophe 1',mal(GA,4)],['Refrain 1',GB],['Strophe 2',mal(GA,4)],['Refrain 2',GB],['Ruhiger Teil',mal(GA,2)],['Refrain 3',GB],['Schluss',[...mal(GA,2),'G']]]},
- {id:'c-dur-90', titel:'C-Dur Pop-Ballade', datei:'c-dur-90.mp3', bpm:90, vor:1, spuren:['schlagzeug','bass','klavier','streicher'],
+ {id:'c-dur-90', dank:FLUEGEL, titel:'C-Dur Pop-Ballade', datei:'c-dur-90.mp3', bpm:90, vor:1, spuren:['schlagzeug','bass','klavier','streicher'],
   info:'90 bpm · 4:34 Minuten · Schlagzeug, Bass, Klavier, Streicher',
   skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',
   teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}

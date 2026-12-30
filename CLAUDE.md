@@ -35,6 +35,7 @@ Repo, neue Regel), diese Datei mit aktualisieren.**
   Pages) fertig ist, und den Link mit `?v=<Nummer>` nennen (umgeht den Zwischenspeicher).
 - **„Mach eine stabile Version“** → neuen Branch `stabil-…` anlegen (z. B. über das
   GitHub-Werkzeug „create_branch“). Tags lassen sich nicht hochladen (Fehler 403).
+- **„Neuer Backing-Track in diesem Stil: <YouTube-Link>“** (31.12.2026, Kommando des Nutzers, auch „Mach mir einen Backing-Track in …“) → „KURZANLEITUNG FÜR NEUE TRACKS“ in `privat/CLAUDE.md` lesen und den Track komplett bauen, bis er auf https://pati2018.github.io/backing-tracks/ steht. Backing-Tracks bleiben **nur im privaten Bereich**, nicht auf die Übersicht.
 - **„Karte anlegen (im privaten Bereich)“** (21.12.2026, Wunsch Nutzer) = immer eine Karte auf **https://pati2018.github.io/privat/** (Eintrag in der `EXTRA`-Liste in `privat/index.html`, Seite dazu im Repo mit `noindex`, Details in `privat/CLAUDE.md`) – **nicht** nur ein privates Artefakt in Claude. Ein Claude-Artefakt höchstens zusätzlich.
 - **Immer „SoundWhacker“ schreiben** (mit **Wh**, Wunsch Nutzer 28.12.2026, wichtig): Die Spracheingabe macht daraus oft „Soundtracker“, „Soundwecker“, „Soundbagger“, „Soundwacker“ o. Ä. – gemeint ist immer **SoundWhacker** (z. B. „Soundtracker Smart Control“ = SoundWhacker Smart Control). In Antworten, Texten und Apps nur „SoundWhacker“ verwenden.
 - **SW-Farben** überall gleich: SW1 rot, SW2 orange, SW3 gelb, SW4 grün, SW5 blau.

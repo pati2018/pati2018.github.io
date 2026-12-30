@@ -25,15 +25,37 @@ button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
 input[type=range]{flex:1;height:44px;accent-color:var(--a);margin:0}
 h3{font-size:16px;margin:18px 0 0;color:var(--mute)}.teile{margin-top:8px}.teile button{min-height:46px;padding:8px 14px}
 .meld{color:var(--y);margin:10px 0 0}.meld:empty{display:none}
+.hilfe{background:var(--card);border-radius:14px;padding:4px 18px;margin-bottom:20px}
+.hilfe summary{cursor:pointer;font-weight:700;font-size:19px;min-height:56px;display:flex;align-items:center}.hilfe[open]{padding-bottom:18px}
+.hilfe h3{color:var(--ink);font-size:18px}.hilfe p{margin:6px 0 0}.hilfe ol,.hilfe ul{margin:6px 0 0;padding-left:24px}.hilfe li{margin:6px 0}
+.befehl{background:var(--bg);border-radius:10px;padding:12px 14px;margin:8px 0 10px;color:var(--y);font-weight:700;overflow-wrap:anywhere}
 </style></head><body><main>
 <p style="margin:0 0 16px"><a href="/privat/">← Meine privaten Web-Apps</a></p>
 <h1>🎸 Backing Tracks</h1>
+<details class="hilfe" id="hilfe"><summary>➕ So bekommst du einen neuen Track</summary>
+<ol>
+<li>Such auf YouTube einen Backing-Track, dessen Stil dir gefällt, und kopiere den Link.</li>
+<li>Öffne einen neuen Chat mit Claude und wähle das Repo <b>pati2018.github.io</b> aus.</li>
+<li>Schick dieses Kommando, mit deinem Link am Ende:</li>
+</ol>
+<p class="befehl" id="befehl">Neuer Backing-Track in diesem Stil: [YouTube-Link]</p>
+<button type="button" id="kopieren">📋 Kommando kopieren</button><p id="kopiert" role="status" style="color:var(--mute)"></p>
+<h3>Das hilft beim Treffen des Stils</h3>
+<p>Claude kann das Video nicht anhören, nur Titel und Beschreibung lesen. Schreib deshalb gern dazu: Tonart, Tempo (langsam, mittel, schnell), Instrumente und Stimmung. Zum Beispiel: „in E-Moll, langsam, mit Orgel und Rockgitarre“. Ohne Link geht es auch.</p>
+<h3>Was dann passiert</h3>
+<p>Claude baut ein eigenes Stück in diesem Stil, schickt dir die MP3 und stellt den Track mit allen Reglern auf diese Seite. Der Musikkompass Plus bekommt ihn automatisch.</p>
+<h3>Wenn dir etwas nicht gefällt</h3>
+<ul><li>„Beim Track … klingt das Klavier komisch, bitte erneuern.“</li><li>„Nimm dort das Schlagzeug von der Ballade in G-Dur.“</li><li>„Geh zurück zum Stand davor.“</li></ul>
+</details>
 <div id="liste"></div>
 </main>
 <script src="tracks.js?v=10"></script>
 <script>
 const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const alle=[];
+document.getElementById('kopieren').onclick=async()=>{const m=document.getElementById('kopiert'),b=document.getElementById('befehl');
+  try{await navigator.clipboard.writeText('Neuer Backing-Track in diesem Stil: ');m.textContent='✓ Kopiert. Jetzt im Chat einfügen und den Link dahinter setzen.'}
+  catch(e){getSelection().selectAllChildren(b);m.textContent='Der Text ist markiert. Bitte von Hand kopieren.'}};
 TRACKS.forEach(t=>{
   const {plan,starts}=planen(t);
   const el=document.createElement('section');el.className='track';

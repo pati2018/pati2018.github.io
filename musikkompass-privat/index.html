@@ -517,6 +517,12 @@ lautR.addEventListener('change',()=>lautR.blur());   // sonst ändern Pfeiltaste
 /* ---------- 🥁 Backing-Tracks (Liste aus /backing-tracks/tracks.js, eigene Mixe aus dem Mischpult per IndexedDB) ---------- */
 const PASSEND={'orient-c-96':[0,'orient'],'blues-a-moll-88':[9,'mollpenta'],'ballade-g-dur-76':[7,'durpenta'],'pop-rock-c-dur-70':[0,'durpenta'],
   'latin-g-dur-108':[7,'durpenta'],'g-dur-100':[7,'durpenta'],'c-dur-90':[0,'durpenta']};
+// Neuer Track ohne Eintrag in PASSEND: Grundton + Skala aus dem Text „skala“ in tracks.js lesen (z. B. „a-Moll-Pentatonik …“)
+function passendAusText(id){ const t=BTL.find(x=>x.id===id); if(!t||!t.skala) return null;
+  const m=/^\s*([A-Ha-h])(is|es|s)?[\s-]+(.*)$/.exec(t.skala); if(!m) return null;
+  let g={c:0,d:2,e:4,f:5,g:7,a:9,h:11,b:10}[m[1].toLowerCase()]; if(m[2]==='is') g++; else if(m[2]) g--; g=(g+12)%12;
+  const r=m[3].toLowerCase().split(/[\s(,]/)[0]; const sk=/phrygisch/.test(r)?'orient':/blues/.test(r)?(/moll/.test(r)?'blues':'durblues'):/moll/.test(r)?'mollpenta':/dur/.test(r)?'durpenta':null;
+  return sk&&SKALEN[sk]?[g,sk]:null; }
 const BTL=typeof TRACKS!=='undefined'?TRACKS:[];
 const btFenster=document.getElementById('btFenster'), btKnopf=document.getElementById('btKnopf');
 let bt=null;   // {el, quelle, g, key, titel, url}
@@ -533,7 +539,8 @@ function btStart(key,titel,src,trackId){
   const g=ctx.createGain(); g.gain.value=btGain(); g.connect(ctx.destination);   // am Kompressor vorbei
   try{ ctx.createMediaElementSource(el).connect(g); }catch(e){}
   bt={el,g,key,titel,url}; el.addEventListener('play',btZeigen); el.addEventListener('pause',btZeigen);
-  if(+st.btPassend && PASSEND[trackId]){ const [gr,sk]=PASSEND[trackId]; if(st.grund!==gr||st.skala!==sk){ st.grund=gr; st.skala=sk; sichern(); neu(); zeige('Skala passend eingestellt: '+TONNAME[gr]+' '+SKALEN[sk].n,3000); } }
+  const ps=PASSEND[trackId]||passendAusText(trackId);
+  if(+st.btPassend && ps){ const [gr,sk]=ps; if(st.grund!==gr||st.skala!==sk){ st.grund=gr; st.skala=sk; sichern(); neu(); zeige('Skala passend eingestellt: '+TONNAME[gr]+' '+SKALEN[sk].n,3000); } }
   el.play().catch(()=>{ zeige('Backing-Track startet nicht – bitte nochmal tippen.',3000); btStopp(); });
   el.addEventListener('error',()=>{ if(bt&&bt.el===el){ zeige('Backing-Track konnte nicht geladen werden (Internet?).',3500); btStopp(); } });
   btZeigen();
@@ -587,7 +594,7 @@ if(new URLSearchParams(location.search).has('mix')) setTimeout(btAuf,300);   // 
 
 function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
 neu(); bewZeigen(); tonZeigen();
-if(location.search.includes('test')) window.__MK={stimmen,tastStimmen,st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
+if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastStimmen,st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
 })();
 </script>
 </body>

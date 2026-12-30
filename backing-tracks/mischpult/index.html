@@ -61,7 +61,7 @@ h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px
 </main>
 <script src="../tracks.js?v=9"></script>
 <script>
-const $=i=>document.getElementById(i),V='?v=3';
+const $=i=>document.getElementById(i),V='?v=4';
 const T=TRACKS.find(t=>t.id===new URLSearchParams(location.search).get('t'))||TRACKS[0],{plan,starts}=planen(T);
 const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 document.title='Mischpult – '+T.titel;$('dank').innerHTML=T.dank||'';

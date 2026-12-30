@@ -57,7 +57,7 @@ h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px
 </div>
 <div class="kasten"><h2>Springen zu</h2><div class="reihe teile" id="teile"></div></div>
 </main>
-<script src="../tracks.js?v=3"></script>
+<script src="../tracks.js?v=4"></script>
 <script>
 const $=i=>document.getElementById(i),V='?v=1';
 const T=TRACKS.find(t=>t.id===new URLSearchParams(location.search).get('t'))||TRACKS[0],{plan,starts}=planen(T);
@@ -68,7 +68,8 @@ $('teile').innerHTML=starts.map(([n,s])=>`<button type="button" data-s="${s}" di
 // ===== Regler =====
 const KEY='backing-mischpult';let alles={};try{alles=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 const alt=alles[T.id]||{},Z=T.spuren.map(k=>({k,v:Number.isFinite(alt[k]&&alt[k].v)?Math.max(0,Math.min(150,alt[k].v)):100,stumm:!!(alt[k]&&alt[k].stumm),solo:false}));
-$('zuege').innerHTML=Z.map((z,j)=>{const[n,,f]=SPUREN[z.k];return`<div class="zug" style="--f:${f}" data-j="${j}"><div class="name"><span class="nr" aria-hidden="true">${j+1}</span>${n}</div>
+const SW=['#ff6b70','#ff9f40','#f2cf3a','#46b37b','#3f8ee8'];   // SW-Farben 1–5 nach Reihenfolge
+$('zuege').innerHTML=Z.map((z,j)=>{const[n]=SPUREN[z.k],f=SW[j%5];return`<div class="zug" style="--f:${f}" data-j="${j}"><div class="name"><span class="nr" aria-hidden="true">${j+1}</span>${n}</div>
 <div class="mitte"><div class="regler"><button type="button" data-d="-10" aria-label="${n} leiser">−</button><input type="range" min="0" max="150" step="5" aria-label="Lautstärke ${n}"><button type="button" data-d="10" aria-label="${n} lauter">+</button><span class="wert"></span></div><div class="pegel" aria-hidden="true"><i></i></div></div>
 <div class="sch"><button type="button" class="stumm" aria-label="${n} stumm">Stumm</button><button type="button" class="solo" aria-label="Nur ${n} hören">Solo</button></div></div>`}).join('');
 const zug=[...document.querySelectorAll('.zug')];
@@ -133,7 +134,7 @@ $('speichern').onclick=async()=>{if(!bereit||sichert)return;
       w.postMessage({sp:d.sp,rate:ctx.sampleRate,kbps:256},d.sp.flatMap(s=>s.ch.map(c=>c.buffer)))});
     w.terminate();e.sp.forEach((s,j)=>s.g=gains()[j]);knoten.port.postMessage({t:'spuren',sp:e.sp,pos:d.pos},e.sp.flatMap(s=>s.ch.map(c=>c.buffer)));knoten.port.postMessage({t:'g',g:gains()});
     if(e.t==='fehler')throw Error(e.text);
-    const name=`Backing Track ${T.titel} - mein Mix.mp3`,datei=new File([e.blob],name,{type:'audio/mpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(datei);
+    const name=dateiname(`Backing Track ${T.titel} - mein Mix.mp3`),datei=new File([e.blob],name,{type:'audio/mpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(datei);
     $('laden').href=url;$('laden').download=name;const kann=navigator.canShare&&navigator.canShare({files:[datei]});$('teilen').hidden=!kann;
     $('teilen').onclick=()=>navigator.share({files:[datei],title:name}).catch(()=>{});
     ende();$('fertig').hidden=false;$('sMeld').textContent=`✓ Dein Mix ist fertig (${(e.blob.size/1e6).toFixed(1).replace('.',',')} MB).`;$('laden').focus();

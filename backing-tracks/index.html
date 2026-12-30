@@ -30,7 +30,7 @@ h3{font-size:16px;margin:18px 0 0;color:var(--mute)}.teile{margin-top:8px}.teile
 <h1>🎸 Backing Tracks</h1>
 <div id="liste"></div>
 </main>
-<script src="tracks.js?v=3"></script>
+<script src="tracks.js?v=4"></script>
 <script>
 const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const alle=[];
@@ -40,7 +40,7 @@ TRACKS.forEach(t=>{
   el.innerHTML=`<h2>${t.titel}</h2><p class="info">${t.info}<br>Zum Improvisieren: ${t.skala}</p>
   <div class="akk"><b class="jetzt">${plan[0].k}</b><span class="next"></span><span class="teil"></span></div>
   <div class="zeit"><span class="ist">0:00</span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Track"><span class="ges">–:––</span></div>
-  <div class="reihe"><button class="play" type="button">▶ Abspielen</button><button class="vorne" type="button">↺ Von vorne</button><a class="btn misch" href="mischpult/?t=${t.id}">🎚 Selbst abmischen</a><button class="loop" type="button" aria-pressed="false">🔁 Wiederholen: aus</button><a class="btn" href="${t.datei}" download="Backing Track ${t.titel} ${t.bpm} bpm.mp3">⬇ MP3</a></div>
+  <div class="reihe"><button class="play" type="button">▶ Abspielen</button><button class="vorne" type="button">↺ Von vorne</button><a class="btn misch" href="mischpult/?t=${t.id}">🎚 Selbst abmischen</a><button class="loop" type="button" aria-pressed="false">🔁 Wiederholen: aus</button><a class="btn" href="${t.datei}" download="${dateiname(`Backing Track ${t.titel} ${t.bpm} bpm.mp3`)}">⬇ MP3</a></div>
   <p class="meld" role="status"></p><h3>Springen zu</h3><div class="reihe teile">${starts.map(([n,s])=>`<button type="button" data-s="${s}">${n}</button>`).join('')}</div>`;
   document.getElementById('liste').append(el);
   const q=s=>el.querySelector(s), au=new Audio(); au.preload='metadata'; au.src=t.datei; alle.push(au);

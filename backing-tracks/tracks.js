@@ -7,6 +7,10 @@ const GA=['G','D','Em','C'], GB=['C','D','Em','Hm','C','G','Am','Dsus4 D','C','D
 const LA=['G','C','D','C'], LB=['Em','C','G','D','Em','C','Am','D'];
 const PA=['C','G','Am','F','C','G','Am','F G'], PB=['Am','F','C','G'];
 const TRACKS=[
+ {id:'ballade-g-dur-76', titel:'Gefühlvolle Ballade in G-Dur', datei:'ballade-g-dur-76.mp3', bpm:76, vor:1, spuren:['schlagzeug','bass','klavier','streicher','cleangitarre'],
+  info:'76 bpm · 3:44 Minuten · Schlagzeug, Bass, Klavier, Streicher, cleane Gitarre',
+  skala:'G-Dur-Pentatonik (G A H D E), gleiche Töne wie e-Moll-Pentatonik',
+  teile:[['Intro',GA],['Teil 1',mal(GA,2)],['Teil 2',mal(GA,2)],['Höhepunkt',mal(GA,2)],['Teil 3',mal(GA,2)],['Ruhiger Teil',mal(GA,2)],['Solo-Teil',mal(GA,4)],['Schluss',[...mal(GA,2),'G']]]},
  {id:'pop-rock-c-dur-70', titel:'Slow Pop-Rock in C-Dur', datei:'pop-rock-c-dur-70.mp3', bpm:70, vor:1, spuren:['schlagzeug','bass','keyboard','cleangitarre','rockgitarre'],
   info:'70 bpm · 3:49 Minuten · Schlagzeug, Bass, Keyboard, cleane Gitarre, Rockgitarre',
   skala:'C-Dur-Pentatonik (C D E G A), gleiche Töne wie a-Moll-Pentatonik',
@@ -25,5 +29,7 @@ const TRACKS=[
   teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}
 ];
 const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],keyboard:['Keyboard','🎹','#f2cf3a'],cleangitarre:['Cleane Gitarre','🎸','#46b37b'],rockgitarre:['Rockgitarre','🎸','#3f8ee8'],percussion:['Percussion','🪘','#ff6b70'],blaeser:['Bläser','🎺','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
+// Dateiname ohne Umlaute (sonst heißt der Download in manchen Browsern nur „download“)
+const dateiname=s=>s.replace(/[äöüÄÖÜß]/g,c=>({ä:'ae',ö:'oe',ü:'ue',Ä:'Ae',Ö:'Oe',Ü:'Ue',ß:'ss'})[c]);
 // Akkordplan: Startzeit, Akkord und Teil je Akkord; Startzeiten der Teile
 function planen(t){const takt=240/t.bpm,plan=[];let p=t.vor*takt;const starts=t.teile.map(([name,ak])=>{const s=p;ak.forEach(x=>{const c=x.split(' ');c.forEach((k,i)=>plan.push({t:p+i*takt/c.length,k,name}));p+=takt});return[name,s]});return{plan,starts}}

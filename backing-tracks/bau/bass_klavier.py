@@ -80,5 +80,5 @@ def fluegel(ev,bpm,sek,seed=1,pedal=None):                                      
         for c in(0,1): out[c,a0:a0+n]+=(lies(x[c],pos)*h*gg)[:n]
         if nx>e+.05 and 21<=p<=108:
             r=loslassen(p); a1=int(e*SR); n=min(r.shape[1],out.shape[1]-a1)
-            if n>0: out[:,a1:a1+n]+=r[:,:n]*gg*.5
+            if n>0: out[:,a1:a1+n]+=r[:,:n]*gg*10**((-37-2*(e-t))/20)                   # Klopfen der Mechanik: Herstellervorgabe -37 dB (hammer.txt), lauter klingt es wie „rum, rum“
     return out[:,:N].astype(np.float32)

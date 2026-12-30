@@ -3,12 +3,12 @@
 # Pegel: 6 dB leiser gespeichert (Reserve), kern.js macht sie wieder lauter (RESERVE = 2).
 import sys, os, subprocess, re
 ziel=os.path.abspath(sys.argv[2]); os.makedirs(ziel,exist_ok=True)
-exec(open(sys.argv[1]).read())
+ORDNER=os.path.dirname(os.path.abspath(sys.argv[1])); exec(open(sys.argv[1]).read())
 N=mix.shape[1]
 def fertig(k):
     x=S[k]; w=np.stack([fftconvolve(x[c]*send[k],ir[c])[:N] for c in(0,1)]) if send[k] else 0
     y=P([HighShelfFilter(10000,1)])((x+w).astype(np.float32),SR); y[:,-fo:]*=np.linspace(1,0,fo); return y
-T5={'schlagzeug':['drums'],'bass':['bass'],'klavier':['piano'],'streicher':['strings'],'gitarre':['gitl','gitr'] if 'gitl' in S else ['git'] if 'ep' not in S else ['-'],'percussion':['perc'],'blaeser':['brass'],'keyboard':['keys'],'cleangitarre':['clean'],'rockgitarre':['rock'],'epiano':['ep'],'orgel':['orgel'],'rhythmusgitarre':['git'],'oud':['oud'],'qanun':['qanun']}
+T5={'schlagzeug':['drums'],'bass':['bass'],'klavier':['piano'],'streicher':['strings'],'gitarre':['gitl','gitr'] if 'gitl' in S else ['git'] if 'ep' not in S else ['-'],'percussion':['perc'],'blaeser':['brass'],'keyboard':['keys'],'cleangitarre':['clean'],'rockgitarre':['rock'],'epiano':['ep'],'orgel':['orgel'],'rhythmusgitarre':['git'] if 'ep' in S else ['-'],'oud':['oud'],'vibraphon':['vib'],'qanun':['qanun']}
 Y={n:sum(fertig(k) for k in ks) for n,ks in T5.items() if ks[0] in S}
 wavfile.write('summe.wav',SR,(sum(Y.values())*.1).T.astype(np.float32))
 o=subprocess.run('ffmpeg -hide_banner -nostats -i summe.wav -af ebur128 -f null -',shell=True,capture_output=True,text=True).stderr

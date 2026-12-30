@@ -87,6 +87,9 @@ def fix(k):
             e=a[1] if b is None else min(a[1],b[0]-8)
             if e>a[0]: out+=[(a[0],1,p,a[2]),(e,0,p,0)]
     ev[k]=out
+import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)
+from gitarre import Gitarre, verstaerker, rockamp, Akustik, aus_ev, mikro      # echte Gitarrenaufnahmen, siehe gitarre.py
+roh={k:ev.pop(k) for k in ('git',)}
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
 def stem(k,prog,ch):
@@ -97,6 +100,8 @@ def stem(k,prog,ch):
     subprocess.run(['fluidsynth','-ni','-q','-R','0','-C','0','-g','0.5','-r',str(SR),'-O','float','-T','wav','-F',k+'.wav',SF,k+'.mid'],check=True)
     x=wavfile.read(k+'.wav')[1].astype(np.float32).T; N=int(total*SR); y=np.zeros((2,N),np.float32); n=min(N,x.shape[1]); y[:,:n]=x[:,:n]; return y
 P=Pedalboard
+exec(open(HIER+'/blues-a-moll-88-spiel.py').read())
+def rund(x): q=1.25*np.percentile(abs(x),99.9); return (np.tanh(x/q)*q).astype(np.float32)      # harte Anschlagspitzen weich abrunden
 def pan(x,p):
     m=x.mean(0); w=(p+1)*np.pi/4; return np.stack([m*np.cos(w),m*np.sin(w)]).astype(np.float32)*1.41
 def loud(x):
@@ -112,8 +117,8 @@ S={
 'bass':P([HighpassFilter(35),PeakFilter(90,2,1),PeakFilter(800,3,1),LowpassFilter(4000),Compressor(-24,4,8,140)])(stem('bass',33,0),SR),
 'ep':P([HighpassFilter(90),PeakFilter(300,-3,.8),PeakFilter(1700,6,.7),HighShelfFilter(2500,5),Compressor(-24,2,12,160)])(tremolo(sanft(stem('ep',4,1),1.1),4.2,.35),SR),
 'orgel':P([HighpassFilter(200),HighpassFilter(200),PeakFilter(1500,4,.8),LowpassFilter(5500),Chorus(6.2,.14,5,0,.4)])(tremolo(sanft(stem('orgel',16,2),1.4),6.2,.25),SR),
-'git':P([HighpassFilter(150),PeakFilter(650,5,.7),PeakFilter(2800,-4,.8),LowpassFilter(5500),Compressor(-24,3,6,120),Delay(60/BPM*.75,.18,.14)])(pan(sanft(stem('git',27,3),1.6),.45),SR)}
-target={'drums':-17.5,'bass':-18.5,'ep':-21,'orgel':-25,'git':-24}
+'git':rund(P([HighpassFilter(110),PeakFilter(250,-2,.8),PeakFilter(2500,2,.8),Compressor(-26,2.2,10,130),Delay(60/BPM*.75,.18,.14)])(.5*pan(verstaerker(gt.x[:int(total*SR)],1.7),.6)+.5*verstaerker(gt.x[:int(total*SR)],1.7)[::-1],SR))}
+target={'drums':-17.5,'bass':-18.5,'ep':-21,'orgel':-25,'git':-22}
 send={'drums':.09,'bass':0,'ep':.18,'orgel':.2,'git':.24}
 rng=np.random.default_rng(1);n=int(2.0*SR);tt=np.arange(n)/SR
 ir=rng.standard_normal((2,n))*np.exp(-tt*3.3);ir=np.stack([sosfilt(butter(2,[250,5500],'band',fs=SR,output='sos'),c) for c in ir]);ir=np.concatenate([np.zeros((2,int(.025*SR))),ir],1);ir/=np.sqrt((ir**2).sum(1,keepdims=True))

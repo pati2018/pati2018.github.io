@@ -15,7 +15,7 @@ A=[['Am7'],['D7'],['Fmaj7'],['Em7']]
 B=[['Dm7'],['Em7'],['Fmaj7'],['G7'],['Dm7'],['Em7'],['Am7'],['Am7']]
 SECT=[('intro',A,1),('T1',A*4,2),('B1',B,3),('T2',A*4,3),('B2',B,4),('ruhig',A*2,1),('solo',A*4,4),('outro',A,3),('end',[['Am7']],1)]
 bars=[(n,l,i,len(p),b[0]) for n,p,l in SECT for i,b in enumerate(p)]
-ev={k:[] for k in('drums','perc','bass','ep','vib','git')}
+ev={k:[] for k in('drums','perc','bass','ep','vib')}
 def note(k,bar,beat,dur,p,v,hum=4):
     sw=.045 if round(beat*4)%2==1 and abs(beat*4-round(beat*4))<.01 else 0      # 16tel-Swing, macht den Groove locker
     zur=.02 if k=='drums' and p in(37,38) else 0                                   # Snare minimal hinter dem Schlag
@@ -30,7 +30,6 @@ for bi,(sec,lv,i,n,c) in enumerate(bars):
     if sec=='end':
         for j,p in enumerate([33,45,55]+Rr+[71]): note('ep',b,j*.05,7,p,72,3)
         for j,p in enumerate((72,76,79,83)): note('vib',b,.3+j*.13,6,p,60,3)
-        for j,p in enumerate((57,64,67,72)): note('git',b,j*.03,5,p,70,3)
         note('bass',b,0,6,r,96); D(0,36,96); D(0,49,72); D(0,51,60); continue
     fill=last and nxt and nxt[1]>=2 and sec!='outro'; ende=3 if fill else 4
     ruhe=sec=='ruhig' and i<4 or sec=='intro' and i<2
@@ -83,10 +82,6 @@ for bi,(sec,lv,i,n,c) in enumerate(bars):
             for bt,j in (((1.5,1),(2,2),(2.75,3)) if i%4==1 else ((1.5,3),(2.25,2),(3,0))): note('vib',b,bt,1.7,vb[j],62)
         elif sec=='ruhig':
             for q,j in enumerate((0,1,2,3)): note('vib',b,q,2.4,vb[j],52)
-    # --- Rhythmusgitarre: gedämpfte 16tel und kurze Akkorde
-    if not ruhe and sec!='ruhig':
-        for bt,d,vv in ([(.5,.12,54),(1,.24,84),(1.75,.12,56),(2.25,.12,60),(3,.24,86),(3.25,.1,50)] if not two else [(.5,.12,54),(1,.24,84),(1.5,.3,72),(2.75,.12,58),(3,.24,86),(3.75,.12,52)]):
-            for j,p in enumerate(g): note('git',b,bt+j*.011,d,p,vv+(4 if lv>=4 else 0),2)
 def fix(k):
     out=[];ns={}
     for on,off in zip(ev[k][::2],ev[k][1::2]): ns.setdefault(on[2],[]).append([on[0],off[0],on[3]])
@@ -98,6 +93,8 @@ def fix(k):
     ev[k]=out
 for k in ev: fix(k)
 total=(len(bars)+o+1)*4*60/BPM
+import os, sys; HIER=globals().get('ORDNER') or os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HIER)      # Gitarre: gitarre.py + Spielanweisung
+exec(open(HIER+'/groove-a-moll-84-spiel.py').read())
 def stem(k,prog,ch):
     m=mido.MidiFile(ticks_per_beat=T);t=mido.MidiTrack();m.tracks.append(t)
     t.append(mido.MetaMessage('set_tempo',tempo=mido.bpm2tempo(BPM))); t.append(mido.Message('program_change',channel=ch,program=prog)); now=0
@@ -121,8 +118,8 @@ S={
 'bass':P([HighpassFilter(35),PeakFilter(90,2,1),PeakFilter(850,3.5,1),LowpassFilter(4500),Compressor(-24,4,8,130)])(stem('bass',33,0),SR),
 'ep':P([HighpassFilter(90),PeakFilter(300,-3,.8),PeakFilter(1700,6,.7),HighShelfFilter(2500,5),Compressor(-24,2,12,160),Chorus(.6,.15,7,0,.25)])(tremolo(sanft(stem('ep',4,1),1.1),3.6,.35),SR),
 'vib':P([HighpassFilter(250),HighShelfFilter(4000,3),Delay(60/BPM*.75,.22,.18)])(tremolo(pan(stem('vib',11,2),.35),4.6,.3),SR),
-'git':P([HighpassFilter(150),PeakFilter(650,4,.7),PeakFilter(2800,-3,.8),LowpassFilter(6000),Compressor(-24,3,6,120)])(pan(sanft(stem('git',27,3),1.3),-.45),SR)}
-target={'drums':-17.5,'bass':-18.5,'ep':-21,'vib':-26,'git':-25}
+'git':P([HighpassFilter(110),PeakFilter(250,-2.5,.8),HighShelfFilter(6500,2),Compressor(-26,2.2,10,130)])(verstaerker(gt.x[:int(total*SR)]),SR)}
+target={'drums':-17.5,'bass':-18.5,'ep':-21,'vib':-26,'git':-23}
 send={'drums':.07,'bass':0,'ep':.16,'vib':.34,'git':.16}
 rng=np.random.default_rng(1);n=int(1.9*SR);tt=np.arange(n)/SR
 ir=rng.standard_normal((2,n))*np.exp(-tt*3.5);ir=np.stack([sosfilt(butter(2,[250,6000],'band',fs=SR,output='sos'),c) for c in ir]);ir=np.concatenate([np.zeros((2,int(.025*SR))),ir],1);ir/=np.sqrt((ir**2).sum(1,keepdims=True))

@@ -3,7 +3,7 @@
 # Pegel: 6 dB leiser gespeichert (Reserve), kern.js macht sie wieder lauter (RESERVE = 2).
 import sys, os, subprocess, re
 ziel=os.path.abspath(sys.argv[2]); os.makedirs(ziel,exist_ok=True)
-exec(open(sys.argv[1]).read())
+ORDNER=os.path.dirname(os.path.abspath(sys.argv[1])); exec(open(sys.argv[1]).read())
 N=mix.shape[1]
 def fertig(k):
     x=S[k]; w=np.stack([fftconvolve(x[c]*send[k],ir[c])[:N] for c in(0,1)]) if send[k] else 0

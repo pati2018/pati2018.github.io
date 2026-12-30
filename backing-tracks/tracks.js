@@ -4,7 +4,12 @@
 const A=['C','G','Am','F'], mal=(a,n)=>Array.from({length:n},()=>a).flat();
 const B=['F','G','Em','Am','F','G','C','C Gsus4','F','G','Em','Am','Dm','Gsus4 G','C','C Gsus4'];
 const GA=['G','D','Em','C'], GB=['C','D','Em','Hm','C','G','Am','Dsus4 D','C','D','Em','Hm','C','D','G','G Dsus4'];
+const LA=['G','C','D','C'], LB=['Em','C','G','D','Em','C','Am','D'];
 const TRACKS=[
+ {id:'latin-g-dur-108', titel:'Latin Cha-Cha-Cha in G-Dur', datei:'latin-g-dur-108.mp3', bpm:108, vor:1, spuren:['percussion','bass','klavier','blaeser','gitarre'],
+  info:'108 bpm · 3:57 Minuten · Percussion, Bass, Latin-Piano, Bläser, Nylongitarre',
+  skala:'G-Dur-Pentatonik (G A H D E), passt über alle Akkorde',
+  teile:[['Intro',mal(LA,2)],['Strophe 1',mal(LA,4)],['Refrain',mal(LB,2)],['Strophe 2',mal(LA,4)],['Solo-Teil 1',mal(LA,4)],['Ruhiger Teil',mal(LA,2)],['Solo-Teil 2',mal(LA,4)],['Schluss',[...LA,'G','C','D','D','G']]]},
  {id:'g-dur-100', titel:'G-Dur Folk-Pop', datei:'g-dur-100.mp3', bpm:100, vor:1, spuren:['schlagzeug','bass','klavier','streicher','gitarre'],
   info:'100 bpm · 4:16 Minuten · Schlagzeug, Bass, Klavier, Streicher, akustische Rhythmusgitarre',
   skala:'G-Dur-Tonleiter oder e-Moll-Pentatonik (E G A H D)',
@@ -14,6 +19,6 @@ const TRACKS=[
   skala:'C-Dur-Tonleiter oder a-Moll-Pentatonik (A C D E G)',
   teile:[['Intro',mal(A,2)],['Strophe 1',mal(A,4)],['Refrain 1',B],['Strophe 2',mal(A,4)],['Refrain 2',B],['Ruhiger Teil',mal(A,2)],['Refrain 3',B],['Schluss',[...A,'C']]]}
 ];
-const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
+const SPUREN={schlagzeug:['Schlagzeug','🥁','#ff6b70'],bass:['Bass','🎸','#ff9f40'],klavier:['Klavier','🎹','#f2cf3a'],streicher:['Streicher','🎻','#46b37b'],percussion:['Percussion','🪘','#ff6b70'],blaeser:['Bläser','🎺','#46b37b'],gitarre:['Akustikgitarre','🪕','#3f8ee8']};
 // Akkordplan: Startzeit, Akkord und Teil je Akkord; Startzeiten der Teile
 function planen(t){const takt=240/t.bpm,plan=[];let p=t.vor*takt;const starts=t.teile.map(([name,ak])=>{const s=p;ak.forEach(x=>{const c=x.split(' ');c.forEach((k,i)=>plan.push({t:p+i*takt/c.length,k,name}));p+=takt});return[name,s]});return{plan,starts}}

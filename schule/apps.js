@@ -23,6 +23,16 @@
  */
 window.APPS = [
   {
+    id: "startelektrik",
+    titel: "Startelektrik im Ligier Ambra",
+    kurz: "Interaktiver Schaltplan: Zündschloss, Vorglühen, Anlasser, Magnetventil, Lichtmaschine und Masse. Schlüssel drehen, elf typische Fehler einbauen und mit dem Multimeter den Spannungsabfall suchen.",
+    link: "https://pati2018.github.io/schule/startelektrik/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/schule/startelektrik",
+    kategorie: "Kfz-Technik",
+    symbol: "🔌",
+    datum: "2026-12-31"
+  },
+  {
     id: "anlasser",
     titel: "Anlasser mit Magnetschalter",
     kurz: "Interaktive Simulation: Schlüssel drehen, vorglühen, Start halten – und zusehen, wie Magnetschalter, Hebel, Ritzel und Hauptstrom zusammenarbeiten. Mit Messwerten und sechs typischen Fehlern zum Ausprobieren, vom ratternden Schalter bis zum defekten Freilauf.",

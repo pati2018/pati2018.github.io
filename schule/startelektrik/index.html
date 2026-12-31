@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Ligier Ambra Startelektrik</title>
+<meta name="description" content="Interaktive Simulation: Zündschloss, Vorglühen, Anlasser, Magnetventil und Masse im Ligier Ambra – mit Multimeter und typischen Fehlern zum Einbauen.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="../../theme.js"></script>
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1e1d);--ink:light-dark(#141414,#f1f1ec);--mute:light-dark(#565955,#b3b7b0);--y:light-dark(#ffd60a,#e8c200);--panel:light-dark(#f1f1ed,#292c2a);--line:light-dark(#c9cac3,#4a4e4a);--dead:light-dark(#a9aca6,#686d68);--block:light-dark(#e4e5df,#303431);--red:light-dark(#d01f26,#ff6a66);--blue:light-dark(#0b62c4,#6db3ff);--ora:light-dark(#c45500,#ff9d4d);--vio:light-dark(#9a2ba8,#e08bee);--teal:light-dark(#00796f,#4fd0c3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:17px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.05;font-weight:700}h2{font-size:clamp(23px,3vw,30px);line-height:1.12;font-weight:700}h3{font-size:18px;line-height:1.25}
+.w{max-width:1200px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}[hidden]{display:none!important}
+.back{display:inline-flex;align-items:center;min-height:44px;color:#141414;font-weight:600;text-underline-offset:3px}
+.theme-toggle{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));background:#141414;color:#fff;padding:0 14px;font-size:15px;font-weight:600}.theme-toggle .ico{margin-right:6px}
+button,select,input{font:inherit;color:inherit}button{min-height:44px;cursor:pointer;border:0;border-radius:6px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px}.stack td{display:flow-root;border:0!important;padding:2px 0!important;padding-inline-start:10.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:10em;margin-inline-start:-10.5em;color:var(--mute)}.stack td:first-child{padding-inline-start:0!important}.stack td:first-child::before{display:none}}
+</style></head><body>
+
+<style>
+header{background:var(--y);color:#141414;padding-block:calc(8px + env(safe-area-inset-top,0px)) 16px}
+#say{margin-top:8px;min-height:4.5em;max-width:68ch;font-weight:500}
+main{display:grid;gap:26px;padding-block:0 32px}
+#plan{margin-inline:-16px}#plan svg{display:block;width:100%;max-width:600px;margin:auto;touch-action:manipulation}
+#plan text{font:500 14px "Work Sans",system-ui,sans-serif;fill:var(--ink)}#plan .s{fill:var(--mute)}#plan .b{font-weight:700}
+.box{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.wire{fill:none;stroke-linejoin:round;stroke-linecap:round}.flow{fill:none;stroke:var(--bg);stroke-dasharray:4 12;stroke-linecap:round}
+.pt{cursor:pointer}.pt circle:last-child{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+@media(min-width:900px){#say{min-height:1.5em}main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;padding-top:12px}#plan{margin:0}#side{padding-top:20px}}
+</style>
+<header><div class="w"><a class="back" href="../">← Meine Apps Schule</a><h1>Startelektrik im Ligier Ambra</h1><p id="say" aria-live="polite">Schlüssel unten auf Zündung drehen, Vorglühen abwarten, dann Start gedrückt halten.</p></div></header>
+<main class="w">
+<section id="plan" aria-label="Schaltplan"><svg id="svg" viewBox="0 0 400 584" role="group" aria-label="Schaltplan mit Messpunkten"></svg></section>
+
+<style>
+#side{display:grid;gap:26px;align-content:start}
+#side p.n{color:var(--mute);margin-top:4px}
+.list{display:grid;gap:2px;margin-top:10px}
+.list label{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;background:var(--panel);padding:10px 12px;cursor:pointer;min-height:44px}
+.list label:first-child{border-radius:8px 8px 0 0}.list label:last-child{border-radius:0 0 8px 8px}
+.list input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--red)}#tests input{accent-color:var(--blue)}
+.list b{display:block;font-weight:600;line-height:1.3}.list span span{color:var(--mute);font-size:15px;line-height:1.35;display:block}
+.list label:has(:checked){background:light-dark(#ffe3df,#4a2523)}#tests label:has(:checked){background:light-dark(#dbeafd,#1f3a57)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.acts button{background:var(--ink);color:var(--bg);font-weight:600;padding:8px 10px;line-height:1.2}
+#temp{width:100%;height:44px;accent-color:var(--ink)}
+</style>
+<section id="side">
+<div><h2>Fehler einbauen</h2><p class="n">Mehrere gleichzeitig sind möglich.</p><div class="list" id="faults"></div></div>
+<div><h2>Ausprobieren wie in der Werkstatt</h2><div class="list" id="tests"></div>
+<div class="acts"><button id="bRun">Motor läuft schon</button><button id="bNight">Über Nacht stehen lassen</button><button id="bChg">Batterie laden</button><button id="bReset">Alles zurücksetzen</button></div>
+<label for="temp" style="display:block;margin-top:14px">Motortemperatur beim Start: <b id="tOut">5 °C</b></label><input id="temp" type="range" min="-15" max="60" value="5"></div>
+</section></main>
+
+<style>
+#meter{background:var(--panel);padding-block:32px}
+.mg{display:grid;gap:18px}@media(min-width:800px){.mg{grid-template-columns:1fr 1fr;gap:40px}}
+.lcd{background:#c7d0b4;color:#141c10;border-radius:8px;padding:14px 18px;margin-top:12px}
+.lcd output{display:block;font-size:52px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pr label{font-weight:600}.pr select{width:100%;height:46px;font-size:16px;background:var(--bg);border:2px solid var(--red);border-radius:6px;padding:0 8px;margin-top:4px;font-weight:400}.pr label+label select{border-color:var(--ink)}
+.pre{display:grid;gap:6px;margin-top:10px}.pre button{background:var(--bg);text-align:start;padding:10px 14px;line-height:1.3}.pre button b{display:block;font-weight:600}.pre button span{color:var(--mute);font-size:15px}
+</style>
+<section id="meter"><div class="w mg"><div><h2>Multimeter</h2><p>Auf einen Kreis im Schaltplan tippen setzt die rote Spitze.</p>
+<div class="lcd"><output id="mv">0,0 V</output><div id="mt"></div><div id="mc"></div></div>
+<div class="pr"><label>Rote Spitze<select id="pr"></select></label><label>Schwarze Spitze<select id="pb"></select></label></div></div>
+<div><h3>Spannungsabfall messen</h3><p>Einen Punkt wählen, dann unten Start halten. Der Wert vom Startversuch bleibt stehen.</p><div class="pre" id="pre"></div></div></div></section>
+
+<style>
+.band{padding-block:36px}table{width:100%;border-collapse:collapse;margin-top:16px}th{text-align:start;font-weight:600;color:var(--mute);line-height:1.25;vertical-align:bottom}th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}.stack tr{border-bottom:1px solid var(--line)}
+td b.x{color:var(--red)}td button{background:none;text-align:start;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;line-height:1.3}
+tr.hit td:first-child button{background:var(--y);color:#141414;padding:4px 8px}
+.lead{max-width:68ch;margin-top:10px}
+</style>
+<section class="band"><div class="w"><h2>Welcher Fehler macht was?</h2>
+<p class="lead">Jede Zeile hat die Simulation einzeln durchgerechnet. Gelb markiert: Fehler, die beides erklären, also Anlasser geht nicht und Motor geht nicht aus. Bleibt Klemme 15 dauernd unter Strom, saugt sie im Stand die Batterie leer. Dann ist der tote Anlasser nur die Folge.</p>
+<table class="stack"><thead><tr><th>Fehler</th><th>Anlasser sofort</th><th>Nach einer Nacht</th><th>Schlüssel auf Aus</th><th>Schloss-Stecker ab</th><th>Ventil-Stecker ab</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+<style>
+#do{background:var(--y);color:#141414}#do ol{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:18px 40px}@media(min-width:800px){#do ol{grid-template-columns:1fr 1fr}}#do li{border-top:2px solid #141414;padding-top:10px}
+#do .warn{background:#141414;color:#fff;padding:14px 16px;border-radius:8px;margin-top:16px;max-width:none}
+footer{padding-block:28px 40px;color:var(--mute);font-size:15px}footer p{max-width:75ch}footer p+p{margin-top:8px}footer a{color:inherit}
+</style>
+<section id="do" class="band"><div class="w"><h2>So findest du es am echten Auto</h2>
+<p class="warn"><b>Vorher:</b> Leerlauf einlegen, Handbremse fest, Räder blockieren. Klemme 30 am Zündschloss führt immer Strom, deshalb vor Arbeiten am Schloss oder Kabelbaum das Minuskabel der Batterie abnehmen. Bei laufendem Motor nie die Batterie abklemmen und Hände weg von Riemen und Lüfter.</p>
+<ol>
+<li><h3>Läuft der Motor weiter? Stecker am Magnetventil abziehen.</h3>Geht er aus, bekommt das Ventil fälschlich Strom. Läuft er weiter, klemmt das Ventil mechanisch.</li>
+<li><h3>Am abgezogenen Ventilkabel gegen Motorblock messen, Schlüssel auf Aus.</h3>Richtig sind 0 V. Liegt auch bei stehendem Motor Spannung an, kommt sie vom Schloss oder Kabelbaum. Nur bei laufendem Motor: Rückstrom von Lichtmaschine oder Regler.</li>
+<li><h3>Zündschloss-Stecker abziehen und noch mal messen.</h3>Spannung weg: Schloss defekt. Spannung noch da: Das Schloss ist unschuldig, Kabelbaum nach verschmorten Stellen absuchen.</li>
+<li><h3>Batterie messen.</h3>In Ruhe etwa 12,5 V oder mehr, beim Starten nicht unter etwa 9,5 V. Sonst laden und danach den Ruhestrom prüfen.</li>
+<li><h3>Beim Starten Klemme 50 am Anlasser messen.</h3>Unter etwa 9 V bei guter Batterie: Verlust in Zündschloss oder Kabel. Kommen 9 V oder mehr an und nichts dreht, sind Magnetschalter, Anlasser, dickes Pluskabel oder Masse dran.</li>
+<li><h3>Beim Starten Motorblock gegen Batterie-Minus messen.</h3>Mehr als etwa 0,5 V heißt schlechte Masse. Gegenprobe: Starthilfekabel von Batterie-Minus an blankes Metall am Motor.</li>
+</ol></div></section>
+<footer><div class="w"><p>Das ist ein Prinzipschaltbild, nicht der Originalplan von Ligier. Kabelfarben, Steckerbelegung und Vorglühzeit können bei deinem Baujahr abweichen. Die Spannungen sind mit typischen Widerständen berechnet, also Richtwerte.</p>
+<p>Grundlage: Bauteilliste im <a href="https://www.manualslib.de/manual/122483/Lombardini-Ldw502.html?page=17">Wartungshandbuch LDW 502</a>, Hinweis auf direkte Ansteuerung über Klemme 50 ohne Relais im <a href="https://lepori.de/forum/viewtopic.php?t=4934">Lepori-Forum</a>, Magnetventil und Fremdspannung bei einem <a href="https://www.landtreff.de/lombardini-ldw-1003-geht-nicht-aus-t130576.html">Lombardini LDW 1003</a>.</p></div></footer>
+
+<style>
+#bar{position:sticky;bottom:0;background:#141414;color:#fff;padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:5}
+#bar .w{display:grid;grid-template-columns:84px 50px 1.05fr 1.2fr;gap:6px;align-items:stretch}
+#bar button{background:#3a3d3b;color:#fff;font-weight:600;min-height:52px;line-height:1.15;padding:4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bar button{font-size:16px}#bar button[aria-pressed=true]{background:#fff;color:#141414}#b2{touch-action:none}#bar #b2{background:var(--y);color:#141414}#bar #b2[aria-pressed=true]{background:#ff7a1a}
+#mini{background:#c7d0b4;color:#141c10;border-radius:6px;display:grid;place-content:center;text-align:center;font-weight:700;font-size:21px;line-height:1.05;font-variant-numeric:tabular-nums}#mini small{display:block;font-size:13px;font-weight:500}
+</style>
+<div id="bar"><div class="w"><div id="mini"></div><button id="b0">Aus</button><button id="b1">Zündung</button><button id="b2">Start halten</button></div></div>
+
+<script id="sim">
+/* Rechenmodell: Knotenpotenziale mit typischen Widerständen in Ohm */
+const N={BM:0,BP:1,BLK:2,CH:3,L30:4,L15:5,L50:6,S50:7,S30:8,C:9,GO:10,GI:11,DP:12,VA:13},NN=14;
+const fresh=o=>({key:0,soc:1,temp:5,engT:5,plug:5,gt:0,glow:false,lamp:false,ms:false,valve:false,rpm:0,run:false,ct:0,chat:0,f:new Set,t:new Set,v:new Array(NN).fill(0),i:{},...o});
+function solve(S){
+ const G=Array.from({length:NN},()=>new Float64Array(NN+1)),R=[];
+ const add=(k,a,b,r,e=0)=>{const g=1/r;G[a][a]+=g;G[b][b]+=g;G[a][b]-=g;G[b][a]-=g;G[a][NN]+=g*e;G[b][NN]-=g*e;R.push([k,a,b,r,e])};
+ const F=S.f,T=S.t,n=N;for(let j=0;j<NN;j++)G[j][j]+=1e-6;
+ const q=1-S.soc;add('bat',n.BP,n.BM,.012+.1*q*q,11.7+S.soc);
+ if(T.has('jump'))add('jump',n.BP,n.BM,.007,12.7);
+ add('gnd',n.BLK,n.BM,F.has('ground')?.075:.002);if(T.has('gcable'))add('gc',n.BLK,n.BM,.004);
+ add('ch',n.CH,n.BM,.005);
+ add('w30',n.BP,n.L30,.02);
+ add('s30',n.BP,n.S30,F.has('plus')?.09:.002);
+ const lk=!T.has('lock');
+ const c15=lk&&(S.key>0||F.has('weld')),sh=F.has('short')||F.has('melt');
+ if(c15)add('k15',n.L30,n.L15,.02);if(sh)add('sh',n.L30,n.L15,.08);
+ if(lk&&S.key===2)add('k50',n.L30,n.L50,F.has('lock50')?.6:.015);
+ add('w50',n.L50,n.S50,F.has('melt')?.6:.02);
+ if(T.has('bridge'))add('br',n.S30,n.S50,.015);
+ add('hold',n.S50,n.BLK,1.3);add('pull',n.S50,n.C,.45);
+ if(S.ms)add('msw',n.S30,n.C,F.has('msw')?.16:.001);
+ add('mot',n.C,n.BLK,.055);
+ if(!T.has('valve'))add('wv',n.L15,n.VA,.03);add('val',n.VA,n.BLK,12);
+ add('load',n.L15,n.CH,4);
+ add('lamp',n.L15,n.DP,48);if(F.has('dplus'))add('bf',n.L15,n.DP,1.6);
+ const on=S.rpm>500;add('dp',n.DP,on?n.S30:n.BLK,on?.4:3);
+ add('gi',n.BP,n.GI,.01);add('gl',n.GI,n.GO,S.glow||F.has('glow')?.01:1e6);add('plg',n.GO,n.BLK,.5);
+ if(on)add('alt',n.S30,n.BLK,.12,14.3);
+ const m=G.map(r=>Array.from(r));for(let j=0;j<=NN;j++)m[0][j]=0;m[0][0]=1;
+ for(let c=0;c<NN;c++){let p=c;for(let r=c+1;r<NN;r++)if(Math.abs(m[r][c])>Math.abs(m[p][c]))p=r;[m[c],m[p]]=[m[p],m[c]];
+  for(let r=0;r<NN;r++)if(r!==c&&m[r][c]){const k=m[r][c]/m[c][c];for(let j=c;j<=NN;j++)m[r][j]-=k*m[c][j]}}
+ S.v=m.map((r,j)=>r[NN]/r[j]);S.i={};for(const[k,a,b,r,e]of R)S.i[k]=(S.v[a]-S.v[b]-e)/r;
+}
+const need=S=>S.engT>40?0:Math.max(0,650-12*S.engT),glowTime=S=>S.engT>40?0:Math.min(20,Math.max(3,4+(20-S.engT)*.35));
+function step(S,dt){
+ solve(S);const v=S.v,n=N,F=S.f,was=S.ms;
+ /* Einzugs- und Haltewicklung: Rückspeisung über die Einzugswicklung hebt die Haltekraft auf, der Schalter fällt ab */
+ const mk=S.i.pull+S.i.hold;S.ms=S.ms?mk>3.4:mk>19;S.chat=Math.max(0,S.chat-dt*3)+(S.ms!==was?1:0);
+ const vm=v[n.C]-v[n.BLK];S.vm=vm;S.crank=was&&vm>5.5?vm*30:0;
+ const va=v[n.VA]-v[n.BLK];S.valve=F.has('vstuck')||(S.valve?va>3:va>7);
+ if(v[n.L15]>6){S.gt+=dt;S.lamp=S.gt<glowTime(S);S.glow=S.gt<glowTime(S)+(glowTime(S)?8:0)}else{S.gt=0;S.glow=S.lamp=false}
+ const vg=v[n.GO]-v[n.BLK],tp=S.engT+900*Math.min(1.3,(vg/11.5)**2);S.plug+=(tp-S.plug)*dt/(tp>S.plug?4:9);
+ if(S.valve&&(S.rpm>400||(S.rpm>190&&S.plug>=need(S)))){S.ct+=dt;if(S.ct>.6)S.run=true}else S.ct=0;
+ if(!S.valve)S.run=false;
+ S.rpm+=((S.run?1000:S.crank)-S.rpm)*Math.min(1,dt*(S.run||S.crank?5:2.2));if(S.rpm<3)S.rpm=0;
+ S.soc=Math.min(1,Math.max(.03,S.soc+S.i.bat*dt/3600/44));
+}
+function night(S){S.key=0;S.run=false;S.rpm=0;S.ms=false;S.gt=99;S.glow=S.lamp=false;S.engT=S.plug=S.temp;for(let h=0;h<10;h+=.25){solve(S);S.soc=Math.max(.03,S.soc+(S.i.bat-.02)*.25/44)}S.valve=S.f.has('vstuck')||S.v[N.VA]>7;S.gt=S.v[N.L15]>6?99:0;solve(S)}
+function tryStart(S){S.key=1;for(let k=0;k<10;k++)step(S,.03);S.key=2;let sw=0,top=0,pr=S.ms;for(let k=0;k<70;k++){step(S,.03);if(S.ms!==pr){sw++;pr=S.ms}if(k>10)top=Math.max(top,S.crank)}S.key=0;for(let k=0;k<5;k++)step(S,.03);return sw>6?'rattert':top>=190?'dreht':top?'dreht müde':sw?'klickt nur':'bleibt still'}
+function tryStop(f,t){const S=fresh({f:new Set(f),key:1,run:true,rpm:1000,valve:true,engT:70});for(let k=0;k<20;k++)step(S,.03);S.key=0;if(t)S.t.add(t);for(let k=0;k<100;k++)step(S,.03);return S.run?'läuft weiter':'geht aus'}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),fmt=(x,d=1)=>(Math.abs(x)<.05?0:x).toFixed(d).replace('.',',').replace('-','−');
+const FA=[['melt','Kabelbaum verschmort','30 und 15 berühren sich, Kabel 50 hat Übergangswiderstand',[175,150]],
+['short','Kurzschluss 30 auf 15','Isolierung durchgescheuert, hinter dem Zündschloss',[175,150]],
+['weld','Zündschloss klebt auf 15','Kontakt bleibt zu, auch bei Schlüssel auf Aus',[222,100]],
+['lock50','Zündschloss-Kontakt 50 verbrannt','Startstrom kommt nur geschwächt durch',[270,100]],
+['dplus','Rückstrom von der Lichtmaschine','Strom läuft über D+ zurück auf Klemme 15',[180,236]],
+['vstuck','Magnetventil klemmt offen','Mechanisch fest, Diesel läuft immer',[300,328]],
+['ground','Masseband am Motor verrottet','Schlechte Verbindung Motorblock zu Batterie-Minus',[75,536]],
+['plus','Dickes Pluskabel oxidiert','Übergangswiderstand zwischen Batterie und Anlasser',[95,420]],
+['msw','Magnetschalter verbrannt','Klickt, lässt aber zu wenig Strom durch',[366,455]],
+['glow','Vorglührelais klebt','Glühkerzen bekommen dauernd Strom',[84,270]],
+['bat','Batterie leer','Bricht beim Starten zusammen',[86,446]]];
+const TE=[['lock','Zündschloss-Stecker abziehen','Geht der Motor trotzdem nicht aus, ist es nicht das Schloss'],
+['valve','Magnetventil-Stecker abziehen','Muss den Motor abstellen, sonst klemmt das Ventil'],
+['bridge','Klemme 30 auf 50 am Anlasser überbrücken','Umgeht Zündschloss und Steuerkabel, startet sofort'],
+['gcable','Zusätzliches Massekabel an den Motor','Umgeht das Masseband'],
+['jump','Starthilfe von zweiter Batterie','Umgeht eine schwache Batterie']];
+const P=[['BP','Batterie Plus',36,440],['BM','Batterie Minus',49,520],['BLK','Motorblock',112,536],['L30','Zündschloss 30',150,122],['L15','Zündschloss 15',200,122],['L50','Zündschloss 50',250,122],['GO','Glühkerzen',127,300],['VA','Magnetventil',275,325],['S30','Anlasser 30',250,455],['S50','Anlasser 50',345,440]];
+const PRE=[['S50','BM','Kommt Startstrom am Anlasser an?','Klemme 50, Soll beim Starten: etwa 9 V oder mehr'],['L30','L50','Verlust im Zündschloss','30 gegen 50, Soll beim Starten: unter 0,7 V'],['BP','S30','Verlust im dicken Pluskabel','Soll beim Starten: unter 0,5 V'],['BLK','BM','Verlust in der Masse','Motorblock gegen Minus, Soll: unter 0,5 V'],['BP','BM','Batterie','In Ruhe etwa 12,5 V, beim Starten über 9,5 V'],['VA','BLK','Magnetventil','Soll bei Schlüssel auf Aus: 0 V']];
+// Leitungen: Name, Pfad, Breite, Farbe, Knoten, Strom
+const W=[['M36 440V150H150V122',3.5,'red','L30',S=>S.i.w30],['M36 245H78',3.5,'red','GI',S=>S.i.gi],['M36 440V420H230V455H250',7,'red','S30',S=>S.i.s30],['M150 440V420',5,'red','S30',S=>-(S.i.alt||0)],
+['M200 122V180',3.5,'blue','L15',S=>S.i.load+(S.i.wv||0)+S.i.lamp],['M200 180H110V215',2.5,'blue','L15',S=>S.v[5]>6?.3:0],['M200 180H275V325',3,'blue','VA',S=>S.i.val],['M275 180H345V212',3,'blue','L15',S=>S.i.load],['M200 180V223',2.5,'teal','L15',S=>S.i.lamp+(S.i.bf||0)],['M200 249V412a8 8 0 0 1 0 16V440',2.5,'teal','DP',S=>S.i.lamp+(S.i.bf||0)],
+['M250 122V150H384V425H345V440',3.5,'ora','S50',S=>S.i.w50],['M127 275V300',4,'vio','GO',S=>S.i.plg],['M127 300H107V330',3,'vio','GO',S=>S.i.plg/2],['M127 300H147V330',3,'vio','GO',S=>S.i.plg/2],
+['M112 536H49V520',7,'ink',null,S=>S.i.gnd],['M24 520V556',3,'ink',null,S=>S.i.ch]];
+const box=(x,y,w,h,r=5)=>`<rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`,tx=(x,y,s,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${s}</text>`;
+$('svg').innerHTML=`<rect x="100" y="318" width="277" height="236" rx="12" fill="var(--block)"/>`+
+W.map((w,j)=>`<path class="wire" id="w${j}" d="${w[0]}" stroke-width="${w[1]}"/><path class="flow" id="f${j}" d="${w[0]}" stroke-width="${Math.max(1.6,w[1]*.5)}"/>`).join('')+
+`<path id="xs" d="M150 150H200" stroke="var(--red)" stroke-width="4" fill="none"/><path id="xd" d="M200 200H180V272H200" stroke="var(--red)" stroke-width="3.5" fill="none"/><path id="xg" d="M112 546H60V520" stroke="var(--ink)" stroke-width="5" fill="none"/><path id="xb" d="M250 455V432H345" stroke="var(--blue)" stroke-width="4" fill="none"/>`+
+box(120,12,160,110,8)+tx(290,30,'Zündschloss','start','b')+tx(290,48,'','start','s" id="tk')+
+`<circle cx="200" cy="58" r="29" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><g id="key"><rect x="196" y="36" width="8" height="44" rx="4" fill="var(--ink)"/><path d="M200 26l6 9h-12z" fill="var(--red)"/></g>`+
+tx(158,40,'Aus','middle')+tx(238,28,'An','middle')+tx(254,62,'Start','middle')+tx(150,110,'30','middle','b')+tx(200,110,'15','middle','b')+tx(250,110,'50','middle','b')+
+tx(44,143,'30 Dauerplus')+tx(112,173,'15 Zündung')+tx(292,143,'50 Startbefehl')+
+`<rect class="box" x="46" y="238" width="22" height="14" rx="3"/>`+tx(57,232,'50 A','middle','s')+
+box(78,215,86,60)+tx(121,234,'Vorglüh-','middle')+tx(121,250,'gerät','middle')+`<circle id="gl" cx="121" cy="263" r="6" stroke="var(--ink)" stroke-width="1.3"/>`+
+[107,147].map(x=>`<path d="M${x-7} 330h14v22h-4v14h-6v-14h-4z" class="box"/><rect class="tip" x="${x-3}" y="364" width="6" height="22" rx="3" stroke="var(--ink)"/>`).join('')+tx(95,346,'Glüh-','end')+tx(95,362,'kerzen','end')+
+`<circle id="ll" cx="200" cy="236" r="13" stroke="var(--ink)" stroke-width="1.8"/><path d="M191 227l18 18M209 227l-18 18" stroke="var(--ink)" stroke-width="1.4"/>`+tx(218,232,'Lade-')+tx(218,248,'lampe')+
+box(312,212,64,42)+tx(344,230,'Licht,','middle')+tx(344,246,'Radio','middle')+
+box(244,325,62,62)+tx(275,349,'Magnet-','middle')+tx(275,364,'ventil','middle')+`<rect id="vp" x="251" y="371" width="48" height="9" rx="3"/>`+tx(275,404,'','middle','b" id="tv')+
+`<g id="pul"><circle cx="343" cy="362" r="25" class="box"/><path d="M343 340v44M321 362h44" stroke="var(--ink)" stroke-width="3"/></g><circle cx="343" cy="362" r="6" fill="var(--ink)"/>`+tx(343,404,'','middle','b" id="tr')+
+tx(108,409,'Motorblock','start','s')+
+box(118,440,94,72)+tx(165,464,'Licht-','middle')+tx(165,480,'maschine','middle')+tx(165,500,'','middle','b" id="ta')+
+box(250,440,122,30)+tx(313,460,'Magnetschalter','middle')+`<rect id="mc2" x="250" y="470" width="122" height="8" fill="var(--dead)"/>`+box(250,478,122,60,12)+tx(300,503,'Anlasser','middle')+tx(300,522,'','middle','b" id="ti')+`<g id="pin"><circle cx="348" cy="508" r="14" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M348 494v28M334 508h28" stroke="var(--ink)" stroke-width="2"/></g>`+
+box(10,440,78,80)+tx(49,470,'Batterie','middle')+tx(49,490,'','middle','b" id="tb1')+`<rect x="19" y="500" width="60" height="9" rx="2" fill="none" stroke="var(--ink)"/><rect id="so" x="20" y="501" height="7" width="58"/>`+
+`<path d="M12 556h24M16 561h16M20 566h8" stroke="var(--ink)" stroke-width="2"/>`+tx(42,572,'Karosserie','start','s')+tx(124,541,'Masseband','start','s')+
+FA.map(f=>`<g id="m_${f[0]}"><circle cx="${f[3][0]}" cy="${f[3][1]}" r="11" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/><path d="M${f[3][0]+2} ${f[3][1]-7}l-6 8h4l-2 6 6-8h-4z" fill="var(--bg)"/></g>`).join('')+
+P.map(p=>`<g class="pt" data-p="${p[0]}" tabindex="0" role="button" aria-label="Messpunkt ${p[1]}"><circle cx="${p[2]}" cy="${p[3]}" r="21" fill="transparent"/><circle cx="${p[2]}" cy="${p[3]}" r="6.5"/></g>`).join('');
+
+const chk=(k,a)=>a.map(f=>`<label><input type="checkbox" id="${k}_${f[0]}"><span><b>${f[1]}</b><span>${f[2]}</span></span></label>`).join('');
+$('faults').innerHTML=chk('f',FA);$('tests').innerHTML=chk('t',TE);
+$('pr').innerHTML=$('pb').innerHTML=P.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('');
+$('pre').innerHTML=PRE.map((p,j)=>`<button data-j="${j}"><b>${p[2]}</b><span>${p[3]}</span></button>`).join('');
+let S=fresh(),red='S50',blk='BM',last=null,off=W.map(()=>0),aP=0,aE=0,crk=null;
+const nm=k=>P.find(p=>p[0]===k)[1],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const probe=()=>{$('pr').value=red;$('pb').value=blk;last=null};
+const sync=()=>{for(const f of FA)$('f_'+f[0]).checked=f[0]==='bat'?S.soc<.35:S.f.has(f[0]);for(const t of TE)$('t_'+t[0]).checked=S.t.has(t[0])};
+for(const f of FA)$('f_'+f[0]).onchange=e=>{const on=e.target.checked;if(f[0]==='bat')S.soc=on?.2:1;else on?S.f.add(f[0]):S.f.delete(f[0]);save()};
+for(const t of TE)$('t_'+t[0]).onchange=e=>{e.target.checked?S.t.add(t[0]):S.t.delete(t[0]);save()};
+let note='',noteT=0;const tell=s=>{note=s;noteT=6};
+$('bRun').onclick=()=>{S.key=1;S.run=true;S.rpm=1000;S.valve=true;S.t.delete('valve');sync();tell('Motor läuft. Dreh jetzt den Schlüssel auf Aus.')};
+$('bNight').onclick=()=>{const a=S.soc;night(S);sync();const d=Math.round((a-S.soc)*100);tell(d>5?`Nach 10 Stunden fehlen ${d} % Ladung: Im Stand floss heimlich Strom. Versuch jetzt zu starten.`:'Nach 10 Stunden ist die Batterie noch in Ordnung. Im Stand floss fast kein Strom.')};
+$('bChg').onclick=()=>{S.soc=1;sync();tell('Batterie ist wieder voll. Die eigentliche Ursache bleibt eingebaut.')};
+$('bReset').onclick=()=>{S=fresh({temp:+$('temp').value,engT:+$('temp').value,plug:+$('temp').value});last=null;noteT=0;sync();save()};
+$('temp').oninput=e=>{S.temp=S.engT=+e.target.value;S.plug=Math.max(S.temp,Math.min(S.plug,900));$('tOut').textContent=e.target.value.replace('-','−')+' °C';save()};
+$('pr').onchange=e=>{red=e.target.value;last=null;save()};$('pb').onchange=e=>{blk=e.target.value;last=null;save()};
+$('pre').onclick=e=>{const b=e.target.closest('button');if(b){[red,blk]=PRE[b.dataset.j];probe();save()}};
+for(const g of document.querySelectorAll('.pt')){const go=()=>{red=g.dataset.p;if(red===blk)blk=red==='BM'?'BP':'BM';probe();save()};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+const key=k=>{S.key=k;noteT=0};
+$('b0').onclick=()=>key(0);$('b1').onclick=()=>key(1);
+const b2=$('b2'),rel=()=>{if(S.key===2)key(1)};
+b2.onpointerdown=e=>{try{b2.setPointerCapture(e.pointerId)}catch{}key(2)};b2.onpointerup=b2.onpointercancel=b2.onlostpointercapture=b2.onblur=rel;b2.oncontextmenu=e=>e.preventDefault();
+b2.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();key(2)}};b2.onkeyup=rel;
+const hot=self.claude?.hot;
+function save(){hot?.snapshot?.(()=>({f:[...S.f],t:[...S.t],soc:S.soc,temp:S.temp,red,blk}))}
+function say(){
+ const v=S.v,n=N,vb=v[n.BP],v50=v[n.S50]-v[n.BLK],cr=S.key===2||S.t.has('bridge');
+ if(noteT>0)return note;
+ if(cr&&!S.run){
+  if(S.key===2&&S.t.has('lock')&&!S.t.has('bridge'))return'Zündschloss ist abgesteckt. Klemme 50 bekommt keinen Startbefehl.';
+  if(S.chat>3&&S.crank<190)return'Der Anlasser rattert: Der Magnetschalter zieht an, die Spannung bricht zusammen, er fällt wieder ab. '+(S.soc<.4&&!S.t.has('jump')?'Die Batterie ist zu schwach.':'Der Verlust sitzt in Kabel, Anschluss oder Masse.');
+  if(S.crank>=190)return S.valve?(S.plug<need(S)?'Anlasser dreht, aber der Motor zündet nicht: Glühkerzen sind noch zu kalt.':'Anlasser dreht, Diesel kommt, gleich springt er an.'):'Anlasser dreht, aber das Magnetventil ist zu. Kein Diesel, kein Start.';
+  if(S.crank)return'Anlasser dreht nur müde. Irgendwo geht Spannung verloren.';
+  if(S.ms)return`Klick, aber der Anlasser dreht nicht. Am Anlassermotor kommen nur ${fmt(S.vm)} V an, die Batterie hat ${fmt(vb)} V. Miss den Spannungsabfall.`;
+  return`Kein Klick: An Klemme 50 kommen nur ${fmt(v50)} V an. Der Magnetschalter braucht hier etwa 7 V. ${vb>10.5?'Die Batterie ist gut, der Verlust sitzt im Zündschloss oder Kabel.':'Die Batterie ist zu schwach.'}`}
+ if(S.run){
+  if(S.key===0||S.t.has('lock')){
+   if(S.f.has('vstuck'))return'Der Motor läuft weiter, obwohl das Ventil '+(v[n.VA]>3?'':'keinen ')+'Strom hat: Es klemmt mechanisch offen.';
+   if(v[n.VA]>3)return`Der Motor läuft weiter: Am Magnetventil liegen noch ${fmt(v[n.VA])} V an. ${S.t.has('lock')?'Das Schloss ist abgesteckt, der Strom kommt also von woanders.':'Zieh jetzt den Zündschloss-Stecker ab und schau, ob er ausgeht.'}`}
+  return'Motor läuft. Klemme 15 hält das Magnetventil offen, die Lichtmaschine lädt.'}
+ if(S.rpm>30&&!S.valve)return'Magnetventil ist stromlos und zu. Kein Diesel mehr, der Motor geht aus.';
+ if(S.key===0){if(v[n.L15]>3)return`Schlüssel steht auf Aus, aber Klemme 15 hat ${fmt(v[n.L15])} V. Das leert im Stand die Batterie. Tipp auf „Über Nacht stehen lassen“.`;
+  if(S.i.plg>5)return`Schlüssel steht auf Aus, aber die Glühkerzen ziehen ${fmt(S.i.plg,0)} A. Das leert die Batterie schnell.`;return'Zündung aus. Nur Klemme 30 hat Strom. Dreh den Schlüssel unten auf Zündung.'}
+ if(S.t.has('lock'))return'Zündschloss ist abgesteckt. Der Schlüssel schaltet nichts mehr.';
+ if(S.lamp)return`Es wird vorgeglüht, noch ${Math.ceil(glowTime(S)-S.gt)} Sekunden. Die Kerzen ziehen ${fmt(S.i.plg,0)} A. Das Magnetventil ist ${S.valve?'offen':'zu'}.`;
+ return S.plug>=need(S)?'Vorglühen fertig. Jetzt Start gedrückt halten.':'Kerzen sind wieder abgekühlt. Schlüssel kurz auf Aus und neu vorglühen.'}
+let sayWas='',sayT=0;
+function draw(dt){
+ const v=S.v,n=N;
+ W.forEach((w,j)=>{const I=w[4](S)||0,live=w[3]?Math.abs(v[n[w[3]]])>1:true;$('w'+j).style.stroke=live?`var(--${w[2]})`:'var(--dead)';const f=$('f'+j);f.style.opacity=Math.abs(I)>.2?1:0;if(!still){off[j]-=Math.sign(I)*Math.min(90,12+Math.sqrt(Math.abs(I))*7)*dt;f.style.strokeDashoffset=off[j]%16}});
+ const sh=(i,b)=>$(i).style.display=b?'':'none';
+ sh('xs',S.f.has('short')||S.f.has('melt'));sh('xd',S.f.has('dplus'));sh('xg',S.t.has('gcable'));sh('xb',S.t.has('bridge'));
+ for(const f of FA)sh('m_'+f[0],f[0]==='bat'?S.soc<.35:S.f.has(f[0]));
+ $('key').setAttribute('transform',`rotate(${[-50,18,68][S.key]} 200 58)`);$('tk').textContent=S.t.has('lock')?'abgesteckt':'';
+ $('gl').style.fill=S.lamp?'var(--ora)':'var(--bg)';$('ll').style.fill=Math.abs(S.i.lamp)*48>4?'var(--red)':'var(--bg)';
+ const h=Math.max(0,Math.min(1,(S.plug-150)/650));for(const t of document.querySelectorAll('.tip'))t.style.fill=`color-mix(in srgb,#ff5a1f ${h*100}%,var(--dead))`;
+ $('vp').style.fill=S.valve?'var(--teal)':'var(--dead)';$('tv').textContent=S.t.has('valve')?'ab':S.valve?'offen':'zu';
+ $('tr').textContent=Math.round(S.rpm/10)*10+' U/min';$('ta').textContent=S.rpm>500?'lädt':'steht';$('ti').textContent=Math.round(Math.abs(S.i.mot))+' A';$('mc2').style.fill=S.ms?'var(--ora)':'var(--dead)';
+ $('tb1').textContent=fmt(v[n.BP])+' V';$('so').setAttribute('width',58*S.soc);$('so').style.fill=S.soc<.35?'var(--red)':'var(--teal)';
+ if(!still){aP+=S.crank*dt*2.5;aE+=S.rpm*dt*.7;$('pin').setAttribute('transform',`rotate(${aP%360} 348 508)`);$('pul').setAttribute('transform',`rotate(${aE%360} 343 362)`)}
+ for(const g of document.querySelectorAll('.pt')){const c=g.lastChild,k=g.dataset.p;c.style.fill=k===red?'var(--red)':k===blk?'var(--ink)':'';c.setAttribute('r',k===red||k===blk?9:6.5)}
+ const u=v[n[red]]-v[n[blk]],st=S.key===2&&!S.run;
+ if(st){crk=crk||{s:0,t:0};if(S.key===2){crk.t+=dt;if(crk.t>.15)last=last===null||crk.t<.2?u:last+(u-last)*.15}}else crk=null;
+ $('mv').textContent=fmt(u)+' V';$('mini').innerHTML=fmt(u)+' V<small>'+({BP:'Batterie +',BM:'Batterie −',BLK:'Block',L30:'Schloss 30',L15:'Schloss 15',L50:'Schloss 50',GO:'Kerzen',VA:'Ventil',S30:'Anl. 30',S50:'Anl. 50'})[red]+'</small>';
+ $('mt').textContent=`${nm(red)} gegen ${nm(blk)}`;$('mc').textContent=last===null?'Noch kein Startversuch gemessen':`Beim letzten Startversuch: ${fmt(last)} V`;
+ [0,1,2].forEach(k=>$('b'+k).setAttribute('aria-pressed',S.key===k));
+ sayT-=dt;const s=say();if(s!==sayWas&&sayT<=0){$('say').textContent=sayWas=s;sayT=.35}
+}
+// Tabelle aus Einzelläufen
+{const bad=x=>x!=='dreht'&&x!=='geht aus',c=x=>bad(x)?`<b class="x">${x}</b>`:x;
+const rows=[['','Alles in Ordnung'],...FA].map(f=>{const mk=()=>{const s=fresh({f:new Set(f[0]&&f[0]!=='bat'?[f[0]]:[])});if(f[0]==='bat')s.soc=.2;return s};const a=tryStart(mk()),m=mk();night(m);const b=tryStart(m),F=f[0]&&f[0]!=='bat'?[f[0]]:[];const o=[tryStop(F),tryStop(F,'lock'),tryStop(F,'valve')];return{f,r:[a,b,...o],hit:(bad(a)||bad(b))&&bad(o[0])}});
+$('tb').innerHTML=rows.map(o=>`<tr class="${o.hit?'hit':''}"><td><button data-f="${o.f[0]}">${o.f[1]}</button></td>${o.r.map(x=>`<td>${c(x)}</td>`).join('')}</tr>`).join('');
+const hd=[...document.querySelectorAll('thead th')].map(x=>x.textContent);for(const r of $('tb').rows)[...r.cells].forEach((x,j)=>x.dataset.l=hd[j]);self.ROWS=rows.map(o=>[o.f[1],...o.r,o.hit]);
+$('tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('bReset').click();const f=b.dataset.f;if(f==='bat')S.soc=.2;else if(f)S.f.add(f);sync();save();scrollTo({top:0,behavior:still?'auto':'smooth'})}}
+function boot(d){if(d?.f){S.f=new Set(d.f);S.t=new Set(d.t);S.soc=d.soc;S.temp=S.engT=S.plug=d.temp;$('temp').value=d.temp;red=d.red;blk=d.blk}else S.f.add('short');
+ $('tOut').textContent=$('temp').value.replace('-','−')+' °C';probe();sync();let t0=performance.now();
+ const loop=t=>{let d=Math.min(.1,(t-t0)/1000);t0=t;noteT-=d;for(let k=d;k>0;k-=.02)step(S,Math.min(.02,k));if(d)draw(d);requestAnimationFrame(loop)};solve(S);draw(.01);requestAnimationFrame(loop)}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+self.dbg=()=>S;
+}
+</script></body></html>

@@ -461,6 +461,12 @@ document.addEventListener('keydown',e=>{
   if(!btFenster.hidden && e.key==='Escape'){ btZu(); return; }
   // ⌚ Musik-Uhr: Buchstaben a–z = Armhöhe (a = unten, z = oben). e.code, damit y/z bei deutscher Tastatur stimmen.
   if(/^Key[A-Z]$/.test(e.code) && !e.metaKey && !e.ctrlKey && !e.altKey){ e.preventDefault(); uhrTaste(e.code.charCodeAt(3)-65); return; }
+  // ⌚ MotionWatch „Tippen“/„Pusten“: Taste 0 = Zufallston aus der Skala, klingt bis zum Loslassen (Wunsch Nutzer 30.12.2026)
+  if((e.code==='Digit0'||e.code==='Numpad0') && !e.metaKey && !e.ctrlKey && !e.altKey){
+    e.preventDefault(); if(gedrueckt.has(e.code)) return; gedrueckt.add(e.code);
+    const n=TOENE.length; let z=Math.floor(Math.random()*n); if(n>1&&z===aktiv) z=(z+1+Math.floor(Math.random()*(n-1)))%n;
+    tastStimmen.set(e.code,{i:z,v:spieleIndex(z,false,true)}); return;
+  }
   let i=-1;
   if(/^[1-9]$/.test(e.key)) i=+e.key-1;
   else if(e.key==='ArrowUp'||e.key==='ArrowRight') i=Math.min(TOENE.length-1,(aktiv<0?Math.floor(TOENE.length/2)-1:aktiv)+1);

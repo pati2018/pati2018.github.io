@@ -1,0 +1,14 @@
+Einzeltöne für Musikkompass Plus, bearbeitet (Klangregelung, Verstärker, Nachstimmung, Kürzung, MP3).
+Gebaut mit backing-tracks/bau/einzelklaenge.py
+
+fluegel      Salamander Grand Piano V3, Alexander Holm, CC BY 3.0
+             https://github.com/sfzinstruments/SalamanderGrandPiano  https://creativecommons.org/licenses/by/3.0/
+rhodes       jRhodes3d, Jeff Learman, CC BY 4.0
+             https://github.com/sfzinstruments/jlearman.jRhodes3d  https://creativecommons.org/licenses/by/4.0/
+western      Meta Steel Guitar (Meta Open Sound), CC0
+nylon        Meta Nylon Guitar (Meta Open Sound), CC0
+ebass        Meta Electric Bass (Meta Open Sound), CC0
+             https://github.com/facebookincubator/Meta-open-sound
+egitarre     Emilyguitar, Karoryfer, CC0
+rockgitarre  Emilyguitar, Karoryfer, CC0
+             https://github.com/sfzinstruments/karoryfer.emilyguitar

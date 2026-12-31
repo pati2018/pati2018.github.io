@@ -234,7 +234,8 @@
     <div class="zeile"><span>Knöpfe</span><select id="wForm" aria-label="Form der Knöpfe">
       <option value="rund">⚪ rund</option><option value="lang">▭ lang (wie vorher)</option></select></div>
     <details id="lizenzen"><summary>ℹ Klänge &amp; Lizenzen</summary>
-      <p><b>Instrumente auf der Scheibe:</b> aus <a href="https://schristiancollins.com/generaluser.php" target="_blank" rel="noopener">GeneralUser GS v2.0</a> von S. Christian Collins – frei nutzbar, auch für eigene Musik (<a href="../tischharfe/klaenge/LIZENZ-GeneralUser-GS.txt" target="_blank" rel="noopener">Lizenztext</a>). Die Synthesizer erzeugt die App selbst im Browser.</p>
+      <p><b>Band-Klänge auf der Scheibe</b> (bearbeitet, <a href="klaenge/LIZENZ.txt" target="_blank" rel="noopener">Liste</a>): Konzertflügel aus <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano V3</a> von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>; Rhodes aus <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d" target="_blank" rel="noopener">jRhodes3d</a> von Jeff Learman, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>; Gitarren und Bass aus Meta Open Sound und Emilyguitar (Karoryfer), CC0.</p>
+      <p><b>Übrige Instrumente auf der Scheibe:</b> aus <a href="https://schristiancollins.com/generaluser.php" target="_blank" rel="noopener">GeneralUser GS v2.0</a> von S. Christian Collins – frei nutzbar, auch für eigene Musik (<a href="../tischharfe/klaenge/LIZENZ-GeneralUser-GS.txt" target="_blank" rel="noopener">Lizenztext</a>). Die Synthesizer erzeugt die App selbst im Browser.</p>
       <p><b>Backing-Tracks</b> (selbst komponiert und gemischt) mit Klängen aus:</p>
       <ul>
         <li>Klavier: <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano V3</a> von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>, bearbeitet</li>
@@ -267,9 +268,13 @@ const KLAENGE={marimba:['Marimba',.96],klavier:['Klavier',.84],vibraphon:['Vibra
   kalimba:['Kalimba',1.31],steeldrums:['Steeldrums',1.34],epiano:['E-Piano',.4],gitarre:['Gitarre',1.36],koto:['Koto',2.2],
   overdrive:['Verzerrte Gitarre',.46],wah:['Wah-Wah-Gitarre',.52],floete:['Querflöte',.37],panfloete:['Panflöte',.26],okarina:['Okarina',.19],
   klarinette:['Klarinette',.24],sopransax:['Sopransaxophon',.31],altsax:['Altsaxophon',.48],tenorsax:['Tenorsaxophon',.5]};
+/* 🎸 Band-Klänge – echte Aufnahmen wie in den Backing-Tracks (Ordner klaenge/, gebaut mit backing-tracks/bau/einzelklaenge.py) */
+const BAND={fluegel:['Konzertflügel',1.5],rhodes:['Rhodes E-Piano',1.5],western:['Westerngitarre',1.5],nylon:['Konzertgitarre',1.5],
+  egitarre:['E-Gitarre (clean)',1.35],rockgitarre:['Rockgitarre',1.25],ebass:['E-Bass (tief)',1.5]};
 /* 🎛 Synthesizer – direkt im Browser erzeugt (keine Dateien, klingt auch offline) */
 const SYNTHS={'syn-lead':'Synth-Lead','syn-pluck':'Trance-Pluck','syn-pad':'Synth-Pad (weich)','syn-acid':'Acid-Synth',
   'syn-8bit':'8-Bit Retro','syn-fm':'FM-Glocke','syn-space':'Space-Synth','syn-orgel':'Synth-Orgel'};
+const KLANG=i=>BAND[i]||KLAENGE[i];
 const FARBEN=['var(--sw1)','var(--sw2)','var(--sw3)','var(--sw4)','var(--sw5)'];
 const SPEICHER='musikkompass-privat';
 let st={grund:9, skala:'mollpenta', anzahl:10, inst:'marimba', modus:'dreh', richt:1, weit:45, reakt:'mittel', laut:100, btLaut:100, btPassend:1, hall:25};   // A-Moll-Pentatonik
@@ -310,7 +315,7 @@ const BASIS=[54,57,60,63,66,69,72,75,78,81];
 const naechste=m=>BASIS.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a);
 function laden(inst,b){
   const k=inst+'/'+b; if(puffer[k]) return puffer[k];
-  puffer[k]=fetch('../tischharfe/klaenge/'+inst+'/'+b+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
+  puffer[k]=fetch((BAND[inst]?'klaenge/':'../tischharfe/klaenge/')+inst+'/'+b+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
     .then(x=>new Promise((ok,nein)=>audio().decodeAudioData(x,ok,nein))).catch(e=>{delete puffer[k]; throw e});
   return puffer[k];
 }
@@ -324,7 +329,7 @@ function halteTon(m){
   const b=naechste(m);
   laden(inst,b).then(buf=>{ if(v.aus) return;
     const t=ctx.currentTime, q=ctx.createBufferSource(); q.buffer=buf; q.playbackRate.value=Math.pow(2,(m-b)/12);
-    const g=ctx.createGain(); g.gain.setValueAtTime(KLAENGE[inst][1],t);
+    const g=ctx.createGain(); g.gain.setValueAtTime(KLANG(inst)[1],t);
     q.connect(g); g.connect(haupt); q.start(t); v.g=g; v.stop=x=>q.stop(x);
   }).catch(()=>{});
   return v;
@@ -338,7 +343,7 @@ function spiele(m){
   laden(inst,b).then(buf=>{
     const t=ctx.currentTime; abklingen();
     const q=ctx.createBufferSource(); q.buffer=buf; q.playbackRate.value=Math.pow(2,(m-b)/12);
-    const g=ctx.createGain(), p=KLAENGE[inst][1]; g.gain.setValueAtTime(p,t); g.gain.setValueAtTime(p,t+1.4); g.gain.linearRampToValueAtTime(0,t+2.2);
+    const g=ctx.createGain(), p=KLANG(inst)[1]; g.gain.setValueAtTime(p,t); g.gain.setValueAtTime(p,t+1.4); g.gain.linearRampToValueAtTime(0,t+2.2);
     q.connect(g); g.connect(haupt); q.start(t); q.stop(t+2.3); letzte={g,stop:x=>q.stop(x)};
   }).catch(()=>{});
 }
@@ -574,9 +579,10 @@ for(const k in W) W[k]=document.getElementById(W[k]);
 TONNAME.forEach((n,i)=>W.grund.add(new Option(n,i)));
 for(const k in SKALEN) W.skala.add(new Option(SKALEN[k].n,k));
 for(let i=5;i<=15;i++) W.anzahl.add(new Option(i+' Töne',i));
-{ const g1=document.createElement('optgroup'); g1.label='🎹 Instrumente'; for(const k in KLAENGE) g1.appendChild(new Option(KLAENGE[k][0],k));
+{ const g0=document.createElement('optgroup'); g0.label='🎸 Band-Klänge (wie Backing-Tracks)'; for(const k in BAND) g0.appendChild(new Option(BAND[k][0],k));
+  const g1=document.createElement('optgroup'); g1.label='🎹 Instrumente'; for(const k in KLAENGE) g1.appendChild(new Option(KLAENGE[k][0],k));
   const g2=document.createElement('optgroup'); g2.label='🎛 Synthesizer'; for(const k in SYNTHS) g2.appendChild(new Option(SYNTHS[k],k));
-  W.inst.append(g1,g2); }
+  W.inst.append(g0,g1,g2); }
 const ZAHL=['grund','anzahl','richt','weit'];
 for(const k in W) W[k].addEventListener('change',()=>{
   st[k]=ZAHL.includes(k)?+W[k].value:W[k].value; sichern(); neu();

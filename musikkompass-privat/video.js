@@ -231,17 +231,8 @@
     A.name = 'Musikkompass_' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + '.' + ext;
     $('vfVideo').src = A.url;
     $('vfInfo').textContent = (blob.size / 1048576).toFixed(1) + ' MB · .' + ext + (ext === 'webm' ? ' – dieser Browser kann kein MP4 aufnehmen. Am iPad/iPhone (Safari) oder in neuem Chrome/Edge wird es MP4.' : '') + ' · Nicht gespeichert geht es beim Schließen verloren.';
-    { const el = V.btEl && V.btEl(); A.btLiefFertig = !!(el && !el.paused); A.btWarte = false; }
     $('vidFertig').hidden = false;
   }
-  /* Video ansehen: iPad/iPhone spielen immer nur EIN Medium – das Video hält den Backing-Track an.
-     Darum hält die App ihn beim Ansehen selbst kurz an und lässt ihn danach genau dort weiterlaufen
-     (Video pausiert, zu Ende oder Fenster zu). Wunsch Nutzer 01.01.2027. */
-  function btAnhalten() { const el = V.btEl && V.btEl();
-    if (el && (!el.paused || A.btLiefFertig)) { A.btWarte = true; if (!el.paused) el.pause(); } }
-  function btWeiter() { if (!A.btWarte) return; A.btWarte = false; const el = V.btEl && V.btEl(); if (!el || !el.paused) return;
-    const c = V.ctx(); if (c && c.state !== 'running') c.resume().catch(() => {});
-    el.play().catch(() => {}); }
   function laden() { const a = document.createElement('a'); a.href = A.url; a.download = A.name; document.body.appendChild(a); a.click(); a.remove(); }
   async function teilen() {
     try { const f = [new File([A.blob], A.name, { type: A.blob.type })];
@@ -249,7 +240,7 @@
     catch (e) { if (e && e.name === 'AbortError') return; }
     laden();
   }
-  function weg() { const v = $('vfVideo'); v.pause(); btWeiter(); A.btLiefFertig = false; v.removeAttribute('src'); v.load(); if (A.url) URL.revokeObjectURL(A.url); A.url = null; A.blob = null; $('vidFertig').hidden = true; }
+  function weg() { const v = $('vfVideo'); v.pause(); v.removeAttribute('src'); v.load(); if (A.url) URL.revokeObjectURL(A.url); A.url = null; A.blob = null; $('vidFertig').hidden = true; }
 
   $('vidKnopf').addEventListener('click', () => { if (A.rec) stopp(); else $('vidFenster').hidden = false; });
   $('vStart').addEventListener('click', start);
@@ -264,9 +255,6 @@
   $('vfTeilen').addEventListener('click', teilen);
   $('vfLaden').addEventListener('click', laden);
   $('vfWeg').addEventListener('click', weg);
-  $('vfVideo').addEventListener('play', btAnhalten);
-  $('vfVideo').addEventListener('pause', btWeiter);
-  $('vfVideo').addEventListener('ended', btWeiter);
   document.addEventListener('visibilitychange', () => { if (document.hidden && A.rec) stopp(); });
   if (location.search.includes('test')) window.__AUF = { A, E, F, start, stopp, uhrBild };
 })();

@@ -12,6 +12,7 @@
   let E = { format: 'hoch', bild: 'halb', kamera: 'user', mikro: '0', filter: 'kein', stimme: 150, musik: 55 };
   try { Object.assign(E, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   const felder = { format: $('vFormat'), bild: $('vBild'), kamera: $('vKamera'), filter: $('vFilter'), mikro: $('vMikro') };
+  if (E.filter === 'blur') E.filter = 'kein';   // „Hintergrund verschwommen“ entfernt (Wunsch Nutzer 01.01.2027)
   Object.entries(felder).forEach(([k, el]) => { el.value = E[k]; if (el.value !== E[k]) E[k] = el.value;
     el.addEventListener('change', () => { E[k] = el.value; try { localStorage.setItem(SPEICHER, JSON.stringify(E)); } catch (e) {} }); });
 

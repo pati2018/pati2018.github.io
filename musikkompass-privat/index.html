@@ -167,7 +167,13 @@
   #uhrenListe{display:grid;gap:8px;margin:6px 0 10px}
   .uhrZeile{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:8px 10px;border-radius:12px;background:#ffffff0d;border-left:6px solid var(--f)}
   .uhrZeile b{color:var(--f);white-space:nowrap}.uhrZeile select{width:100%;min-width:0;min-height:48px;border-radius:14px;background:#141a33;border:1.5px solid var(--f);padding:0 10px;font-size:18px}
-  /* 🎚 Mischpult der Uhren (ab 2 Uhren) unter dem Kompass */
+  /* 🎚 Mischpult unter dem Kompass – immer da (auch bei 1 Uhr); Ton aus, Lautstärke und Hall stehen jetzt dort */
+  #tonKnopf,#lautBox,#hallBox,.dreh[data-fuer=laut],.dreh[data-fuer=hallR]{display:none!important}
+  #mischpult.einzeln{max-width:460px}
+  #mischpult.einzeln .kS{display:none}
+  .kHall{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;font-weight:700;color:#c9d1f0}
+  .kHall input{flex:1 1 0;width:0;min-width:30px;height:32px;accent-color:var(--f);touch-action:pan-y}
+  .kWert{flex:0 0 auto;min-width:2.6em;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:#c9d1f0}
   html.mischpult{--mixH:112px}
   #mischpult{flex:0 0 auto;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:10px;padding:0 14px 12px;max-width:1200px;width:100%;box-sizing:border-box;margin:0 auto}
   #mischpult[hidden],html.buehne #mischpult{display:none!important}
@@ -212,8 +218,8 @@
   <div class="saeule" id="links" role="group" aria-label="Töne">
     <button class="knopf" id="einstKnopf" type="button">⚙ Einstellen</button>
     <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
-    <label class="laut" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
-    <label class="laut" title="Hall für dein Instrument"><span class="hallWort">Hall</span><input type="range" id="hallR" min="0" max="100" step="5" aria-label="Hall für dein Instrument"></label>
+    <label class="laut" id="lautBox" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
+    <label class="laut" id="hallBox" title="Hall für dein Instrument"><span class="hallWort">Hall</span><input type="range" id="hallR" min="0" max="100" step="5" aria-label="Hall für dein Instrument"></label>
     <button class="knopf" id="bewKnopf" type="button" aria-pressed="false">📱 Bewegung: aus</button>
     <button class="knopf" id="mitteKnopf" type="button" hidden>⊕ Mitte</button>
   </div>
@@ -332,8 +338,8 @@ if(!(st.v>=3)){ st.modus='dreh'; st.v=3; }
 if(!['fein','mittel','ruhig'].includes(st.reakt)) st.reakt='mittel';
 if(!['dreh','vh','uhr','tipp'].includes(st.modus)) st.modus='dreh';   // „Im Kreis schieben“ und „Neigen links/rechts“ wurden entfernt   // neuer Standard: Kreise fahren = drehen (z. B. E-Rolli)
 st.stumm=false;   // beim Öffnen klingt es immer
-let hallG=null; const hallWert=()=>Math.min(1,(+st.hall||0)/100)*0.9;
-const tonGain=()=>st.stumm?0:0.9*Math.pow((+st.laut||0)/100,1.5);
+let hallG=null; const hallWert=()=>st.mehr?0:Math.min(1,(+st.hall||0)/100)*0.9;   // mehrere Uhren: Hall je Uhr im Mischpult
+const tonGain=()=>st.stumm?0:0.9*(st.mehr?1:Math.pow((+st.laut||0)/100,1.5));
 const sichern=()=>{try{localStorage.setItem(SPEICHER,JSON.stringify(st))}catch(e){}};
 
 /* ---------- Töne der Skala ---------- */
@@ -665,7 +671,9 @@ einst.addEventListener('pointerdown',e=>{ if(e.target===einst) zu(); });
 
 /* ---------- 🔇 Ton aus + Lautstärke ---------- */
 const tonKnopf=document.getElementById('tonKnopf'), lautR=document.getElementById('laut');
-if(window.MidiAus){ const mb=MidiAus.knopf('knopf'); mb.id='midiKnopf'; tonKnopf.after(mb); }   /* 🎹 MIDI-Knopf unter „Ton aus“ */
+if(window.MidiAus){ const mb=MidiAus.knopf('knopf'); mb.id='midiKnopf';   /* 🎹 MIDI-Knopf: seit 01.01.2027 in ⚙ Einstellen (Wunsch Nutzer) */
+  const z=document.createElement('div'); z.className='zeile'; z.innerHTML='<span>MIDI</span>'; mb.style.flex='1'; z.append(mb);
+  document.getElementById('lizenzen').before(z); }
 function tonZeigen(){ tonKnopf.textContent=st.stumm?'🔊 Ton an':'🔇 Ton aus'; tonKnopf.classList.toggle('aus',st.stumm); tonKnopf.setAttribute('aria-pressed',st.stumm);
   lautR.value=st.laut; lautR.setAttribute('aria-valuetext',st.laut+' Prozent');
   if(haupt){ const t=ctx.currentTime; haupt.gain.cancelScheduledValues(t); haupt.gain.setTargetAtTime(tonGain(),t,.02); } }
@@ -772,7 +780,7 @@ if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastSti
   document.querySelectorAll('.saeule>.laut').forEach(lab=>{
     const inp=lab.querySelector('input'), sym=lab.firstChild.nodeType===3?lab.firstChild.textContent.trim():(lab.querySelector('.hallWort')?'🏛':'🔊');
     const name=inp.id==='hallR'?'Hall':(inp.id==='laut'?'Lautstärke':'Track laut');
-    const d=document.createElement('div'); d.className='dreh'; d.tabIndex=0; d.setAttribute('role','slider'); d.setAttribute('aria-label',inp.getAttribute('aria-label'));
+    const d=document.createElement('div'); d.className='dreh'; d.dataset.fuer=inp.id; d.tabIndex=0; d.setAttribute('role','slider'); d.setAttribute('aria-label',inp.getAttribute('aria-label'));
     d.innerHTML='<svg viewBox="0 0 100 100"><path class="bahn" d=""/><path class="wert" d=""/></svg><span class="ik"></span><span class="tx"></span>';
     d.querySelector('.ik').textContent=inp.id==='hallR'?'Hall':sym; if(inp.id==='hallR') d.classList.add('wort');
     const min=+inp.min, max=+inp.max, step=+inp.step||1, R=42, U=2*Math.PI*R*.75;
@@ -841,6 +849,7 @@ const MEHR=new Map(MEHR_TASTEN.map((k,i)=>[k,[2+Math.floor(i/15),i%15]]));
 const PUST={Digit0:1,Numpad0:1,Digit2:2,Digit3:3,Digit4:4,Digit5:5};
 const STANDARD=[['marimba',100],['klarinette',100],['trompete',100],['vibraphon',100],['floete',100]];
 if(!Array.isArray(st.uhren)||st.uhren.length!==5) st.uhren=STANDARD.map(([inst,laut])=>({inst,laut}));
+st.uhren.forEach(u=>{ if(!(u.hall>=0)) u.hall=25; });
 // Anzahl Uhren (1 = wie bisher; ab 2 = Mehr-Uhren-Modus mit Mischpult). Alter Speicherstand st.mehr=true → 5 Uhren.
 if(!(st.anzahl>=1&&st.anzahl<=5)) st.anzahl=st.mehr?5:1;
 st.mehr=st.anzahl>=2;
@@ -848,7 +857,14 @@ const MUTE=[0,0,0,0,0,0], SOLO=[0,0,0,0,0,0];               // Mute/Solo gelten 
 const U=[null,1,2,3,4,5].map(w=>w&&{w,aktiv:-1,pos:null,slot:{letzte:null},bus:null,seit:0,wart:null,letztPos:0,halte:null});
 const hoerbar=w=>!MUTE[w]&&(!SOLO.some(Boolean)||!!SOLO[w]);
 const uGain=w=>hoerbar(w)?Math.pow(Math.max(0,+st.uhren[w-1].laut||0)/100,1.5):0;
-function bus(w){ audio(); const u=U[w]; if(!u.bus){ u.bus=ctx.createGain(); u.bus.gain.value=uGain(w); u.bus.connect(haupt); } return u.bus; }
+let hall2=null;   // eigener Hall für die Uhren: jede Uhr schickt ihren Anteil (Regler „Hall“ im Mischpult) hinein
+function hallNetz(){ if(hall2) return hall2; const len=Math.floor(ctx.sampleRate*2.4), ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2); }
+  hall2=ctx.createConvolver(); hall2.buffer=ir; hall2.connect(haupt); return hall2; }
+const hallAnteil=w=>Math.min(1,(+(st.uhren[w-1].hall??25)||0)/100)*0.9;
+function bus(w){ audio(); const u=U[w]; if(!u.bus){ u.bus=ctx.createGain(); u.bus.gain.value=uGain(w); u.bus.connect(haupt);
+  u.send=ctx.createGain(); u.send.gain.value=hallAnteil(w); u.bus.connect(u.send); u.send.connect(hallNetz()); } return u.bus; }
+function hallNeu(w){ const u=U[w]; if(u.send) u.send.gain.setTargetAtTime(hallAnteil(w),ctx.currentTime,.05); }
 function busNeu(w){ const u=U[w]; if(u.bus) u.bus.gain.setTargetAtTime(uGain(w),ctx.currentTime,.03); }
 // Farbe: Feld leuchtet in der Farbe der Uhr, solange ihr Ton klingt (bzw. 1,2 s nach dem Anschlag)
 function feldFarbe(w,i,an){ const g=segs[i]; if(!g) return; if(an){ segs.forEach(x=>x.classList.remove('u'+w)); g.classList.add('u'+w); } else g.classList.remove('u'+w); }
@@ -867,7 +883,8 @@ function tonUhr(w,k){ const u=U[w]; u.aktiv=k; if(!hoerbar(w)) return;   // stum
   u.seit=performance.now(); const o={inst:st.uhren[w-1].inst,bus:bus(w),sw:w,slot:u.slot};
   spiele(TOENE[k],o); feldFarbe(w,k,true); pegel(w); clearTimeout(u.aus); u.aus=setTimeout(()=>{ if(!u.halte) feldFarbe(w,k,false); },1200); }
 function modusUhr(){ if(st.modus!=='uhr'){ st.modus='uhr'; sichern(); zeichnen(); if(typeof bewZeigen==='function') try{ bewZeigen(); }catch(e){} } }
-function anzahlSetzen(n,still){ const vorher=st.mehr; st.anzahl=n; st.mehr=n>=2; sichern(); H.classList.toggle('mehr',st.mehr); H.classList.toggle('mischpult',st.mehr);
+function anzahlSetzen(n,still){ const vorher=st.mehr; st.anzahl=n; st.mehr=n>=2; sichern(); H.classList.toggle('mehr',st.mehr);
+  if(haupt){ haupt.gain.setTargetAtTime(tonGain(),ctx.currentTime,.03); if(hallG) hallG.gain.setTargetAtTime(hallWert(),ctx.currentTime,.05); }
   listeZeigen(); mischpultBauen(); markenZeigen();
   if(st.mehr&&!vorher&&!still) zeige('⌚⌚ Mehrere Uhren: jede Uhr spielt mit ihrem eigenen Instrument – unten das Mischpult.',3500);
   for(let w=1;w<=5;w++) if(!st.mehr||w>n){ U[w].pos=null; segs.forEach(x=>x.classList.remove('u'+w)); }
@@ -915,34 +932,46 @@ function listeZeigen(){ wMehr.value=String(st.anzahl); liste.hidden=!st.mehr; do
 wMehr.addEventListener('change',()=>{ anzahlSetzen(+wMehr.value); if(st.mehr) modusUhr(); });
 document.getElementById('einstKnopf').addEventListener('click',listeZeigen);
 
-// 🎚 Mischpult (ab 2 Uhren, Wunsch Nutzer 01.01.2027): je Uhr Lautstärke, M = stumm, S = nur diese eine Uhr
-const mp=document.createElement('section'); mp.id='mischpult'; mp.setAttribute('aria-label','Mischpult der Uhren'); mp.hidden=true;
+// 🎚 Mischpult (Wunsch Nutzer 01.01.2027) – immer da. 1 Uhr: ein Kanal = Lautstärke (st.laut), M = Ton aus (st.stumm), Hall (st.hall).
+// Ab 2 Uhren: je Uhr Lautstärke, Hall, M = stumm, S = Solo (nur diese eine Uhr).
+const mp=document.createElement('section'); mp.id='mischpult'; mp.setAttribute('aria-label','Mischpult');
 document.querySelector('main').after(mp);
-if(window.ResizeObserver) new ResizeObserver(()=>{ if(!mp.hidden) H.style.setProperty('--mixH',(mp.offsetHeight||0)+'px'); }).observe(mp);
-function mischpultBauen(){ mp.hidden=!st.mehr; if(!st.mehr){ mp.innerHTML=''; return; }
-  mp.style.setProperty('--n',st.anzahl);
-  mp.innerHTML=[...Array(st.anzahl)].map((_,i)=>{ const w=i+1; return `<div class="kanal" data-w="${w}" style="--f:${FARBEN[i]}">
-    <div class="kKopf"><span class="kNr">${w}</span><span class="kInst"></span><span class="kPegel" aria-hidden="true"></span></div>
-    <div class="kUnten"><input type="range" min="0" max="150" step="5" aria-label="Lautstärke Uhr ${w}">
-      <button type="button" class="kM" aria-pressed="false" aria-label="Uhr ${w} stumm">M</button>
-      <button type="button" class="kS" aria-pressed="false" aria-label="Nur Uhr ${w} hören (Solo)">S</button></div></div>`; }).join('');
-  mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w, r=k.querySelector('input');
-    r.value=st.uhren[w-1].laut; r.setAttribute('aria-valuetext',st.uhren[w-1].laut+' Prozent');
-    r.addEventListener('input',()=>{ st.uhren[w-1].laut=+r.value; r.setAttribute('aria-valuetext',r.value+' Prozent'); busNeu(w); sichern(); });
-    k.querySelector('.kM').addEventListener('click',()=>{ MUTE[w]=MUTE[w]?0:1; msNeu(); });
-    k.querySelector('.kS').addEventListener('click',()=>{ const war=SOLO[w]; SOLO.fill(0); if(!war) SOLO[w]=1; msNeu(); });  /* Solo = nur diese eine Uhr (Wunsch Nutzer); nochmal tippen = alle wieder */ });
+if(window.ResizeObserver) new ResizeObserver(()=>{ H.style.setProperty('--mixH',(mp.offsetHeight||0)+'px'); }).observe(mp);
+const lautEl=document.getElementById('laut'), hallEl=document.getElementById('hallR'), tonEl=document.getElementById('tonKnopf');
+const setzeRegler=(el,v)=>{ el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); };
+function mischpultBauen(){ const n=st.mehr?st.anzahl:1; mp.classList.toggle('einzeln',!st.mehr); mp.style.setProperty('--n',n);
+  mp.innerHTML=[...Array(n)].map((_,i)=>{ const w=i+1, f=st.mehr?FARBEN[i]:'var(--gold)'; return `<div class="kanal" data-w="${w}" style="--f:${f}">
+    <div class="kKopf"><span class="kNr">${st.mehr?w:'♪'}</span><span class="kInst"></span><span class="kPegel" aria-hidden="true"></span></div>
+    <div class="kUnten"><span aria-hidden="true">🔊</span><input type="range" class="kLaut" min="0" max="150" step="5" aria-label="Lautstärke${st.mehr?' Uhr '+w:''}">
+      <button type="button" class="kM" aria-pressed="false" aria-label="${st.mehr?'Uhr '+w+' stumm':'Ton aus'}">M</button>
+      <button type="button" class="kS" aria-pressed="false" aria-label="Nur Uhr ${w} hören (Solo)">S</button></div>
+    <label class="kHall"><span>Hall</span><input type="range" class="kHallR" min="0" max="100" step="5" aria-label="Hall${st.mehr?' Uhr '+w:''}"><span class="kWert"></span></label></div>`; }).join('');
+  mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w, r=k.querySelector('.kLaut'), h=k.querySelector('.kHallR'), hw=k.querySelector('.kWert');
+    const lw=()=>st.mehr?st.uhren[w-1].laut:st.laut, hv=()=>st.mehr?(st.uhren[w-1].hall??25):(st.hall??25);
+    const zeig=()=>{ r.value=lw(); r.setAttribute('aria-valuetext',lw()+' Prozent'); h.value=hv(); hw.textContent=hv()+'%'; h.setAttribute('aria-valuetext',hv()+' Prozent'); };
+    r.addEventListener('input',()=>{ if(st.mehr){ st.uhren[w-1].laut=+r.value; busNeu(w); sichern(); } else setzeRegler(lautEl,+r.value); zeig(); msNeu(); });
+    h.addEventListener('input',()=>{ if(st.mehr){ st.uhren[w-1].hall=+h.value; hallNeu(w); sichern(); } else setzeRegler(hallEl,+h.value); zeig(); });
+    [r,h].forEach(x=>x.addEventListener('change',()=>x.blur()));   // sonst ändern Pfeiltasten/SW den Regler
+    k.querySelector('.kM').addEventListener('click',()=>{ if(st.mehr) MUTE[w]=MUTE[w]?0:1; else tonEl.click(); msNeu(); });
+    k.querySelector('.kS').addEventListener('click',()=>{ const war=SOLO[w]; SOLO.fill(0); if(!war) SOLO[w]=1; msNeu(); });  /* Solo = nur diese eine Uhr; nochmal = alle */
+    zeig(); });
   mischpultNamen(); msNeu(); }
-function mischpultNamen(){ mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w; k.querySelector('.kInst').textContent=instName(st.uhren[w-1].inst); }); }
-function msNeu(){ for(let w=1;w<=5;w++){ busNeu(w); if(!hoerbar(w)){ const u=U[w]; if(u.halte){ loslassen(u.halte.v); u.halte=null; } segs.forEach(x=>x.classList.remove('u'+w)); } }
-  mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w; k.classList.toggle('stumm',!hoerbar(w));
-    const m=k.querySelector('.kM'), s=k.querySelector('.kS'); m.classList.toggle('an',!!MUTE[w]); s.classList.toggle('an',!!SOLO[w]);
-    m.setAttribute('aria-pressed',MUTE[w]?'true':'false'); s.setAttribute('aria-pressed',SOLO[w]?'true':'false'); });
+function mischpultNamen(){ mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w; k.querySelector('.kInst').textContent=instName(st.mehr?st.uhren[w-1].inst:st.inst); }); }
+function msNeu(){ if(st.mehr) for(let w=1;w<=5;w++){ busNeu(w); if(!hoerbar(w)){ const u=U[w]; if(u.halte){ loslassen(u.halte.v); u.halte=null; } segs.forEach(x=>x.classList.remove('u'+w)); } }
+  mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w, stumm=st.mehr?!hoerbar(w):!!st.stumm; k.classList.toggle('stumm',stumm);
+    const mu=st.mehr?!!MUTE[w]:!!st.stumm, m=k.querySelector('.kM'), s=k.querySelector('.kS'); m.classList.toggle('an',mu); s.classList.toggle('an',!!SOLO[w]);
+    m.setAttribute('aria-pressed',mu?'true':'false'); s.setAttribute('aria-pressed',SOLO[w]?'true':'false'); });
   markenZeigen(); }
 function pegel(w,halten){ const k=mp.querySelector(`.kanal[data-w="${w}"] .kPegel`); if(!k) return;
   if(halten===false){ k.classList.remove('an'); return; } k.classList.remove('an'); void k.offsetWidth; k.classList.add('an');
   if(!halten){ clearTimeout(k._t); k._t=setTimeout(()=>k.classList.remove('an'),600); } }
+// eine Uhr / ohne Uhr: Lämpchen leuchtet bei jedem Ton; Instrument-Name folgt der Einstellung
+{ const s0=spiele, h0=halteTon;
+  spiele=function(m,o){ if(!(o&&o.bus)&&!st.stumm) pegel(1); return s0.apply(this,arguments); };
+  halteTon=function(m,o){ if(!(o&&o.bus)&&!st.stumm) pegel(1); return h0.apply(this,arguments); };
+  W.inst.addEventListener('change',()=>setTimeout(mischpultNamen,0)); tonEl.addEventListener('click',()=>setTimeout(msNeu,0)); }
 
-H.classList.toggle('mehr',st.mehr); H.classList.toggle('mischpult',st.mehr); listeZeigen(); markenBauen(); mischpultBauen();
+H.classList.toggle('mehr',st.mehr); H.classList.add('mischpult'); listeZeigen(); markenBauen(); mischpultBauen();
 if(window.__MK) Object.assign(window.__MK,{MEHR_TASTEN,U,stufe,anzahlSetzen,MUTE,SOLO,hoerbar});
 }
 })();

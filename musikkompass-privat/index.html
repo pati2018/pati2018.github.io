@@ -228,15 +228,26 @@
   html.btPausiert .dreh[data-fuer=btLautOben]{background:var(--sw1);border-color:#fff} html.btPausiert .dreh[data-fuer=btLautOben] .wert{stroke:#fff}
   .dreh[data-fuer=btLautOben] .tx{display:none} html.knopfRund .dreh[data-fuer=btLautOben] .ik{font-size:calc(var(--r)*.4)}
   /* 🔺 Je 3 runde Knöpfe links und rechts als Dreieck, Spitze zeigt zum Kompass (Wunsch Nutzer 01.01.2027) */
-  html.knopfRund .saeule.drei{display:grid!important;grid-template-columns:repeat(2,var(--r));grid-template-rows:repeat(4,calc(var(--r)/2 + 8px));gap:0 6px;align-content:center}
+  html.knopfRund:not(.buehne) .saeule.drei{display:grid!important;grid-template-columns:repeat(2,var(--r));grid-template-rows:repeat(4,calc(var(--r)/2 + 8px));gap:0 6px;align-content:center}
   html.knopfRund .saeule.drei>.d1{grid-area:1/1/3/2} html.knopfRund .saeule.drei>.d2{grid-area:2/2/4/3} html.knopfRund .saeule.drei>.d3{grid-area:3/1/5/2}
   html.knopfRund #rechts.drei>.d1{grid-area:1/2/3/3} html.knopfRund #rechts.drei>.d2{grid-area:2/1/4/2} html.knopfRund #rechts.drei>.d3{grid-area:3/2/5/3}
   html.knopfRund .saeule.drei>*{align-self:center}
+  /* 🎬 Video-Aufnahme (Wunsch Nutzer 01.01.2027) */
+  #vidKnopf{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:6px;width:64px!important;height:64px;min-height:0!important;padding:0!important;border-radius:50%;margin-right:10px}
+  #vidKnopf .ik{font-size:34px;display:flex} #vidKnopf svg{display:block} #vidKnopf .vZeit{display:none;font-weight:800;font-size:15px}
+  html.vidRec #vidKnopf{width:auto!important;border-radius:32px;padding:0 16px!important;background:#e5484d;border-color:#fff;animation:vPuls 1.2s infinite}
+  html.vidRec #vidKnopf .ik{display:none} html.vidRec #vidKnopf .vZeit{display:block}
+  @keyframes vPuls{50%{box-shadow:0 0 0 8px rgba(229,72,77,.35)}}
+  html.buehne.vidRec header{display:flex!important;position:fixed;top:8px;left:8px;right:auto;padding:0;z-index:8;background:none;justify-content:flex-start} html.buehne.vidRec header>:not(#vidKnopf){display:none!important}
+  #vidVorschau{position:fixed;left:12px;bottom:12px;z-index:4;border:2px solid #e5484d;border-radius:12px;overflow:hidden;background:#000;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  #vidVorschau canvas{display:block;width:100%;height:100%} #vidVorschau .vpRec{position:absolute;top:6px;left:8px;color:#fff;background:#e5484d;border-radius:8px;padding:1px 7px;font:800 12px system-ui}
+  html.mischpult:not(.buehne) #vidVorschau{bottom:calc(var(--mixH) + 18px)}
 </style>
 </head>
 <body>
 <header>
   <h1><img src="icon.svg" alt="" width="34" height="34" style="vertical-align:-6px;border-radius:9px;margin-right:8px">Musikkompass Plus</h1>
+  <button class="knopf" id="vidKnopf" type="button" aria-label="Video aufnehmen" title="Video aufnehmen"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><rect x="2" y="6" width="14" height="12" rx="3" fill="#fff"/><path d="M16 10l6-3.5v11L16 14z" fill="#fff"/><circle cx="9" cy="12" r="3.2" fill="#e5484d"/></svg></span><span class="vZeit"></span></button>
   <button class="knopf" id="endeKnopf" type="button" aria-label="App schließen" title="App schließen"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M5 5l14 14M19 5L5 19" stroke="#e5484d" stroke-width="4.2" stroke-linecap="round"/></svg></span></button>
 </header>
 
@@ -269,6 +280,32 @@
   <button class="knopf an" id="weiterKnopf" type="button">▶ Wieder starten</button>
   <a class="knopf" href="../">Zu meinen Musik-Apps</a>
 </div>
+<div id="vidFenster" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="vidTitel">
+  <div class="karte">
+    <h2 id="vidTitel">🎬 Video aufnehmen</h2>
+    <div class="zeile"><span>Format</span><select id="vFormat" aria-label="Format des Videos">
+      <option value="hoch">📱 Hochformat (TikTok, Reels)</option><option value="quer">🖥 Querformat (YouTube, Facebook)</option></select></div>
+    <div class="zeile"><span>Bild</span><select id="vBild" aria-label="Aufteilung im Video">
+      <option value="halb">Kamera + Kompass (geteilt)</option><option value="kamera">Kamera groß, Kompass klein</option><option value="kompass">Kompass groß, Kamera klein</option></select></div>
+    <div class="zeile"><span>Kamera</span><select id="vKamera" aria-label="Welche Kamera">
+      <option value="user">🤳 vorne (mich selbst filmen)</option><option value="environment">👥 hinten (Gruppe filmen)</option></select></div>
+    <div class="zeile"><span>Mikrofon</span><select id="vMikro" aria-label="Mikrofon mit aufnehmen">
+      <option value="0">aus – nur der Klang der App</option><option value="1">an – auch Stimmen im Raum</option></select></div>
+    <button class="knopf" id="vStart" type="button" style="background:#e5484d;border-color:#fff">● Aufnahme starten</button>
+    <button class="knopf" id="vZu" type="button">✕ Schließen</button>
+  </div>
+</div>
+<div id="vidFertig" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="vfTitel">
+  <div class="karte">
+    <h2 id="vfTitel">🎬 Dein Video</h2>
+    <video id="vfVideo" controls playsinline style="width:100%;max-height:52dvh;border-radius:14px;background:#000"></video>
+    <p class="tipp" id="vfInfo"></p>
+    <button class="knopf" id="vfTeilen" type="button" style="background:var(--sw4);border-color:#fff">📤 Teilen / Speichern</button>
+    <button class="knopf" id="vfLaden" type="button">⬇ Herunterladen</button>
+    <button class="knopf" id="vfWeg" type="button">🗑 Löschen und schließen</button>
+  </div>
+</div>
+<div id="vidVorschau" hidden aria-hidden="true"><canvas id="vidCv"></canvas><span class="vpRec">● REC</span></div>
 <div id="btFenster" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="btTitel">
   <div class="karte">
     <h2 id="btTitel">🥁 Backing-Track</h2>
@@ -332,6 +369,7 @@
 
 <script src="../backing-tracks/tracks.js?v=10"></script>
 <script src="../midi-ausgang.js?v=2"></script>
+<script src="video.js?v=1" defer></script>
 <script>
 (function(){
 'use strict';
@@ -377,12 +415,13 @@ function toeneBerechnen(){
 const tonName=m=>TONNAME[m%12];
 
 /* ---------- Klang ---------- */
-let ctx=null, haupt=null; const puffer={}; let letzte=null;
+let ctx=null, haupt=null, recDest=null; const puffer={}; let letzte=null;
 function audio(){
   if(!ctx){ try{ if(navigator.audioSession) navigator.audioSession.type='ambient'   /* mischt mit GarageBand – dafür muss der Stummschalter aus sein */; }catch(e){}
     if(/iPhone|iPod/.test(navigator.userAgent)) setTimeout(()=>zeige('🔔 Kein Ton? Am iPhone den Stummschalter ausschalten (kein Orange zu sehen) – dann klingt die App und GarageBand läuft weiter.',7000),400);
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
     const k=ctx.createDynamicsCompressor(); k.threshold.value=-10; k.ratio.value=4; k.connect(ctx.destination);
+    try{ recDest=ctx.createMediaStreamDestination(); k.connect(recDest); }catch(e){ recDest=null; }   // 🎬 Ton fürs Video
     haupt=ctx.createGain(); haupt.gain.value=tonGain(); haupt.connect(k);
     // 🏛 Hall (Wunsch Nutzer 30.12.2026): künstlicher Raum, 2,4 s Nachhall, Anteil über Regler „Hall“
     const len=Math.floor(ctx.sampleRate*2.4), ir=ctx.createBuffer(2,len,ctx.sampleRate);
@@ -731,7 +770,7 @@ function btStart(key,titel,src,trackId){
   audio(); btStopp();
   const el=new Audio(); el.loop=true; el.preload='auto'; el.setAttribute('playsinline','');
   let url=null; if(src instanceof Blob){ url=URL.createObjectURL(src); el.src=url; } else el.src=src;
-  const g=ctx.createGain(); g.gain.value=btGain(); g.connect(ctx.destination);   // am Kompressor vorbei
+  const g=ctx.createGain(); g.gain.value=btGain(); g.connect(ctx.destination); if(recDest) g.connect(recDest);   // am Kompressor vorbei
   try{ ctx.createMediaElementSource(el).connect(g); }catch(e){}
   bt={el,g,key,titel,url}; el.addEventListener('play',btZeigen); el.addEventListener('pause',btZeigen);
   const ps=PASSEND[trackId]||passendAusText(trackId);
@@ -791,6 +830,7 @@ if(new URLSearchParams(location.search).has('mix')) setTimeout(btAuf,300);   // 
 
 function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
 neu(); bewZeigen(); tonZeigen();
+window.__VID={audio:()=>audio(),ctx:()=>ctx,rec:()=>recDest,zeige:(t,ms)=>zeige(t,ms)};
 if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastStimmen,st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
 /* ---------- ⚪ Runde Knöpfe + 🎭 Bühne (30.12.2026, Wunsch Nutzer) ---------- */
 (()=>{

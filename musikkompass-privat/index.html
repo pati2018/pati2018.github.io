@@ -300,7 +300,7 @@
     <p class="tipp" id="uhrTipp">⌚ <b>Musik-Uhr</b> (Waveshare-Uhr mit Bewegungssensor): einmal per Bluetooth koppeln („Musikkompass Uhr“), auf der Uhr „Einmessen“ – dann spielt Arm heben und senken die Töne dieser Skala. Grundton, Skala, Anzahl Töne und Instrument stellst du hier ein. Weniger Töne = jeder Ton hat mehr Platz am Arm. Reaktion: <b>feinfühlig</b> = schon eine kleine Bewegung wechselt den Ton, <b>ruhig</b> = der Ton bleibt, wenn der Arm zittert.</p>
     <div class="zeile"><span>Tonnamen</span><select id="wNamen" aria-label="Tonnamen auf dem Kompass zeigen?">
       <option value="an">👁 zeigen (C, D, E …)</option><option value="aus">🚫 ausblenden</option></select></div>
-    <div class="zeile"><span>Knöpfe</span><select id="wForm" aria-label="Form der Knöpfe">
+    <div class="zeile" hidden><span>Knöpfe</span><select id="wForm" aria-label="Form der Knöpfe">
       <option value="rund">⚪ rund</option><option value="lang">▭ lang (wie vorher)</option></select></div>
     <details id="lizenzen"><summary>ℹ Klänge &amp; Lizenzen</summary>
       <p><b>Band-Klänge auf der Scheibe</b> (bearbeitet, <a href="klaenge/LIZENZ.txt" target="_blank" rel="noopener">Liste</a>): Konzertflügel aus <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noopener">Salamander Grand Piano V3</a> von Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>; Rhodes aus <a href="https://github.com/sfzinstruments/jlearman.jRhodes3d" target="_blank" rel="noopener">jRhodes3d</a> von Jeff Learman, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>; Gitarren und Bass aus Meta Open Sound und Emilyguitar (Karoryfer), CC0.</p>
@@ -782,7 +782,7 @@ neu(); bewZeigen(); tonZeigen();
 if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastStimmen,st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
 /* ---------- ⚪ Runde Knöpfe + 🎭 Bühne (30.12.2026, Wunsch Nutzer) ---------- */
 (()=>{
-  if(st.form!=='lang') st.form='rund';
+  st.form='rund';   // immer rund (Wunsch Nutzer 01.01.2027, Auswahl entfernt)
   const H=document.documentElement;
   // Knopftext „🔇 Ton aus“ → Symbol oben, Wort darunter (nur Darstellung; App setzt weiter textContent)
   const teilen=b=>{ if(b.querySelector('.ik')) return; const t=b.textContent.trim(), m=/^(\S+)\s+(.*)$/.exec(t);

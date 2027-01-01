@@ -214,7 +214,8 @@
   .knopf.nurIk .ik{font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center}
   html.knopfRund .knopf.nurIk .ik{font-size:calc(var(--r)*.46)}
   .knopf.nurIk svg{display:block}
-  #handyTipp,#tippTipp,#uhrTipp,#btStopp{display:none!important}   /* btStopp: laufenden Track nochmal antippen = Stopp (Wunsch Nutzer) */   /* Erklärtexte in ⚙ Einstellen entfernt (Wunsch Nutzer 01.01.2027) */
+  #handyTipp,#tippTipp,#uhrTipp,#btStopp{display:none!important}
+  .mixeTeil{display:none!important}   /* „Meine Mixe“ im Backing-Track-Fenster vorerst aus (Wunsch Nutzer 01.01.2027) – später wieder einbauen */   /* btStopp: laufenden Track nochmal antippen = Stopp (Wunsch Nutzer) */   /* Erklärtexte in ⚙ Einstellen entfernt (Wunsch Nutzer 01.01.2027) */
   #endeKnopf{display:flex;align-items:center;justify-content:center;width:64px!important;height:64px;min-height:0!important;padding:0!important;border-radius:50%}
   #endeKnopf .ik{font-size:36px!important;display:flex} #endeKnopf svg{display:block}   /* ✕ App schließen: nur großes rotes Kreuz */
   #btKnopf .ik{display:flex;align-items:center;justify-content:center} #btKnopf svg{display:block;width:1.5em;height:1.5em}
@@ -316,11 +317,11 @@
     <div class="zeile"><span>Lautstärke</span><input type="range" id="btLaut" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks" style="flex:1;height:44px;accent-color:var(--gold)"></div>
     <div class="zeile"><span>Skala</span><select id="btPassend" aria-label="Skala beim Start anpassen">
       <option value="1">beim Start passend einstellen</option><option value="0">so lassen, wie sie ist</option></select></div>
-    <h3>💾 Meine Mixe aus dem Mischpult</h3>
-    <div class="btListe" id="btMixe"></div>
+    <h3 class="mixeTeil">💾 Meine Mixe aus dem Mischpult</h3>
+    <div class="btListe mixeTeil" id="btMixe"></div>
     <h3>🎸 Backing-Tracks</h3>
     <div class="btListe" id="btListe"></div>
-    <p class="tipp">Eigene Mixe: im <a href="/backing-tracks/" style="color:var(--gold)">Mischpult</a> abmischen und „🧭 In den Musikkompass übertragen“ drücken. Der Backing-Track läuft weiter, wenn du dieses Fenster schließt.</p>
+    <p class="tipp mixeTeil">Eigene Mixe: im <a href="/backing-tracks/" style="color:var(--gold)">Mischpult</a> abmischen und „🧭 In den Musikkompass übertragen“ drücken. Der Backing-Track läuft weiter, wenn du dieses Fenster schließt.</p>
     <button class="knopf" id="btFertig" type="button">✓ Fertig</button>
   </div>
 </div>

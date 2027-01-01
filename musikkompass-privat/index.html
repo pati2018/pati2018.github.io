@@ -344,8 +344,8 @@
       <option value="tipp">👆 Tippen</option></select></div>
     <div class="zeile" id="zRicht"><span>Hohe Töne</span><select id="wRicht" aria-label="Wo sind die hohen Töne?">
       <option value="1">im Uhrzeigersinn</option><option value="-1">gegen den Uhrzeigersinn</option></select></div>
-    <div class="zeile" id="zWeit"><span>Wie weit?</span><select id="wWeit" aria-label="Wie weit neigen?">
-      <option value="30">wenig (± 30°)</option><option value="45">mittel (± 45°)</option><option value="60">stark (± 60°)</option></select></div>
+    <div class="zeile" id="zWeit"><span>Feinheit</span><select id="wWeit" aria-label="Wie weit muss man neigen oder drehen?">
+      <option value="20">sehr fein</option><option value="30">fein</option><option value="45">mittel</option><option value="60">stark</option></select></div>
     <div class="zeile" id="zReakt"><span>Reaktion</span><select id="wReakt" aria-label="Wie fein reagiert die Musik-Uhr?">
       <option value="fein">🎯 feinfühlig</option><option value="mittel">⚖ mittel</option><option value="ruhig">🧘 ruhig</option></select></div>
     <p class="tipp" id="handyTipp">„📱 Bewegung“ einschalten. 🔄 Kreise fahren: iPad/Handy liegt flach (z. B. auf dem Tisch am E-Rolli) und dreht sich mit – eine Runde = alle Töne. Neigen: Handy wie eine Uhr ans Handgelenk. Jeder neue Ton auf der Uhr erklingt.
@@ -671,7 +671,7 @@ function aufOrientierung(e){
   if(st.modus==='dreh'){   // flach liegend drehen: alpha (Kompass-Richtung, kommt vom Gyrosensor)
     if(e.alpha==null||mitte[2]==null) return;
     let r=(mitte[2]-e.alpha)*st.richt;          // im Uhrzeigersinn = positiv
-    return zuFeld(0.5+r/360*n);
+    return zuFeld(0.5+r/(DREH_GRAD[st.weit]||180)*n);   // Feinheit: so viele Grad Drehung = alle Töne
   }
   // Neigen: vorne/hinten = beta (vorne → beta wird kleiner), links/rechts = gamma
   let d = -(roh[0]-mitte[0]);
@@ -734,9 +734,13 @@ for(const k in W) W[k].addEventListener('change',()=>{
   if(['grund','skala','anzahl','inst'].includes(k)) spieleIndex(0);
   if(['modus','richt','weit'].includes(k)){ mitte=null; aktiv=-1; if((st.modus==='uhr'||tipp())&&bewAn){ bewAn=false; wachHalten(false); } zeilenZeigen(); bewZeigen(); }
 });
+const DREH_GRAD={20:90,30:120,45:180,60:360};   // Drehen: Grad für alle Töne (Wunsch Nutzer 01.01.2027: ganze Runde war zu weit)
 function zeilenZeigen(){
   const r=rund(), u=st.modus==='uhr';
-  document.getElementById('zWeit').hidden=r||u;
+  document.getElementById('zWeit').hidden=u||tipp();
+  { const T=st.modus==='dreh'?{20:'🎯 sehr fein (¼ Drehung = alle Töne)',30:'fein (⅓ Drehung = alle Töne)',45:'⚖ mittel (½ Drehung = alle Töne)',60:'stark (ganze Drehung = alle Töne)'}
+      :{20:'🎯 sehr fein (± 20° neigen)',30:'fein (± 30° neigen)',45:'⚖ mittel (± 45° neigen)',60:'stark (± 60° neigen)'};
+    [...W.weit.options].forEach(o=>o.text=T[o.value]); }
   document.getElementById('zRicht').hidden=u||tipp();
   document.getElementById('zReakt').hidden=!u;
   document.getElementById('uhrTipp').hidden=!u; document.getElementById('handyTipp').hidden=u||tipp(); document.getElementById('tippTipp').hidden=!tipp();

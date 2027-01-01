@@ -155,6 +155,20 @@
   #lizenzen summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
   #lizenzen p,#lizenzen li{line-height:1.4;margin:6px 0} #lizenzen ul{padding-left:20px;margin:4px 0}
   #lizenzen a{color:var(--gold)}
+  /* ⌚ Mehrere Uhren (01.01.2027): Felder ruhig dunkel, jede Uhr lässt ihr Feld in ihrer Farbe leuchten */
+  html.mehr .seg path{fill:#2d3762!important;transition:fill .5s}
+  html.mehr .seg text{fill:#c9d1f0}
+  html.mehr .seg.u1 path{fill:var(--sw1)!important;transition:fill 0s} html.mehr .seg.u2 path{fill:var(--sw2)!important;transition:fill 0s}
+  html.mehr .seg.u3 path{fill:var(--sw3)!important;transition:fill 0s} html.mehr .seg.u4 path{fill:var(--sw4)!important;transition:fill 0s}
+  html.mehr .seg.u5 path{fill:var(--sw5)!important;transition:fill 0s}
+  html.mehr .seg.u1 text,html.mehr .seg.u2 text,html.mehr .seg.u3 text,html.mehr .seg.u4 text,html.mehr .seg.u5 text{fill:#fff}
+  html.mehr #zeiger{display:none}
+  .marke{transition:transform .12s linear}.marke text{font:800 19px "Atkinson Hyperlegible",system-ui,sans-serif;fill:#111;text-anchor:middle;dominant-baseline:central}
+  #uhrenListe{display:grid;gap:8px;margin:6px 0 10px}
+  .uhrZeile{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:8px 10px;border-radius:12px;background:#ffffff0d;border-left:6px solid var(--f)}
+  .uhrZeile b{color:var(--f);white-space:nowrap}.uhrZeile select{width:100%;min-width:0;min-height:48px;border-radius:14px;background:#141a33;border:1.5px solid var(--f);padding:0 10px;font-size:18px}
+  .uhrZeile label{grid-column:1/-1;display:flex;align-items:center;gap:10px}.uhrZeile input{flex:1;accent-color:var(--f)}
+  .uhrZeile .lw{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -213,7 +227,10 @@
     <div class="zeile"><span>Grundton</span><select id="wGrund" aria-label="Grundton"></select></div>
     <div class="zeile"><span>Skala</span><select id="wSkala" aria-label="Skala"></select></div>
     <div class="zeile"><span>Anzahl Töne</span><select id="wAnzahl" aria-label="Anzahl Töne"></select></div>
-    <div class="zeile"><span>Instrument</span><select id="wInst" aria-label="Instrument"></select></div>
+    <div class="zeile"><span>Uhren</span><select id="wMehr" aria-label="Mit mehreren Uhren spielen?">
+      <option value="0">⌚ eine Uhr / ohne Uhr</option><option value="1">⌚⌚ mit mehreren Uhren spielen</option></select></div>
+    <div id="uhrenListe" hidden></div>
+    <div class="zeile" id="zInst"><span>Instrument</span><select id="wInst" aria-label="Instrument"></select></div>
     <div class="zeile"><span>Bewegung</span><select id="wModus" aria-label="Welche Bewegung spielt?">
       <option value="dreh">🔄 Kreise fahren / drehen (flach)</option>
       <option value="vh">↕ Neigen vorne/hinten</option>
@@ -268,7 +285,7 @@ const SKALEN={
 const KLAENGE={marimba:['Marimba',.96],klavier:['Klavier',.84],vibraphon:['Vibraphon',.68],xylophon:['Xylophon',2.18],spieluhr:['Spieluhr',1.12],
   kalimba:['Kalimba',1.31],steeldrums:['Steeldrums',1.34],epiano:['E-Piano',.4],gitarre:['Gitarre',1.36],koto:['Koto',2.2],
   overdrive:['Verzerrte Gitarre',.46],wah:['Wah-Wah-Gitarre',.52],floete:['Querflöte',.37],panfloete:['Panflöte',.26],okarina:['Okarina',.19],
-  klarinette:['Klarinette',.24],sopransax:['Sopransaxophon',.31],altsax:['Altsaxophon',.48],tenorsax:['Tenorsaxophon',.5]};
+  klarinette:['Klarinette',.24],trompete:['Trompete',.71],sopransax:['Sopransaxophon',.31],altsax:['Altsaxophon',.48],tenorsax:['Tenorsaxophon',.5]};
 /* 🎸 Band-Klänge – echte Aufnahmen wie in den Backing-Tracks (Ordner klaenge/, gebaut mit backing-tracks/bau/einzelklaenge.py) */
 const BAND={fluegel:['Konzertflügel',1.5],rhodes:['Rhodes E-Piano',1.5],western:['Westerngitarre',1.5],nylon:['Konzertgitarre',1.5],
   egitarre:['E-Gitarre (clean)',1.35],rockgitarre:['Rockgitarre',1.25],ebass:['E-Bass (tief)',1.5]};
@@ -328,38 +345,40 @@ function abklingen(){ if(!letzte) return; const t=ctx.currentTime;
 const MIDI=()=>window.MidiAus||null;
 const nurMidi=()=>{ const M=MIDI(); return !!(M&&M.stumm()); };
 let midiLetzte=null, midiT=0;
-function halteTon(m){
-  audio(); const v={aus:false,g:null,stop:null}; if(st.stumm) return v; const inst=st.inst;
-  if(MIDI()) v.midi=MIDI().an([m],1,100,0);
+function halteTon(m,o){
+  audio(); const v={aus:false,g:null,stop:null}; if(st.stumm) return v; const inst=(o&&o.inst)||st.inst, Z=(o&&o.bus)||haupt;
+  if(MIDI()) v.midi=MIDI().an([m],(o&&o.sw)||1,100,0);
   if(nurMidi()) return v;
-  if(SYNTHS[inst]){ const s=synth(inst,m,true); v.g=s.g; v.stop=s.stop; return v; }
+  if(SYNTHS[inst]){ const s=synth(inst,m,true,Z); v.g=s.g; v.stop=s.stop; return v; }
   const b=naechste(m);
   laden(inst,b).then(buf=>{ if(v.aus) return;
     const t=ctx.currentTime, q=ctx.createBufferSource(); q.buffer=buf; q.playbackRate.value=Math.pow(2,(m-b)/12);
     const g=ctx.createGain(); g.gain.setValueAtTime(KLANG(inst)[1],t);
-    q.connect(g); g.connect(haupt); q.start(t); v.g=g; v.stop=x=>q.stop(x);
+    q.connect(g); g.connect(Z); q.start(t); v.g=g; v.stop=x=>q.stop(x);
   }).catch(()=>{});
   return v;
 }
 function loslassen(v){ if(!v||v.aus) return; v.aus=true; if(v.midi&&MIDI()){ MIDI().aus(v.midi,0); v.midi=null; } if(!v.g) return; const t=ctx.currentTime;
   try{ v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value,t); v.g.gain.linearRampToValueAtTime(0,t+.08); v.stop(t+.1); }catch(e){} }
-function spiele(m){
-  audio(); if(st.stumm) return; const inst=st.inst;
-  if(MIDI()){ if(midiLetzte) MIDI().aus(midiLetzte,0); const h=midiLetzte=MIDI().an([m],1,100,0); clearTimeout(midiT); midiT=setTimeout(()=>{ if(midiLetzte===h){ MIDI().aus(h,0); midiLetzte=null; } },1400); }
+function spiele(m,o){
+  audio(); if(st.stumm) return; const inst=(o&&o.inst)||st.inst, Z=(o&&o.bus)||haupt, sl=(o&&o.slot)||null;
+  if(MIDI()){ const M=MIDI(), k=sl||spiele; if(k.midiL) M.aus(k.midiL,0); const h=k.midiL=M.an([m],(o&&o.sw)||1,100,0); clearTimeout(k.midiT); k.midiT=setTimeout(()=>{ if(k.midiL===h){ M.aus(h,0); k.midiL=null; } },1400); }
   if(nurMidi()) return;
-  if(SYNTHS[inst]){ abklingen(); letzte=synth(inst,m); return; }
+  const ab=()=>{ if(sl){ const a=letzte; letzte=sl.letzte; abklingen(); letzte=a; } else abklingen(); };
+  const merk=x=>{ if(sl) sl.letzte=x; else letzte=x; };
+  if(SYNTHS[inst]){ ab(); merk(synth(inst,m,false,Z)); return; }
   const b=naechste(m);
   laden(inst,b).then(buf=>{
-    const t=ctx.currentTime; abklingen();
+    const t=ctx.currentTime; ab();
     const q=ctx.createBufferSource(); q.buffer=buf; q.playbackRate.value=Math.pow(2,(m-b)/12);
     const g=ctx.createGain(), p=KLANG(inst)[1]; g.gain.setValueAtTime(p,t); g.gain.setValueAtTime(p,t+1.4); g.gain.linearRampToValueAtTime(0,t+2.2);
-    q.connect(g); g.connect(haupt); q.start(t); q.stop(t+2.3); letzte={g,stop:x=>q.stop(x)};
+    q.connect(g); g.connect(Z); q.start(t); q.stop(t+2.3); merk({g,stop:x=>q.stop(x)});
   }).catch(()=>{});
 }
 // Ein Synth-Ton: Oszillatoren → Filter → Lautstärke-Hüllkurve. Gibt {g, stop} zurück.
-function synth(art,m,halten){
-  const t=ctx.currentTime, f=440*Math.pow(2,(m-69)/12), out=ctx.createGain(), oscs=[];
-  out.connect(haupt); out.gain.setValueAtTime(0,t);
+function synth(art,m,halten,ziel){
+  const Z=ziel||haupt, t=ctx.currentTime, f=440*Math.pow(2,(m-69)/12), out=ctx.createGain(), oscs=[];
+  out.connect(Z); out.gain.setValueAtTime(0,t);
   const osc=(typ,fr,ziel,cent)=>{ const o=ctx.createOscillator(); o.type=typ; o.frequency.value=fr; if(cent) o.detune.value=cent; o.connect(ziel); o.start(t); oscs.push(o); return o; };
   const filter=(fr,q)=>{ const b=ctx.createBiquadFilter(); b.type='lowpass'; b.frequency.value=fr; b.Q.value=q||1; b.connect(out); return b; };
   const huelle=(a,peak,halt,ende)=>{ if(halten){ halt=60; ende=61; } const g=out.gain; g.linearRampToValueAtTime(peak,t+a); g.setValueAtTime(peak,t+halt); g.exponentialRampToValueAtTime(.0005,t+ende); return ende; };
@@ -385,7 +404,7 @@ function synth(art,m,halten){
     case 'syn-space': { const lp=filter(1800,8); const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=3; lg.gain.value=900;
       lfo.connect(lg); lg.connect(lp.frequency); lfo.start(t); oscs.push(lfo);
       osc('sawtooth',f,lp,-5); osc('square',f*1.005,lp,0); osc('sine',f*2,lp,0);
-      const d=ctx.createDelay(); d.delayTime.value=.28; const fb=ctx.createGain(); fb.gain.value=.35; out.connect(d); d.connect(fb); fb.connect(d); d.connect(haupt);
+      const d=ctx.createDelay(); d.delayTime.value=.28; const fb=ctx.createGain(); fb.gain.value=.35; out.connect(d); d.connect(fb); fb.connect(d); d.connect(Z);
       ende=huelle(.06,.14,1.4,2.6); break; }
     case 'syn-orgel': { [[1,.5],[2,.3],[3,.18],[4,.1]].forEach(([h,v])=>{ const g=ctx.createGain(); g.gain.value=v; g.connect(out); osc('sine',f*h,g,0); });
       const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=6.5; lg.gain.value=.05; lfo.connect(lg); lg.connect(out.gain); lfo.start(t); oscs.push(lfo);
@@ -774,6 +793,88 @@ if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastSti
   halten(bk,()=>buehne(true)); halten(ba,()=>buehne(false));
   window.__MK&&(window.__MK.buehne=buehne);
 })();
+
+/* ---------- ⌚⌚ Mit mehreren Uhren spielen (01.01.2027, Wunsch Nutzer) ----------
+   Bis zu 5 MotionWatch-waveshare spielen zusammen (z. B. 5 Kinder zum selben Backing-Track), gleiche Tonart/Skala,
+   jede Uhr eigenes Instrument + Lautstärke. Uhr 1 schickt a … z (26 Stufen) und Taste 0 (Pusten),
+   Uhr 2–5 je 15 eigene Tasten (MEHR_TASTEN, genau wie TASTEN in der Uhr-Software Version 9) und Taste 2 … 5 (Pusten). */
+{
+const H=document.documentElement;
+const MEHR_TASTEN=[];
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(c=>MEHR_TASTEN.push('S:Key'+c));
+['Digit1','Digit6','Digit7','Digit8','Digit9'].forEach(c=>MEHR_TASTEN.push('S:'+c));
+const SZ=['Minus','Equal','BracketLeft','BracketRight','Backslash','Semicolon','Quote','Backquote','Comma','Period','Slash'];
+SZ.forEach(c=>MEHR_TASTEN.push(c)); SZ.forEach(c=>MEHR_TASTEN.push('S:'+c));
+['NumpadDivide','NumpadMultiply','NumpadSubtract','NumpadAdd','NumpadEnter','NumpadDecimal','S:NumpadDivide'].forEach(c=>MEHR_TASTEN.push(c));
+const MEHR=new Map(MEHR_TASTEN.map((k,i)=>[k,[2+Math.floor(i/15),i%15]]));
+const PUST={Digit0:1,Numpad0:1,Digit2:2,Digit3:3,Digit4:4,Digit5:5};
+const STANDARD=[['marimba',100],['klarinette',100],['trompete',100],['vibraphon',100],['floete',100]];
+if(!Array.isArray(st.uhren)||st.uhren.length!==5) st.uhren=STANDARD.map(([inst,laut])=>({inst,laut}));
+st.mehr=!!st.mehr;
+const U=[null,1,2,3,4,5].map(w=>w&&{w,aktiv:-1,pos:null,slot:{letzte:null},bus:null,seit:0,wart:null,letztPos:0,halte:null});
+const uGain=w=>Math.pow(Math.max(0,+st.uhren[w-1].laut||0)/100,1.5);
+function bus(w){ audio(); const u=U[w]; if(!u.bus){ u.bus=ctx.createGain(); u.bus.gain.value=uGain(w); u.bus.connect(haupt); } return u.bus; }
+function busNeu(w){ const u=U[w]; if(u.bus) u.bus.gain.setTargetAtTime(uGain(w),ctx.currentTime,.03); }
+// Farbe: Feld leuchtet in der Farbe der Uhr, solange ihr Ton klingt (bzw. 1,2 s nach dem Anschlag)
+function feldFarbe(w,i,an){ const g=segs[i]; if(!g) return; if(an){ segs.forEach(x=>x.classList.remove('u'+w)); g.classList.add('u'+w); } else g.classList.remove('u'+w); }
+let marken=null;
+function markenBauen(){ if(marken) marken.remove(); marken=el('g',{id:'marken'}); uhr.appendChild(marken);
+  for(let w=1;w<=5;w++){ const g=el('g',{class:'marke','data-w':w}); g.style.display='none';
+    g.append(el('circle',{r:17,fill:FARBEN[w-1],stroke:'#fff','stroke-width':3}),Object.assign(el('text',{x:0,y:1}),{textContent:String(w)}));
+    marken.appendChild(g); } markenZeigen(); }
+function markenZeigen(){ if(!marken) return; const n=TOENE.length;
+  [...marken.children].forEach(g=>{ const w=+g.dataset.w, u=U[w]; const zeig=st.mehr&&u.pos!=null; g.style.display=zeig?'':'none'; if(!zeig) return;
+    const p=Math.max(0,Math.min(n,u.pos)), wk=A0+(A1-A0)*p/n, r=R0-20-(w-1)*24, [x,y]=pt(wk,r);
+    g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`); }); }
+const altZeichnen=zeichnen; zeichnen=function(){ altZeichnen(); markenBauen(); for(let w=1;w<=5;w++){ const u=U[w]; if(u.aktiv>=0&&u.aktiv<segs.length&&(u.halte||performance.now()-u.seit<1200)) segs[u.aktiv].classList.add('u'+w); } };
+function tonUhr(w,k){ const u=U[w]; u.aktiv=k; u.seit=performance.now(); const o={inst:st.uhren[w-1].inst,bus:bus(w),sw:w,slot:u.slot};
+  spiele(TOENE[k],o); feldFarbe(w,k,true); clearTimeout(u.aus); u.aus=setTimeout(()=>{ if(!u.halte) feldFarbe(w,k,false); },1200); }
+function modusUhr(){ if(st.modus!=='uhr'){ st.modus='uhr'; sichern(); zeichnen(); if(typeof bewZeigen==='function') try{ bewZeigen(); }catch(e){} } }
+function mehrAn(an,still){ st.mehr=an; sichern(); H.classList.toggle('mehr',an); listeZeigen(); markenZeigen();
+  if(an&&!still) zeige('⌚⌚ Mehrere Uhren: jede Uhr spielt mit ihrem eigenen Instrument.',3500);
+  if(!an) for(let w=1;w<=5;w++){ U[w].pos=null; segs.forEach(x=>x.classList.remove('u'+w)); } }
+function stufe(w,l,N){
+  audio(); modusUhr();
+  if(!st.mehr){ if(w===1) return uhrTaste(l); mehrAn(true); }
+  const u=U[w], n=TOENE.length, pos=(Math.max(0,Math.min(N-1,l))+.5)/N*n; u.pos=pos; u.letztPos=pos; markenZeigen();
+  const k=Math.max(0,Math.min(n-1,Math.floor(pos)));
+  if(u.aktiv<0||u.aktiv>=n){ u.aktiv=k; return; }            // erster Wert: nur merken (wie bei einer Uhr)
+  const [schw,ms]=REAKT[st.reakt]||REAKT.mittel;
+  const weit=p=>Math.abs(p-(u.aktiv+.5))>schw||p<=0||p>=n;
+  if(k===u.aktiv||!weit(pos)){ clearTimeout(u.wart); u.wart=null; return; }
+  if(!ms) return tonUhr(w,k);
+  if(!u.wart) u.wart=setTimeout(()=>{ u.wart=null; const k2=Math.max(0,Math.min(TOENE.length-1,Math.floor(u.letztPos))); if(k2!==u.aktiv&&weit(u.letztPos)) tonUhr(w,k2); },ms);
+}
+const unten=new Set();
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('ende').hidden||!einst.hidden||e.metaKey||e.ctrlKey||e.altKey) return;
+  const sk=(e.shiftKey?'S:':'')+e.code;
+  if(MEHR.has(sk)){ e.preventDefault(); e.stopImmediatePropagation(); if(e.repeat) return; const [w,l]=MEHR.get(sk); return stufe(w,l,15); }
+  if(st.mehr&&/^Key[A-Z]$/.test(e.code)&&!e.shiftKey){ e.preventDefault(); e.stopImmediatePropagation(); if(e.repeat) return; return stufe(1,e.code.charCodeAt(3)-65,26); }
+  const w=PUST[e.code];
+  if(st.mehr&&w&&!e.shiftKey){ e.preventDefault(); e.stopImmediatePropagation(); if(unten.has(e.code)) return; unten.add(e.code);
+    const u=U[w], n=TOENE.length; let z=Math.floor(Math.random()*n); if(n>1&&z===u.aktiv) z=(z+1+Math.floor(Math.random()*(n-1)))%n;
+    u.aktiv=z; u.pos=z+.5; markenZeigen(); u.halte={i:z,v:halteTon(TOENE[z],{inst:st.uhren[w-1].inst,bus:bus(w),sw:w})}; feldFarbe(w,z,true); clearTimeout(u.aus); }
+},true);
+document.addEventListener('keyup',e=>{ const w=PUST[e.code]; if(!unten.has(e.code)) return; unten.delete(e.code); e.stopImmediatePropagation();
+  const u=U[w]; if(u&&u.halte){ loslassen(u.halte.v); feldFarbe(w,u.halte.i,false); u.halte=null; } },true);
+// Einstellen: Auswahl „Uhren“ + je Uhr Instrument und Lautstärke
+const wMehr=document.getElementById('wMehr'), liste=document.getElementById('uhrenListe');
+function instOptionen(sel){ sel.innerHTML=W.inst.innerHTML; }
+liste.innerHTML=[1,2,3,4,5].map(w=>`<div class="uhrZeile" style="--f:${FARBEN[w-1]}"><b>⌚ Uhr ${w}</b><select data-w="${w}" aria-label="Instrument Uhr ${w}"></select>
+  <label><span aria-hidden="true">🔊</span><input type="range" min="0" max="150" step="5" data-w="${w}" aria-label="Lautstärke Uhr ${w}"><span class="lw"></span></label></div>`).join('');
+liste.querySelectorAll('select').forEach(sel=>{ instOptionen(sel); const w=+sel.dataset.w; sel.value=st.uhren[w-1].inst;
+  sel.addEventListener('change',()=>{ st.uhren[w-1].inst=sel.value; sichern(); const k=TOENE.length>>1; if(!SYNTHS[sel.value]) new Set(TOENE.map(naechste)).forEach(b=>laden(sel.value,b).catch(()=>{}));
+    spiele(TOENE[k],{inst:sel.value,bus:bus(w),sw:w,slot:U[w].slot}); }); });
+liste.querySelectorAll('input').forEach(r=>{ const w=+r.dataset.w, lw=r.nextElementSibling;
+  const z=()=>{ r.value=st.uhren[w-1].laut; lw.textContent=st.uhren[w-1].laut+' %'; r.setAttribute('aria-valuetext',st.uhren[w-1].laut+' Prozent'); };
+  r.addEventListener('input',()=>{ st.uhren[w-1].laut=+r.value; z(); busNeu(w); sichern(); }); z(); });
+function listeZeigen(){ wMehr.value=st.mehr?'1':'0'; liste.hidden=!st.mehr; document.getElementById('zInst').hidden=st.mehr; }
+wMehr.addEventListener('change',()=>{ mehrAn(wMehr.value==='1'); if(st.mehr){ modusUhr(); for(let w=1;w<=5;w++) if(!SYNTHS[st.uhren[w-1].inst]) new Set(TOENE.map(naechste)).forEach(b=>laden(st.uhren[w-1].inst,b).catch(()=>{})); } });
+document.getElementById('einstKnopf').addEventListener('click',listeZeigen);
+H.classList.toggle('mehr',st.mehr); listeZeigen(); markenBauen();
+if(window.__MK) Object.assign(window.__MK,{MEHR_TASTEN,U,stufe,mehrAn});
+}
 })();
 </script>
 </body>

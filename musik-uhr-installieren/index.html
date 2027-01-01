@@ -101,7 +101,9 @@
     <h2>1. Welche Software?</h2>
     <div class="wahl" role="radiogroup" aria-label="Welche Software soll auf die Uhr?">
       <label><input type="radio" name="prog" value="kompass" checked>
-        <div><b>🧭 MotionWatch-waveshare</b><span>Für die Waveshare-Uhr, für die App Musikkompass Plus. Drei Arten (unten auf der Uhr umschalten): <b>N Neigen</b> (eigener Winkel: Position 1 und Position 2 antippen), <b>D Drehen</b> (eigener Winkel: Anfang und Ende antippen) und <b>P Pusten</b> (solange man ins Mikrofon pustet, spielen nacheinander Zufallstöne aus der Skala, jeder verschieden lang).</span><span class="klein" id="v-kompass"></span></div></label>
+        <div><b>🧭 MotionWatch-waveshare</b><span>Für die Waveshare-Uhr, für die App Musikkompass Plus. Drei Arten (unten auf der Uhr umschalten): <b>N Neigen</b> (eigener Winkel: Position 1 und Position 2 antippen), <b>D Drehen</b> (eigener Winkel: Anfang und Ende antippen) und <b>P Pusten</b> (solange man ins Mikrofon pustet, spielen nacheinander Zufallstöne aus der Skala, jeder verschieden lang). <b>Mehrere Uhren:</b> jede Uhr bekommt eine eigene Nummer 1–5 – im Musikkompass Plus spielt dann jede mit ihrem eigenen Instrument.</span>
+          <span class="swtNr">Nummer: <select id="mwNr" aria-label="Nummer der MotionWatch"><option value="1">Uhr 1</option><option value="2">Uhr 2</option><option value="3">Uhr 3</option><option value="4">Uhr 4</option><option value="5">Uhr 5</option></select></span>
+          <span class="klein" id="v-kompass"></span></div></label>
       <label><input type="radio" name="prog" value="mwtw">
         <div><b>🧭 MotionWatch-twatch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Arm heben und senken = Töne. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-mwtw"></span></div></label>
       <label><input type="radio" name="prog" value="sw">
@@ -152,8 +154,9 @@
         <ul>            <li><b>Pusten:</b> beim ersten Mal misst die Uhr ein – 2 s leise sein, dann 3 s pusten. Danach: solange du pustest, kommen nacheinander Zufallstöne, jeder verschieden lang. Der weiße Balken im Kreis zeigt, wie laut das Mikrofon gerade hört (gelber Strich = Schwelle). Neu einmessen = Bildschirm antippen.</li>
             <li><b>Neigen:</b> „Einrichten“ → in der Startstellung antippen (Position 1 = tiefster Ton), so weit bewegen, wie es gut geht, antippen (Position 2 = höchster Ton). Eine alte Einmessung bleibt erhalten.</li>
             <li><b>Drehen:</b> „Einrichten“ → am Anfang antippen und 1 s still halten, bis zum Ende drehen, antippen. Nach dem Einschalten bzw. Umschalten auf D: 1 s still halten – die Stellung in diesem Moment ist der Anfang.</li></ul></li>
-      <li>Am iPad: <b>Einstellungen → Bluetooth → „MotionWatch-waveshare“</b> koppeln (nur beim ersten Mal). Bis Version 3 hieß die Uhr „Musikkompass Uhr“ – klappt die alte Kopplung nicht mehr: dort auf ⓘ → „Dieses Gerät ignorieren“ und neu koppeln.</li>
+      <li>Am iPad: <b>Einstellungen → Bluetooth → „<span class="mwName">MotionWatch-waveshare 1</span>“</b> koppeln (nur beim ersten Mal). Seit Version 9 steht die Nummer im Namen – war die Uhr vorher als „MotionWatch-waveshare“ gekoppelt: dort auf ⓘ → „Dieses Gerät ignorieren“ und neu koppeln.</li>
       <li>Den <a href="/musikkompass-privat/">Musikkompass Plus</a> öffnen und spielen (Pusten gibt es nur im Musikkompass Plus).</li>
+      <li><b>⌚⌚ Mehrere Uhren</b> (z. B. 5 Kinder zum selben Backing-Track): jede Uhr mit eigener Nummer aufspielen und am iPad koppeln. Im Musikkompass Plus unter <b>⚙ Einstellen → Uhren → „mit mehreren Uhren spielen“</b> für jede Uhr Instrument und Lautstärke wählen (schaltet sich auch von selbst ein, sobald Uhr 2–5 spielt). Alle spielen in derselben Tonart und Skala; jede Uhr lässt ihr Feld in ihrer Farbe leuchten (1 rot, 2 lila, 3 gelb, 4 grün, 5 blau). Uhr 1 geht auch allein mit dem normalen Musikkompass.</li>
     </ol>
     <ol class="schritte" data-prog="mwtw" hidden>
       <li>Die T-Watch startet neu. Ist der Bildschirm schwarz: die <b>Taste an der Seite</b> kurz drücken.</li>
@@ -294,7 +297,11 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
   { datei: 'app.bin',        adresse: 0x10000 },
 ];
 const PROGRAMME = {
-  kompass: { name: 'MotionWatch-waveshare', version: 8, datum: '01.01.2027', datei: 'firmware/motionwatch-waveshare-v8.enc' },
+  kompass1: { name: 'MotionWatch-waveshare 1', version: 9, datum: '01.01.2027', datei: 'firmware/motionwatch-waveshare-1-v9.enc', gruppe: 'kompass' },
+  kompass2: { name: 'MotionWatch-waveshare 2', version: 9, datum: '01.01.2027', datei: 'firmware/motionwatch-waveshare-2-v9.enc', gruppe: 'kompass' },
+  kompass3: { name: 'MotionWatch-waveshare 3', version: 9, datum: '01.01.2027', datei: 'firmware/motionwatch-waveshare-3-v9.enc', gruppe: 'kompass' },
+  kompass4: { name: 'MotionWatch-waveshare 4', version: 9, datum: '01.01.2027', datei: 'firmware/motionwatch-waveshare-4-v9.enc', gruppe: 'kompass' },
+  kompass5: { name: 'MotionWatch-waveshare 5', version: 9, datum: '01.01.2027', datei: 'firmware/motionwatch-waveshare-5-v9.enc', gruppe: 'kompass' },
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr für die Waveshare-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
@@ -333,7 +340,7 @@ async function entschluesseln(datei, code){
   let pos = 4 + n;
   return liste.map(t => { const data = klar.slice(pos, pos + t.laenge); pos += t.laenge; return { datei: t.datei, adresse: t.adresse, data }; });
 }
-let FW = PROGRAMME.kompass;
+let FW = PROGRAMME.kompass1;
 
 const $ = id => document.getElementById(id);
 const los = $('los'), status = $('status'), logEl = $('log');
@@ -352,15 +359,20 @@ function programmWaehlen(k, merken){
     if(/^mbv1-[1-5]$/.test(k)) $('mbNr').value = k.slice(5);
     k = 'mbv1-' + $('mbNr').value;
   }
+  if(k === 'kompass' || /^kompass[1-5]$/.test(k || '')){  // MotionWatch-waveshare: eine Wahl, Nummer 1–5 im Auswahlfeld
+    if(/^kompass[1-5]$/.test(k)) $('mwNr').value = k.slice(7);
+    k = 'kompass' + $('mwNr').value;
+  }
   if(k === 'swt' || /^swt[1-5]$/.test(k || '')){      // SoundWhacker-Röhre: eine Wahl, Nummer 1–5 im Auswahlfeld
     if(/^swt[1-5]$/.test(k)) $('swtNr').value = k.slice(3);
     k = 'swt' + $('swtNr').value;
   }
-  if(!PROGRAMME[k]) k = 'kompass';
+  if(!PROGRAMME[k]) k = 'kompass' + $('mwNr').value;
   FW = PROGRAMME[k];
   const gruppe = FW.gruppe || k;
   document.querySelector(`input[name=prog][value=${gruppe}]`).checked = true;
   if(FW.gruppe === 'swt') document.querySelectorAll('.swtName').forEach(e => e.textContent = 'SoundWhacker ' + k.slice(3));
+  if(FW.gruppe === 'kompass') document.querySelectorAll('.mwName').forEach(e => e.textContent = 'MotionWatch-waveshare ' + k.slice(7));
   if(FW.gruppe === 'mbv1') document.querySelectorAll('.mbNrT').forEach(e => e.textContent = k.slice(5));
   $('mbSchritte').hidden = !FW.hex; $('espSchritte').hidden = !!FW.hex;
   document.querySelectorAll('#fertig ol[data-prog]').forEach(ol => ol.hidden = ol.dataset.prog !== gruppe);
@@ -421,6 +433,7 @@ frei(false);
 { let c = ''; try{ c = localStorage.getItem(CODE_KEY) || ''; }catch(e){}
   if(c) codePruefen(c, true); }          // schon einmal freigeschaltet: still prüfen
 $('mbNr').addEventListener('change', () => { programmWaehlen('mbv1-' + $('mbNr').value, true); $('fertig').hidden = true; $('mbNr').blur(); });
+$('mwNr').addEventListener('change', () => { programmWaehlen('kompass' + $('mwNr').value, true); $('fertig').hidden = true; $('mwNr').blur(); });
 $('swtNr').addEventListener('change', () => { programmWaehlen('swt' + $('swtNr').value, true); $('fertig').hidden = true; $('swtNr').blur(); });
 document.querySelectorAll('input[name=prog]').forEach(i => i.addEventListener('change', () => {
   if(i.checked){ programmWaehlen(i.value, true); $('fertig').hidden = true; }
@@ -463,7 +476,7 @@ los.addEventListener('click', async () => {
     return;
   }
   laeuft = true; los.disabled = true; los.textContent = '⏳ Bitte warten …';
-  document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = true); $('swtNr').disabled = true;
+  document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = true); $('swtNr').disabled = true; $('mwNr').disabled = true;
   try{
     zeige('Software wird vorbereitet …');
     const teile = await dateienLaden();
@@ -517,7 +530,7 @@ los.addEventListener('click', async () => {
   }finally{
     try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){}
     laeuft = false; knopfStand();
-    document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false); $('swtNr').disabled = false;
+    document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false); $('swtNr').disabled = false; $('mwNr').disabled = false;
   }
 });
 

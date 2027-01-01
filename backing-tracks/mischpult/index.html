@@ -2,6 +2,12 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mischpult</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1433">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{color-scheme:dark;--bg:#0b1433;--ink:#eef1ff;--mute:#aab3dd;--card:#16224d;--feld:#22306a;--a:#4fc1c6;--y:#f7e463;--g:#46b37b}
@@ -152,4 +158,5 @@ async function inKompass(blob){$('kompass').disabled=true;
     $('kMeld').innerHTML=`✓ Übertragen als „${m.titel}“. <a href="/musikkompass-privat/?mix">🧭 Musikkompass Plus öffnen</a> → „🥁 Backing-Track“ → Meine Mixe.`;
   }catch(f){console.error(f);$('kompass').disabled=false;$('kMeld').textContent='Das Übertragen hat nicht geklappt (Speicher voll oder privates Surfen?). Lade die MP3 herunter.'}}
 regler();zeige();$('play').textContent='Spuren werden geladen …';laden();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>

@@ -289,6 +289,8 @@
       <option value="halb">Kamera + Kompass (geteilt)</option><option value="kamera">Kamera groß, Kompass klein</option><option value="kompass">Kompass groß, Kamera klein</option></select></div>
     <div class="zeile"><span>Kamera</span><select id="vKamera" aria-label="Welche Kamera">
       <option value="user">🤳 vorne (mich selbst filmen)</option><option value="environment">👥 hinten (Gruppe filmen)</option></select></div>
+    <div class="zeile"><span>Filter</span><select id="vFilter" aria-label="Filter für den Hintergrund">
+      <option value="kein">kein Filter</option><option value="blur">🌫 Hintergrund verschwommen</option><option value="bunt">🌈 Hintergrund bunt (Kompass-Farben)</option><option value="spot">🔦 Bühne (dunkel, Lichtkegel)</option></select></div>
     <div class="zeile"><span>Mikrofon</span><select id="vMikro" aria-label="Mikrofon mit aufnehmen">
       <option value="0">aus – nur der Klang der App</option><option value="1">an – auch Stimmen im Raum</option></select></div>
     <button class="knopf" id="vStart" type="button" style="background:#e5484d;border-color:#fff">● Aufnahme starten</button>
@@ -361,6 +363,7 @@
         <li>E-Gitarre: Emilyguitar von Karoryfer, CC0 – gemeinfrei</li>
         <li>Weitere Instrumente und Schlagzeug: FluidR3 GM von Frank Wen, MIT-Lizenz</li>
       </ul>
+      <p><b>Video-Filter:</b> MediaPipe Selfie Segmenter und MediaPipe Tasks Vision von Google, Apache-Lizenz 2.0 – läuft nur im Gerät, das Bild verlässt es nicht.</p>
       <p><b>Schriften:</b> Work Sans und Bricolage Grotesque, SIL Open Font License.</p>
     </details>
     <button class="knopf" id="fertig" type="button">✓ Fertig</button>
@@ -369,7 +372,7 @@
 
 <script src="../backing-tracks/tracks.js?v=10"></script>
 <script src="../midi-ausgang.js?v=2"></script>
-<script src="video.js?v=1" defer></script>
+<script src="video.js?v=2" defer></script>
 <script>
 (function(){
 'use strict';

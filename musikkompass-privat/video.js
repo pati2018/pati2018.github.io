@@ -9,9 +9,9 @@
   const MAX = 600, SPEICHER = 'musikkompass-privat-video';
   const istIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const A = { rec: null, cam: null, camVid: null, mic: null, cv: null, g: null, loop: 0, start: 0, timer: 0, uhrImg: null, uhrLaedt: false, uhrT: 0, blob: null, url: null, name: '' };
-  let E = { format: 'hoch', bild: 'halb', kamera: 'user', mikro: '0' };
+  let E = { format: 'hoch', bild: 'halb', kamera: 'user', mikro: '0', filter: 'kein' };
   try { Object.assign(E, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
-  const felder = { format: $('vFormat'), bild: $('vBild'), kamera: $('vKamera'), mikro: $('vMikro') };
+  const felder = { format: $('vFormat'), bild: $('vBild'), kamera: $('vKamera'), filter: $('vFilter'), mikro: $('vMikro') };
   Object.entries(felder).forEach(([k, el]) => { el.value = E[k]; if (el.value !== E[k]) E[k] = el.value;
     el.addEventListener('change', () => { E[k] = el.value; try { localStorage.setItem(SPEICHER, JSON.stringify(E)); } catch (e) {} }); });
 
@@ -39,15 +39,63 @@
   }
 
   function rundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  // ✨ Hintergrund-Filter (Wunsch Nutzer 01.01.2027): MediaPipe Selfie-Segmenter (Apache 2.0, lokal) trennt Person und Hintergrund.
+  //   blur = Hintergrund verschwommen · bunt = Hintergrund in den Kompass-Farben · spot = dunkle Bühne mit Lichtkegel
+  const F = { seg: null, laedt: null, maske: null, mg: null, bild: null, bg: null, klein: null, t: 0, fehler: false };
+  function filterLaden() {
+    if (F.seg || F.laedt) return F.laedt || Promise.resolve();
+    const B = '../tischharfe/kopf/';
+    F.laedt = (async () => {
+      const vision = await import(B + 'vision_bundle.mjs'), fs = await vision.FilesetResolver.forVisionTasks(B + 'wasm');
+      const opt = d => ({ baseOptions: { modelAssetPath: 'filter/selfie_segmenter.tflite', delegate: d }, runningMode: 'VIDEO', outputConfidenceMasks: true, outputCategoryMask: false });
+      try { F.seg = await vision.ImageSegmenter.createFromOptions(fs, opt('GPU')); } catch (e) { F.seg = await vision.ImageSegmenter.createFromOptions(fs, opt('CPU')); }
+    })().catch(e => { F.fehler = true; console.warn('Filter', e); });
+    return F.laedt;
+  }
+  const leinwand = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  // liefert eine Leinwand mit gefiltertem Kamerabild (gleiche Größe wie das Kamerabild) – oder null
+  function gefiltert(v) {
+    if (E.filter === 'kein' || !F.seg) return null;
+    const vw = v.videoWidth, vh = v.videoHeight, now = performance.now();
+    if (!F.bild || F.bild.width !== vw || F.bild.height !== vh) { F.bild = leinwand(vw, vh); F.bg = leinwand(vw, vh); F.klein = leinwand(Math.max(8, Math.round(vw / 24)), Math.max(8, Math.round(vh / 24))); }
+    if (now - F.t > 60) { F.t = now;
+      try { F.seg.segmentForVideo(v, now, r => { const m = r.confidenceMasks && r.confidenceMasks[0]; if (!m) return;
+        const w = m.width, h = m.height, d = m.getAsFloat32Array();
+        if (!F.maske || F.maske.width !== w) { F.maske = leinwand(w, h); F.mg = F.maske.getContext('2d'); F.md = F.mg.createImageData(w, h); }
+        const o = F.md.data; for (let i = 0; i < d.length; i++) { const a = Math.min(1, Math.max(0, (d[i] - .35) / .35)); o[i * 4 + 3] = a * 255; }
+        F.mg.putImageData(F.md, 0, 0); }); } catch (e) {}
+    }
+    if (!F.maske) return null;
+    // Hintergrund
+    const bg = F.bg.getContext('2d');
+    if (E.filter === 'blur') {   // verschwommen: stark verkleinern und wieder vergrößern (geht auch in Safari ohne ctx.filter)
+      const k = F.klein.getContext('2d'); k.imageSmoothingEnabled = true; k.drawImage(v, 0, 0, F.klein.width, F.klein.height);
+      bg.imageSmoothingEnabled = true; bg.imageSmoothingQuality = 'high'; bg.drawImage(F.klein, 0, 0, vw, vh);
+      bg.fillStyle = 'rgba(20,26,51,.15)'; bg.fillRect(0, 0, vw, vh);
+    } else if (E.filter === 'bunt') {
+      const t = now / 4000, FA = ['#e5484d', '#9b5de5', '#f2cf3a', '#46b37b', '#3f8ee8'];
+      const gr = bg.createLinearGradient(vw * (.5 + .5 * Math.cos(t)), 0, vw * (.5 - .5 * Math.cos(t)), vh);
+      FA.forEach((f, i) => gr.addColorStop(i / 4, f)); bg.fillStyle = gr; bg.fillRect(0, 0, vw, vh);
+    } else {   // spot: dunkle Bühne mit warmem Lichtkegel
+      const gr = bg.createRadialGradient(vw / 2, vh * .35, vh * .05, vw / 2, vh * .45, vh * .9);
+      gr.addColorStop(0, '#5a4a7a'); gr.addColorStop(.5, '#1d1838'); gr.addColorStop(1, '#05060d'); bg.fillStyle = gr; bg.fillRect(0, 0, vw, vh);
+    }
+    // Person scharf darüber
+    const g = F.bild.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, vw, vh);
+    g.drawImage(v, 0, 0); g.globalCompositeOperation = 'destination-in'; g.imageSmoothingEnabled = true; g.drawImage(F.maske, 0, 0, vw, vh);
+    g.globalCompositeOperation = 'destination-over'; g.drawImage(F.bg, 0, 0); g.globalCompositeOperation = 'source-over';
+    return F.bild;
+  }
   // Kamerabild in ein Feld (wie object-fit: cover), vorne gespiegelt wie ein Spiegel
   function kamera(g, x, y, w, h, r) {
     const v = A.camVid; g.save(); rundRect(g, x, y, w, h, r); g.clip();
     g.fillStyle = '#000'; g.fillRect(x, y, w, h);
     if (v && v.readyState >= 2 && v.videoWidth) {
+      const q = gefiltert(v) || v;
       const vw = v.videoWidth, vh = v.videoHeight, za = w / h; let sw = vw, sh = vw / za; if (sh > vh) { sh = vh; sw = vh * za; }
       const sx = (vw - sw) / 2, sy = (vh - sh) / 2;
-      if (E.kamera === 'user') { g.translate(x + w, y); g.scale(-1, 1); g.drawImage(v, sx, sy, sw, sh, 0, 0, w, h); }
-      else g.drawImage(v, sx, sy, sw, sh, x, y, w, h);
+      if (E.kamera === 'user') { g.translate(x + w, y); g.scale(-1, 1); g.drawImage(q, sx, sy, sw, sh, 0, 0, w, h); }
+      else g.drawImage(q, sx, sy, sw, sh, x, y, w, h);
     } else { g.fillStyle = '#c9d1f0'; g.font = '700 ' + Math.round(w / 18) + 'px system-ui'; g.textAlign = 'center'; g.fillText('📷 Kamera …', x + w / 2, y + h / 2); }
     g.restore();
     if (r) { g.save(); rundRect(g, x, y, w, h, r); g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke(); g.restore(); }
@@ -106,6 +154,8 @@
     $('vidFenster').hidden = true;
     try { await kameraStart(); }
     catch (e) { V.zeige(e && e.name === 'NotAllowedError' ? '📷 Kamera nicht erlaubt – das Video zeigt nur den Kompass.' : '📷 Keine Kamera gefunden – das Video zeigt nur den Kompass.', 4500); }
+    if (E.filter !== 'kein' && A.cam) { if (!F.seg) V.zeige('⏳ Filter wird geladen …', 2500); await Promise.race([filterLaden(), new Promise(r => setTimeout(r, 8000))]);
+      if (F.fehler) V.zeige('Filter geht auf diesem Gerät nicht – Video ohne Filter.', 4000); }
     if (E.mikro === '1' && V.rec()) { try { await mikroStart(); } catch (e) { V.zeige('🎤 Mikrofon nicht erlaubt – nur der Klang der App.', 4000); } }
     const hoch = E.format === 'hoch', W = hoch ? 720 : 1280, Hh = hoch ? 1280 : 720;
     const cv = A.cv = $('vidCv'); cv.width = W; cv.height = Hh; A.g = cv.getContext('2d');
@@ -148,10 +198,11 @@
 
   $('vidKnopf').addEventListener('click', () => { if (A.rec) stopp(); else $('vidFenster').hidden = false; });
   $('vStart').addEventListener('click', start);
+  $('vFilter').addEventListener('change', () => { if (E.filter !== 'kein') filterLaden(); });
   $('vZu').addEventListener('click', () => { $('vidFenster').hidden = true; });
   $('vfTeilen').addEventListener('click', teilen);
   $('vfLaden').addEventListener('click', laden);
   $('vfWeg').addEventListener('click', weg);
   document.addEventListener('visibilitychange', () => { if (document.hidden && A.rec) stopp(); });
-  if (location.search.includes('test')) window.__AUF = { A, E, start, stopp, uhrBild };
+  if (location.search.includes('test')) window.__AUF = { A, E, F, start, stopp, uhrBild };
 })();

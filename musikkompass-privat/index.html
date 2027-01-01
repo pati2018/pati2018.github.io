@@ -193,12 +193,13 @@
   .kS.an{background:var(--sw3);border-color:#fff;color:#141a33}
   .kanal.stumm{opacity:.45}
   .kanal.stumm .kM,.kanal.stumm .kS{opacity:1}
-  html.mischpult #uhr{max-width:calc(100dvh - 100px - var(--mixH))}
+  html.mischpult #uhr{max-width:calc(100dvh - 130px - var(--mixH))}   /* genug Abstand zum Mischpult (Wunsch Nutzer) */
+  html.mischpult #mischpult{margin-top:6px}
   html.mischpult:not(.buehne) #hinweis{bottom:calc(var(--mixH) + 18px)}
   @media (max-width:900px) and (orientation:portrait){
     #mischpult{padding:0 8px 8px;gap:6px}
     .kanal{padding:6px} .kM,.kS{width:40px;height:40px;font-size:18px}
-    html.mischpult #uhr{max-width:calc(100dvh - 2*var(--r,60px) - 160px - var(--mixH))}
+    html.mischpult #uhr{max-width:calc(100dvh - 2*var(--r,60px) - 190px - var(--mixH))}
   }
   @media (max-width:600px) and (orientation:portrait){
     #mischpult{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -226,6 +227,11 @@
   #btPause{display:none!important}   /* Stopp/Weiter steckt jetzt im Lautstärke-Knopf des Backing-Tracks */
   html.btPausiert .dreh[data-fuer=btLautOben]{background:var(--sw1);border-color:#fff} html.btPausiert .dreh[data-fuer=btLautOben] .wert{stroke:#fff}
   .dreh[data-fuer=btLautOben] .tx{display:none} html.knopfRund .dreh[data-fuer=btLautOben] .ik{font-size:calc(var(--r)*.4)}
+  /* 🔺 Je 3 runde Knöpfe links und rechts als Dreieck, Spitze zeigt zum Kompass (Wunsch Nutzer 01.01.2027) */
+  html.knopfRund .saeule.drei{display:grid!important;grid-template-columns:repeat(2,var(--r));grid-template-rows:repeat(4,calc(var(--r)/2 + 8px));gap:0 6px;align-content:center}
+  html.knopfRund .saeule.drei>.d1{grid-area:1/1/3/2} html.knopfRund .saeule.drei>.d2{grid-area:2/2/4/3} html.knopfRund .saeule.drei>.d3{grid-area:3/1/5/2}
+  html.knopfRund #rechts.drei>.d1{grid-area:1/2/3/3} html.knopfRund #rechts.drei>.d2{grid-area:2/1/4/2} html.knopfRund #rechts.drei>.d3{grid-area:3/2/5/3}
+  html.knopfRund .saeule.drei>*{align-self:center}
 </style>
 </head>
 <body>
@@ -999,6 +1005,13 @@ H.classList.toggle('mehr',st.mehr); H.classList.add('mischpult'); listeZeigen();
 if(window.__MK) Object.assign(window.__MK,{MEHR_TASTEN,U,stufe,anzahlSetzen,MUTE,SOLO,hoerbar});
 }
 })();
+
+/* 🔺 Dreieck-Anordnung: nur wenn genau 3 Knöpfe sichtbar sind und die Säulen links/rechts stehen (nicht hochkant) */
+(()=>{ const hoch=matchMedia('(max-width:900px) and (orientation:portrait)');
+  function dreieck(){ document.querySelectorAll('.saeule').forEach(sa=>{ const kids=[...sa.children];
+    const vis=kids.filter(k=>getComputedStyle(k).display!=='none'); const an=vis.length===3&&!hoch.matches;
+    sa.classList.toggle('drei',an); kids.forEach(k=>k.classList.remove('d1','d2','d3')); if(an) vis.forEach((k,i)=>k.classList.add('d'+(i+1))); }); }
+  addEventListener('resize',dreieck); setInterval(dreieck,600); setTimeout(dreieck,50); })();
 </script>
 </body>
 </html>

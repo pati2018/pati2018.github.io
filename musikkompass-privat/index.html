@@ -232,7 +232,7 @@
 <main>
   <div class="saeule" id="links" role="group" aria-label="Töne">
     <button class="knopf nurIk" id="einstKnopf" type="button" aria-label="Einstellen" title="Einstellen"><span class="ik" aria-hidden="true">⚙</span></button>
-    <button class="knopf halten nurIk" id="buehneKnopf" type="button" aria-label="Bühne: nur der Kompass, groß – länger halten" title="Bühne (länger halten)"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span></button>
+    <button class="knopf nurIk" id="buehneKnopf" type="button" aria-label="Bühne: nur der Kompass, groß" title="Bühne"><span class="ik" aria-hidden="true">🎭</span></button>
     <button class="knopf" id="tonKnopf" type="button" aria-pressed="false">🔇 Ton aus</button>
     <label class="laut" id="lautBox" title="Lautstärke der Töne">🔊<input type="range" id="laut" min="0" max="150" step="5" aria-label="Lautstärke der Töne"></label>
     <label class="laut" id="hallBox" title="Hall für dein Instrument"><span class="hallWort">Hall</span><input type="range" id="hallR" min="0" max="100" step="5" aria-label="Hall für dein Instrument"></label>
@@ -845,7 +845,7 @@ if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastSti
   }
   const bk=document.getElementById('buehneKnopf'), ba=document.getElementById('buehneAus');
   const buehne=an=>{ H.classList.toggle('buehne',an); ba.hidden=!an; };
-  halten(bk,()=>buehne(true)); halten(ba,()=>buehne(false));
+  bk.addEventListener('click',()=>buehne(true)); halten(ba,()=>buehne(false));   /* Bühne: kurz antippen; Zurück weiter lange halten (Wunsch Nutzer 01.01.2027) */
   window.__MK&&(window.__MK.buehne=buehne);
 })();
 

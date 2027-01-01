@@ -126,23 +126,53 @@
     g.fillText('🧭 Musikkompass Plus', Math.min(W, Hh) * .035, Hh - Math.min(W, Hh) * .03); g.restore();
   }
 
-  async function kameraStart() {
-    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: E.kamera, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  // 🎤 Kamera + Mikrofon. iPad/iPhone (Wunsch Nutzer 01.01.2027: zur Musik singen): Mikrofon und Kamera in EINER Anfrage holen
+  //   (getrennt bekommt Safari das Mikrofon oft nicht, solange Musik läuft), Tonsitzung vorher auf „play-and-record“,
+  //   danach den Ton der App und den Backing-Track wieder anwerfen (iOS hält sie beim Umschalten an).
+  const VID_OPT = () => ({ facingMode: E.kamera, width: { ideal: 1280 }, height: { ideal: 720 } });
+  const MIC_OPT = { echoCancellation: false, noiseSuppression: false, autoGainControl: true };
+  function kameraVideo(s) {
     A.cam = s; const v = A.camVid = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.srcObject = s;
-    try { await Promise.race([v.play(), new Promise(r => setTimeout(r, 3000))]); } catch (e) {}
+    return Promise.race([v.play().catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
   }
-  async function mikroStart() {
-    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
-    const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
+  async function kameraStart() { await kameraVideo(await navigator.mediaDevices.getUserMedia({ video: VID_OPT(), audio: false })); }
+  function weiterSpielen() {
+    const ctx = V.ctx(); if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+    const el = V.btEl && V.btEl(); if (el && A.btLief && el.paused) el.play().catch(() => {});
+  }
+  function mikroAnschliessen(s) {
     const ctx = V.ctx(), src = ctx.createMediaStreamSource(s), gn = ctx.createGain(); gn.gain.value = istIOS ? 3 : 1.4;
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 12;
-    src.connect(gn); gn.connect(lim); lim.connect(V.rec());   // nur ins Video, nicht auf die Lautsprecher – keine Rückkopplung
-    A.mic = { s, nodes: [src, gn, lim] };
+    const an = ctx.createAnalyser(); an.fftSize = 512;
+    src.connect(gn); gn.connect(lim); lim.connect(V.rec()); lim.connect(an);   // nur ins Video, nicht auf die Lautsprecher – keine Rückkopplung
+    A.mic = { s, nodes: [src, gn, lim, an], an, buf: new Uint8Array(512) };
+    const spur = s.getAudioTracks()[0];
+    if (spur) spur.onended = () => { if (A.rec && A.mic && A.mic.s === s) { V.zeige('🎤 Mikrofon war kurz weg – wird neu verbunden …', 2500); mikroNeu(); } };
+  }
+  async function mikroNeu() {
+    try { if (A.mic) { A.mic.nodes.forEach(n => { try { n.disconnect(); } catch (e) {} }); A.mic = null; }
+      mikroAnschliessen(await navigator.mediaDevices.getUserMedia({ audio: MIC_OPT })); weiterSpielen(); } catch (e) {}
+  }
+  async function kameraUndMikro() {
+    const el = V.btEl && V.btEl(); A.btLief = !!(el && !el.paused);
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+    let s = null, kamOk = true;
+    try { s = await navigator.mediaDevices.getUserMedia({ video: VID_OPT(), audio: MIC_OPT }); }
+    catch (e) {
+      if (e && e.name === 'NotAllowedError') throw e;
+      try { await kameraStart(); } catch (e2) { kamOk = false; }
+      s = await navigator.mediaDevices.getUserMedia({ audio: MIC_OPT });   // zur Not getrennt
+    }
+    if (s.getVideoTracks().length) await kameraVideo(new MediaStream(s.getVideoTracks()));
+    mikroAnschliessen(new MediaStream(s.getAudioTracks()));
+    weiterSpielen(); setTimeout(weiterSpielen, 400); setTimeout(weiterSpielen, 1200);
+    return kamOk;
   }
   function aufraeumen() {
     if (A.cam) A.cam.getTracks().forEach(t => t.stop()); A.cam = null; A.camVid = null;
     if (A.mic) { A.mic.nodes.forEach(n => { try { n.disconnect(); } catch (e) {} }); A.mic.s.getTracks().forEach(t => t.stop()); A.mic = null;
-      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {} }
+      A.btLief = !!(V.btEl && V.btEl() && !V.btEl().paused) || A.btLief;
+      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {} setTimeout(weiterSpielen, 300); }
     cancelAnimationFrame(A.loop); A.cv = null; $('vidVorschau').hidden = true;
   }
   const zeit = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -152,11 +182,16 @@
     if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { V.zeige('Dieser Browser kann keine Videos aufnehmen.', 4000); return; }
     V.audio(); const ctx = V.ctx(); if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
     $('vidFenster').hidden = true;
-    try { await kameraStart(); }
-    catch (e) { V.zeige(e && e.name === 'NotAllowedError' ? '📷 Kamera nicht erlaubt – das Video zeigt nur den Kompass.' : '📷 Keine Kamera gefunden – das Video zeigt nur den Kompass.', 4500); }
+    let mitMikro = E.mikro === '1' && !!V.rec();
+    if (mitMikro) {
+      try { await kameraUndMikro(); }
+      catch (e) { mitMikro = false; V.zeige(e && e.name === 'NotAllowedError' ? '🎤 Kamera/Mikrofon nicht erlaubt – bitte in Safari erlauben (aA → Website-Einstellungen).' : '🎤 Mikrofon geht gerade nicht – Video nur mit dem Klang der App.', 5000);
+        try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e2) {} weiterSpielen(); }
+    }
+    if (!A.cam) { try { await kameraStart(); }
+      catch (e) { V.zeige(e && e.name === 'NotAllowedError' ? '📷 Kamera nicht erlaubt – das Video zeigt nur den Kompass.' : '📷 Keine Kamera gefunden – das Video zeigt nur den Kompass.', 4500); } }
     if (E.filter !== 'kein' && A.cam) { if (!F.seg) V.zeige('⏳ Filter wird geladen …', 2500); await Promise.race([filterLaden(), new Promise(r => setTimeout(r, 8000))]);
       if (F.fehler) V.zeige('Filter geht auf diesem Gerät nicht – Video ohne Filter.', 4000); }
-    if (E.mikro === '1' && V.rec()) { try { await mikroStart(); } catch (e) { V.zeige('🎤 Mikrofon nicht erlaubt – nur der Klang der App.', 4000); } }
     const hoch = E.format === 'hoch', W = hoch ? 720 : 1280, Hh = hoch ? 1280 : 720;
     const cv = A.cv = $('vidCv'); cv.width = W; cv.height = Hh; A.g = cv.getContext('2d');
     const vp = $('vidVorschau'); vp.style.width = (hoch ? 110 : 190) + 'px'; vp.style.height = (hoch ? 196 : 107) + 'px'; vp.hidden = false;
@@ -171,7 +206,10 @@
     A.rec = r; r.start(1000); A.start = Date.now(); H.classList.add('vidRec');
     const vz = document.querySelector('#vidKnopf .vZeit'); vz.textContent = '■ 0:00';
     $('vidKnopf').setAttribute('aria-label', 'Aufnahme beenden');
-    A.timer = setInterval(() => { const s = Math.floor((Date.now() - A.start) / 1000); vz.textContent = '■ ' + zeit(s); if (s >= MAX) stopp(); }, 250);
+    const pg = $('vpPegel'); pg.hidden = !A.mic;
+    A.timer = setInterval(() => { const s = Math.floor((Date.now() - A.start) / 1000); vz.textContent = '■ ' + zeit(s); if (s >= MAX) stopp();
+      const c = V.ctx(); if (c && c.state !== 'running') c.resume().catch(() => {});
+      if (A.mic) { A.mic.an.getByteTimeDomainData(A.mic.buf); let sp = 0; for (const x of A.mic.buf) sp = Math.max(sp, Math.abs(x - 128)); pg.firstChild.style.width = Math.min(100, Math.sqrt(sp / 128) * 110) + '%'; } }, 100);
   }
   function stopp() {
     const r = A.rec; if (!r) return; A.rec = null; clearInterval(A.timer); H.classList.remove('vidRec');

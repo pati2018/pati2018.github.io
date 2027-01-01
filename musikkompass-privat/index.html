@@ -241,6 +241,7 @@
   html.buehne.vidRec header{display:flex!important;position:fixed;top:8px;left:8px;right:auto;padding:0;z-index:8;background:none;justify-content:flex-start} html.buehne.vidRec header>:not(#vidKnopf){display:none!important}
   #vidVorschau{position:fixed;left:12px;bottom:12px;z-index:4;border:2px solid #e5484d;border-radius:12px;overflow:hidden;background:#000;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   #vidVorschau canvas{display:block;width:100%;height:100%} #vidVorschau .vpRec{position:absolute;top:6px;left:8px;color:#fff;background:#e5484d;border-radius:8px;padding:1px 7px;font:800 12px system-ui}
+  #vpPegel{position:absolute;left:8px;right:8px;bottom:8px;height:8px;border-radius:4px;background:rgba(0,0,0,.6);overflow:hidden} #vpPegel i{display:block;height:100%;width:0;background:#46b37b;transition:width .08s}
   html.mischpult:not(.buehne) #vidVorschau{bottom:calc(var(--mixH) + 18px)}
 </style>
 </head>
@@ -292,7 +293,7 @@
     <div class="zeile"><span>Filter</span><select id="vFilter" aria-label="Filter für den Hintergrund">
       <option value="kein">kein Filter</option><option value="blur">🌫 Hintergrund verschwommen</option><option value="bunt">🌈 Hintergrund bunt (Kompass-Farben)</option><option value="spot">🔦 Bühne (dunkel, Lichtkegel)</option></select></div>
     <div class="zeile"><span>Mikrofon</span><select id="vMikro" aria-label="Mikrofon mit aufnehmen">
-      <option value="0">aus – nur der Klang der App</option><option value="1">an – auch Stimmen im Raum</option></select></div>
+      <option value="0">aus – nur der Klang der App</option><option value="1">an – auch Gesang und Stimmen</option></select></div>
     <button class="knopf" id="vStart" type="button" style="background:#e5484d;border-color:#fff">● Aufnahme starten</button>
     <button class="knopf" id="vZu" type="button">✕ Schließen</button>
   </div>
@@ -307,7 +308,7 @@
     <button class="knopf" id="vfWeg" type="button">🗑 Löschen und schließen</button>
   </div>
 </div>
-<div id="vidVorschau" hidden aria-hidden="true"><canvas id="vidCv"></canvas><span class="vpRec">● REC</span></div>
+<div id="vidVorschau" hidden aria-hidden="true"><canvas id="vidCv"></canvas><span class="vpRec">● REC</span><span id="vpPegel" hidden><i></i></span></div>
 <div id="btFenster" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="btTitel">
   <div class="karte">
     <h2 id="btTitel">🥁 Backing-Track</h2>
@@ -372,7 +373,7 @@
 
 <script src="../backing-tracks/tracks.js?v=10"></script>
 <script src="../midi-ausgang.js?v=2"></script>
-<script src="video.js?v=2" defer></script>
+<script src="video.js?v=3" defer></script>
 <script>
 (function(){
 'use strict';
@@ -833,7 +834,7 @@ if(new URLSearchParams(location.search).has('mix')) setTimeout(btAuf,300);   // 
 
 function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
 neu(); bewZeigen(); tonZeigen();
-window.__VID={audio:()=>audio(),ctx:()=>ctx,rec:()=>recDest,zeige:(t,ms)=>zeige(t,ms)};
+window.__VID={audio:()=>audio(),ctx:()=>ctx,rec:()=>recDest,zeige:(t,ms)=>zeige(t,ms),btEl:()=>bt&&bt.el};
 if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastStimmen,st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
 /* ---------- ⚪ Runde Knöpfe + 🎭 Bühne (30.12.2026, Wunsch Nutzer) ---------- */
 (()=>{

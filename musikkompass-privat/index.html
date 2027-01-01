@@ -90,12 +90,7 @@
   .karte h3{margin:14px 0 4px;font-size:17px;opacity:.85}
   @media (max-width:520px){ .laut{flex:1 1 100%} .laut input{flex:1;width:auto} }
   @media (orientation:landscape) and (max-height:540px){ .laut{min-height:44px} .laut input{flex:1;width:auto} }
-  #ende{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
-  #ende h2{font-family:var(--fd);font-size:28px;margin:6px 0 0}
-  #ende p{margin:0;font-size:18px;max-width:30em}
-  #ende .klein2{opacity:.8;font-size:16px}
-  #ende .knopf{flex:0 0 auto;min-height:56px;min-width:260px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit}
-  #ende .knopf.an{color:#141a33}
+  #ende{position:fixed;inset:0;z-index:99;background:#000;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
   #hinweis{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#243052;border:1.5px solid var(--gold);
            border-radius:14px;padding:10px 16px;font-weight:700;font-size:17px;max-width:92vw;text-align:center;z-index:6;pointer-events:none}
 
@@ -275,14 +270,7 @@
 
 <button class="knopf halten" id="buehneAus" type="button" hidden aria-label="Zurück – länger halten">↩ Zurück</button>
 <div id="hinweis" hidden role="status"></div>
-<div id="ende" hidden role="dialog" aria-modal="true" aria-labelledby="endeTitel">
-  <img src="icon.svg" alt="" width="120" height="120">
-  <h2 id="endeTitel">Musikkompass ist beendet</h2>
-  <p>Kein Ton, keine Bewegung, der Bildschirm darf wieder ausgehen.</p>
-  <p class="klein2">Ganz schließen: vom unteren Rand nach oben wischen (iPhone/iPad) – oder den Tab schließen.</p>
-  <button class="knopf an" id="weiterKnopf" type="button">▶ Wieder starten</button>
-  <a class="knopf" href="../">Zu meinen Musik-Apps</a>
-</div>
+<div id="ende" hidden aria-label="Musikkompass ist geschlossen"></div>
 <div id="vidFenster" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="vidTitel">
   <div class="karte">
     <h2 id="vidTitel">🎬 Video aufnehmen</h2>
@@ -712,10 +700,15 @@ setTimeout(()=>bewAuto(true),300);
 document.getElementById('endeKnopf').addEventListener('click',()=>{
   bewAn=false; bewZeigen(); wachHalten(false); try{ abklingen(); }catch(e){} if(window.MidiAus) MidiAus.allesAus(); btStopp();
   if(ctx) ctx.suspend().catch(()=>{});
+  /* Wirklich zu (Wunsch Nutzer 01.01.2027 – keine Ende-Seite mehr): 1. Fenster schließen (geht bei installierter App am PC
+     und bei Fenstern, die ein Skript geöffnet hat), 2. sonst zurück, woher man kam (z. B. privater Bereich),
+     3. geht beides nicht (Home-Bildschirm-App am iPad/iPhone): nur noch schwarzer Bildschirm – hochwischen schließt sie. */
   try{ window.close(); }catch(e){}
-  document.getElementById('ende').hidden=false; document.getElementById('weiterKnopf').focus();
+  const schwarz=()=>{ document.getElementById('ende').hidden=false; };
+  setTimeout(()=>{ if(history.length>1){ history.back(); setTimeout(schwarz,500); } else schwarz(); },150);
 });
-document.getElementById('weiterKnopf').addEventListener('click',()=>{ document.getElementById('ende').hidden=true; audio(); });
+document.getElementById('ende').addEventListener('click',()=>{ document.getElementById('ende').hidden=true; audio(); });   // schwarzer Bildschirm antippen = wieder da
+addEventListener('pageshow',e=>{ if(e.persisted) document.getElementById('ende').hidden=true; });
 bewKnopf.addEventListener('click',()=>{ if(bewAn){ bewAn=false; bewZeigen(); wachHalten(false); } else bewegungEin(); });   // Knopf ist versteckt (Bewegung schaltet sich selbst ein)
 mitteKnopf.addEventListener('click',()=>{ mitte=roh?roh.slice():null; aktiv=-1; zeige('Neue Mitte gesetzt.',1500); });
 

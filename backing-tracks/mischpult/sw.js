@@ -1,6 +1,6 @@
 // Mischpult: als App installierbar + offline. Seite/Skripte: erst Netz, sonst Speicher.
 // Klänge (mp3): erst Speicher, sonst Netz (werden beim ersten Anhören gespeichert).
-const VERSION = 'mischpult-1';
+const VERSION = 'mischpult-2';
 const START = ['./', 'index.html', 'kern.js', 'lamejs-1.2.7.js', 'manifest.webmanifest', 'icon-192.png', '../tracks.js?v=10', '/fonts/fonts.css'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(START)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('mischpult-') && n !== VERSION).map(n => caches.delete(n)))).then(() => self.clients.claim())); });

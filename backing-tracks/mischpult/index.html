@@ -43,6 +43,9 @@ input[type=range]{flex:1;width:100%;height:48px;margin:0;accent-color:var(--f,va
 .balken{height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin-top:12px}.balken i{display:block;height:100%;width:0;background:var(--y)}
 h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px;padding:6px 14px}
 [hidden]{display:none!important}
+.tempo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--feld)}
+.tempo .tn{font-weight:700;min-width:5.2em}.tempo .regler{flex:1 1 300px}.tempo .tw{flex:none;min-width:9.5em;font-variant-numeric:tabular-nums}
+.tempo .tw b{color:var(--y);font-size:22px}.tempo.geaendert .tw b{color:var(--g)}
 </style></head><body><main>
 <a href="../">← Backing Tracks</a>
 <h1>🎚 Mischpult</h1>
@@ -51,6 +54,7 @@ h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px
  <div class="akk"><b id="jetzt"></b><span class="next" id="next"></span><span class="teil" id="teil"></span></div>
  <div class="zeit"><span id="ist">0:00</span><input type="range" id="stelle" min="0" max="100" step="0.1" value="0" aria-label="Stelle im Track" disabled><span id="ges">–:––</span></div>
  <div class="reihe"><button class="play" id="play" type="button" disabled>Spuren werden geladen …</button><button id="vorne" type="button" disabled>↺ Von vorne</button></div>
+ <div class="tempo" id="tempoZeile"><span class="tn">⏱ Tempo</span><div class="regler"><button type="button" id="tMinus" aria-label="Langsamer">−</button><input type="range" id="tempo" step="1" aria-label="Tempo in Schlägen pro Minute"><button type="button" id="tPlus" aria-label="Schneller">+</button></div><span class="tw" id="tWert"></span><button type="button" id="tOrig">↺ Original-Tempo</button></div>
  <div class="balken" id="ladeB"><i></i></div>
  <p class="meld" id="meld" role="status"></p>
 </div>
@@ -67,7 +71,7 @@ h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px
 </main>
 <script src="../tracks.js?v=10"></script>
 <script>
-const $=i=>document.getElementById(i),V='?v=5';
+const $=i=>document.getElementById(i),V='?v=5',KV='?v=6';
 const T=TRACKS.find(t=>t.id===new URLSearchParams(location.search).get('t'))||TRACKS[0],{plan,starts}=planen(T);
 const min=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 document.title='Mischpult – '+T.titel;$('dank').innerHTML=T.dank||'';
@@ -76,6 +80,9 @@ $('teile').innerHTML=starts.map(([n,s])=>`<button type="button" data-s="${s}" di
 // ===== Regler =====
 const KEY='backing-mischpult';let alles={};try{alles=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 const alt=alles[T.id]||{},Z=T.spuren.map(k=>({k,v:Number.isFinite(alt[k]&&alt[k].v)?Math.max(0,Math.min(150,alt[k].v)):100,stumm:!!(alt[k]&&alt[k].stumm),solo:false}));
+// ===== Tempo (je Track gemerkt, ändert nur die Geschwindigkeit, nicht die Tonhöhe) =====
+const BPM=T.bpm||100,TMIN=Math.round(BPM*.6),TMAX=Math.round(BPM*1.4);
+let bpm=Number.isFinite(alt.tempo)?Math.max(TMIN,Math.min(TMAX,Math.round(alt.tempo))):BPM;const tf=()=>bpm/BPM;
 const SW=['#ff6b70','#ff9f40','#f2cf3a','#46b37b','#3f8ee8'];   // SW-Farben 1–5 nach Reihenfolge
 $('zuege').innerHTML=Z.map((z,j)=>{const[n]=SPUREN[z.k],f=SW[j%5];return`<div class="zug" style="--f:${f}" data-j="${j}"><div class="name"><span class="nr" aria-hidden="true">${j+1}</span>${n}</div>
 <div class="mitte"><div class="regler"><button type="button" data-d="-10" aria-label="${n} leiser">−</button><input type="range" min="0" max="150" step="5" aria-label="Lautstärke ${n}"><button type="button" data-d="10" aria-label="${n} lauter">+</button><span class="wert"></span></div><div class="pegel" aria-hidden="true"><i></i></div></div>
@@ -86,17 +93,22 @@ let knoten=null,ctx=null;
 function regler(){const g=gains();Z.forEach((z,j)=>{const e=zug[j],r=e.querySelector('input');r.value=z.v;r.setAttribute('aria-valuetext',z.v+' Prozent');e.querySelector('.wert').textContent=z.v+' %';
   e.querySelector('.stumm').setAttribute('aria-pressed',z.stumm);e.querySelector('.solo').setAttribute('aria-pressed',z.solo);e.classList.toggle('leise',!g[j])});
   if(knoten)knoten.port.postMessage({t:'g',g});
-  alles[T.id]=Object.fromEntries(Z.map(z=>[z.k,{v:z.v,stumm:z.stumm}]));try{localStorage.setItem(KEY,JSON.stringify(alles))}catch(e){}
+  alles[T.id]=Object.fromEntries(Z.map(z=>[z.k,{v:z.v,stumm:z.stumm}]));if(bpm!==BPM)alles[T.id].tempo=bpm;try{localStorage.setItem(KEY,JSON.stringify(alles))}catch(e){}
   if(!sichert){$('fertig').hidden=true;$('sMeld').textContent='';$('kMeld').textContent=''}}
 let sichert=false;
 zug.forEach((e,j)=>{const z=Z[j];e.querySelector('input').oninput=x=>{z.v=+x.target.value;regler()};
   e.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{z.v=Math.max(0,Math.min(150,z.v+ +b.dataset.d));regler()});
   e.querySelector('.stumm').onclick=()=>{z.stumm=!z.stumm;regler()};e.querySelector('.solo').onclick=()=>{z.solo=!z.solo;regler()}});
+function tempoZeigen(){const r=$('tempo');r.min=TMIN;r.max=TMAX;r.value=bpm;const pz=Math.round(tf()*100);r.setAttribute('aria-valuetext',bpm+' Schläge pro Minute, '+pz+' Prozent');
+  $('tWert').innerHTML=`<b>${bpm}</b> BPM · ${pz} %`;$('tempoZeile').classList.toggle('geaendert',bpm!==BPM);$('tOrig').disabled=bpm===BPM;
+  if(knoten)knoten.port.postMessage({t:'tempo',v:tf()});if(len&&ctx)$('ges').textContent=min(len/ctx.sampleRate/tf())}
+function tempoSetzen(v){bpm=Math.max(TMIN,Math.min(TMAX,Math.round(v)));tempoZeigen();regler();zeige()}
+$('tempo').oninput=e=>tempoSetzen(+e.target.value);$('tMinus').onclick=()=>tempoSetzen(bpm-1);$('tPlus').onclick=()=>tempoSetzen(bpm+1);$('tOrig').onclick=()=>tempoSetzen(BPM);
 $('original').onclick=()=>{Z.forEach(z=>{z.v=100;z.stumm=z.solo=false});regler()};
 // ===== Ton =====
 let an=false,zieht=false,pos=0,len=0,bereit=false,warteSpuren=null;
 const iOS=/iPad|iPhone/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function zeige(){const s=zieht?+$('stelle').value:pos;if(!zieht)$('stelle').value=s;$('ist').textContent=min(s);
+function zeige(){const s=zieht?+$('stelle').value:pos;if(!zieht)$('stelle').value=s;$('ist').textContent=min(s/tf());
   let i=-1;while(i+1<plan.length&&plan[i+1].t<=s+.03)i++;const n=plan[i+1];$('jetzt').textContent=plan[Math.max(i,0)].k;
   $('next').textContent=i<0?(an?'Einzähler …':'erster Akkord'):n?'→ '+n.k:'Ende';$('teil').textContent=i<0?'':plan[i].name;
   if(bereit&&!sichert)$('play').textContent=an?'⏸ Pause':'▶ Abspielen'}
@@ -117,7 +129,7 @@ async function hole(url,fort){const r=await fetch(url);if(!r.ok)throw Error(r.st
 async function laden(){
   try{try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}      // GarageBand darf weiterlaufen
     const AC=window.AudioContext||window.webkitAudioContext;try{ctx=new AC({sampleRate:44100})}catch(e){ctx=new AC()}
-    await ctx.audioWorklet.addModule('kern.js'+V);
+    await ctx.audioWorklet.addModule('kern.js'+KV);
     knoten=new AudioWorkletNode(ctx,'mischpult',{numberOfInputs:0,outputChannelCount:[2]});knoten.connect(ctx.destination);
     knoten.port.onmessage=({data:d})=>{if(d.t==='pos'){pos=d.pos/ctx.sampleRate;if(d.ende){an=false;pegel([])}else if(an)pegel(d.pg);zeige()}if(d.t==='gegeben'&&warteSpuren)warteSpuren(d)};
     const g=gains(),sp=[],N=Z.length,B=$('ladeB').firstElementChild;
@@ -126,8 +138,8 @@ async function laden(){
       const b=await new Promise((ok,no)=>{const p=new OfflineAudioContext(1,1,ctx.sampleRate).decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)});ab=null;
       const ch=[];for(let c=0;c<Math.min(2,b.numberOfChannels);c++){const f=b.getChannelData(c),i=new Int16Array(f.length);for(let x=0;x<f.length;x++)i[x]=Math.max(-32768,Math.min(32767,Math.round(f[x]*32768)));ch.push(i)}
       len=len?Math.min(len,b.length):b.length;sp.push({k:Z[j].k,g:g[j],ch})}
-    knoten.port.postMessage({t:'spuren',sp},sp.flatMap(s=>s.ch.map(c=>c.buffer)));knoten.port.postMessage({t:'g',g:gains()});
-    $('stelle').max=len/ctx.sampleRate;$('ges').textContent=min(len/ctx.sampleRate);$('ladeB').hidden=true;bereit=true;frei(true);zeige();
+    knoten.port.postMessage({t:'spuren',sp},sp.flatMap(s=>s.ch.map(c=>c.buffer)));knoten.port.postMessage({t:'g',g:gains()});knoten.port.postMessage({t:'tempo',v:tf()});
+    $('stelle').max=len/ctx.sampleRate;$('ges').textContent=min(len/ctx.sampleRate/tf());$('ladeB').hidden=true;bereit=true;frei(true);zeige();
   }catch(e){console.error(e);$('ladeB').hidden=true;$('play').textContent='Laden hat nicht geklappt';$('meld').innerHTML='Bitte Internet prüfen und <a href="">neu laden</a>.'}}
 // ===== Speichern: Spuren wandern ohne Kopie zum Rechnen in den Worker und danach zurück =====
 let url=null;
@@ -137,12 +149,12 @@ $('speichern').onclick=async()=>{if(!bereit||sichert)return;
   const ende=()=>{sichert=false;frei(true);$('sichB').hidden=true;zeige()};
   try{await ctx.resume();const g=gains();
     const d=await new Promise((ok,no)=>{warteSpuren=ok;setTimeout(()=>no(Error('keine Antwort')),8000);knoten.port.postMessage({t:'geben'})});warteSpuren=null;
-    d.sp.forEach((s,j)=>s.g=g[j]);const w=new Worker('kern.js'+V);
+    d.sp.forEach((s,j)=>s.g=g[j]);const w=new Worker('kern.js'+KV);
     const e=await new Promise((ok,no)=>{w.onerror=x=>no(Error(x.message||'Worker'));w.onmessage=({data:m})=>{if(m.t==='stand')B.style.width=Math.round(m.p*100)+'%';else ok(m)};
-      w.postMessage({sp:d.sp,rate:ctx.sampleRate,kbps:256},d.sp.flatMap(s=>s.ch.map(c=>c.buffer)))});
+      w.postMessage({sp:d.sp,rate:ctx.sampleRate,kbps:256,tempo:tf()},d.sp.flatMap(s=>s.ch.map(c=>c.buffer)))});
     w.terminate();e.sp.forEach((s,j)=>s.g=gains()[j]);knoten.port.postMessage({t:'spuren',sp:e.sp,pos:d.pos},e.sp.flatMap(s=>s.ch.map(c=>c.buffer)));knoten.port.postMessage({t:'g',g:gains()});
     if(e.t==='fehler')throw Error(e.text);
-    const name=dateiname(`Backing Track ${T.titel} - mein Mix.mp3`),datei=new File([e.blob],name,{type:'audio/mpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(datei);
+    const name=dateiname(`Backing Track ${T.titel} - mein Mix${bpm!==BPM?' '+bpm+' BPM':''}.mp3`),datei=new File([e.blob],name,{type:'audio/mpeg'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(datei);
     $('laden').href=url;$('laden').download=name;const kann=navigator.canShare&&navigator.canShare({files:[datei]});$('teilen').hidden=!kann;
     $('teilen').onclick=()=>navigator.share({files:[datei],title:name}).catch(()=>{});
     $('kMeld').textContent='';$('kompass').disabled=false;$('kompass').onclick=()=>inKompass(e.blob);
@@ -153,10 +165,10 @@ function mixDB(){return new Promise((ok,no)=>{const r=indexedDB.open('backing-mi
 async function inKompass(blob){$('kompass').disabled=true;
   try{const db=await mixDB(),alle=await new Promise(ok=>{const q=db.transaction('mixe').objectStore('mixe').getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>ok([])});
     const n=alle.filter(m=>m.track===T.id).length+1,an=Z.filter((z,j)=>gains()[j]>0).map(z=>SPUREN[z.k][0]);
-    const m={id:T.id+'-'+Date.now(),track:T.id,titel:T.titel+' – mein Mix'+(n>1?' '+n:''),info:an.join(', '),datum:Date.now(),blob};
+    const m={id:T.id+'-'+Date.now(),track:T.id,titel:T.titel+' – mein Mix'+(n>1?' '+n:''),info:an.join(', ')+(bpm!==BPM?' · '+bpm+' BPM':''),datum:Date.now(),blob};
     await new Promise((ok,no)=>{const t=db.transaction('mixe','readwrite');t.objectStore('mixe').put(m);t.oncomplete=ok;t.onerror=()=>no(t.error)});
     $('kMeld').innerHTML=`✓ Übertragen als „${m.titel}“. <a href="/musikkompass-privat/?mix">🧭 Musikkompass Plus öffnen</a> → „🥁 Backing-Track“ → Meine Mixe.`;
   }catch(f){console.error(f);$('kompass').disabled=false;$('kMeld').textContent='Das Übertragen hat nicht geklappt (Speicher voll oder privates Surfen?). Lade die MP3 herunter.'}}
-regler();zeige();$('play').textContent='Spuren werden geladen …';laden();
+tempoZeigen();regler();zeige();$('play').textContent='Spuren werden geladen …';laden();
 </script><script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body></html>

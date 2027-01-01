@@ -500,6 +500,11 @@ los.addEventListener('click', async () => {
     const groesse = await esp.detectFlashSize().catch(() => undefined);
     log('Speicher: ' + (groesse || 'unbekannt'));
     if(!FW.chip && groesse && groesse !== '16MB' && groesse !== '32MB') throw new Error('SPEICHER:' + groesse);
+    if(FW.gruppe === 'kompass'){                       // 🔒 MotionWatch-waveshare nur für freigegebene Uhren (MAC-Liste)
+      const mac = (await esp.chip.readMac(esp)).toUpperCase();
+      log('Uhr-Kennung: ' + mac);
+      if(!(await macFrei(mac))) throw new Error('GESPERRT:' + mac);
+    }
 
     zeige('Software wird aufgespielt – bitte das Kabel nicht abziehen …');
     const gesamt = teile.reduce((s, t) => s + t.data.length, 0);
@@ -519,7 +524,8 @@ los.addEventListener('click', async () => {
   }catch(e){
     const m = String(e && e.message || e);
     log('FEHLER: ' + m);
-    if(m.startsWith('FALSCH:')) zeige(`Das ist nicht die ${FW.uhr || 'Waveshare-Uhr'} – gefunden wurde ein ${m.slice(7)}. Bitte die passende Uhr anschließen oder oben das richtige Programm wählen.`, 'fehler');
+    if(m.startsWith('GESPERRT:')) zeige(`🔒 Diese Uhr ist für die MotionWatch-Software nicht freigeschaltet (Kennung ${m.slice(9)}). Bitte diese Kennung an soundwhackers@gmail.com schicken – dann wird die Uhr freigeschaltet.`, 'fehler');
+    else if(m.startsWith('FALSCH:')) zeige(`Das ist nicht die ${FW.uhr || 'Waveshare-Uhr'} – gefunden wurde ein ${m.slice(7)}. Bitte die passende Uhr anschließen oder oben das richtige Programm wählen.`, 'fehler');
     else if(m.startsWith('SPEICHER:')) zeige(`Dieses Gerät hat nur ${m.slice(9)} Speicher – das ist nicht die Waveshare-Uhr mit 16 MB.`, 'fehler');
     else if(m.startsWith('BELEGT')) zeige('Der Anschluss ist belegt. Bitte Arduino (seriellen Monitor) schließen und nochmal klicken.', 'fehler');
     else if(m.startsWith('VERBINDUNG')) zeige('Die Uhr antwortet nicht. Bitte den Lade-Modus versuchen (siehe unten) und nochmal klicken.', 'fehler');
@@ -533,6 +539,17 @@ los.addEventListener('click', async () => {
     document.querySelectorAll('input[name=prog]').forEach(i => i.disabled = false); $('swtNr').disabled = false; $('mwNr').disabled = false;
   }
 });
+
+// ===== 🔒 Freigegebene Uhren für MotionWatch-waveshare (01.01.2027) =====
+// Nur Fingerabdrücke: SHA-256 von 'motionwatch-frei-2027|' + MAC (Großbuchstaben, mit Doppelpunkten). Keine MAC im Klartext.
+const MAC_FREI = [
+  '4ed344b16ed88a326551942f7d49a75a341047b6a24b0cf29bc6dd96f8a3e056',
+];
+async function macFrei(mac){
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('motionwatch-frei-2027|' + mac.toUpperCase()));
+  const h = [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return MAC_FREI.includes(h);
+}
 
 // ===== 🔍 MAC-Adresse auslesen (nur mit ?mac in der Adresse sichtbar) =====
 if(/[?&]mac\b/.test(location.search)){
@@ -562,7 +579,8 @@ if(/[?&]mac\b/.test(location.search)){
       if(alt){ if(notiz) alt.notiz=notiz; alt.datum=datum; } else liste.push({mac,chip,notiz,datum});
       merke(); listeZeigen();
       $('macGross').textContent=mac; $('macGross').hidden=false;
-      ms(alt?`✓ Diese Uhr (${chip}) war schon in der Liste.`:`✓ Gelesen: ${chip}. Neu in der Liste (jetzt ${liste.length}).`,'ok');
+      const fr=await macFrei(mac);
+      ms((alt?`✓ Diese Uhr (${chip}) war schon in der Liste.`:`✓ Gelesen: ${chip}. Neu in der Liste (jetzt ${liste.length}).`)+(fr?' 🔓 Für die MotionWatch-Software freigeschaltet.':' 🔒 Für die MotionWatch-Software noch NICHT freigeschaltet – Liste kopieren und Riff schicken.'),'ok');
       $('macNotiz').value='';
     }catch(e){
       const m=String(e&&e.message||e); log('FEHLER: '+m);
@@ -570,7 +588,7 @@ if(/[?&]mac\b/.test(location.search)){
     }finally{ try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){} laeuft=false; $('macLos').disabled=false; }
   };
 }
-if(location.search.includes('test')) window.__INST = { get FW(){ return FW; }, PROGRAMME, programmWaehlen, dateienLaden, codePruefen, entschluesseln, ESPLoader, Transport };
+if(location.search.includes('test')) window.__INST = { get FW(){ return FW; }, PROGRAMME, programmWaehlen, macFrei, dateienLaden, codePruefen, entschluesseln, ESPLoader, Transport };
 </script>
 </body>
 </html>

@@ -43,11 +43,15 @@ input[type=range]{flex:1;width:100%;height:48px;margin:0;accent-color:var(--f,va
 .balken{height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin-top:12px}.balken i{display:block;height:100%;width:0;background:var(--y)}
 h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px;padding:6px 14px}
 [hidden]{display:none!important}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#zu{border-color:#e5484d;background:transparent;color:#ff8a8d}#zu:hover{background:#e5484d;color:#fff}
+#ende{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#ende h2{font-size:28px;color:var(--ink);margin:6px 0 0}#ende p{margin:0;color:var(--mute);max-width:32em}#ende .reihe{justify-content:center;margin-top:8px}
 .tempo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--feld)}
 .tempo .tn{font-weight:700;min-width:5.2em}.tempo .regler{flex:1 1 300px}.tempo .tw{flex:none;min-width:9.5em;font-variant-numeric:tabular-nums}
 .tempo .tw b{color:var(--y);font-size:22px}.tempo.geaendert .tw b{color:var(--g)}
 </style></head><body><main>
-<a href="../">← Backing Tracks</a>
+<div class="kopf"><a href="../">← Backing Tracks</a><button type="button" id="zu">✕ App schließen</button></div>
 <h1>🎚 Mischpult</h1>
 <div class="reihe wahl" id="wahl"></div>
 <div class="kasten">
@@ -69,6 +73,9 @@ h2{font-size:16px;margin:0 0 8px;color:var(--mute)}.teile button{min-height:46px
 <div class="kasten"><h2>Springen zu</h2><div class="reihe teile" id="teile"></div></div>
 <p id="dank" style="color:var(--mute);font-size:14px;margin:14px 0 0"></p>
 </main>
+<div id="ende" hidden role="dialog" aria-modal="true" aria-labelledby="endeT"><img src="icon.svg" alt="" width="110" height="110"><h2 id="endeT">Mischpult ist beendet</h2>
+<p>Die Musik ist aus. Deine Regler und das Tempo bleiben gespeichert.</p><p style="font-size:15px">Ganz schließen: Fenster oder Tab schließen (iPhone/iPad: vom unteren Rand nach oben wischen).</p>
+<div class="reihe"><button class="play" id="wieder" type="button">▶ Wieder öffnen</button><a class="btn" href="/privat/">Zu meinen privaten Apps</a></div></div>
 <script src="../tracks.js?v=10"></script>
 <script>
 const $=i=>document.getElementById(i),V='?v=5',KV='?v=6';
@@ -169,6 +176,9 @@ async function inKompass(blob){$('kompass').disabled=true;
     await new Promise((ok,no)=>{const t=db.transaction('mixe','readwrite');t.objectStore('mixe').put(m);t.oncomplete=ok;t.onerror=()=>no(t.error)});
     $('kMeld').innerHTML=`✓ Übertragen als „${m.titel}“. <a href="/musikkompass-privat/?mix">🧭 Musikkompass Plus öffnen</a> → „🥁 Backing-Track“ → Meine Mixe.`;
   }catch(f){console.error(f);$('kompass').disabled=false;$('kMeld').textContent='Das Übertragen hat nicht geklappt (Speicher voll oder privates Surfen?). Lade die MP3 herunter.'}}
+$('zu').onclick=async()=>{try{if(bereit&&!sichert)await spiele(false)}catch(e){}try{if(ctx)await ctx.suspend()}catch(e){}
+  try{window.close()}catch(e){}$('ende').hidden=false;$('wieder').focus()};
+$('wieder').onclick=()=>{$('ende').hidden=true;$('zu').focus()};
 tempoZeigen();regler();zeige();$('play').textContent='Spuren werden geladen …';laden();
 </script><script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body></html>

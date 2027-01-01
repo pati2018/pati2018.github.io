@@ -215,6 +215,7 @@
   html.knopfRund .knopf.nurIk .ik{font-size:calc(var(--r)*.46)}
   .knopf.nurIk svg{display:block}
   #handyTipp,#tippTipp,#uhrTipp,#btStopp{display:none!important}
+  #bewKnopf{display:none!important}   /* Bewegung an/aus: nicht mehr nötig, schaltet sich bei Neigen/Drehen selbst ein */
   .mixeTeil{display:none!important}   /* nur der Erklärtext „Eigene Mixe: im Mischpult …“ ist aus (Wunsch Nutzer 01.01.2027); „Meine Mixe“ selbst ist wieder da */   /* btStopp: laufenden Track nochmal antippen = Stopp (Wunsch Nutzer) */   /* Erklärtexte in ⚙ Einstellen entfernt (Wunsch Nutzer 01.01.2027) */
   #endeKnopf{display:flex;align-items:center;justify-content:center;width:64px!important;height:64px;min-height:0!important;padding:0!important;border-radius:50%}
   #endeKnopf .ik{font-size:36px!important;display:flex} #endeKnopf svg{display:block}   /* ✕ App schließen: nur großes rotes Kreuz */
@@ -686,19 +687,27 @@ async function wachHalten(an){
 }
 document.addEventListener('visibilitychange',()=>{ if(bewAn && document.visibilityState==='visible') wachHalten(true); });
 function bewZeigen(){ bewKnopf.textContent='📱 Bewegung: '+(bewAn?'an':'aus'); bewKnopf.classList.toggle('an',bewAn);
-  bewKnopf.setAttribute('aria-pressed',bewAn); mitteKnopf.hidden=!bewAn; bewKnopf.hidden=st.modus==='uhr'||tipp(); }
-async function bewegungEin(){
+  bewKnopf.setAttribute('aria-pressed',bewAn); mitteKnopf.hidden=!bewAn||!(st.modus==='vh'||st.modus==='dreh'); bewKnopf.hidden=st.modus==='uhr'||tipp(); }
+async function bewegungEin(still){
   audio();
   const DOE=window.DeviceOrientationEvent;
-  if(!DOE){ zeige('Dieses Gerät hat keinen Bewegungssensor.'); return; }
+  if(!DOE){ keinSensor=true; if(!still) zeige('Dieses Gerät hat keinen Bewegungssensor.'); return; }
   if(typeof DOE.requestPermission==='function'){
-    try{ if(await DOE.requestPermission()!=='granted'){ zeige('Bewegung nicht erlaubt. Safari ganz schließen, neu öffnen und „Erlauben“ tippen.',4500); return; } }
-    catch(e){ zeige('Bewegung konnte nicht eingeschaltet werden.',3500); return; }
+    try{ if(await DOE.requestPermission()!=='granted'){ bewAbgelehnt=true; zeige('Bewegung nicht erlaubt. Safari ganz schließen, neu öffnen und „Erlauben“ tippen.',4500); return; } }
+    catch(e){ if(!still) zeige('Bewegung konnte nicht eingeschaltet werden – einmal auf den Bildschirm tippen.',3500); return; }
   }
   bewAn=true; mitte=null; aktiv=-1; bewZeigen(); wachHalten(true);
-  zeige({dreh:'Flach hinlegen und Kreise fahren oder drehen!'}[st.modus]||'Hand ruhig halten – das ist jetzt die Mitte. Dann neigen!',3000);
-  setTimeout(()=>{ if(bewAn && !bekommen){ bewAn=false; bewZeigen(); wachHalten(false); zeige('Kein Bewegungssensor gefunden (geht am iPhone/iPad).',4000); } },1500);
+  if(!still) zeige({dreh:'Flach hinlegen und Kreise fahren oder drehen!'}[st.modus]||'Hand ruhig halten – das ist jetzt die Mitte. Dann neigen!',3000);
+  setTimeout(()=>{ if(bewAn && !bekommen){ bewAn=false; keinSensor=true; bewZeigen(); wachHalten(false); if(!still) zeige('Kein Bewegungssensor gefunden (geht am iPhone/iPad).',4000); } },1500);
 }
+/* 📱 Bewegung schaltet sich selbst ein, sobald Neigen oder Drehen gewählt ist – kein Knopf mehr (Wunsch Nutzer 01.01.2027).
+   iPad/iPhone erlauben den Sensor nur nach einem Tippen: darum beim Start versuchen und sonst beim ersten Tippen irgendwo. */
+let keinSensor=false, bewAbgelehnt=false;
+const bewSoll=()=>st.modus==='vh'||st.modus==='dreh';
+function bewAuto(still){ if(bewAuto.l||!bewSoll()||bewAn||keinSensor||bewAbgelehnt) return; bewAuto.l=bewegungEin(still).finally(()=>{ bewAuto.l=null; }); }
+document.addEventListener('pointerup',()=>bewAuto(true),true);
+document.addEventListener('keydown',()=>bewAuto(true),true);
+setTimeout(()=>bewAuto(true),300);
 // App schließen: Bewegung aus, Ton aus, Bildschirm darf aus. Echtes Schließen erlaubt der Browser nur bei selbst geöffneten Fenstern.
 document.getElementById('endeKnopf').addEventListener('click',()=>{
   bewAn=false; bewZeigen(); wachHalten(false); try{ abklingen(); }catch(e){} if(window.MidiAus) MidiAus.allesAus(); btStopp();
@@ -707,7 +716,7 @@ document.getElementById('endeKnopf').addEventListener('click',()=>{
   document.getElementById('ende').hidden=false; document.getElementById('weiterKnopf').focus();
 });
 document.getElementById('weiterKnopf').addEventListener('click',()=>{ document.getElementById('ende').hidden=true; audio(); });
-bewKnopf.addEventListener('click',()=>{ if(bewAn){ bewAn=false; bewZeigen(); wachHalten(false); } else bewegungEin(); });
+bewKnopf.addEventListener('click',()=>{ if(bewAn){ bewAn=false; bewZeigen(); wachHalten(false); } else bewegungEin(); });   // Knopf ist versteckt (Bewegung schaltet sich selbst ein)
 mitteKnopf.addEventListener('click',()=>{ mitte=roh?roh.slice():null; aktiv=-1; zeige('Neue Mitte gesetzt.',1500); });
 
 /* ---------- Einstellungen ---------- */
@@ -732,7 +741,7 @@ const ZAHL=['grund','anzahl','richt','weit'];
 for(const k in W) W[k].addEventListener('change',()=>{
   st[k]=ZAHL.includes(k)?+W[k].value:W[k].value; if(k==='modus'&&st.modus!=='uhr') st.modusOhne=st.modus; sichern(); neu();
   if(['grund','skala','anzahl','inst'].includes(k)) spieleIndex(0);
-  if(['modus','richt','weit'].includes(k)){ mitte=null; aktiv=-1; if((st.modus==='uhr'||tipp())&&bewAn){ bewAn=false; wachHalten(false); } zeilenZeigen(); bewZeigen(); }
+  if(['modus','richt','weit'].includes(k)){ mitte=null; aktiv=-1; if((st.modus==='uhr'||tipp())&&bewAn){ bewAn=false; wachHalten(false); } zeilenZeigen(); bewZeigen(); if(k==='modus'){ bewAbgelehnt=false; bewAuto(false); } }
 });
 const DREH_GRAD={20:90,30:120,45:180,60:360};   // Drehen: Grad für alle Töne (Wunsch Nutzer 01.01.2027: ganze Runde war zu weit)
 function zeilenZeigen(){
@@ -973,7 +982,7 @@ const altZeichnen=zeichnen; zeichnen=function(){ altZeichnen(); markenBauen(); f
 function tonUhr(w,k){ const u=U[w]; u.aktiv=k; if(!hoerbar(w)) return;   // stumm: Marke wandert, aber kein Ton und kein Leuchten
   u.seit=performance.now(); const o={inst:st.uhren[w-1].inst,bus:bus(w),sw:w,slot:u.slot};
   spiele(TOENE[k],o); feldFarbe(w,k,true); pegel(w); clearTimeout(u.aus); u.aus=setTimeout(()=>{ if(!u.halte) feldFarbe(w,k,false); },1200); }
-function modusUhr(){ if(st.modus!=='uhr'){ st.modus='uhr'; sichern(); zeichnen(); if(typeof bewZeigen==='function') try{ bewZeigen(); }catch(e){} } }
+function modusUhr(){ if(st.modus!=='uhr'){ st.modus='uhr'; bewAn=false; sichern(); zeichnen(); if(typeof bewZeigen==='function') try{ bewZeigen(); }catch(e){} } }
 function anzahlSetzen(n,still){ const vorher=st.mehr; st.uhrAnz=n; st.mehr=n>=2; sichern(); H.classList.toggle('mehr',st.mehr);
   if(haupt){ haupt.gain.setTargetAtTime(tonGain(),ctx.currentTime,.03); if(hallG) hallG.gain.setTargetAtTime(hallWert(),ctx.currentTime,.05); }
   listeZeigen(); mischpultBauen(); markenZeigen();

@@ -98,7 +98,7 @@
     <h2>1. Welche Software?</h2>
     <div class="wahl" role="radiogroup" aria-label="Welche Software soll auf die Uhr?">
       <label><input type="radio" name="prog" value="kompass" checked>
-        <div><b>🧭 MotionWatch-waveshare</b><span>Für die Waveshare-Uhr, für die App Musikkompass Plus. Drei Arten (unten auf der Uhr umschalten): <b>P Pusten</b> (ins Mikrofon pusten = Zufallston aus der Skala, klingt, solange gepustet wird), <b>N Neigen</b> (eigener Winkel: Position 1 und Position 2 antippen) und <b>D Drehen</b> (eigener Winkel: Anfang und Ende antippen).</span><span class="klein" id="v-kompass"></span></div></label>
+        <div><b>🧭 MotionWatch-waveshare</b><span>Für die Waveshare-Uhr, für die App Musikkompass Plus. Drei Arten (unten auf der Uhr umschalten): <b>N Neigen</b> (eigener Winkel: Position 1 und Position 2 antippen), <b>D Drehen</b> (eigener Winkel: Anfang und Ende antippen) und <b>P Pusten</b> (solange man ins Mikrofon pustet, spielen nacheinander Zufallstöne aus der Skala, jeder verschieden lang).</span><span class="klein" id="v-kompass"></span></div></label>
       <label><input type="radio" name="prog" value="mwtw">
         <div><b>🧭 MotionWatch-twatch</b><span>Das gleiche Programm für die LILYGO T-Watch 2020 V3: Arm heben und senken = Töne. Noch nicht an einer echten T-Watch getestet.</span><span class="klein" id="v-mwtw"></span></div></label>
       <label><input type="radio" name="prog" value="sw">
@@ -145,8 +145,8 @@
     <h2>✓ Fertig – die Software ist drauf!</h2>
     <ol class="schritte" data-prog="kompass">
       <li>Die Uhr startet neu. Tut sie das nicht: USB-Kabel kurz abziehen oder die Ein-/Aus-Taste kurz drücken.</li>
-      <li>Unten auf der Uhr die Art wählen: <b>P Pusten</b> · <b>N Neigen</b> · <b>D Drehen</b>.
-        <ul>            <li><b>Pusten:</b> beim ersten Mal misst die Uhr ein – 2 s leise sein, dann 3 s pusten. Danach: pusten = Zufallston. Der weiße Balken im Kreis zeigt, wie laut das Mikrofon gerade hört (gelber Strich = Schwelle). Neu einmessen = Bildschirm antippen.</li>
+      <li>Unten auf der Uhr die Art wählen: <b>N Neigen</b> · <b>D Drehen</b> · <b>P Pusten</b>.
+        <ul>            <li><b>Pusten:</b> beim ersten Mal misst die Uhr ein – 2 s leise sein, dann 3 s pusten. Danach: solange du pustest, kommen nacheinander Zufallstöne, jeder verschieden lang. Der weiße Balken im Kreis zeigt, wie laut das Mikrofon gerade hört (gelber Strich = Schwelle). Neu einmessen = Bildschirm antippen.</li>
             <li><b>Neigen:</b> „Einrichten“ → in der Startstellung antippen (Position 1 = tiefster Ton), so weit bewegen, wie es gut geht, antippen (Position 2 = höchster Ton). Eine alte Einmessung bleibt erhalten.</li>
             <li><b>Drehen:</b> „Einrichten“ → am Anfang antippen und 1 s still halten, bis zum Ende drehen, antippen. Nach dem Einschalten bzw. Umschalten auf D: 1 s still halten – die Stellung in diesem Moment ist der Anfang.</li></ul></li>
       <li>Am iPad: <b>Einstellungen → Bluetooth → „MotionWatch-waveshare“</b> koppeln (nur beim ersten Mal). Bis Version 3 hieß die Uhr „Musikkompass Uhr“ – klappt die alte Kopplung nicht mehr: dort auf ⓘ → „Dieses Gerät ignorieren“ und neu koppeln.</li>
@@ -279,7 +279,7 @@ const TEILE = [                              // Adressen wie in Arduino-ESP32 3.
   { datei: 'app.bin',        adresse: 0x10000 },
 ];
 const PROGRAMME = {
-  kompass: { name: 'MotionWatch-waveshare', version: 6, datum: '31.12.2026', datei: 'firmware/motionwatch-waveshare-v6.enc' },
+  kompass: { name: 'MotionWatch-waveshare', version: 7, datum: '01.01.2027', datei: 'firmware/motionwatch-waveshare-v7.enc' },
   mwtw:    { name: 'MotionWatch-twatch', version: 2, datum: '23.12.2026', datei: 'firmware/motionwatch-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },
   sw:      { name: 'SoundWhacker-Uhr für die Waveshare-Uhr', version: 3, datum: '20.12.2026', datei: 'firmware/soundwhacker-v3.enc' },
   swtw:    { name: 'SoundWhacker-Uhr für die T-Watch', version: 2, datum: '23.12.2026', datei: 'firmware/soundwhacker-twatch-v2.enc', chip: 'ESP32', uhr: 'LILYGO T-Watch 2020 V3' },

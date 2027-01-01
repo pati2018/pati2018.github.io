@@ -251,6 +251,7 @@
 </div>
 
 <script src="../backing-tracks/tracks.js?v=10"></script>
+<script src="../midi-ausgang.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -323,8 +324,14 @@ function vorladen(){ if(SYNTHS[st.inst]) return; const s=new Set(TOENE.map(naech
 function abklingen(){ if(!letzte) return; const t=ctx.currentTime;
   try{ letzte.g.gain.cancelScheduledValues(t); letzte.g.gain.setValueAtTime(letzte.g.gain.value,t); letzte.g.gain.linearRampToValueAtTime(0,t+.12); letzte.stop(t+.15);}catch(e){} }
 // 👆 Tippen: Ton klingt, solange der Finger/die Taste unten ist. Gibt eine Stimme zurück, die loslassen() beendet.
+// 🎹 MIDI-Ausgang (01.01.2027, wie SoundWhacker Band und Smart Control): jeder Ton geht zusätzlich als MIDI-Note raus
+const MIDI=()=>window.MidiAus||null;
+const nurMidi=()=>{ const M=MIDI(); return !!(M&&M.stumm()); };
+let midiLetzte=null, midiT=0;
 function halteTon(m){
   audio(); const v={aus:false,g:null,stop:null}; if(st.stumm) return v; const inst=st.inst;
+  if(MIDI()) v.midi=MIDI().an([m],1,100,0);
+  if(nurMidi()) return v;
   if(SYNTHS[inst]){ const s=synth(inst,m,true); v.g=s.g; v.stop=s.stop; return v; }
   const b=naechste(m);
   laden(inst,b).then(buf=>{ if(v.aus) return;
@@ -334,10 +341,12 @@ function halteTon(m){
   }).catch(()=>{});
   return v;
 }
-function loslassen(v){ if(!v||v.aus) return; v.aus=true; if(!v.g) return; const t=ctx.currentTime;
+function loslassen(v){ if(!v||v.aus) return; v.aus=true; if(v.midi&&MIDI()){ MIDI().aus(v.midi,0); v.midi=null; } if(!v.g) return; const t=ctx.currentTime;
   try{ v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value,t); v.g.gain.linearRampToValueAtTime(0,t+.08); v.stop(t+.1); }catch(e){} }
 function spiele(m){
   audio(); if(st.stumm) return; const inst=st.inst;
+  if(MIDI()){ if(midiLetzte) MIDI().aus(midiLetzte,0); const h=midiLetzte=MIDI().an([m],1,100,0); clearTimeout(midiT); midiT=setTimeout(()=>{ if(midiLetzte===h){ MIDI().aus(h,0); midiLetzte=null; } },1400); }
+  if(nurMidi()) return;
   if(SYNTHS[inst]){ abklingen(); letzte=synth(inst,m); return; }
   const b=naechste(m);
   laden(inst,b).then(buf=>{
@@ -563,7 +572,7 @@ async function bewegungEin(){
 }
 // App schließen: Bewegung aus, Ton aus, Bildschirm darf aus. Echtes Schließen erlaubt der Browser nur bei selbst geöffneten Fenstern.
 document.getElementById('endeKnopf').addEventListener('click',()=>{
-  bewAn=false; bewZeigen(); wachHalten(false); try{ abklingen(); }catch(e){} btStopp();
+  bewAn=false; bewZeigen(); wachHalten(false); try{ abklingen(); }catch(e){} if(window.MidiAus) MidiAus.allesAus(); btStopp();
   if(ctx) ctx.suspend().catch(()=>{});
   try{ window.close(); }catch(e){}
   document.getElementById('ende').hidden=false; document.getElementById('weiterKnopf').focus();
@@ -606,10 +615,11 @@ einst.addEventListener('pointerdown',e=>{ if(e.target===einst) zu(); });
 
 /* ---------- 🔇 Ton aus + Lautstärke ---------- */
 const tonKnopf=document.getElementById('tonKnopf'), lautR=document.getElementById('laut');
+if(window.MidiAus){ const mb=MidiAus.knopf('knopf'); mb.id='midiKnopf'; tonKnopf.after(mb); }   /* 🎹 MIDI-Knopf unter „Ton aus“ */
 function tonZeigen(){ tonKnopf.textContent=st.stumm?'🔊 Ton an':'🔇 Ton aus'; tonKnopf.classList.toggle('aus',st.stumm); tonKnopf.setAttribute('aria-pressed',st.stumm);
   lautR.value=st.laut; lautR.setAttribute('aria-valuetext',st.laut+' Prozent');
   if(haupt){ const t=ctx.currentTime; haupt.gain.cancelScheduledValues(t); haupt.gain.setTargetAtTime(tonGain(),t,.02); } }
-tonKnopf.addEventListener('click',()=>{ st.stumm=!st.stumm; if(st.stumm&&ctx) abklingen(); tonZeigen(); });
+tonKnopf.addEventListener('click',()=>{ st.stumm=!st.stumm; if(st.stumm&&ctx) abklingen(); if(st.stumm&&window.MidiAus) MidiAus.allesAus(); tonZeigen(); });
 const hallR=document.getElementById('hallR'); hallR.value=st.hall??25; hallR.setAttribute('aria-valuetext',hallR.value+' Prozent');
 hallR.addEventListener('input',()=>{ st.hall=+hallR.value; hallR.setAttribute('aria-valuetext',st.hall+' Prozent'); if(hallG) hallG.gain.setTargetAtTime(hallWert(),ctx.currentTime,.05); sichern(); });
 lautR.addEventListener('input',()=>{ st.laut=+lautR.value; if(st.stumm){ st.stumm=false; } tonZeigen(); sichern(); });

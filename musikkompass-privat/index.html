@@ -915,7 +915,7 @@ function listeZeigen(){ wMehr.value=String(st.anzahl); liste.hidden=!st.mehr; do
 wMehr.addEventListener('change',()=>{ anzahlSetzen(+wMehr.value); if(st.mehr) modusUhr(); });
 document.getElementById('einstKnopf').addEventListener('click',listeZeigen);
 
-// 🎚 Mischpult (ab 2 Uhren, Wunsch Nutzer 01.01.2027): je Uhr Lautstärke, M = stumm, S = nur diese Uhr(en)
+// 🎚 Mischpult (ab 2 Uhren, Wunsch Nutzer 01.01.2027): je Uhr Lautstärke, M = stumm, S = nur diese eine Uhr
 const mp=document.createElement('section'); mp.id='mischpult'; mp.setAttribute('aria-label','Mischpult der Uhren'); mp.hidden=true;
 document.querySelector('main').after(mp);
 if(window.ResizeObserver) new ResizeObserver(()=>{ if(!mp.hidden) H.style.setProperty('--mixH',(mp.offsetHeight||0)+'px'); }).observe(mp);
@@ -930,7 +930,7 @@ function mischpultBauen(){ mp.hidden=!st.mehr; if(!st.mehr){ mp.innerHTML=''; re
     r.value=st.uhren[w-1].laut; r.setAttribute('aria-valuetext',st.uhren[w-1].laut+' Prozent');
     r.addEventListener('input',()=>{ st.uhren[w-1].laut=+r.value; r.setAttribute('aria-valuetext',r.value+' Prozent'); busNeu(w); sichern(); });
     k.querySelector('.kM').addEventListener('click',()=>{ MUTE[w]=MUTE[w]?0:1; msNeu(); });
-    k.querySelector('.kS').addEventListener('click',()=>{ SOLO[w]=SOLO[w]?0:1; msNeu(); }); });
+    k.querySelector('.kS').addEventListener('click',()=>{ const war=SOLO[w]; SOLO.fill(0); if(!war) SOLO[w]=1; msNeu(); });  /* Solo = nur diese eine Uhr (Wunsch Nutzer); nochmal tippen = alle wieder */ });
   mischpultNamen(); msNeu(); }
 function mischpultNamen(){ mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w; k.querySelector('.kInst').textContent=instName(st.uhren[w-1].inst); }); }
 function msNeu(){ for(let w=1;w<=5;w++){ busNeu(w); if(!hoerbar(w)){ const u=U[w]; if(u.halte){ loslassen(u.halte.v); u.halte=null; } segs.forEach(x=>x.classList.remove('u'+w)); } }

@@ -23,6 +23,16 @@
  */
 window.APPS = [
   {
+    id: "massekabel",
+    titel: "Spannungsabfall am Massekabel",
+    kurz: "Interaktive Simulation: Widerstand des Massekabels verstellen und sehen, wie viel Spannung bei Licht, Glühkerzen oder Anlasser noch ankommt. Mit Multimeter und zehn Ursachen für schlechte Masse.",
+    link: "https://pati2018.github.io/schule/massekabel/",
+    repo: "https://github.com/pati2018/pati2018.github.io/tree/main/schule/massekabel",
+    kategorie: "Kfz-Technik",
+    symbol: "🔋",
+    datum: "2027-01-01"
+  },
+  {
     id: "startelektrik",
     titel: "Startelektrik im Ligier Ambra",
     kurz: "Interaktiver Schaltplan: Zündschloss, Vorglühen, Anlasser, Magnetventil, Lichtmaschine und Masse. Schlüssel drehen, elf typische Fehler einbauen und mit dem Multimeter den Spannungsabfall suchen.",

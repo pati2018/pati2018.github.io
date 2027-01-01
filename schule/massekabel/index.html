@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<title>Spannungsabfall am Massekabel</title>
+<meta name="description" content="Interaktive Simulation: Wie ein verrottetes Massekabel die Spannung am Verbraucher sinken lässt – mit Multimeter, drei Verbrauchern und zehn Ursachen.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script src="../../theme.js"></script>
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a19);--ink:light-dark(#171412,#f3f0ec);--mute:light-dark(#5c5650,#b8b1aa);--panel:light-dark(#f2f0ee,#2a2826);--line:light-dark(#cfcac5,#4b4743);--cu:light-dark(#a8401a,#8f3613);--red:light-dark(#c9251f,#ff7b70);--teal:light-dark(#0a7069,#4fc9bf);--blue:light-dark(#1b5fb5,#7db4ff);--cable:light-dark(#26221f,#d9d3cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;position:relative;background:var(--bg);color:var(--ink);font:17px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.05}h2{font-size:clamp(22px,3vw,29px);line-height:1.15}
+.w{max-width:1160px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}[hidden]{display:none!important}
+.back{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-underline-offset:3px}
+.theme-toggle{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));background:#171412;color:#fff;padding:0 14px;font-size:15px;font-weight:600}.theme-toggle .ico{margin-right:6px}
+.seg button{padding-inline:4px;font-size:16px}
+button,input{font:inherit;color:inherit}button{min-height:46px;cursor:pointer;border:0;border-radius:6px;line-height:1.2;padding:8px 10px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--cu);color:#fff;padding-block:calc(8px + env(safe-area-inset-top,0px)) 16px}#say{margin-top:8px;min-height:4.5em;max-width:66ch;font-weight:500}
+main{display:grid;gap:26px;padding-block:14px 32px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg button{background:var(--panel);font-weight:600}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#svg{display:block;width:100%;max-width:600px;margin:8px auto 0}#svg text{font:500 14px "Work Sans",system-ui,sans-serif;fill:var(--ink)}#svg .b{font-weight:700;font-size:17px}
+.bar{display:flex;height:54px;border-radius:6px;overflow:hidden;margin-top:12px}.bar i{display:block;transition:width .15s}
+.leg{display:grid;gap:6px;margin-top:12px}.leg div{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center}.leg i{width:18px;height:18px;border-radius:4px}.leg b{font-variant-numeric:tabular-nums}
+.lcd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#c7d0b4;color:#141c10;border-radius:8px;padding:12px 16px;margin-block:12px 8px}.lcd output{white-space:nowrap;font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.pre{display:grid;gap:6px;margin-top:12px}.pre button{background:var(--panel);display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:start;padding-inline:14px}.pre button[aria-pressed=true]{background:var(--cu);color:#fff}.pre span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:10px;background:var(--panel);padding:12px 14px;border-radius:6px;margin-top:8px;cursor:pointer}.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.cmp{display:grid;gap:14px;margin-top:14px}.cmp p{display:flex;justify-content:space-between;gap:12px;font-weight:600}.cmp .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:4px}.cmp .t i{display:block;height:100%;background:var(--teal)}
+@media(min-width:900px){#say{min-height:1.5em}main{grid-template-columns:1.1fr 1fr;gap:36px}}
+#note{background:var(--panel);padding-block:30px}#note p{max-width:70ch;margin-top:10px}#note small{display:block;color:var(--mute);font-size:15px;margin-top:14px;max-width:70ch}
+#dock{position:sticky;bottom:0;background:#171412;color:#fff;padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:5}#dock label{display:flex;justify-content:space-between;gap:10px;font-weight:600}#dock input{width:100%;height:40px;margin:0;accent-color:#ff8a4f;display:block}
+</style></head><body>
+<header><div class="w"><a class="back" href="../">← Meine Apps Schule</a><h1>Spannungsabfall am Massekabel</h1><p id="say" aria-live="polite"></p></div></header>
+<main class="w">
+<section><div class="seg" id="ld"></div>
+<svg id="svg" viewBox="0 0 400 318" role="img" aria-label="Stromkreis: Batterie, Pluskabel, Verbraucher, Massekabel"></svg>
+<label class="ck"><input type="checkbox" id="par"><span><b>Starthilfekabel parallel zum Massekabel</b><br>Der Strom nimmt den guten Weg daneben.</span></label></section>
+<section style="display:grid;gap:26px;align-content:start">
+<div><h2>Wo bleibt die Spannung?</h2><div class="bar" id="bar"></div><div class="leg" id="leg"></div></div>
+<div><h2>Multimeter</h2><div class="lcd"><output id="mv"></output><span id="mt"></span></div><div class="seg" id="ms"></div></div>
+<div><h2>Zustand des Massekabels</h2><div class="pre" id="pre"></div></div>
+<div><h2>Gleiches Kabel, drei Verbraucher</h2><div class="cmp" id="cmp"></div></div>
+</section></main>
+<style>
+#why{padding-block:8px 34px}#cs{display:grid;gap:8px;margin-top:14px}@media(min-width:760px){#cs{grid-template-columns:1fr 1fr}}
+#cs button{background:var(--panel);text-align:start;padding:14px;display:block;line-height:1.4}#cs b{display:flex;justify-content:space-between;gap:12px;font-size:18px}#cs b span{flex:none;white-space:nowrap;font-weight:500}#cs p{margin-top:6px}#cs button[aria-pressed=true]{background:var(--cu);color:#fff}
+</style>
+<section id="why"><div class="w"><h2>Warum kommt keine gute Masse am Motorblock an?</h2><p style="max-width:68ch;margin-top:8px">Ursache antippen, die Simulation stellt einen typischen Beispielwert ein.</p><div id="cs"></div></div></section>
+<section id="note"><div class="w"><h2>Warum das Licht brennt und der Anlasser streikt</h2>
+<p>Spannungsabfall = Strom × Widerstand. Das Licht braucht nur wenig Strom, deshalb fällt am schlechten Kabel kaum Spannung ab. Der Anlasser will weit über 100 Ampere, da bleibt am selben Kabel die Hälfte oder mehr hängen.</p>
+<p>Darum hilft Widerstand messen am echten Auto wenig. Besser unter Last messen: rote Spitze an den Motorblock, schwarze an Batterie-Minus, dann starten. Mehr als etwa 0,5 V heißt schlechte Masse.</p>
+<small>Vereinfachtes Modell mit Beispielwerten: Batterie 12,7 V mit 12 mΩ Innenwiderstand, Pluskabel 3 mΩ, Licht 1,3 Ω, Glühkerzen 0,5 Ω, Anlasser 55 mΩ. Der Anlasser dreht hier ab etwa 7 V kräftig und bleibt unter 5,5 V stehen.</small></div></section>
+<div id="dock"><div class="w"><label for="r"><span>Widerstand Massekabel</span><output id="ro"></output></label><input id="r" type="range" min="0" max="1000" value="630"></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),f=(x,d=1)=>x.toFixed(d).replace('.',','),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L={licht:['Licht',1.3],glueh:['Glühkerzen',.5],anl:['Anlasser',.055]},E=12.7,RI=.012,RP=.003;
+const PR=[[.0005,'Neues Kabel, 25 mm²'],[.005,'Leicht angelaufen'],[.02,'Angerostet'],[.08,'Stark verrottet'],[.5,'Nur noch ein paar Litzen']];
+const ME={bat:'Batterie',load:'Verbraucher',gnd:'Massekabel'},MT={bat:'Plus gegen Minus der Batterie',load:'Direkt am Verbraucher',gnd:'Motorblock gegen Batterie-Minus'};
+const CS=[[.05,'Schraube am Motorblock locker','Öse lässt sich bewegen, Stelle ist warm oder schwarz.','Blank schleifen, mit Federring fest anziehen.'],
+[.04,'Rost, Farbe oder Fett unter der Öse','Sieht fest aus, hat aber kaum Metallkontakt.','Öse und Motorblock bis aufs Metall blank schleifen.'],
+[.07,'Minuspol oxidiert oder Klemme locker','Weißer oder grüner Belag, Klemme lässt sich drehen.','Pol und Klemme reinigen, festziehen, Polfett drauf.'],
+[.08,'Kabel innen verrottet','Isolierung sieht gut aus, das Kupfer darunter ist grün oder zerbröselt.','Kabel ersetzen.'],
+[.25,'Litzen gebrochen','Meist direkt an der Öse, weil der Motor ständig rüttelt.','Kabel ersetzen, mit etwas Spiel verlegen.'],
+[.05,'Öse schlecht gepresst oder gelötet','Kabel dreht sich in der Öse, Lötzinn hat Risse.','Neue Öse mit richtiger Presszange aufpressen.'],
+[.012,'Kabel zu dünn oder zu lang','Wird beim Starten auf ganzer Länge warm.','Kurzes Kupferkabel mit etwa 25 mm² nehmen.'],
+[.03,'Schraube oder Gewinde verrostet','Schraube wirkt fest, zieht die Öse aber nicht richtig an.','Gewinde nachschneiden, neue Schraube und Scheibe.'],
+[.12,'Zweites Masseband fehlt oder ist gerissen','Bei manchen Autos geht die Masse erst zur Karosserie und von dort zum Motor.','Beide Verbindungen prüfen, fehlendes Band ersetzen.'],
+[1,'Massekabel ab oder nach Reparatur vergessen','Anlasser tot, der Strom sucht sich dünne Kabel und Züge. Brandgefahr.','Nicht starten, erst das Massekabel anschließen.']];
+const S={cs:-1,load:'anl',r:.08,par:false,m:'gnd'},A=Math.log(.0005),B=Math.log(1);
+const calc=(k,r=S.r)=>{const rg=S.par?1/(1/r+1/.004):r,R=L[k][1],I=E/(RI+RP+rg+R);return{I,bat:E-I*RI,plus:I*RP,gnd:I*rg,load:I*R,inn:I*RI,old:(I*rg)**2/r,i1:I*rg/r,i2:S.par?I*rg/.004:0}};
+const om=r=>r<1?f(r*1000,r<.01?1:0)+' mΩ':f(r,1)+' Ω';
+$('cs').innerHTML=CS.map((c,i)=>`<button data-i="${i}"><b>${c[1]}<span>${om(c[0])}</span></b><p>${c[2]}</p><p><strong>Abhilfe:</strong> ${c[3]}</p></button>`).join('');
+$('ld').innerHTML=Object.entries(L).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
+$('ms').innerHTML=Object.entries(ME).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+$('pre').innerHTML=PR.map((p,i)=>`<button data-i="${i}"><span>${p[1]}</span><span>${om(p[0])}</span></button>`).join('');
+const P1='M50 92V46H322V104',P2='M322 200V250H100V192',P3='M322 232H340V294H84V192',T=(x,y,s,a,c,i)=>`<text x="${x}" y="${y}" text-anchor="${a||'start'}" class="${c||''}" ${i?`id="${i}"`:''}>${s}</text>`;
+$('svg').innerHTML=`<path d="${P1}" fill="none" stroke="var(--red)" stroke-width="11"/><path class="fl" id="f1" d="${P1}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 16"/>
+<g id="jp"><path d="${P3}" fill="none" stroke="var(--blue)" stroke-width="9"/><path id="f3" d="${P3}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 16"/>${T(212,312,'Starthilfekabel','middle')}</g>
+<path d="${P2}" fill="none" stroke="var(--cable)" stroke-width="11"/><rect id="gap" x="160" y="242" width="104" height="16" fill="var(--bg)"/><g id="str"></g><circle id="hot" cx="212" cy="250" r="13" fill="#ff5a1f" opacity="0"/><path id="f2" d="${P2}" fill="none" stroke="#ffb27d" stroke-width="3.5" stroke-dasharray="6 16"/>
+<rect x="18" y="104" width="124" height="88" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><rect x="36" y="92" width="28" height="13" fill="var(--red)" stroke="var(--ink)"/><rect x="86" y="92" width="28" height="13" fill="var(--cable)" stroke="var(--ink)"/>${T(50,124,'+','middle','b')}${T(100,124,'−','middle','b')}${T(80,148,'Batterie','middle')}${T(80,172,'','middle','b','tb')}
+${T(190,36,'Pluskabel','middle')}${T(212,232,'Massekabel','middle')}${T(212,282,'','middle','b','tg')}
+<g id="gl"></g><circle cx="322" cy="152" r="48" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><g id="ic"></g>${T(262,148,'','end','b','tl')}${T(262,168,'kommen an','end')}`;
+$('str').innerHTML=[0,1,2,3,4,5,6].map(i=>`<path d="M158 ${245+i*1.7}C190 ${240+i*3.4} 232 ${258-i*2.6} 266 ${245+i*1.7}" fill="none" stroke="${i%2?'#b5652c':'#7c4a25'}" stroke-width="2"/>`).join('');
+const IC={licht:'<path id="bulb" d="M322 118a24 24 0 0 1 13 44v9h-26v-9a24 24 0 0 1 13-44z" stroke="var(--ink)" stroke-width="2"/><path d="M311 177h22M314 184h16" stroke="var(--ink)" stroke-width="3"/>',glueh:[300,336].map(x=>`<path d="M${x-7} 120h14v24h-4v10h-6v-10h-4z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect class="tp" x="${x-3}" y="154" width="6" height="28" rx="3" stroke="var(--ink)"/>`).join(''),anl:'<g id="rot"><circle cx="322" cy="152" r="32" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>'+[0,45,90,135].map(a=>`<path d="M322 120v64" transform="rotate(${a} 322 152)" stroke="var(--ink)" stroke-width="4"/>`).join('')+'</g><circle cx="322" cy="152" r="9" fill="var(--ink)"/>'};
+function state(k,v){return k==='anl'?(v>=7?'dreht kräftig':v>=5.5?'dreht müde':'dreht nicht'):k==='licht'?(v>11?'hell':v>8?'dunkler':'glimmt nur'):(v>10?'glühen gut':v>7?'glühen schwach':'bleiben zu kalt')}
+function draw(){
+ const c=calc(S.load),v=c.load,n=L[S.load][0];
+ for(const[id,a]of[['ld',S.load],['ms',S.m]])for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.k===a);
+ [...$('pre').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(Math.log(S.r/PR[i][0]))<.02));
+ [...$('cs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===S.cs));
+ $('ro').textContent=om(S.r);$('r').setAttribute('aria-valuetext',om(S.r));$('tb').textContent=f(c.bat)+' V';$('tg').textContent=f(c.gnd,c.gnd<1?2:1)+' V weg';$('tg').style.fill=c.gnd>.5?'var(--red)':'';$('tl').textContent=f(v)+' V';$('tl').style.fill=v<9?'var(--red)':'';
+ const dm=Math.max(0,Math.min(1,(Math.log(S.r)-A)/(Math.log(.5)-A)));$('gap').style.opacity=dm>.15?1:0;[...$('str').children].forEach((p,i)=>p.style.opacity=dm>.15&&i<8-dm*6.5?1:0);$('hot').setAttribute('opacity',Math.min(.75,c.old/500));
+ $('jp').style.display=S.par?'':'none';
+ const cols=[['Kommt beim Verbraucher an',c.load,'var(--teal)'],['Geht am Massekabel verloren',c.gnd,'var(--red)'],['Geht am Pluskabel verloren',c.plus,'var(--mute)'],['Geht in der Batterie verloren',c.inn,'var(--line)']];
+ $('bar').innerHTML=cols.map(x=>`<i style="width:${x[1]/E*100}%;background:${x[2]}"></i>`).join('');
+ $('leg').innerHTML=cols.map(x=>`<div><i style="background:${x[2]}"></i><span>${x[0]}</span><b>${f(x[1],2)} V</b></div>`).join('')+`<div><i></i><span>Strom</span><b>${f(c.I,c.I<20?1:0)} A</b></div><div><i></i><span>Wärme im Massekabel</span><b>${f(c.old,c.old<10?1:0)} W</b></div>`;
+ $('mv').textContent=f(c[S.m],2)+' V';$('mt').textContent=MT[S.m];
+ $('cmp').innerHTML=Object.keys(L).map(k=>{const q=calc(k);return`<div><p><span>${L[k][0]} ${state(k,q.load)}</span><span>${f(q.load)} V</span></p><div class="t"><i style="width:${q.load/E*100}%"></i></div></div>`}).join('');
+ if(S.load==='licht'){const b=Math.min(1,(v/12)**3);$('bulb').style.fill=`color-mix(in srgb,#ffd84a ${b*100}%,var(--bg))`;$('gl').innerHTML=`<circle cx="322" cy="150" r="74" fill="#ffd84a" opacity="${b*.35}"/>`}else $('gl').innerHTML='';
+ if(S.load==='glueh')for(const t of document.querySelectorAll('.tp'))t.style.fill=`color-mix(in srgb,#ff5a1f ${Math.min(1,(v/11)**2)*100}%,var(--line))`;
+ const st=`${n} ${state(S.load,v)}`;
+ $('say').textContent=(S.cs>=0?CS[S.cs][1]+'. ':'')+(S.par?`Das Starthilfekabel übernimmt fast den ganzen Strom. Am Verbraucher kommen wieder ${f(v)} V an: ${st}.`:c.gnd<.5?`Am Massekabel gehen nur ${f(c.gnd,2)} V verloren. ${st}.${S.load!=='anl'&&S.r>.01?' Mit dem Anlasser sieht das anders aus, probier es aus.':''}`:`Von ${f(c.bat)} V an der Batterie bleiben ${f(c.gnd)} V im Massekabel hängen. Nur ${f(v)} V kommen an: ${st}.${c.old>150?` Das Kabel heizt mit ${f(c.old,0)} W und wird heiß.`:''}`);
+}
+const hot=self.claude?.hot,up=()=>{draw();hot?.snapshot?.(()=>({...S}))};
+const icon=()=>{$('ic').innerHTML=IC[S.load]},sl=()=>{$('r').value=Math.round((Math.log(S.r)-A)/(B-A)*1000)};
+$('ld').onclick=e=>{const b=e.target.closest('button');if(b){S.load=b.dataset.k;icon();up()}};$('ms').onclick=e=>{const b=e.target.closest('button');if(b){S.m=b.dataset.k;up()}};
+$('pre').onclick=e=>{const b=e.target.closest('button');if(b){S.cs=-1;S.r=PR[b.dataset.i][0];sl();up()}};$('r').oninput=e=>{S.cs=-1;S.r=Math.exp(A+(B-A)*e.target.value/1000);up()};$('par').onchange=e=>{S.par=e.target.checked;up()};
+$('cs').onclick=e=>{const b=e.target.closest('button');if(b){S.cs=+b.dataset.i;S.r=CS[S.cs][0];S.par=$('par').checked=false;sl();up();scrollTo({top:0,behavior:still?'auto':'smooth'})}};
+function boot(d){if(d?.load)Object.assign(S,d);$('par').checked=S.par;icon();sl();draw();let t0=performance.now(),o=[0,0,0],a=0;const sp=i=>i<.2?0:Math.min(110,8+Math.sqrt(i)*8);
+ const lp=t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;const c=calc(S.load);[c.I,c.i1,c.i2].forEach((i,k)=>{o[k]-=sp(i)*dt;$('f'+(k+1)).style.strokeDashoffset=o[k]%22});if(S.load==='anl'&&c.load>=5.5){a+=(c.load-4)*70*dt;$('rot').setAttribute('transform',`rotate(${a%360} 322 152)`)}requestAnimationFrame(lp)};if(!still)requestAnimationFrame(lp)}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>

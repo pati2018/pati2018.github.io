@@ -51,6 +51,9 @@ Versionsnummern, Datenschutz, Hell/Dunkel …). **Neues zu den Schul-Apps hier e
     (Knotenpotenziale, `solve()`/`step()` im Skript `#sim`), 11 Fehler (`FA`), 5 Prüfschritte (`TE`), Multimeter mit 10 Messpunkten (`P`), „Über Nacht stehen lassen“,
     Fehlertabelle aus automatischen Einzelläufen. Feste Leiste unten: Messwert, Aus, Zündung, Start halten. Prinzipschaltbild, kein Originalplan.
     Ursprung: claude.ai-Artefakt https://claude.ai/artifact/HdW3JS9MMfD2Mia7tW9vwG (hier lokale Schrift Work Sans, `theme.js` oben rechts, Link „← Meine Apps Schule“).
+  - `schule/massekabel/` – **Spannungsabfall am Massekabel** (01.01.2027, Wunsch Nutzer): Batterie, Verbraucher (Licht, Glühkerzen, Anlasser), Regler 0,5 mΩ–1 Ω,
+    Spannungsbalken, Multimeter, Starthilfekabel parallel, zehn Ursachen (`CS`) zum Antippen. Reihenschaltung in `calc()`, Beispielwerte.
+    Ursprung: claude.ai-Artefakt https://claude.ai/artifact/Dtp7pkmnUTj1DfWZRe9B9b (hier Work Sans, `theme.js` oben rechts, Link „← Meine Apps Schule“).
   - Das **Azubi-Recruiting Dashboard** (`schule/azubi-recruiting/`) wurde auf Wunsch wieder entfernt (Ordner, Eintrag, Anleitung gelöscht; steckt noch in der Git-Geschichte). Projekt pausiert.
   - Eintrag `audioguide` (kein eigener Ordner): **OMIVARO Audioguide** – eigene Web-App des Nutzers unter https://guide.gueck.eu
     – Zielgruppe: Tourist-Informationen/Tourismuszentralen und Gemeinden sowie deren Gäste

@@ -210,6 +210,11 @@
   .knopf.nurIk .ik{font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center}
   html.knopfRund .knopf.nurIk .ik{font-size:calc(var(--r)*.46)}
   .knopf.nurIk svg{display:block}
+  #btKnopf .ik{display:flex;align-items:center;justify-content:center} #btKnopf svg{display:block;width:1.5em;height:1.5em}
+  html.knopfRund #btKnopf .ik{font-size:calc(var(--r)*.42)}
+  /* Von vorne / Stopp / Weiter nur mit Zeichen (Wort bleibt für Bildschirmleser) */
+  #btVorne .tx,#btPause .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html.knopfRund #btVorne .ik,html.knopfRund #btPause .ik{font-size:calc(var(--r)*.46)}
   #mischpult.einzeln{grid-template-columns:minmax(0,1fr)!important}
   @media not ((max-width:900px) and (orientation:portrait)){ html.knopfRund #links{grid-template-columns:var(--r)} }   /* ⚙ oben, darunter Bühne */
   .dreh[data-fuer=btLautOben] .tx{display:none} html.knopfRund .dreh[data-fuer=btLautOben] .ik{font-size:calc(var(--r)*.4)}
@@ -233,9 +238,9 @@
   </div>
   <svg id="uhr" viewBox="-260 -260 520 520" role="group" aria-label="Uhr mit den Tönen der Skala"></svg>
   <div class="saeule" id="rechts" role="group" aria-label="Backing-Track">
-    <button class="knopf" id="btKnopf" type="button">🥁 Backing-Track</button>
+    <button class="knopf" id="btKnopf" type="button" title="Backing-Track (Bandbegleitung)" aria-label="Backing-Track auswählen"><span class="ik"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="4.6" cy="10" r="2.2" fill="#e5484d"/><path d="M1 20c0-4.6 1.5-6.6 3.6-6.6S8.2 15.4 8.2 20z" fill="#e5484d"/><circle cx="19.4" cy="10" r="2.2" fill="#3f8ee8"/><path d="M15.8 20c0-4.6 1.5-6.6 3.6-6.6S23 15.4 23 20z" fill="#3f8ee8"/><circle cx="12" cy="8" r="2.7" fill="#f2cf3a"/><path d="M7.4 20.5c0-6 2-8.5 4.6-8.5s4.6 2.5 4.6 8.5z" fill="#f2cf3a"/><path d="M17.2 1.6v4.3a1.3 1.3 0 1 1-.8-1.2V2.3l3.2-.9v3.5a1.3 1.3 0 1 1-.8-1.2V2.5z" fill="#46b37b"/><path d="M4.5 2.8v3.1a1.2 1.2 0 1 1-.7-1.1V2.5l2.3-.6v.9z" fill="#9b5de5"/></svg></span></button>
     <button class="knopf" id="btPause" type="button" disabled>■ Stopp</button>
-    <button class="knopf" id="btVorne" type="button" disabled>↺ Von vorne</button>
+    <button class="knopf" id="btVorne" type="button" disabled aria-label="Backing-Track von vorne" title="Von vorne">↺ Von vorne</button>
     <label class="laut" id="btLautBox" title="Lautstärke des Backing-Tracks">🔊<input type="range" id="btLautOben" min="0" max="150" step="5" aria-label="Lautstärke des Backing-Tracks"></label>
   </div>
 </main>
@@ -722,7 +727,8 @@ function btStart(key,titel,src,trackId){
   btZeigen();
 }
 function btZeigen(){
-  btKnopf.textContent='🥁 Backing-Track'; btKnopf.classList.toggle('an',!!bt);
+  if(!btKnopf.querySelector('svg')) btKnopf.innerHTML='<span class="ik"><svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><circle cx=\"4.6\" cy=\"10\" r=\"2.2\" fill=\"#e5484d\"/><path d=\"M1 20c0-4.6 1.5-6.6 3.6-6.6S8.2 15.4 8.2 20z\" fill=\"#e5484d\"/><circle cx=\"19.4\" cy=\"10\" r=\"2.2\" fill=\"#3f8ee8\"/><path d=\"M15.8 20c0-4.6 1.5-6.6 3.6-6.6S23 15.4 23 20z\" fill=\"#3f8ee8\"/><circle cx=\"12\" cy=\"8\" r=\"2.7\" fill=\"#f2cf3a\"/><path d=\"M7.4 20.5c0-6 2-8.5 4.6-8.5s4.6 2.5 4.6 8.5z\" fill=\"#f2cf3a\"/><path d=\"M17.2 1.6v4.3a1.3 1.3 0 1 1-.8-1.2V2.3l3.2-.9v3.5a1.3 1.3 0 1 1-.8-1.2V2.5z\" fill=\"#46b37b\"/><path d=\"M4.5 2.8v3.1a1.2 1.2 0 1 1-.7-1.1V2.5l2.3-.6v.9z\" fill=\"#9b5de5\"/></svg></span>';   /* 🎸 Band-Symbol statt Trommel + Wort (Wunsch Nutzer 01.01.2027) */
+  btKnopf.classList.toggle('an',!!bt);
   btKnopf.setAttribute('aria-label',bt?'Backing-Track wechseln, läuft: '+bt.titel:'Backing-Track auswählen');
   document.getElementById('btStopp').hidden=!bt;
   const pz=document.getElementById('btPause'), vv=document.getElementById('btVorne');

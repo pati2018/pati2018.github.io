@@ -9,7 +9,7 @@
   const MAX = 600, SPEICHER = 'musikkompass-privat-video';
   const istIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const A = { rec: null, cam: null, camVid: null, mic: null, cv: null, g: null, loop: 0, start: 0, timer: 0, uhrImg: null, uhrLaedt: false, uhrT: 0, blob: null, url: null, name: '' };
-  let E = { format: 'hoch', bild: 'halb', kamera: 'user', mikro: '0', filter: 'kein' };
+  let E = { format: 'hoch', bild: 'halb', kamera: 'user', mikro: '0', filter: 'kein', stimme: 150, musik: 55 };
   try { Object.assign(E, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
   const felder = { format: $('vFormat'), bild: $('vBild'), kamera: $('vKamera'), filter: $('vFilter'), mikro: $('vMikro') };
   Object.entries(felder).forEach(([k, el]) => { el.value = E[k]; if (el.value !== E[k]) E[k] = el.value;
@@ -141,11 +141,15 @@
     const el = V.btEl && V.btEl(); if (el && A.btLief && el.paused) el.play().catch(() => {});
   }
   function mikroAnschliessen(s) {
-    const ctx = V.ctx(), src = ctx.createMediaStreamSource(s), gn = ctx.createGain(); gn.gain.value = istIOS ? 3 : 1.4;
-    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 12;
+    // Stimme kräftig machen (Wunsch Nutzer: war viel leiser als die Musik): Regler → Kompressor → Nachverstärkung → Begrenzer
+    const ctx = V.ctx(), src = ctx.createMediaStreamSource(s), gn = ctx.createGain(); gn.gain.value = stimmeWert();
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -32; comp.knee.value = 10; comp.ratio.value = 4; comp.attack.value = .005; comp.release.value = .25;
+    const mk = ctx.createGain(); mk.gain.value = istIOS ? 7 : 4.5;
+    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .001; lim.release.value = .1;
     const an = ctx.createAnalyser(); an.fftSize = 512;
-    src.connect(gn); gn.connect(lim); lim.connect(V.rec()); lim.connect(an);   // nur ins Video, nicht auf die Lautsprecher – keine Rückkopplung
-    A.mic = { s, nodes: [src, gn, lim, an], an, buf: new Uint8Array(512) };
+    src.connect(gn); gn.connect(comp); comp.connect(mk); mk.connect(lim); lim.connect(V.rec()); lim.connect(an);   // nur ins Video, nicht auf die Lautsprecher – keine Rückkopplung
+    A.mic = { s, gn, nodes: [src, gn, comp, mk, lim, an], an, buf: new Uint8Array(512) };
+    musikSetzen();
     const spur = s.getAudioTracks()[0];
     if (spur) spur.onended = () => { if (A.rec && A.mic && A.mic.s === s) { V.zeige('🎤 Mikrofon war kurz weg – wird neu verbunden …', 2500); mikroNeu(); } };
   }
@@ -168,11 +172,14 @@
     weiterSpielen(); setTimeout(weiterSpielen, 400); setTimeout(weiterSpielen, 1200);
     return kamOk;
   }
+  const stimmeWert = () => (+E.stimme || 0) / 100;
+  // Musik im Video: nur leiser, wenn das Mikrofon mitläuft (sonst wie gehört)
+  function musikSetzen() { const m = V.musik && V.musik(); if (m) m.gain.value = A.mic ? (+E.musik || 0) / 100 : 1; }
   function aufraeumen() {
     if (A.cam) A.cam.getTracks().forEach(t => t.stop()); A.cam = null; A.camVid = null;
     if (A.mic) { A.mic.nodes.forEach(n => { try { n.disconnect(); } catch (e) {} }); A.mic.s.getTracks().forEach(t => t.stop()); A.mic = null;
       A.btLief = !!(V.btEl && V.btEl() && !V.btEl().paused) || A.btLief;
-      try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {} setTimeout(weiterSpielen, 300); }
+      musikSetzen(); try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {} setTimeout(weiterSpielen, 300); }
     cancelAnimationFrame(A.loop); A.cv = null; $('vidVorschau').hidden = true;
   }
   const zeit = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
@@ -236,6 +243,12 @@
 
   $('vidKnopf').addEventListener('click', () => { if (A.rec) stopp(); else $('vidFenster').hidden = false; });
   $('vStart').addEventListener('click', start);
+  [['vStimme', 'stimme'], ['vMusik', 'musik']].forEach(([id, k]) => { const r = $(id), w = $(id + 'W');
+    r.value = E[k]; const zeig = () => { w.textContent = r.value + ' %'; }; zeig();
+    r.addEventListener('input', () => { E[k] = +r.value; zeig(); if (A.mic) { A.mic.gn.gain.value = stimmeWert(); musikSetzen(); }
+      try { localStorage.setItem(SPEICHER, JSON.stringify(E)); } catch (e) {} }); });
+  const mikroZeilen = () => document.querySelectorAll('.vMikroZeile').forEach(z => z.hidden = E.mikro !== '1');
+  $('vMikro').addEventListener('change', mikroZeilen); mikroZeilen();
   $('vFilter').addEventListener('change', () => { if (E.filter !== 'kein') filterLaden(); });
   $('vZu').addEventListener('click', () => { $('vidFenster').hidden = true; });
   $('vfTeilen').addEventListener('click', teilen);

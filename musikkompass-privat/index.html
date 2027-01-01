@@ -295,6 +295,8 @@
       <option value="kein">kein Filter</option><option value="blur">🌫 Hintergrund verschwommen</option><option value="bunt">🌈 Hintergrund bunt (Kompass-Farben)</option><option value="spot">🔦 Bühne (dunkel, Lichtkegel)</option></select></div>
     <div class="zeile"><span>Mikrofon</span><select id="vMikro" aria-label="Mikrofon mit aufnehmen">
       <option value="0">aus – nur der Klang der App</option><option value="1">an – auch Gesang und Stimmen</option></select></div>
+    <div class="zeile vMikroZeile"><span>🎤 Stimme</span><input type="range" id="vStimme" min="0" max="300" step="10" aria-label="Lautstärke der Stimme im Video" style="flex:1;height:44px;accent-color:var(--sw4)"><b id="vStimmeW" style="min-width:52px;text-align:right"></b></div>
+    <div class="zeile vMikroZeile"><span>🎵 Musik</span><input type="range" id="vMusik" min="0" max="150" step="5" aria-label="Lautstärke der Musik im Video" style="flex:1;height:44px;accent-color:var(--gold)"><b id="vMusikW" style="min-width:52px;text-align:right"></b></div>
     <button class="knopf" id="vStart" type="button" style="background:#e5484d;border-color:#fff">● Aufnahme starten</button>
     <button class="knopf" id="vZu" type="button">✕ Schließen</button>
   </div>
@@ -374,7 +376,7 @@
 
 <script src="../backing-tracks/tracks.js?v=10"></script>
 <script src="../midi-ausgang.js?v=2"></script>
-<script src="video.js?v=3" defer></script>
+<script src="video.js?v=4" defer></script>
 <script>
 (function(){
 'use strict';
@@ -421,13 +423,13 @@ function toeneBerechnen(){
 const tonName=m=>TONNAME[m%12];
 
 /* ---------- Klang ---------- */
-let ctx=null, haupt=null, recDest=null; const puffer={}; let letzte=null;
+let ctx=null, haupt=null, recDest=null, recMusik=null; const puffer={}; let letzte=null;
 function audio(){
   if(!ctx){ try{ if(navigator.audioSession) navigator.audioSession.type='ambient'   /* mischt mit GarageBand – dafür muss der Stummschalter aus sein */; }catch(e){}
     if(/iPhone|iPod/.test(navigator.userAgent)) setTimeout(()=>zeige('🔔 Kein Ton? Am iPhone den Stummschalter ausschalten (kein Orange zu sehen) – dann klingt die App und GarageBand läuft weiter.',7000),400);
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
     const k=ctx.createDynamicsCompressor(); k.threshold.value=-10; k.ratio.value=4; k.connect(ctx.destination);
-    try{ recDest=ctx.createMediaStreamDestination(); k.connect(recDest); }catch(e){ recDest=null; }   // 🎬 Ton fürs Video
+    try{ recDest=ctx.createMediaStreamDestination(); recMusik=ctx.createGain(); recMusik.connect(recDest); k.connect(recMusik); }catch(e){ recDest=null; recMusik=null; }   // 🎬 Ton fürs Video (recMusik = Musik-Anteil im Video)
     haupt=ctx.createGain(); haupt.gain.value=tonGain(); haupt.connect(k);
     // 🏛 Hall (Wunsch Nutzer 30.12.2026): künstlicher Raum, 2,4 s Nachhall, Anteil über Regler „Hall“
     const len=Math.floor(ctx.sampleRate*2.4), ir=ctx.createBuffer(2,len,ctx.sampleRate);
@@ -783,7 +785,7 @@ function btStart(key,titel,src,trackId){
   audio(); btStopp();
   const el=new Audio(); el.loop=true; el.preload='auto'; el.setAttribute('playsinline','');
   let url=null; if(src instanceof Blob){ url=URL.createObjectURL(src); el.src=url; } else el.src=src;
-  const g=ctx.createGain(); g.gain.value=btGain(); g.connect(ctx.destination); if(recDest) g.connect(recDest);   // am Kompressor vorbei
+  const g=ctx.createGain(); g.gain.value=btGain(); g.connect(ctx.destination); if(recMusik) g.connect(recMusik);   // am Kompressor vorbei
   try{ ctx.createMediaElementSource(el).connect(g); }catch(e){}
   bt={el,g,key,titel,url}; el.addEventListener('play',btZeigen); el.addEventListener('pause',btZeigen);
   const ps=PASSEND[trackId]||passendAusText(trackId);
@@ -843,7 +845,7 @@ if(new URLSearchParams(location.search).has('mix')) setTimeout(btAuf,300);   // 
 
 function neu(){ toeneBerechnen(); if(aktiv>=TOENE.length) aktiv=-1; zeichnen(); vorladen(); }
 neu(); bewZeigen(); tonZeigen();
-window.__VID={audio:()=>audio(),ctx:()=>ctx,rec:()=>recDest,zeige:(t,ms)=>zeige(t,ms),btEl:()=>bt&&bt.el};
+window.__VID={audio:()=>audio(),ctx:()=>ctx,rec:()=>recDest,musik:()=>recMusik,zeige:(t,ms)=>zeige(t,ms),btEl:()=>bt&&bt.el};
 if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastStimmen,st,uhrTaste,toene:()=>TOENE,aktiv:()=>aktiv,REAKT,bt:()=>bt};
 /* ---------- ⚪ Runde Knöpfe + 🎭 Bühne (30.12.2026, Wunsch Nutzer) ---------- */
 (()=>{

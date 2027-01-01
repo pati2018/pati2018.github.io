@@ -22,6 +22,9 @@
   .zurueck{display:inline-block;margin-bottom:10px;font-size:17px}
   h1{font-family:var(--fd);font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.15;margin:4px 0 6px}
   .unter{color:var(--leise);margin:0 0 18px}
+  #macKarte button{font:inherit;font-weight:700;min-height:56px;padding:8px 18px;border-radius:14px;border:2px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;margin:4px 6px 4px 0}
+  #macKarte #macLos{background:var(--gold);color:#141a33;min-height:72px;font-size:22px;width:100%;max-width:420px}
+  #macKarte button:disabled{opacity:.5}
   .karte{background:var(--panel);border:1.5px solid #3a4677;border-radius:20px;padding:18px 20px;margin:16px 0}
   .karte h2{font-family:var(--fd);font-size:24px;margin:0 0 10px}
   ol.schritte{margin:0;padding-left:1.4em}
@@ -264,6 +267,18 @@
     </details>
   </section>
   <p class="klein">Werkzeug: <a href="https://github.com/espressif/esptool-js">esptool-js</a> 0.7.1 von Espressif (Apache-2.0, <a href="lib/esptool-js-LICENSE.txt">Lizenz</a>), enthält pako (MIT).</p>
+  <section class="karte" id="macKarte" hidden>
+    <h2>🔍 Uhr prüfen – MAC-Adresse auslesen</h2>
+    <p>Uhr mit USB anstecken und auf den Knopf klicken. Es wird <b>nichts aufgespielt</b> – die Seite liest nur die feste Kennung (MAC-Adresse) des Chips und startet die Uhr neu. Jede Uhr kommt unten in die Liste.</p>
+    <p><label>Notiz zu dieser Uhr (z. B. „Uhr 3, für Lisa“): <input id="macNotiz" type="text" maxlength="40" style="font:inherit;padding:8px 10px;border-radius:10px;width:100%;max-width:360px"></label></p>
+    <button id="macLos" type="button">🔍 Uhr prüfen</button>
+    <p id="macStatus" role="status" style="margin-top:12px"></p>
+    <div id="macGross" hidden style="font:700 clamp(26px,6vw,44px)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:8px 0 12px;user-select:all;-webkit-user-select:all"></div>
+    <h3 style="margin:18px 0 6px">Meine gelesenen Uhren</h3>
+    <ol id="macListe"></ol>
+    <p><button id="macKopie" type="button">📋 Liste kopieren</button> <button id="macLeeren" type="button">🗑 Liste leeren</button></p>
+    <p class="klein">Die Liste bleibt nur in diesem Browser gespeichert. Zum Freischalten die Liste kopieren und Riff schicken.</p>
+  </section>
 </main>
 
 <script type="module">
@@ -506,6 +521,42 @@ los.addEventListener('click', async () => {
   }
 });
 
+// ===== 🔍 MAC-Adresse auslesen (nur mit ?mac in der Adresse sichtbar) =====
+if(/[?&]mac\b/.test(location.search)){
+  const MK='uhr-macs', karte=$('macKarte'); karte.hidden=false; const erste=document.querySelector('main .karte'); if(erste&&erste!==karte) erste.before(karte);
+  let liste=[]; try{ liste=JSON.parse(localStorage.getItem(MK)||'[]')||[]; }catch(e){}
+  const merke=()=>{ try{ localStorage.setItem(MK, JSON.stringify(liste)); }catch(e){} };
+  const zeileText=m=>`${m.mac} · ${m.chip}${m.notiz?' · '+m.notiz:''} · ${m.datum}`;
+  const listeZeigen=()=>{ $('macListe').innerHTML=''; liste.forEach(m=>{ const li=document.createElement('li'); li.textContent=zeileText(m); li.style.fontVariantNumeric='tabular-nums'; $('macListe').append(li); }); $('macKopie').disabled=$('macLeeren').disabled=!liste.length; };
+  const ms=(t,art='')=>{ $('macStatus').textContent=t; $('macStatus').className=art; };
+  listeZeigen();
+  $('macKopie').onclick=async()=>{ const t=liste.map(zeileText).join('\n'); try{ await navigator.clipboard.writeText(t); ms('✓ Liste kopiert ('+liste.length+' Uhren).','ok'); }catch(e){ ms('Kopieren ging nicht – bitte die Liste markieren und kopieren.'); } };
+  $('macLeeren').onclick=()=>{ if(confirm('Die Liste wirklich leeren?')){ liste=[]; merke(); listeZeigen(); } };
+  $('macLos').onclick=async()=>{
+    if(laeuft) return; let port, transport;
+    try{ port=await navigator.serial.requestPort({ filters:[{usbVendorId:0x303a},{usbVendorId:0x1a86},{usbVendorId:0x10c4},{usbVendorId:0x0403}] }); }
+    catch(e){ ms(e&&e.name==='NotFoundError'?'Keine Uhr ausgewählt. Nochmal klicken und die Uhr auswählen.':'Der Browser darf nicht auf USB zugreifen: '+(e.message||e),'fehler'); return; }
+    laeuft=true; $('macLos').disabled=true; $('macGross').hidden=true; ms('Verbinde mit der Uhr …');
+    try{
+      transport=new Transport(port);
+      const esp=new ESPLoader({ transport, baudrate:115200, romBaudrate:115200, terminal, debugLogging:false });
+      try{ await esp.main(); }catch(e){ const t=String(e&&e.message||e); throw new Error(/failed to open|busy|InvalidState|NetworkError|access denied/i.test(t)?'BELEGT':'VERBINDUNG'); }
+      const chip=(esp.chip&&esp.chip.CHIP_NAME)||'?', mac=(await esp.chip.readMac(esp)).toUpperCase();
+      log('MAC: '+mac+' ('+chip+')');
+      try{ await esp.after('hard_reset'); }catch(e){}
+      const d=new Date(), datum=d.toLocaleDateString('de-DE'), notiz=$('macNotiz').value.trim();
+      const alt=liste.find(m=>m.mac===mac);
+      if(alt){ if(notiz) alt.notiz=notiz; alt.datum=datum; } else liste.push({mac,chip,notiz,datum});
+      merke(); listeZeigen();
+      $('macGross').textContent=mac; $('macGross').hidden=false;
+      ms(alt?`✓ Diese Uhr (${chip}) war schon in der Liste.`:`✓ Gelesen: ${chip}. Neu in der Liste (jetzt ${liste.length}).`,'ok');
+      $('macNotiz').value='';
+    }catch(e){
+      const m=String(e&&e.message||e); log('FEHLER: '+m);
+      ms(m==='BELEGT'?'Der Anschluss ist belegt. Bitte Arduino (seriellen Monitor) schließen und nochmal klicken.':m==='VERBINDUNG'?'Die Uhr antwortet nicht. Bitte den Lade-Modus versuchen (BOOT halten, Kabel einstecken) und nochmal klicken.':'Das hat nicht geklappt: '+m,'fehler');
+    }finally{ try{ if(transport) await transport.disconnect(); else if(port) await port.close(); }catch(e){} laeuft=false; $('macLos').disabled=false; }
+  };
+}
 if(location.search.includes('test')) window.__INST = { get FW(){ return FW; }, PROGRAMME, programmWaehlen, dateienLaden, codePruefen, entschluesseln, ESPLoader, Transport };
 </script>
 </body>

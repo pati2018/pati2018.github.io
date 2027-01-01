@@ -223,6 +223,8 @@
   html.knopfRund #btVorne .ik,html.knopfRund #btPause .ik{font-size:calc(var(--r)*.46)}
   #mischpult.einzeln{grid-template-columns:minmax(0,1fr)!important}
   @media not ((max-width:900px) and (orientation:portrait)){ html.knopfRund #links{grid-template-columns:var(--r)} }   /* ⚙ oben, darunter Bühne */
+  #btPause{display:none!important}   /* Stopp/Weiter steckt jetzt im Lautstärke-Knopf des Backing-Tracks */
+  html.btPausiert .dreh[data-fuer=btLautOben]{background:var(--sw1);border-color:#fff} html.btPausiert .dreh[data-fuer=btLautOben] .wert{stroke:#fff}
   .dreh[data-fuer=btLautOben] .tx{display:none} html.knopfRund .dreh[data-fuer=btLautOben] .ik{font-size:calc(var(--r)*.4)}
 </style>
 </head>
@@ -739,6 +741,7 @@ function btZeigen(){
   document.getElementById('btStopp').hidden=!bt;
   const pz=document.getElementById('btPause'), vv=document.getElementById('btVorne');
   pz.disabled=vv.disabled=!bt; const pausiert=!!bt&&bt.el.paused;
+  document.documentElement.classList.toggle('btPausiert',pausiert); { const dk=document.querySelector('.dreh[data-fuer=btLautOben] .ik'); if(dk) dk.textContent=pausiert?'🔇':'🔊'; }
   pz.textContent=pausiert?'▶ Weiter':'■ Stopp'; pz.setAttribute('aria-label',pausiert?'Backing-Track weiterspielen':'Backing-Track anhalten');
   btFenster.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('an',!!bt&&b.dataset.k===bt.key));
 }
@@ -814,7 +817,8 @@ if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastSti
     d.addEventListener('pointerdown',e=>{ e.preventDefault(); d.setPointerCapture(e.pointerId); zug={y:e.clientY,x:e.clientX,v:+inp.value,t:performance.now(),weg:0}; });
     d.addEventListener('pointermove',e=>{ if(!zug) return; zug.weg=Math.max(zug.weg,Math.abs(e.clientX-zug.x)+Math.abs(e.clientY-zug.y)); const dv=((zug.y-e.clientY)+(e.clientX-zug.x))/160*(max-min); setze(zug.v+dv); });
     const ende=()=>{ zug=null; }; d.addEventListener('pointerup',e=>{ const z=zug; zug=null;   /* Master: kurz antippen = alles stumm / an */
-      if(z&&inp.id==='laut'&&z.weg<10&&performance.now()-z.t<500){ inp.value=z.v; document.getElementById('tonKnopf').click(); } }); d.addEventListener('pointercancel',ende);
+      if(z&&z.weg<10&&performance.now()-z.t<500){ if(inp.id==='laut'){ inp.value=z.v; document.getElementById('tonKnopf').click(); }
+        else if(inp.id==='btLautOben'){ inp.value=z.v; const bp=document.getElementById('btPause'); if(!bp.disabled) bp.click(); } } }); d.addEventListener('pointercancel',ende);   /* Backing-Track: antippen = Stopp / Weiter */
     d.addEventListener('wheel',e=>{ e.preventDefault(); setze(+inp.value-(e.deltaY>0?1:-1)*step*2); },{passive:false});
     d.addEventListener('keydown',e=>{ const k=e.key; let v=null;
       if(k==='ArrowUp'||k==='ArrowRight') v=+inp.value+step*2; else if(k==='ArrowDown'||k==='ArrowLeft') v=+inp.value-step*2;

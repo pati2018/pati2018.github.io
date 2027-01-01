@@ -210,6 +210,8 @@
   .knopf.nurIk .ik{font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center}
   html.knopfRund .knopf.nurIk .ik{font-size:calc(var(--r)*.46)}
   .knopf.nurIk svg{display:block}
+  #endeKnopf{display:flex;align-items:center;justify-content:center;width:64px!important;height:64px;min-height:0!important;padding:0!important;border-radius:50%}
+  #endeKnopf .ik{font-size:36px!important;display:flex} #endeKnopf svg{display:block}   /* ✕ App schließen: nur großes rotes Kreuz */
   #btKnopf .ik{display:flex;align-items:center;justify-content:center} #btKnopf svg{display:block;width:1.5em;height:1.5em}
   html.knopfRund #btKnopf .ik{font-size:calc(var(--r)*.42)}
   /* Von vorne / Stopp / Weiter nur mit Zeichen (Wort bleibt für Bildschirmleser) */
@@ -223,7 +225,7 @@
 <body>
 <header>
   <h1><img src="icon.svg" alt="" width="34" height="34" style="vertical-align:-6px;border-radius:9px;margin-right:8px">Musikkompass Plus</h1>
-  <button class="knopf" id="endeKnopf" type="button">✕ App schließen</button>
+  <button class="knopf" id="endeKnopf" type="button" aria-label="App schließen" title="App schließen"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M5 5l14 14M19 5L5 19" stroke="#e5484d" stroke-width="4.2" stroke-linecap="round"/></svg></span></button>
 </header>
 
 <main>

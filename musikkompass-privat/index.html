@@ -168,7 +168,10 @@
   .uhrZeile{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:8px 10px;border-radius:12px;background:#ffffff0d;border-left:6px solid var(--f)}
   .uhrZeile b{color:var(--f);white-space:nowrap}.uhrZeile select{width:100%;min-width:0;min-height:48px;border-radius:14px;background:#141a33;border:1.5px solid var(--f);padding:0 10px;font-size:18px}
   /* 🎚 Mischpult unter dem Kompass – immer da (auch bei 1 Uhr); Ton aus, Lautstärke und Hall stehen jetzt dort */
-  #tonKnopf,#lautBox,#hallBox,.dreh[data-fuer=laut],.dreh[data-fuer=hallR]{display:none!important}
+  #tonKnopf,#lautBox,#hallBox,.dreh[data-fuer=hallR]{display:none!important}
+  /* 🔊 Master (Wunsch Nutzer 01.01.2027): drehen = Lautstärke für alle, kurz antippen = alles stumm / wieder an */
+  .dreh[data-fuer=laut] .tx{display:none} html.knopfRund .dreh[data-fuer=laut] .ik{font-size:calc(var(--r)*.4)}
+  html.stumm .dreh[data-fuer=laut]{background:var(--sw1);border-color:#fff} html.stumm .dreh[data-fuer=laut] .wert{stroke:#fff}
   #mischpult.einzeln{max-width:460px}
   #mischpult.einzeln .kS{display:none}
   .kHall{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;font-weight:700;color:#c9d1f0}
@@ -352,9 +355,9 @@ try{Object.assign(st,JSON.parse(localStorage.getItem(SPEICHER)||'{}'))}catch(e){
 if(!(st.v>=3)){ st.modus='dreh'; st.v=3; }
 if(!['fein','mittel','ruhig'].includes(st.reakt)) st.reakt='mittel';
 if(!['dreh','vh','uhr','tipp'].includes(st.modus)) st.modus='dreh';   // „Im Kreis schieben“ und „Neigen links/rechts“ wurden entfernt   // neuer Standard: Kreise fahren = drehen (z. B. E-Rolli)
-st.stumm=false;   // beim Öffnen klingt es immer
+st.stumm=false; st.stumm1=false;   // beim Öffnen klingt es immer
 let hallG=null; const hallWert=()=>st.mehr?0:Math.min(1,(+st.hall||0)/100)*0.9;   // mehrere Uhren: Hall je Uhr im Mischpult
-const tonGain=()=>st.stumm?0:0.9*(st.mehr?1:Math.pow((+st.laut||0)/100,1.5));
+const tonGain=()=>st.stumm?0:0.9*Math.pow((+st.laut||0)/100,1.5)*(st.mehr?1:(st.stumm1?0:Math.pow((+(st.laut1??100)||0)/100,1.5)));   // st.laut = Master, st.laut1/stumm1 = Kanal bei 1 Uhr
 const sichern=()=>{try{localStorage.setItem(SPEICHER,JSON.stringify(st))}catch(e){}};
 
 /* ---------- Töne der Skala ---------- */
@@ -689,7 +692,7 @@ const tonKnopf=document.getElementById('tonKnopf'), lautR=document.getElementByI
 if(window.MidiAus){ const mb=MidiAus.knopf('knopf'); mb.id='midiKnopf';   /* 🎹 MIDI-Knopf: seit 01.01.2027 in ⚙ Einstellen (Wunsch Nutzer) */
   const z=document.createElement('div'); z.className='zeile'; z.innerHTML='<span>MIDI</span>'; mb.style.flex='1'; z.append(mb);
   document.getElementById('lizenzen').before(z); }
-function tonZeigen(){ tonKnopf.textContent=st.stumm?'🔊 Ton an':'🔇 Ton aus'; tonKnopf.classList.toggle('aus',st.stumm); tonKnopf.setAttribute('aria-pressed',st.stumm);
+function tonZeigen(){ document.documentElement.classList.toggle('stumm',!!st.stumm); { const dk=document.querySelector('.dreh[data-fuer=laut] .ik'); if(dk) dk.textContent=st.stumm?'🔇':'🔊'; const dd=document.querySelector('.dreh[data-fuer=laut]'); if(dd) dd.setAttribute('aria-label',st.stumm?'Master-Lautstärke – alles stumm, antippen = Ton an':'Master-Lautstärke – drehen; antippen = alles stumm'); } tonKnopf.textContent=st.stumm?'🔊 Ton an':'🔇 Ton aus'; tonKnopf.classList.toggle('aus',st.stumm); tonKnopf.setAttribute('aria-pressed',st.stumm);
   lautR.value=st.laut; lautR.setAttribute('aria-valuetext',st.laut+' Prozent');
   if(haupt){ const t=ctx.currentTime; haupt.gain.cancelScheduledValues(t); haupt.gain.setTargetAtTime(tonGain(),t,.02); } }
 tonKnopf.addEventListener('click',()=>{ st.stumm=!st.stumm; if(st.stumm&&ctx) abklingen(); if(st.stumm&&window.MidiAus) MidiAus.allesAus(); tonZeigen(); });
@@ -808,9 +811,10 @@ if(location.search.includes('test')) window.__MK={passendAusText,stimmen,tastSti
       d.setAttribute('aria-valuemin',min); d.setAttribute('aria-valuemax',max); };
     const setze=v=>{ v=Math.max(min,Math.min(max,Math.round(v/step)*step)); if(v===+inp.value) return; inp.value=v; inp.dispatchEvent(new Event('input',{bubbles:true})); zeigeW(); };
     let zug=null;
-    d.addEventListener('pointerdown',e=>{ e.preventDefault(); d.setPointerCapture(e.pointerId); zug={y:e.clientY,x:e.clientX,v:+inp.value}; });
-    d.addEventListener('pointermove',e=>{ if(!zug) return; const dv=((zug.y-e.clientY)+(e.clientX-zug.x))/160*(max-min); setze(zug.v+dv); });
-    const ende=()=>{ zug=null; }; d.addEventListener('pointerup',ende); d.addEventListener('pointercancel',ende);
+    d.addEventListener('pointerdown',e=>{ e.preventDefault(); d.setPointerCapture(e.pointerId); zug={y:e.clientY,x:e.clientX,v:+inp.value,t:performance.now(),weg:0}; });
+    d.addEventListener('pointermove',e=>{ if(!zug) return; zug.weg=Math.max(zug.weg,Math.abs(e.clientX-zug.x)+Math.abs(e.clientY-zug.y)); const dv=((zug.y-e.clientY)+(e.clientX-zug.x))/160*(max-min); setze(zug.v+dv); });
+    const ende=()=>{ zug=null; }; d.addEventListener('pointerup',e=>{ const z=zug; zug=null;   /* Master: kurz antippen = alles stumm / an */
+      if(z&&inp.id==='laut'&&z.weg<10&&performance.now()-z.t<500){ inp.value=z.v; document.getElementById('tonKnopf').click(); } }); d.addEventListener('pointercancel',ende);
     d.addEventListener('wheel',e=>{ e.preventDefault(); setze(+inp.value-(e.deltaY>0?1:-1)*step*2); },{passive:false});
     d.addEventListener('keydown',e=>{ const k=e.key; let v=null;
       if(k==='ArrowUp'||k==='ArrowRight') v=+inp.value+step*2; else if(k==='ArrowDown'||k==='ArrowLeft') v=+inp.value-step*2;
@@ -963,19 +967,19 @@ function mischpultBauen(){ const n=st.mehr?st.anzahl:1; mp.classList.toggle('ein
       <button type="button" class="kS" aria-pressed="false" aria-label="Nur Uhr ${w} hören (Solo)">S</button></div>
     <label class="kHall"><span>Hall</span><input type="range" class="kHallR" min="0" max="100" step="5" aria-label="Hall${st.mehr?' Uhr '+w:''}"><span class="kWert"></span></label></div>`; }).join('');
   mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w, r=k.querySelector('.kLaut'), h=k.querySelector('.kHallR'), hw=k.querySelector('.kWert');
-    const lw=()=>st.mehr?st.uhren[w-1].laut:st.laut, hv=()=>st.mehr?(st.uhren[w-1].hall??25):(st.hall??25);
+    const lw=()=>st.mehr?st.uhren[w-1].laut:(st.laut1??100), hv=()=>st.mehr?(st.uhren[w-1].hall??25):(st.hall??25);
     const zeig=()=>{ r.value=lw(); r.setAttribute('aria-valuetext',lw()+' Prozent'); h.value=hv(); hw.textContent=hv()+'%'; h.setAttribute('aria-valuetext',hv()+' Prozent'); };
-    r.addEventListener('input',()=>{ if(st.mehr){ st.uhren[w-1].laut=+r.value; busNeu(w); sichern(); } else setzeRegler(lautEl,+r.value); zeig(); msNeu(); });
+    r.addEventListener('input',()=>{ if(st.mehr){ st.uhren[w-1].laut=+r.value; busNeu(w); sichern(); } else { st.laut1=+r.value; st.stumm1=false; sichern(); tonZeigen(); } zeig(); msNeu(); });
     h.addEventListener('input',()=>{ if(st.mehr){ st.uhren[w-1].hall=+h.value; hallNeu(w); sichern(); } else setzeRegler(hallEl,+h.value); zeig(); });
     [r,h].forEach(x=>x.addEventListener('change',()=>x.blur()));   // sonst ändern Pfeiltasten/SW den Regler
-    k.querySelector('.kM').addEventListener('click',()=>{ if(st.mehr) MUTE[w]=MUTE[w]?0:1; else tonEl.click(); msNeu(); });
+    k.querySelector('.kM').addEventListener('click',()=>{ if(st.mehr) MUTE[w]=MUTE[w]?0:1; else { st.stumm1=!st.stumm1; tonZeigen(); } msNeu(); });
     k.querySelector('.kS').addEventListener('click',()=>{ const war=SOLO[w]; SOLO.fill(0); if(!war) SOLO[w]=1; msNeu(); });  /* Solo = nur diese eine Uhr; nochmal = alle */
     zeig(); });
   mischpultNamen(); msNeu(); }
 function mischpultNamen(){ mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w; k.querySelector('.kInst').textContent=instName(st.mehr?st.uhren[w-1].inst:st.inst); }); }
 function msNeu(){ if(st.mehr) for(let w=1;w<=5;w++){ busNeu(w); if(!hoerbar(w)){ const u=U[w]; if(u.halte){ loslassen(u.halte.v); u.halte=null; } segs.forEach(x=>x.classList.remove('u'+w)); } }
-  mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w, stumm=st.mehr?!hoerbar(w):!!st.stumm; k.classList.toggle('stumm',stumm);
-    const mu=st.mehr?!!MUTE[w]:!!st.stumm, m=k.querySelector('.kM'), s=k.querySelector('.kS'); m.classList.toggle('an',mu); s.classList.toggle('an',!!SOLO[w]);
+  mp.querySelectorAll('.kanal').forEach(k=>{ const w=+k.dataset.w, stumm=st.mehr?!hoerbar(w):!!st.stumm1; k.classList.toggle('stumm',stumm);
+    const mu=st.mehr?!!MUTE[w]:!!st.stumm1, m=k.querySelector('.kM'), s=k.querySelector('.kS'); m.classList.toggle('an',mu); s.classList.toggle('an',!!SOLO[w]);
     m.setAttribute('aria-pressed',mu?'true':'false'); s.setAttribute('aria-pressed',SOLO[w]?'true':'false'); });
   markenZeigen(); }
 function pegel(w,halten){ const k=mp.querySelector(`.kanal[data-w="${w}"] .kPegel`); if(!k) return;
@@ -983,8 +987,8 @@ function pegel(w,halten){ const k=mp.querySelector(`.kanal[data-w="${w}"] .kPege
   if(!halten){ clearTimeout(k._t); k._t=setTimeout(()=>k.classList.remove('an'),600); } }
 // eine Uhr / ohne Uhr: Lämpchen leuchtet bei jedem Ton; Instrument-Name folgt der Einstellung
 { const s0=spiele, h0=halteTon;
-  spiele=function(m,o){ if(!(o&&o.bus)&&!st.stumm) pegel(1); return s0.apply(this,arguments); };
-  halteTon=function(m,o){ if(!(o&&o.bus)&&!st.stumm) pegel(1); return h0.apply(this,arguments); };
+  spiele=function(m,o){ if(!(o&&o.bus)&&!st.stumm&&!st.stumm1) pegel(1); return s0.apply(this,arguments); };
+  halteTon=function(m,o){ if(!(o&&o.bus)&&!st.stumm&&!st.stumm1) pegel(1); return h0.apply(this,arguments); };
   W.inst.addEventListener('change',()=>setTimeout(mischpultNamen,0)); tonEl.addEventListener('click',()=>setTimeout(msNeu,0)); }
 
 H.classList.toggle('mehr',st.mehr); H.classList.add('mischpult'); listeZeigen(); markenBauen(); mischpultBauen();
